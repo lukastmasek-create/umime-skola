@@ -1,5 +1,7 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
+
 import { setAssistContext } from "@/lib/code-assist";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -116,6 +118,11 @@ function FillEditor({
       </div>
     </div>
   );
+}
+
+function ExerciseList({ open, children }: { open: boolean; children: () => ReactNode }) {
+  const presence = useExitPresence(open ? true : null);
+  return presence.value ? <ul className="mt-0.5 flex flex-col gap-0.5" {...presence.exitProps}>{children()}</ul> : null;
 }
 
 export function CodeExercises() {
@@ -236,9 +243,8 @@ export function CodeExercises() {
                     </span>
                   </button>
 
-                  {open && (
-                    <ul className="mt-0.5 flex flex-col gap-0.5">
-                      {items.map((e) => {
+                  <ExerciseList open={open}>
+                      {() => items.map((e) => {
                         const active = e.id === ex.id;
                         const done = results[e.id]?.passed;
                         return (
@@ -272,8 +278,7 @@ export function CodeExercises() {
                           </li>
                         );
                       })}
-                    </ul>
-                  )}
+                  </ExerciseList>
                 </div>
               );
             })}

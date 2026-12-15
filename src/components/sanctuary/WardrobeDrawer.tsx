@@ -144,15 +144,13 @@ export function WardrobeDrawer({
 
   // There is no Radix trigger for Escape or scrim clicks. If the user
   // continues editing, put the keyboard back where they left off.
-  function continueEditing() {
-    setConfirmOpen(false);
-    requestAnimationFrame(() => {
-      const root = rootRef.current;
-      if (!root || root.inert) return;
-      const back = confirmReturnRef.current;
-      const target = back?.getClientRects().length && !back.closest("[inert]") ? back : root.querySelector<HTMLElement>(".wd-close");
-      target?.focus({ preventScroll: true });
-    });
+  function restoreEditingFocus(event: Event) {
+    const root = rootRef.current;
+    if (!root || root.inert) return;
+    const back = confirmReturnRef.current;
+    const target = back?.getClientRects().length && !back.closest("[inert]") ? back : root.querySelector<HTMLElement>(".wd-close");
+    event.preventDefault();
+    target?.focus({ preventScroll: true });
   }
 
   const activeSlot: Slot | null = parts ? (slot && parts.slots.includes(slot) ? slot : (parts.slots[0] ?? null)) : null;
@@ -554,7 +552,8 @@ export function WardrobeDrawer({
         message={failedText || null}
         onSave={() => void confirmSave()}
         onDiscard={() => { api.discard(); setConfirmOpen(false); onClose(); }}
-        onContinue={continueEditing}
+        onContinue={() => setConfirmOpen(false)}
+        onCloseAutoFocus={restoreEditingFocus}
       />
     </aside>
   );

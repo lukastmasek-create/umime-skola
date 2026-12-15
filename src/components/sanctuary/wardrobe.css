@@ -247,6 +247,18 @@ a.wd-tile-main:hover { text-decoration: none; }
 .wd-confirm-overlay { position: fixed; inset: 0; z-index: 99; background: rgba(5, 3, 12, 0.7); }
 .sx .wd-confirm.sx-frame { position: fixed; z-index: 100; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(26rem, calc(100vw - 1.5rem)); animation: none; filter: none; }
 .sx .wd-confirm.sx-frame::after { background: var(--sx-panel-solid); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .wd-confirm-overlay[data-state="closed"] {
+    animation: wd-confirm-scrim-out 160ms ease-in both;
+    pointer-events: none;
+  }
+  :root:not([data-motion="off"]) .sx .wd-confirm.sx-frame[data-state="closed"] {
+    animation: ui-dismiss-panel 160ms ease-in both;
+    pointer-events: none;
+  }
+}
+@keyframes wd-confirm-scrim-out { to { opacity: 0; } }
+
 .wd-confirm-body { max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; scroll-padding: .6rem; display: flex; flex-direction: column; gap: 0.75rem; }
 .wd-confirm-actions { display: flex; flex-direction: column; gap: 0.5rem; }
 

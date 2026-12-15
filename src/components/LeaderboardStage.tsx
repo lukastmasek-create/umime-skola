@@ -8,6 +8,7 @@ import { rankChanges, arenaSceneKey } from "@/lib/leaderboard-snapshot";
 import type { ArenaWeather } from "@/components/leaderboard-arena-world";
 import { LeaderboardRankList } from "@/components/LeaderboardRankList";
 import { createArenaAudio } from "@/lib/leaderboard-audio";
+import { useExitPresence } from "@/lib/use-exit-presence";
 
 const Stage3D = dynamic(() => import("@/components/LeaderboardStage3D"), { ssr: false });
 const Inspector = dynamic(() => import("@/components/LeaderboardArenaInspector").then(m => m.LeaderboardArenaInspector), { ssr: false });
@@ -40,6 +41,8 @@ export function LeaderboardStage(props: Props) {
   const [volume, setVolume] = useState(60);
   const [weather, setWeather] = useState<ArenaWeather>("magic");
   const inspectorHost = useRef<HTMLDivElement>(null);
+  const galleryTrigger = useRef<HTMLButtonElement>(null);
+  const picker = useRef<HTMLSelectElement>(null);
   const audio = useRef<ReturnType<typeof createArenaAudio> | null>(null);
   const actions = useRef<ArenaActions | null>(null);
   const view = useRef<ArenaView | null>(null);
@@ -62,6 +65,8 @@ export function LeaderboardStage(props: Props) {
   }, []);
   const inspect = (id: string) => { setSelection(id); setGallery(false); setPartner(""); audio.current?.cue("select"); };
   const inspectorOpen = Boolean(selected || gallery);
+  const inspector = useExitPresence(gallery ? "gallery" : selected);
+  const inspectedEntry = inspector.value === "gallery" ? null : inspector.value;
   useEffect(() => { if (inspectorOpen) inspectorHost.current?.scrollIntoView({ block: "nearest", behavior: "auto" }); }, [selection, gallery, inspectorOpen]);
   const toggleSound = async () => {
     if (sound) { audio.current?.mute(); setSound(false); }
@@ -75,7 +80,7 @@ export function LeaderboardStage(props: Props) {
         <div className="arena-toolbar">
           <button type="button" className="arena-control" aria-pressed={simple} onClick={() => setSimple(v => !v)}>{simple ? (cs ? "3D aréna" : "3D arena") : (cs ? "Jednoduchý režim" : "Simple mode")}</button>
           <button type="button" className="arena-control" aria-pressed={sound} onClick={() => void toggleSound()}>{sound ? (cs ? "Zvuk zapnut" : "Sound on") : (cs ? "Zvuk vypnut" : "Sound off")}</button>
-          <button type="button" className="arena-control" onClick={() => { setSelection(null); setGallery(true); audio.current?.cue("select"); }}>{cs ? "Galerie postav" : "Character gallery"}</button>
+          <button ref={galleryTrigger} type="button" className="arena-control" onClick={() => { setSelection(null); setGallery(true); audio.current?.cue("select"); }}>{cs ? "Galerie postav" : "Character gallery"}</button>
           <label className="arena-volume">{cs ? "Hlasitost" : "Volume"} <input aria-label={cs ? "Hlasitost arény" : "Arena volume"} type="range" min={0} max={100} value={volume} onChange={e => { const n = Number(e.target.value); setVolume(n); audio.current?.setVolume(n / 100); }}/></label>
         </div>
       </div>
@@ -100,7 +105,7 @@ export function LeaderboardStage(props: Props) {
           </>}
         </div>}
         <label className="arena-field arena-player-picker">{cs ? "Prohlédnout hráče" : "Inspect a player"}
-          <select value={selected?.id ?? ""} onChange={e => e.target.value ? inspect(e.target.value) : setSelection(null)}>
+          <select ref={picker} value={selected?.id ?? ""} onChange={e => e.target.value ? inspect(e.target.value) : setSelection(null)}>
             <option value="">{cs ? "Vyber hráče" : "Select a player"}</option>
             {props.entries.map((entry, i) => <option key={entry.id} value={entry.id}>#{i + 1} · {entry.name} · {entry.value}</option>)}
           </select>
@@ -115,7 +120,22 @@ export function LeaderboardStage(props: Props) {
           {props.entries.filter(e => moves[e.id]).map(e => <span key={e.id} data-direction={moves[e.id] > 0 ? "up" : "down"}>{moves[e.id] > 0 ? "▲" : "▼"} {e.name} · {Math.abs(moves[e.id])}</span>)}
         </div>}
       </div>
-      {(selected || gallery) && <div ref={inspectorHost}><Inspector entry={gallery ? null : selected} self={!gallery && !!selected && selected.kind !== "emblem" && selected.id === props.highlightId} locale={props.locale} compact={compact} onClose={() => { setSelection(null); setGallery(false); }} onCue={() => audio.current?.cue("transform")}/></div>}
+      {inspector.value && (
+        <div ref={inspectorHost} {...inspector.exitProps}>
+          <Inspector
+            entry={inspectedEntry}
+            self={!!inspectedEntry && inspectedEntry.kind !== "emblem" && inspectedEntry.id === props.highlightId}
+            locale={props.locale}
+            compact={compact}
+            onClose={() => {
+              (gallery ? galleryTrigger.current : picker.current)?.focus({ preventScroll: true });
+              setSelection(null);
+              setGallery(false);
+            }}
+            onCue={() => audio.current?.cue("transform")}
+          />
+        </div>
+      )}
       {props.showRankList && <LeaderboardRankList entries={props.entries} moves={moves} locale={props.locale} highlightId={props.highlightId} onInspect={inspect}/> }
     </>
   );

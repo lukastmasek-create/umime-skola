@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
+import { useExitMotionEnabled } from "@/lib/use-exit-presence";
 import { SketchIcon } from "@/components/SketchIcons";
 import { getAssistContext } from "@/lib/code-assist";
 import { AiMarkdown } from "@/components/ai/AiMarkdown";
@@ -11,9 +12,15 @@ type Msg = { role: "user" | "assistant"; content: string };
 const QUICK = ["Vysvětli mi můj kód", "Proč to nefunguje?", "Dej mi nápovědu", "Jak to vylepšit?", "Najdi chybu", "Co zkusit dál?"];
 const STORE_KEY = "umime-code-ai-v1";
 
+function AssistantPanel(props: ComponentProps<typeof motion.section>) {
+  const present = useIsPresent();
+  return <motion.section {...props} inert={!present} aria-hidden={!present || undefined} />;
+}
+
 // AI pomocník s kódem. Vidí, co má žák právě otevřené v editoru (jde vypnout).
 export function CodeAssistant() {
   const [open, setOpen] = useState(false);
+  const motionEnabled = useExitMotionEnabled();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -81,17 +88,17 @@ export function CodeAssistant() {
     <div className="sk-ai mb-4 flex flex-col items-end">
       <AnimatePresence>
         {open && (
-          <motion.section
+          <AssistantPanel
             key="panel"
             role="dialog"
             onKeyDown={(event) => {
               if (event.key === "Escape") close();
             }}
             aria-label="AI pomocník s kódem"
-            initial={{ opacity: 0, y: 16, rotate: -1.2, scale: 0.96 }}
+            initial={motionEnabled ? { opacity: 0, y: 16, rotate: -1.2, scale: 0.96 } : false}
             animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.96 }}
-            transition={{ duration: 0.22 }}
+            exit={motionEnabled ? { opacity: 0, y: 6, scale: 0.985 } : { opacity: 1 }}
+            transition={{ duration: motionEnabled ? 0.16 : 0 }}
             className="fixed bottom-4 right-4 z-50 flex max-h-[min(34rem,calc(100dvh-2rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-y-auto overscroll-contain rounded-2xl border-2 border-[var(--sketch-ink)] bg-[#1e1b3a] text-[#f6f1e4] shadow-[6px_6px_0_var(--shadow-ink)]"
           >
             <header className="flex shrink-0 items-center gap-2 border-b border-[#35305f] bg-[#16132b] px-4 py-2.5">
@@ -158,14 +165,14 @@ export function CodeAssistant() {
                 </button>
               </form>
             </div>
-          </motion.section>
+          </AssistantPanel>
         )}
       </AnimatePresence>
 
       <button
         type="button"
         ref={trigger}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => open ? close() : setOpen(true)}
         aria-expanded={open}
         className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-[var(--sketch-ink)] accent-fill [--control-accent:#ffc933] px-3 py-2 text-sm font-extrabold sm:px-4 sm:py-3 shadow-[4px_4px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
       >

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CarFront, Crosshair, Footprints, Pause, Plane, Play as PlayIcon, Sailboat, Target } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
@@ -89,6 +90,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const round = run?.deck[index];
   const feedback = run?.results[index];
   const active = !!round && !feedback;
+  const pausePresence = useExitPresence(paused && active ? true : null);
   const rounds = FORM_IDS.length * QUESTIONS_PER_FORM[mode];
   const formIndex = Math.floor(index / QUESTIONS_PER_FORM[mode]);
   const form = FORM_IDS[formIndex];
@@ -656,8 +658,8 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
             {notice && active && !paused && <p className={styles.notice}>Chybný terč tě trefil · −{HIT_PENALTY} bodů</p>}
             {mode === "dodge" && <span className="sr-only" role="status">{incoming}</span>}
 
-            {paused && active && (
-              <div className={styles.overlay}>
+            {pausePresence.value && !feedback && !summary && (
+              <div className={styles.overlay} {...pausePresence.exitProps}>
                 <div className={styles.dialog}>
                   <h2 tabIndex={-1} ref={overlayTitle}>Pozastaveno</h2>
                   <div className={styles.actions}>

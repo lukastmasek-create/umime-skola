@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CHART, SUN, EARTH, WORLDS, positionInChart, orbitOf, flightPath, missionProgress, flightClock } from "./base-flight-geometry";
 import "./base-flight-map.css";
 import { BaseSystemsLab } from "./BaseSystemsLab";
@@ -9,6 +9,7 @@ import { lab } from "@/i18n/base-lab";
 import { BaseMissionPlan } from "./BaseMissionPlan";
 import { planBaseBerths } from "@/lib/idle/base-berths";
 import { prefersReducedMotion } from "@/lib/motion";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { Ico } from "./eco-icons";
 import { getChallengeText } from "@/i18n/challenge";
 import { IdleGate, useIdleDeck } from "./IdleDeck";
@@ -482,13 +483,17 @@ export function BaseGame({ locale }: { locale: Locale }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [tab, tool.kind]);
 
+  const debrief = quiz ?? state?.debriefs[0] ?? null;
+  const debriefPresence = useExitPresence(debrief);
+  const visibleDebrief = debriefPresence.value;
+  const visibleResult = visibleDebrief && "correct" in visibleDebrief ? visibleDebrief : null;
+
   if (load !== "ready" || !data || !state) {
     return <IdleGate locale={locale} slug="zakladna" text={t} intro={t.intro} prompt={t.loginPrompt} load={load}
       retry={() => { setLoad("loading"); void sync(); }} />;
   }
 
   const { stats, bonus } = data;
-  const debrief = quiz ?? state.debriefs[0] ?? null;
   const knownModules = MODULES.filter((m) => state.codex.includes(m.id));
   const knownWorlds = DESTINATIONS.filter((d) => state.codex.includes(d.id));
   const arrived = state.ships.filter((s) => s.mission && s.mission.endsAt <= now).length;
@@ -799,13 +804,14 @@ export function BaseGame({ locale }: { locale: Locale }) {
 
       <div {...deck.panel("challenges")}><ChallengePanel game="base" locale={locale} onChange={() => void sync()} /></div>
 
-      {debrief && (
+      {visibleDebrief && (
         <DebriefModal
-          key={quiz ? "result" : "question"}
+          key={visibleResult ? "result" : "question"}
           t={t}
-          destId={debrief.dest}
-          result={quiz}
-          bonus={debrief.science}
+          destId={visibleDebrief.dest}
+          result={visibleResult}
+          bonus={visibleDebrief.science}
+          closing={debriefPresence.closing}
           busy={answering}
           error={message}
           onAnswer={(choice) => {
@@ -830,6 +836,7 @@ function DebriefModal({
   result,
   bonus,
   busy,
+  closing,
   error,
   onAnswer,
   onClose,
@@ -839,22 +846,36 @@ function DebriefModal({
   result: { correct: boolean; correctIndex: number; science: number } | null;
   bonus: number;
   busy: boolean;
+  closing: boolean;
   error: string | null;
   onAnswer: (index: number) => void;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = dialog.current;
-    node?.showModal();
     return () => node?.close();
   }, []);
+  useLayoutEffect(() => {
+    const node = dialog.current;
+    if (closing) node?.close();
+    else if (node && !node.open) node.showModal();
+  }, [closing]);
+
+  function finish() {
+    // Restore native focus and remove the modal barrier now. Retention only
+    // lets the browser paint the closed dialog's exit.
+    if (!dialog.current?.open) return;
+    dialog.current.close();
+    onClose();
+  }
+
   const text = t.dests[destId];
   if (!text) return null;
   return (
     <dialog ref={dialog} aria-label={t.debrief.title} className="oc-debrief" onCancel={(event) => {
       event.preventDefault();
-      if (result) onClose();
+      if (result) finish();
     }}>
       <div className="oc-card">
         <p className="text-xs font-bold uppercase tracking-wide text-[var(--notice-text)]">{t.debrief.title}</p>
@@ -882,7 +903,7 @@ function DebriefModal({
               {result.correct ? `${t.debrief.correct} +${result.science} ${t.debrief.science}` : t.debrief.wrong}
             </p>
             <p className="mt-1 text-[var(--muted)]">{text.explanation}</p>
-            <button type="button" onClick={onClose} className="oc-btn oc-main mt-4">
+            <button type="button" onClick={finish} className="oc-btn oc-main mt-4">
               {t.debrief.next}
             </button>
           </div>

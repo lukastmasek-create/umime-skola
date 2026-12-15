@@ -39,7 +39,7 @@ export type PrizeView = { day: number; amount: number | null; fresh: boolean; du
 
 // Okno s dárkem: velký náhled věci, body a tlačítka „nasadit hned“. Otevře se po otevření okénka
 // i při klepnutí na už otevřené okénko.
-export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { locale: Locale; view: PrizeView; year: number; avatarId: string; onClose: () => void }) {
+export function AdventPrizeDialog({ locale, view, year, avatarId, open, onClose }: { locale: Locale; view: PrizeView; year: number; avatarId: string; open: boolean; onClose: () => void }) {
   const t = getAdventText(locale);
   const {cue,emit}=useCompanionController();
   useEffect(()=>{if(view.fresh)emit("reward",`advent:${year}:${view.day}`);},[view.fresh,year,view.day,emit]);
@@ -58,17 +58,14 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (!dialog.open) {
+    if (open && !dialog.open) {
       dialog.showModal();
       // On a recap without a gift, start at the stored answer rather than an unavailable option.
       dialog.querySelector<HTMLElement>(
         '.advent-wear, .advent-quiz-option:not([aria-disabled="true"]), .advent-quiz-verdict, .advent-close',
       )?.focus();
     }
-    return () => {
-      if (dialog.open) dialog.close();
-    };
-  }, []);
+  }, [open]);
 
   async function wearItem(item: ShopItem) {
     const body = wearBody(item);
@@ -109,7 +106,7 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
       ref={ref}
       className="advent-dialog"
       aria-labelledby="advent-dialog-title"
-      onClose={onClose}
+      onClose={(event) => { if (!event.currentTarget.open) onClose(); }}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}

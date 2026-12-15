@@ -1,5 +1,7 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
+
 import { SketchIcon } from "@/components/SketchIcons";
 
 import { useState, useRef, useEffect } from "react";
@@ -14,6 +16,7 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
   const pathname = usePathname();
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const open = openedPath !== null && openedPath === pathname;
+  const panel = useExitPresence(open ? true : null);
   const ref = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const keyboardOpen = useRef<"first" | "last" | null>(null);
@@ -86,8 +89,8 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
         <span>{current.toUpperCase()}</span>
         <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={12} /></span>
       </button>
-      {open && (
-        <div id="language-menu" className="chrome-dropdown chrome-language-dropdown absolute right-0 top-full z-50"
+      {panel.value && (
+        <div {...panel.exitProps} id="language-menu" className="chrome-dropdown chrome-language-dropdown absolute right-0 top-full z-50"
           onKeyDown={(event) => {
             if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
             const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"));

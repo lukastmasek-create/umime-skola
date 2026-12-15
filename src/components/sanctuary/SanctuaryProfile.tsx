@@ -20,6 +20,7 @@ import { getTitle } from "@/lib/titles";
 import { EMPTY_FAVORITES, isBannerId, isFrameId, type FavoriteKind, type Favorites } from "@/lib/cosmetics";
 import type { AvatarParts, Slot } from "@/lib/avatar-custom";
 import { authEntryHref } from "@/lib/auth-next";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { notifyAccountChanged } from "@/lib/account-events";
 import type { Appearance } from "@/lib/appearance-draft";
 import {
@@ -297,6 +298,8 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
   const api = useAppearanceDraft({ persisted, snapshotRef, onSaved: reload });
   const effective = api.effective ?? persisted;
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawer = useExitPresence(drawerOpen ? true : null);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [scenic, setScenic] = useState(false);
   useEffect(() => {
     if (!scenic) return;
@@ -480,12 +483,12 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
             >
               {sh.editLook}
             </button>
-            <Menu.Root>
+            <Menu.Root open={profileMenuOpen} onOpenChange={setProfileMenuOpen}>
               <Menu.Trigger className="sx-btn sx-profile-menu" aria-label={sh.menu}>
                 <MenuIcon size={20} aria-hidden="true" /> <span className="sx-hide-narrow">{sh.menu}</span>
               </Menu.Trigger>
               <Menu.Portal>
-                <Menu.Content className="sx-menu" align="end" sideOffset={8} collisionPadding={12}>
+                <Menu.Content className="sx-menu" align="end" sideOffset={8} collisionPadding={12} inert={!profileMenuOpen} aria-hidden={!profileMenuOpen}>
                   <Menu.Item asChild className="sx-menu-item"><Link href={`/${locale}/nastaveni`}><Settings2 size={18} aria-hidden="true" /> {sh.editProfile}</Link></Menu.Item>
                   {team !== undefined && (
                     <Menu.Item asChild className="sx-menu-item">
@@ -650,7 +653,14 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
       </div>
 
       <div className="sx-drawer-scrim" data-open={drawerOpen} onClick={requestCloseFromScrim} aria-hidden="true" />
-      <div id="sx-wardrobe" className="sx-drawer-slot" data-open={drawerOpen}>
+      <div
+        id="sx-wardrobe"
+        className="sx-drawer-slot"
+        data-open={drawerOpen}
+        data-closing={drawer.closing || undefined}
+        inert={!drawerOpen}
+        aria-hidden={!drawerOpen}
+      >
         <WardrobeDrawer
           open={drawerOpen}
           locale={locale}

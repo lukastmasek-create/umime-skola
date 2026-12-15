@@ -1,4 +1,5 @@
 import { memo, useState, type ReactNode } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import type { Locale } from "@/i18n/config";
 import { getFarmText } from "@/i18n/farm";
 import { farmPlanner as text } from "@/i18n/farm-planner";
@@ -19,15 +20,20 @@ type Props = {
 
 export const FarmCropPlanner = memo(function FarmCropPlanner(props: Props) {
   const [open, setOpen] = useState(false);
+  const presence = useExitPresence(open ? props : null);
   return (
     <details className="farm-plan" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>{text.title[props.locale]}</summary>
-      {open && <Comparison {...props} />}
+      {presence.value && <div inert={presence.closing || undefined} aria-hidden={presence.closing || undefined}>
+        <Comparison {...presence.value} />
+      </div>}
     </details>
   );
 });
 
-function Comparison({ state, seed, bonus, locale, onSelect, renderCrop, formatTime }: Props) {
+// When the disclosure closes, keep the last rendered comparison until the
+// native details content has faded, without recomputing from live farm state.
+const Comparison = memo(function Comparison({ state, seed, bonus, locale, onSelect, renderCrop, formatTime }: Props) {
   const t = getFarmText(locale);
   const [picks, setPicks] = useState<[CropId, CropId]>([seed, seed === "wheat" ? "carrot" : "wheat"]);
   const [repeat, setRepeat] = useState(false);
@@ -98,4 +104,4 @@ function Comparison({ state, seed, bonus, locale, onSelect, renderCrop, formatTi
       </div>
     </div>
   );
-}
+});

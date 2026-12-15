@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { getQuests } from "./engine";
 import { getIslandQuestion, SUBJECTS } from "./questions";
 import { IslandActivity, LOCATION_ICONS, ResourceAmount } from "./IslandActivities";
@@ -54,6 +55,7 @@ export default function IslandApp({ userKey, serverPersistence }: { userKey: str
   const session = useIslandSession(userKey, serverPersistence);
   const { state, ready, busy, status, error, dispatch, retry } = session;
   const [activeLocation, setActiveLocation] = useState<LocationId | null>(null);
+  const { value: shownLocation } = useExitPresence(activeLocation);
   const audio = useIslandAudio();
   const blocked = busy || status === "loading" || status === "offline" || status === "error";
 
@@ -119,6 +121,6 @@ export default function IslandApp({ userKey, serverPersistence }: { userKey: str
       </aside>
     </div>
 
-    {activeLocation && <IslandDialog title={UI.locationNames[activeLocation]} icon={LOCATION_ICONS[activeLocation]} onClose={() => setActiveLocation(null)}><div className="island-dialog-supplies" aria-label={UI.yourResources}>{(Object.keys(UI.resourceNames) as Resource[]).map((resource) => <ResourceAmount key={resource} resource={resource} value={state.resources[resource]} />)}</div>{error && <div className="island-error" role="alert">{error}{(status === "offline" || status === "error") && <button type="button" className="island-text-button" onClick={retry}>{UI.retry}</button>}</div>}<IslandActivity key={activeLocation} location={activeLocation} state={state} busy={blocked} act={act} onTravel={visit} onClose={() => setActiveLocation(null)} /><p className="island-dialog-status" aria-live="polite">{busy ? UI.saveStatus.saving : state.message}</p></IslandDialog>}
+    {shownLocation && <IslandDialog open={Boolean(activeLocation)} title={UI.locationNames[shownLocation]} icon={LOCATION_ICONS[shownLocation]} onClose={() => setActiveLocation(null)}><div className="island-dialog-supplies" aria-label={UI.yourResources}>{(Object.keys(UI.resourceNames) as Resource[]).map((resource) => <ResourceAmount key={resource} resource={resource} value={state.resources[resource]} />)}</div>{error && <div className="island-error" role="alert">{error}{(status === "offline" || status === "error") && <button type="button" className="island-text-button" onClick={retry}>{UI.retry}</button>}</div>}<IslandActivity key={shownLocation} location={shownLocation} state={state} busy={blocked} act={act} onTravel={visit} onClose={() => setActiveLocation(null)} /><p className="island-dialog-status" aria-live="polite">{busy ? UI.saveStatus.saving : state.message}</p></IslandDialog>}
   </section>;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
@@ -51,6 +53,7 @@ export function HostView({
   }, []);
   const copied = copyState === "copied";
   const showCopyFallback = copyState === "manual";
+  const copyFallback = useExitPresence(showCopyFallback ? true : null);
   const unit = view.mode === "GOLD" ? t.end.gold : view.mode === "RACE" ? t.end.progress : view.mode === "SURVIVAL" ? t.end.lives : t.end.score;
   const teamNames = t.play.teamNames;
   const teams = view.teams && <TeamScores teams={view.teams} names={teamNames} />;
@@ -140,8 +143,8 @@ export function HostView({
           <p role="status" className="sr-only">
             {copied ? t.lobby.copied : showCopyFallback ? manualCopyLabel[locale] : ""}
           </p>
-          {showCopyFallback && (
-            <label className="grid w-full min-w-0 max-w-sm gap-2 text-left text-sm font-semibold [overflow-wrap:anywhere]">
+          {copyFallback.value && (
+            <label {...copyFallback.exitProps} className="grid w-full min-w-0 max-w-sm gap-2 text-left text-sm font-semibold [overflow-wrap:anywhere]">
               {manualCopyLabel[locale]}
               <textarea
                 rows={4}

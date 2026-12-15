@@ -1,5 +1,6 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { Glyph } from "./Glyph";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -41,6 +42,7 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
   const [sort, setSort] = useState<Sort>("name");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<Row | null>(null);
+  const { value: shownRow } = useExitPresence(open);
   const detailDialog = useRef<HTMLDialogElement>(null);
   const teamKey = teams.map((x) => x.id).join(",");
 
@@ -180,28 +182,28 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
         </div>}
       </div>
 
-      {open && (
-        <dialog ref={detailDialog} aria-label={t.detail.title} className="refresh-dashboard-dialog" onClose={() => setOpen(null)} onClick={(event) => { if (event.target === event.currentTarget) detailDialog.current?.close(); }}>
+      {shownRow && (
+        <dialog ref={detailDialog} aria-label={t.detail.title} className="refresh-dashboard-dialog" onClose={(event) => { if (!event.currentTarget.open) setOpen(null); }} onClick={(event) => { if (event.target === event.currentTarget) detailDialog.current?.close(); }}>
           <div className="flex min-h-full flex-col gap-4 p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <Badge name={open.name} size={44} round />
+                <Badge name={shownRow.name} size={44} round />
                 <div className="min-w-0">
-                  <p className="text-lg font-extrabold">{open.name}</p>
-                  <p className="text-sm text-[var(--muted)]">{open.teamName}</p>
+                  <p className="text-lg font-extrabold">{shownRow.name}</p>
+                  <p className="text-sm text-[var(--muted)]">{shownRow.teamName}</p>
                 </div>
               </div>
               <button type="button" autoFocus onClick={() => detailDialog.current?.close()} aria-label={t.detail.close} className="btn-bouncy size-9 shrink-0 bg-[var(--surface)] text-lg font-bold">×</button>
             </div>
-            <span className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-bold ${LEVEL_CLS[open.level]}`}>{levelLabel(open.level)}</span>
+            <span className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-bold ${LEVEL_CLS[shownRow.level]}`}>{levelLabel(shownRow.level)}</span>
             <h3 className="font-extrabold">{t.detail.assignments}</h3>
-            {open.items.length === 0 ? (
+            {shownRow.items.length === 0 ? (
               <p className="text-sm text-[var(--muted)]">{t.detail.none}</p>
             ) : (
               <ul className="flex flex-col divide-y divide-[var(--border-soft)]">
-                {open.items.map((i) => (
+                {shownRow.items.map((i) => (
                   <li key={i.id} className="flex flex-col gap-0.5 py-2.5">
-                    <Link href={`/${locale}/tymy/${open.teamId}/zadani/${i.id}`} className="font-bold hover:underline">{i.title}</Link>
+                    <Link href={`/${locale}/tymy/${shownRow.teamId}/zadani/${i.id}`} className="font-bold hover:underline">{i.title}</Link>
                     <span className="text-xs text-[var(--muted)]">
                       {cellLabel(i.cell)}
                       {i.cell.attempts > 0 ? ` · ${t.detail.best} ${i.cell.best} % · ${i.cell.attempts} ${t.detail.attempts}` : ""}
@@ -212,7 +214,7 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
                 ))}
               </ul>
             )}
-            <Link href={`/${locale}/tymy/${open.teamId}`} className="btn-bouncy mt-auto inline-flex items-center justify-center gap-1.5 bg-[var(--brand-fill)] px-4 py-2.5 text-center text-sm font-bold text-white">{t.detail.open} <Glyph name="arrowRight" /></Link>
+            <Link href={`/${locale}/tymy/${shownRow.teamId}`} className="btn-bouncy mt-auto inline-flex items-center justify-center gap-1.5 bg-[var(--brand-fill)] px-4 py-2.5 text-center text-sm font-bold text-white">{t.detail.open} <Glyph name="arrowRight" /></Link>
           </div>
         </dialog>
       )}

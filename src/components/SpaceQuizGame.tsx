@@ -31,6 +31,7 @@ import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import type { Locale } from "@/i18n/config";
 import { isMuted, setMuted, sfx, unlockAudio } from "@/lib/game-fx";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { rememberSeenRound } from "@/lib/game-rotation-client";
 
 type QuizEngine = {
@@ -313,6 +314,7 @@ export function SpaceQuizGame({
   const [xpGained, setXpGained] = useState(0);
   const [muted, setMutedState] = useState(false);
   const [paused, setPaused] = useState(false);
+  const pausePresence = useExitPresence(paused ? true : null);
   const [autoElapsed, setAutoElapsed] = useState(0);
   const autoElapsedRef = useRef(0);
   const pauseToggleRef = useRef<() => void>(() => {});
@@ -770,7 +772,9 @@ export function SpaceQuizGame({
 
   useEffect(() => {
     if (!isGalaxy || (phase !== "playing" && phase !== "explain")) return;
-    galaxyReadRef.current?.focus({ preventScroll: true });
+    const target = galaxyReadRef.current;
+    target?.closest(".galaxy-panel")?.scrollTo(0, 0);
+    target?.focus({ preventScroll: true });
   }, [isGalaxy, paused, phase, qIndex]);
 
   // Pauza klávesou P nebo Esc a automaticky, když hráč přepne na jinou záložku.
@@ -891,10 +895,14 @@ export function SpaceQuizGame({
     </div>
   );
 
-  const pause = paused && (
+  const pauseClass = isGalaxy
+    ? pausePresence.closing ? "absolute inset-0 z-10 items-start overflow-hidden bg-[var(--surface)] p-[inherit]" : "items-start"
+    : "absolute inset-0 items-center justify-center-safe overflow-y-auto bg-[var(--background)]/95 p-3 text-center";
+  const pause = pausePresence.value && (
     <div
-      className={`flex flex-col gap-3 ${isGalaxy ? "items-start" : "absolute inset-0 items-center justify-center-safe overflow-y-auto bg-[var(--background)]/95 p-3 text-center"}`}
-      ref={isGalaxy ? galaxyReadRef : undefined}
+      {...pausePresence.exitProps}
+      className={`flex flex-col gap-3 ${pauseClass}`}
+      ref={isGalaxy && paused ? galaxyReadRef : undefined}
       tabIndex={isGalaxy ? -1 : undefined}
     >
       <h2 className={isGalaxy ? "type-h4" : "text-2xl font-extrabold"} style={{ fontFamily: "var(--font-heading)" }}>
@@ -907,7 +915,7 @@ export function SpaceQuizGame({
       <button
         type="button"
         onClick={resumeGame}
-        autoFocus={!isGalaxy}
+        autoFocus={!isGalaxy && paused}
         className="arena-btn shrink-0"
       >
         ▶ {t.resume}
@@ -1116,8 +1124,9 @@ export function SpaceQuizGame({
 
       {isGalaxy ? (
         <div className="galaxy-layout" hidden={phase === "result"}>
-          <div className="galaxy-panel arena-panel" key={paused ? "paused" : `${phase}:${qIndex}`}>
-            {phase === "intro" ? intro : paused ? pause : showExplanation ? explanation : questionPanel}
+          <div className="galaxy-panel arena-panel relative" key={`${phase}:${qIndex}`}>
+            {phase === "intro" ? intro : !paused && (showExplanation ? explanation : questionPanel)}
+            {phase !== "intro" && pause}
           </div>
           {stage}
         </div>

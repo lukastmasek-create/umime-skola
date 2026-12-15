@@ -1,7 +1,8 @@
 "use client";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { withFallbacks } from "@/i18n/config";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { RewardImage } from "@/components/RewardImage";
 import { Icon } from "@/components/Icon";
@@ -64,10 +65,10 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
   const [settled, setSettled] = useState(false);
   const [queue, setQueue] = useState<Won[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const hero = queue[0];
-  const celebrating = Boolean(hero);
+  const { value: hero } = useExitPresence(queue[0] ?? null);
+  const celebrating = queue.length > 0;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (celebrating && !dialog.open) dialog.showModal();

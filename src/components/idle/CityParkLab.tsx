@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import type { Locale } from "@/i18n/config";
 import { fillTokens, getCityText } from "@/i18n/city";
 import { parkText as text } from "@/i18n/city-park";
@@ -13,7 +14,7 @@ const directions = [
   ["ArrowDown", 45, 1, 0],
 ] as const;
 
-export function CityParkLab({ locale, trial, population, toggle, nudge }: {
+export function CityParkLab({ locale, trial: activeTrial, population, toggle, nudge }: {
   locale: Locale;
   trial: ParkTrial | null;
   population: number;
@@ -21,12 +22,14 @@ export function CityParkLab({ locale, trial, population, toggle, nudge }: {
   nudge: (dx: number, dy: number) => void;
 }) {
   const panel = useId();
+  const presence = useExitPresence(activeTrial);
+  const trial = presence.value;
   const t = getCityText(locale);
   const [w, h] = park.size;
   const offline = trial?.gains.filter((g) => !g.connected).length;
   return (
     <section className="city-park-lab" aria-label={text.title[locale]} onKeyDown={(e) => {
-      if (!trial || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!activeTrial || e.altKey || e.ctrlKey || e.metaKey) return;
       const arrow = directions.find(([key]) => key === e.key);
       if (arrow) {
         e.preventDefault();
@@ -34,7 +37,7 @@ export function CityParkLab({ locale, trial, population, toggle, nudge }: {
       }
     }}>
       <div className="city-park-lab__head">
-        <button type="button" className="city-park-lab__toggle" aria-expanded={!!trial} aria-controls={panel} onClick={toggle}>
+        <button type="button" className="city-park-lab__toggle" aria-expanded={!!activeTrial} aria-controls={panel} onClick={toggle}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M3 19 11 15l10 4-9 4z" fill="#418568" />
             <path d="M12 12v7" stroke="#382647" strokeWidth="3" />
@@ -42,11 +45,11 @@ export function CityParkLab({ locale, trial, population, toggle, nudge }: {
             <path d="m6 8 6-4 5 3-5 3-3-1-3 3z" fill="#a2ee8c"/>
           </svg>
           {text.title[locale]}
-          <span aria-hidden="true">{trial ? "×" : "+"}</span>
+          <span aria-hidden="true">{activeTrial ? "×" : "+"}</span>
         </button>
-        <span>{trial ? text.move[locale] : text.prompt[locale]}</span>
+        <span>{activeTrial ? text.move[locale] : text.prompt[locale]}</span>
       </div>
-      <div id={panel} hidden={!trial}>
+      <div id={panel} hidden={!trial} {...presence.exitProps}>
         {trial && (
           <>
             <div className="city-park-lab__test">

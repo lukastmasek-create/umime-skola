@@ -77,12 +77,12 @@
   height: calc(100dvh - var(--sx-header-h, var(--site-header-height)) - 3px);
   overflow: hidden;
 }
-.sx-drawer-slot[data-open="true"] { width: var(--sx-drawer-w); }
+.sx-drawer-slot:is([data-open="true"], [data-closing]) { width: var(--sx-drawer-w); }
 .sx-drawer-slot > * { width: var(--sx-drawer-w); height: 100%; }
 html:has(.wd-confirm) { overflow: hidden; overscroll-behavior: none; }
 @media (width < 1024px) {
   html:has(.sx-drawer-slot[data-open="true"]) { overflow: hidden; overscroll-behavior: none; }
-  main.world:has(.sx-drawer-slot[data-open="true"], .wd-confirm) { z-index: 50; }
+  main.world:has(.sx-drawer-slot:is([data-open="true"], [data-closing]), .wd-confirm) { z-index: 50; }
   .sx-drawer-slot {
     position: fixed;
     z-index: 70;
@@ -92,6 +92,7 @@ html:has(.wd-confirm) { overflow: hidden; overscroll-behavior: none; }
     transform: translateX(102%);
     visibility: hidden;
   }
+  .sx-drawer-slot[data-closing] { visibility: visible; pointer-events: none; }
   .sx-drawer-slot[data-open="true"] { transform: none; visibility: visible; }
   .sx-drawer-scrim {
     position: fixed;
@@ -391,19 +392,25 @@ html:has(.wd-confirm) { overflow: hidden; overscroll-behavior: none; }
 .sx-menu-sep { height: 1px; margin: .35rem 0; background: #57659a; }
 .sx-menu-label { padding: .35rem .65rem; font-size: 1rem; color: var(--sx-text-2); }
 
+@keyframes sx-drawer-fade { to { opacity: 0; translate: 1.5rem 0; } }
 @keyframes sx-rise { from { opacity: .65; translate: 0 6px; } to { opacity: 1; translate: 0; } }
 @keyframes sx-sweep { from { transform: translateX(-130%) skewX(-18deg); } 25%, 75% { opacity: 1; } to { transform: translateX(380%) skewX(-18deg); } }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) {
-    .sx-menu, .sx-section[data-anim] { animation: sx-rise var(--sx-dur-base) var(--sx-ease); }
+    .sx-menu[data-state="open"], .sx-section[data-anim] { animation: sx-rise var(--sx-dur-base) var(--sx-ease); }
+    .sx-menu[data-state="closed"] { animation: ui-dismiss 160ms ease-in both; pointer-events: none; }
     .sx-shell:not([data-quality="low"]) .sx-card-slot .sx-frame {
       animation: sx-rise var(--sx-dur-base) var(--sx-ease) min(var(--sx-delay, 0ms), 180ms) backwards;
     }
     .sx-btn { transition: translate var(--sx-dur-fast) var(--sx-ease), filter var(--sx-dur-fast) var(--sx-ease); }
     .sx-meter-fill { transition: transform var(--sx-dur-slow) var(--sx-ease); }
-    .sx-drawer-scrim { transition: opacity var(--sx-dur-base) var(--sx-ease); }
+    .sx-drawer-scrim { transition: opacity 160ms var(--sx-ease); }
+    @media (width >= 1024px) {
+      .sx-drawer-slot[data-closing] > * { animation: sx-drawer-fade 160ms ease-in both; }
+    }
     @media (width < 1024px) {
       .sx-drawer-slot { transition: transform var(--sx-dur-base) var(--sx-ease); }
+      .sx-drawer-slot[data-closing] { transition-duration: 160ms; }
     }
     @media (hover: hover) and (pointer: fine) {
       .sx-btn:hover:not(:disabled, [aria-disabled="true"]) { translate: 0 -2px; filter: drop-shadow(0 5px var(--sx-key-base)) drop-shadow(0 1px #050c1e); }

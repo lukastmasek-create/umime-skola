@@ -11,6 +11,7 @@ import { BANNERS, type FrameId } from "@/lib/cosmetics";
 import { getShopItem, type ShopItem } from "@/lib/shop";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { useAccount } from "@/lib/use-account";
 
 type CalendarState = { today: number; opened: number[]; year: number };
@@ -295,6 +296,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   const [fresh, setFresh] = useState<number | null>(null);
   const [message, setMessage] = useState<{ today: number; text: string; error: boolean } | null>(null);
   const [prizeView, setPrizeView] = useState<PrizeView | null>(null);
+  const { value: retainedPrize } = useExitPresence(prizeView);
   const [shake, setShake] = useState<number | null>(null);
   const [fx, setFx] = useState({ lights: false, snow: false });
   const drag = useRef<{ day: number; id: number; x0: number; y0: number; width: number; active: boolean; angle: number } | null>(null);
@@ -754,10 +756,12 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           <div className="advent-drift" aria-hidden="true" />
         </div>
       </div>
-      {prizeView && (
+      {retainedPrize && (
         <AdventPrizeDialog
+          key={retainedPrize.day}
           locale={locale}
-          view={prizeView}
+          view={retainedPrize}
+          open={Boolean(prizeView)}
           year={state.year}
           avatarId={avatarId}
           onClose={() => {

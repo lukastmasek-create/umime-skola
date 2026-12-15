@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { getEconomyTickerText, TICKER_VERSION } from "@/i18n/economy-ticker";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import type { Locale } from "@/i18n/config";
 
 const DISMISS_KEY = "umime:ticker-dismissed";
@@ -37,14 +38,16 @@ export function EconomyTicker({ locale, inGame = false }: { locale: Locale; inGa
     () => true,
   );
   const [closed, setClosed] = useState(false);
+  const presence = useExitPresence(!dismissedBefore && !closed ? true : null);
 
-  if (dismissedBefore || closed) return null;
+  if (!presence.value) return null;
 
   // Zprávy jsou dvakrát za sebou, aby posun o polovinu šířky navazoval bez skoku.
   const duration = Math.max(40, t.items.length * 12);
 
   return (
     <div
+      {...presence.exitProps}
       role="region"
       aria-label={t.label}
       className={`econ-ticker-wrap border-b-2 border-[var(--edge)]${inGame ? "" : " accent-fill"}`}
@@ -80,8 +83,13 @@ export function EconomyTicker({ locale, inGame = false }: { locale: Locale; inGa
         <button
           type="button"
           aria-label={t.dismiss}
-          onClick={() => {
+          onClick={(event) => {
             write(TICKER_VERSION);
+            const button = event.currentTarget;
+            if (document.activeElement === button) {
+              button.closest(".fs-frame")?.querySelector<HTMLElement>(".game-page-toolbar button, .fs-bar button")
+                ?.focus({ preventScroll: true });
+            }
             setClosed(true);
           }}
           className="-my-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md leading-none hover:bg-black/10"

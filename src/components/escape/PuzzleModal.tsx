@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { getMechanismText } from "@/i18n/escape-mechanisms";
@@ -32,6 +32,7 @@ export function PuzzleModal({
   onSolved,
   onWrong,
   onClose,
+  closing,
 }: {
   puzzle: Puzzle;
   roomId: string;
@@ -46,6 +47,7 @@ export function PuzzleModal({
   onSolved: () => void;
   onWrong: () => void;
   onClose: () => void;
+  closing: boolean;
 }) {
   const profile = ROOM_PUZZLES[roomId];
   const mechanism = profile?.device === puzzle.id ? profile.mechanism : undefined;
@@ -99,19 +101,27 @@ export function PuzzleModal({
     trial.play({ ...trial.value, assigned: change(assigned) });
 
   useEffect(() => {
-    const opener = document.activeElement;
     const dialog = dialogRef.current;
     dialog?.showModal();
     closeRef.current?.focus({ preventScroll: true });
     return () => {
       dialog?.close();
       if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
-      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (closing) dialogRef.current?.close();
+  }, [closing]);
+
+  function dismiss() {
+    dialogRef.current?.close();
+    onClose();
+  }
+
   function verdict(ok: boolean) {
     if (ok) {
+      dialogRef.current?.close();
       onSolved();
       return;
     }
@@ -157,10 +167,10 @@ export function PuzzleModal({
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        dismiss();
       }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) dismiss();
       }}
     >
       <div className={`escape-voxel-panel escape-puzzle-panel card ${flash ? "outline outline-4 outline-[var(--danger)]" : ""}`}>
@@ -168,7 +178,7 @@ export function PuzzleModal({
           <h2 id={titleId} className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {puzzle.title}
           </h2>
-          <button ref={closeRef} type="button" onClick={onClose} className="escape-puzzle-close btn-bouncy">
+          <button ref={closeRef} type="button" onClick={dismiss} className="escape-puzzle-close btn-bouncy">
             {ui.close}
           </button>
         </div>

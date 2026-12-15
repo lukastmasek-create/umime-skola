@@ -1,5 +1,7 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
+
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Check, Settings } from "lucide-react";
 import Link from "next/link";
@@ -115,6 +117,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
   const locale = isLocale(localeSegment) ? localeSegment : "cs";
   // Nabídka se zavře po přechodu na jinou stránku, kliknutí mimo i klávesou Escape.
   const openKey = opened && opened.path === pathname ? opened.key : null;
+  const panel = useExitPresence(openKey);
   const setOpenKey = (key: string | null) => setOpened(key ? { key, path: pathname } : null);
 
   useEffect(() => {
@@ -183,8 +186,8 @@ export function NavTabs({ groups }: { groups: Group[] }) {
               {group.label}
               <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={12} /></span>
             </button>
-            {open && (
-              <div id={`nav-panel-${group.key}`} role="group" aria-labelledby={`nav-trigger-${group.key}`} className="chrome-dropdown chrome-nav-dropdown absolute left-0 top-full z-50"
+            {panel.value === group.key && (
+              <div {...panel.exitProps} id={`nav-panel-${group.key}`} role="group" aria-labelledby={`nav-trigger-${group.key}`} className="chrome-dropdown chrome-nav-dropdown absolute left-0 top-full z-50"
                 onKeyDown={(event) => {
                   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
                   if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
@@ -221,6 +224,9 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
   const setOpen = (value: boolean) => setOpenedPath(value ? pathname : null);
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [langOpen, setLangOpen] = useState(false);
+  const menu = useExitPresence(open ? true : null);
+  const groupPanel = useExitPresence(openKey);
+  const languagePanel = useExitPresence(langOpen ? true : null);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const languageTriggerRef = useRef<HTMLButtonElement>(null);
@@ -257,19 +263,18 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
 
   function toggleMenu() {
     setOpen(!open);
+    if (open) return; // Keep nested content in place while the sheet exits.
     let currentGroup: string | null = null;
     let longestMatch = 0;
-    if (!open) {
-      const primaryNav = menuRef.current?.closest("header")?.querySelector(".header-primary-nav");
-      const primaryNavVisible = Boolean(primaryNav?.getClientRects().length);
-      for (const group of visibleGroups) {
-        if (primaryNavVisible && PRIMARY_GROUPS.has(group.key)) continue;
-        for (const tab of group.items) {
-          const length = tab.href.split(/[?#]/)[0].length;
-          if (length > longestMatch && isActiveTab(pathname, tab)) {
-            currentGroup = group.key;
-            longestMatch = length;
-          }
+    const primaryNav = menuRef.current?.closest("header")?.querySelector(".header-primary-nav");
+    const primaryNavVisible = Boolean(primaryNav?.getClientRects().length);
+    for (const group of visibleGroups) {
+      if (primaryNavVisible && PRIMARY_GROUPS.has(group.key)) continue;
+      for (const tab of group.items) {
+        const length = tab.href.split(/[?#]/)[0].length;
+        if (length > longestMatch && isActiveTab(pathname, tab)) {
+          currentGroup = group.key;
+          longestMatch = length;
         }
       }
     }
@@ -292,15 +297,16 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
         <span className="hidden xl:inline">{open ? t.closeMenu : t.menu}</span>
       </button>
 
-      {open && (
+      {menu.value && (
         <nav
+          {...menu.exitProps}
           id="mobile-menu"
           aria-label={t.menu}
           className="site-menu chrome-menu-enter absolute inset-x-0 top-full z-40"
         >
           <div className="menu-cards">
             {visibleGroups.map((group) => {
-              const expanded = openKey === group.key;
+              const expanded = open && openKey === group.key;
               const active = group.items.some((tab) => isActiveTab(pathname, tab));
               return (
                 <div key={group.key} data-nav-group={group.key} className={`menu-card ${PRIMARY_GROUPS.has(group.key) ? "header-primary-group" : ""}`}>
@@ -309,15 +315,18 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                     aria-expanded={expanded}
                     aria-controls={`menu-group-${group.key}`}
                     data-active={active || undefined}
-                    onClick={() => setOpenKey(expanded ? null : group.key)}
+                    onClick={() => {
+                      setOpenKey(expanded ? null : group.key);
+                      if (group.key !== "settings") setLangOpen(false);
+                    }}
                     className="menu-card-trigger"
                   >
                     <span className="menu-card-icon"><GroupIcon id={group.key} size={22} /></span>
                     <span className="menu-card-label">{group.label}</span>
                     <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={16} /></span>
                   </button>
-                  {expanded && (
-                    <div id={`menu-group-${group.key}`} className="menu-items chrome-menu-enter">
+                  {groupPanel.value === group.key && (
+                    <div {...groupPanel.exitProps} id={`menu-group-${group.key}`} className="menu-items chrome-menu-enter">
                       {group.items.map((tab) => (
                         <MenuLink key={tab.key} tab={tab} pathname={pathname} onPick={() => setOpen(false)} />
                       ))}
@@ -326,7 +335,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                           <button
                             type="button"
                             ref={languageTriggerRef}
-                            aria-expanded={langOpen}
+                            aria-expanded={open && expanded && langOpen}
                             aria-controls="menu-languages"
                             onClick={() => setLangOpen(!langOpen)}
                             onKeyDown={closeLanguageLinks}
@@ -335,8 +344,8 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                             {t.languages}
                             <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={16} /></span>
                           </button>
-                          {langOpen && (
-                            <div id="menu-languages" className="menu-languages chrome-menu-enter" onKeyDown={closeLanguageLinks}>
+                          {languagePanel.value && (
+                            <div {...languagePanel.exitProps} id="menu-languages" className="menu-languages chrome-menu-enter" onKeyDown={closeLanguageLinks}>
                               <LanguageLinks locale={locale} onPick={() => setOpen(false)} onKeepLanguage={() => triggerRef.current?.focus({ preventScroll: true })} />
                             </div>
                           )}

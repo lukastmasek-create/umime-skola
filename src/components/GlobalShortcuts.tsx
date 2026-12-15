@@ -1,5 +1,7 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
+
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { getShortcutsEnabled, subscribeToShortcutsChange } from "@/lib/shortcut-preference";
 import Link from "next/link";
@@ -42,6 +44,7 @@ function ShortcutCard({ sections, onPick, text, menuLabel, destinations }: {
   menuLabel: string;
   destinations: Pick<SettingsLookText, DestinationLabel>;
 }) {
+  const sectionPanel = useExitPresence(sections);
   const rows: [string, string][] = Object.entries(LETTERS).map(([k, v]) => [k, destinations[v.label]]);
   return (
     <aside
@@ -71,14 +74,14 @@ function ShortcutCard({ sections, onPick, text, menuLabel, destinations }: {
         </li>
       </ul>
 
-      {sections && (
-        <div data-sections className="mt-3 border-t-2 border-dashed border-[var(--border-soft)] pt-3">
+      {sectionPanel.value && (
+        <div {...sectionPanel.exitProps} data-sections className="mt-3 border-t-2 border-dashed border-[var(--border-soft)] pt-3">
           <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{text.sections}</p>
-          {sections.length === 0 ? (
+          {sectionPanel.value.length === 0 ? (
             <p className="text-sm text-[var(--muted)]">{text.noSections}</p>
           ) : (
             <ul className="space-y-1.5 text-sm">
-              {sections.slice(0, 9).map((s, i) => (
+              {sectionPanel.value.slice(0, 9).map((s, i) => (
                 <li key={i}>
                   <button type="button" onClick={() => onPick(s.el)} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 py-1 text-left font-semibold hover:bg-[var(--surface-muted)]">
                     <ShortcutKey>{i + 1}</ShortcutKey>
@@ -102,7 +105,9 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
   // Nabídka je otevřená jen na stránce, na které byla otevřena; po přechodu jinam se sama zavře.
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath !== null && openPath === pathname;
+  const overlay = useExitPresence(open ? true : null);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const groupPanel = useExitPresence(expanded);
   // Sekce (záložky) aktuální stránky, pokud je jejich podmenu otevřené.
   const [sections, setSections] = useState<{ label: string; el: HTMLElement }[] | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -120,8 +125,6 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
   const close = useCallback(() => {
     if (!open) return;
     setOpenPath(null);
-    setExpanded(null);
-    setSections(null);
     returnFocus.current?.focus?.();
   }, [open]);
 
@@ -146,8 +149,6 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
     el.focus({ preventScroll: true });
     el.click();
     setOpenPath(null);
-    setExpanded(null);
-    setSections(null);
   }, []);
 
   // Klávesy po celém webu (ignoruje psaní do polí a kombinace s Ctrl/Cmd/Alt).
@@ -193,8 +194,6 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
           return;
         }
         setOpenPath(null);
-        setExpanded(null);
-        setSections(null);
         router.push(base);
         return;
       }
@@ -210,7 +209,6 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
           const tab = groups.find((g) => g.key === expanded)?.items[n];
           if (tab) {
             setOpenPath(null);
-            setExpanded(null);
             router.push(tab.href);
           }
         }
@@ -272,16 +270,17 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
     items[(i + step + items.length) % items.length].focus();
   };
 
-  const current = groups.find((g) => g.key === expanded) ?? null;
+  const current = groups.find((g) => g.key === groupPanel.value) ?? null;
   const text = getShortcutOverlayText(locale);
 
-  if (!open) return null;
+  if (!overlay.value) return null;
 
   return (
     <div
+      {...overlay.exitProps}
       ref={panelRef}
       role="dialog"
-      aria-modal="true"
+      aria-modal={open || undefined}
       aria-label={t.menu}
       className="shortcut-overlay"
       onPointerDown={(e) => {
@@ -347,7 +346,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
           </div>
 
           {current && (
-            <div className="mt-4 rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-3">
+            <div {...groupPanel.exitProps} className="mt-4 rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-3">
               <p className="mb-2 px-1 text-sm font-extrabold">
                 {current.label}
               </p>

@@ -1,7 +1,9 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
+
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ClipboardList, Copy, ImagePlus, Pencil, Play, Plus, Trash2, X } from "lucide-react";
 import { Icon } from "@/components/Icon";
 import { fmt, getLiveText } from "@/i18n/live";
@@ -150,6 +152,9 @@ export function SetsEditor({ locale }: { locale: Locale }) {
   const [busy, setBusy] = useState(false);
   const [bulkOpen, setBulkOpen] = useState(false);
   const [bulk, setBulk] = useState("");
+  const bulkPresence = useExitPresence(bulkOpen && draft !== null ? bulk : null);
+  const bulkPanelId = useId();
+  const bulkTrigger = useRef<HTMLButtonElement>(null);
   const focusUid = useRef<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const newSet = useRef<HTMLButtonElement>(null);
@@ -308,6 +313,7 @@ export function SetsEditor({ locale }: { locale: Locale }) {
       const base = draft.questions.length === 1 && !draft.questions[0].prompt.trim() ? [] : draft.questions;
       update({ questions: [...base, ...parsed] });
       setNotice(fmt(x.importDone, { n: parsed.length }));
+      bulkTrigger.current?.focus({ preventScroll: true });
       setBulk("");
       setBulkOpen(false);
     };
@@ -498,15 +504,15 @@ export function SetsEditor({ locale }: { locale: Locale }) {
           <button type="button" onClick={() => addQuestion()} disabled={draft.questions.length >= MAX_QUESTIONS} className="sd-action">
             <Plus aria-hidden className="h-4 w-4" /> {t.sets.addQuestion}
           </button>
-          <button type="button" onClick={() => setBulkOpen((v) => !v)} className="sd-action" aria-expanded={bulkOpen}>
+          <button type="button" ref={bulkTrigger} onClick={() => setBulkOpen((v) => !v)} className="sd-action" aria-expanded={bulkOpen} aria-controls={bulkPanelId}>
             <ClipboardList aria-hidden className="h-4 w-4" /> {x.importButton}
           </button>
         </div>
-        {bulkOpen && (
-          <div className="sd-panel flex flex-col gap-3">
+        {bulkPresence.value !== null && (
+          <div id={bulkPanelId} className="sd-panel flex flex-col gap-3" {...bulkPresence.exitProps}>
             <h2 className="type-h4 font-bold">{x.importTitle}</h2>
             <p className="text-sm text-[var(--muted)]">{x.importHint}</p>
-            <textarea aria-label={x.importTitle} value={bulk} onChange={(e) => setBulk(e.target.value)} rows={6} className={`${field} font-mono text-sm`} placeholder="Hlavní město Francie; Paříž; Řím; Madrid; Berlín" />
+            <textarea aria-label={x.importTitle} value={bulkPresence.closing ? bulkPresence.value : bulk} onChange={(e) => setBulk(e.target.value)} rows={6} className={`${field} font-mono text-sm`} placeholder="Hlavní město Francie; Paříž; Řím; Madrid; Berlín" />
             <button type="button" onClick={applyBulk} className="sd-action is-primary self-start">
               {x.importApply}
             </button>

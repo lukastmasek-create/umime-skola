@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { getGamesUiText } from "@/i18n/games-meta";
 import { getChallengeText } from "@/i18n/challenge";
 import { IdleGate, useIdleDeck } from "./IdleDeck";
@@ -694,6 +695,8 @@ export function CityGame({ locale }: { locale: Locale }) {
       const { tool, selected, moving, parkTrial } = latest.current;
       if (e.key === "Escape" && (tool !== "pan" || selected !== null || moving || parkTrial)) {
         e.preventDefault();
+        if (el?.closest(".city-selection")) wrapRef.current?.focus({ preventScroll: true });
+        else if (el?.closest(".city-park-lab")) gameRef.current?.querySelector<HTMLElement>(".city-park-lab__toggle")?.focus({ preventScroll: true });
         setParkAt(null);
         setTool("pan");
         setSelected(null);
@@ -722,6 +725,13 @@ export function CityGame({ locale }: { locale: Locale }) {
     if (!parkAt) cam.zoom = clamp(sizeRef.current.w / (TW * 9.5), MIN_ZOOM, 1.25);
   };
 
+  const selectedPanel = useMemo(() => {
+    if (selected === null || !stats) return null;
+    const entry = placed?.[selected];
+    const def = entry && getItem(entry[0]);
+    return entry && def ? { entry, def, happiness: stats.houseHappiness[selected], offline: notWorking.has(selected) } : null;
+  }, [selected, placed, stats, notWorking]);
+  const selectionPresence = useExitPresence(selectedPanel);
   // --- vykreslení rozhraní ---
 
   if (load !== "ready" || !city || !stats || !schoolBusPlan) {
@@ -747,8 +757,9 @@ export function CityGame({ locale }: { locale: Locale }) {
   const rotatable = activeItem ?? movingDef;
   const hint = moving ? t.hintMove : city.items.length <= CITY_SIZE + 2 && !activeItem && tool !== "demolish" ? t.hintStart : tool === "demolish" ? t.hintDemolish : activeItem ? t.hintBuild : t.hintPan;
 
-  const selectedEntry: Placed | undefined = selected !== null ? city.items[selected] : undefined;
-  const selectedDef = selectedEntry ? getItem(selectedEntry[0]) : undefined;
+  const visibleSelection = selectionPresence.value;
+  const selectedEntry = visibleSelection?.entry;
+  const selectedDef = visibleSelection?.def;
 
   const statBox = (label: string, value: string, sub?: string) => (
     <div>
@@ -833,8 +844,8 @@ export function CityGame({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          {selectedDef && selectedEntry && selected !== null && (
-            <div className="oc-card city-selection">
+          {selectedDef && selectedEntry && visibleSelection && (
+            <div {...selectionPresence.exitProps} className="oc-card city-selection">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{t.selected}</p>
@@ -842,7 +853,7 @@ export function CityGame({ locale }: { locale: Locale }) {
                     {selectedDef.names[locale]}
                   </p>
                 </div>
-                <button type="button" onClick={() => setSelected(null)} aria-label={t.close} className="oc-btn">
+                <button type="button" onClick={() => { setSelected(null); wrapRef.current?.focus({ preventScroll: true }); }} aria-label={t.close} className="oc-btn">
                   ×
                 </button>
               </div>
@@ -853,7 +864,7 @@ export function CityGame({ locale }: { locale: Locale }) {
                 {selectedDef.housing ? (
                   <li>
                     {t.residents}: {selectedDef.housing}
-                    {stats.houseHappiness[selected] !== undefined ? ` · ${t.happiness}: ${Math.round(stats.houseHappiness[selected]!)} %` : ""}
+                    {visibleSelection.happiness !== undefined ? ` · ${t.happiness}: ${Math.round(visibleSelection.happiness)} %` : ""}
                   </li>
                 ) : null}
                 {selectedDef.jobs ? (
@@ -874,8 +885,8 @@ export function CityGame({ locale }: { locale: Locale }) {
                     }).replace("++", "+")}
                   </li>
                 ) : null}
-                <li className={notWorking.has(selected) ? "font-semibold text-[var(--danger)]" : "font-semibold text-[var(--success-text)]"}>
-                  {notWorking.has(selected) ? (selectedDef.needsRail ? `${t.notConnected} ${t.needsRail}` : t.notConnected) : t.working}
+                <li className={visibleSelection.offline ? "font-semibold text-[var(--danger)]" : "font-semibold text-[var(--success-text)]"}>
+                  {visibleSelection.offline ? (selectedDef.needsRail ? `${t.notConnected} ${t.needsRail}` : t.notConnected) : t.working}
                 </li>
               </ul>
               <div className="city-tools mt-2">

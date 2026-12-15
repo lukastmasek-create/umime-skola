@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import type { ClassicText } from "@/i18n/classic";
 import { practiceText as copy } from "@/i18n/classic-practice";
 import type { Locale } from "@/i18n/config";
@@ -32,7 +33,9 @@ export function ClassicPractice({ game, locale, questions, results, t }: Practic
   questions: GameQuestion[];
   results: { id: string; correct: boolean }[];
 }) {
-  const [deck, setDeck] = useState<PracticeCard[] | null>(null);
+  const [deck, setDeck] = useState<{ cards: PracticeCard[]; entry: number } | null>(null);
+  const entry = useRef(0);
+  const deckPresence = useExitPresence(deck);
   const opener = useRef<HTMLButtonElement>(null);
   const pool = practicePool(game, questions, results);
   if (!pool.items.length) return null;
@@ -43,11 +46,11 @@ export function ClassicPractice({ game, locale, questions, results, t }: Practic
       <FieldBook />
       <p>{copy.private[locale]}</p>
       <button type="button" className="classic-practice-main" aria-haspopup="dialog" ref={opener}
-        onClick={() => setDeck(dealPractice(pool.items, count))}>
+        onClick={() => setDeck({ cards: dealPractice(pool.items, count), entry: ++entry.current })}>
         {title} ({count})
       </button>
-      {deck && (
-        <PracticeDialog initial={deck} locale={locale} title={title} t={t}
+      {deckPresence.value && (
+        <PracticeDialog key={deckPresence.value.entry} initial={deckPresence.value.cards} locale={locale} title={title} t={t}
           onClose={() => {
             setDeck(null);
             opener.current?.focus({ preventScroll: true });

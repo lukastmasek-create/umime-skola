@@ -1,5 +1,7 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -84,6 +86,7 @@ export function HeaderAccount({
   const pathname = usePathname();
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const open = openedPath !== null && openedPath === pathname;
+  const panel = useExitPresence(open ? true : null);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const t = getProfileText(locale);
@@ -164,8 +167,9 @@ export function HeaderAccount({
         {!account.degraded && <span className="hidden md:inline" aria-hidden>{level}</span>}
       </button>
 
-      {open && (
+      {panel.value && (
         <div
+          {...panel.exitProps}
           id="header-account-panel"
           role="dialog"
           tabIndex={-1}

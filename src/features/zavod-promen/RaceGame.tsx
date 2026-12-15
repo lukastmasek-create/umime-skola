@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type Ref } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
@@ -358,6 +359,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
   }, [feedback]);
 
   const racing = status === "ready" && !result;
+  const pausePresence = useExitPresence(paused && racing ? true : null);
 
   const togglePause = useCallback((value?: boolean) => {
     setPaused((p) => {
@@ -591,7 +593,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
               </button>
             </div>
 
-            {paused && (
+            {pausePresence.value && (
               <dialog
                 ref={pauseDialog}
                 className="zp-pause"

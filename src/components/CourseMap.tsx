@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { WeakSpots } from "@/components/WeakSpots";
 import { Icon } from "@/components/Icon";
@@ -9,6 +9,7 @@ import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
 import { fill } from "@/i18n/profile";
 import { getReviewText } from "@/i18n/review";
 import { courseStatus, MAX_TRACKED, type CourseProgress, type CourseStatus } from "@/lib/review";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import styles from "./CourseMap.module.css";
 
 export type MapCourse = { id: string; title: string; slug: string; grade: number | null };
@@ -62,6 +63,15 @@ function Campfire({ locale, data }: { locale: Locale; data: MapProgress | null }
         {data?.loggedIn && due === 0 && <small>{t.nothingDue}</small>}
       </span>
     </Link>
+  );
+}
+
+function CourseTrail({ headingId, open, children }: { headingId: string; open: boolean; children: () => ReactNode }) {
+  const presence = useExitPresence(open ? true : null);
+  return (
+    <div id={`${headingId}-courses`} role="region" aria-labelledby={headingId} hidden={!presence.value} className={styles.trail} {...presence.exitProps}>
+      {presence.value && children()}
+    </div>
   );
 }
 
@@ -213,17 +223,6 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
         {visibleRoutes.map(({ subject, checkpoints, finished }) => {
           const open = active === subject.value;
           const headingId = `${mapId}-${subject.slug}`;
-          const grades = new Map<number | null, typeof checkpoints>();
-
-          if (open) {
-            for (const checkpoint of checkpoints) {
-              if (statusFilter !== "all" && checkpoint.status !== statusFilter) continue;
-              const grade = checkpoint.course.grade || null;
-              const group = grades.get(grade);
-              if (group) group.push(checkpoint);
-              else grades.set(grade, [checkpoint]);
-            }
-          }
 
           return (
             <section key={subject.value} className={styles.region} style={{ "--region": subject.color } as CSSProperties}>
@@ -244,30 +243,40 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
                   <span className={`${styles.progress} refresh-map-progress`} aria-hidden="true" style={{ width: `${100 * finished / checkpoints.length}%` }} />
                 </button>
               </h2>
-              <div id={`${headingId}-courses`} role="region" aria-labelledby={headingId} hidden={!open} className={styles.trail}>
-                {[...grades].sort(([a], [b]) => (a ?? 0) - (b ?? 0)).map(([grade, group]) => (
-                  <div key={grade ?? "ungraded"} className={styles.grade}>
-                    {grade !== null && <h3 className={styles.gradeLabel}>{gradeLabel(locale, "zakladni", grade)}</h3>}
-                    <ul className={styles.checkpoints}>
-                      {group.map(({ course, status }) => (
-                        <li key={course.id}>
-                          <Link href={href(course)} prefetch={false} className={styles.checkpoint} data-status={status}>
-                            <span className={styles.marker} data-status={status} aria-hidden="true" />
-                            <span className={styles.checkpointInfo}>
-                              <strong>{course.title}</strong>
-                              <small>
-                                {label[status]}
-                                {status !== "new" && ` · ${fill(t.best, progress[course.id].best)}`}
-                              </small>
-                            </span>
-                            <span className={styles.arrow} aria-hidden="true">→</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              <CourseTrail headingId={headingId} open={open}>
+                {() => {
+                  const grades = new Map<number | null, typeof checkpoints>();
+                  for (const checkpoint of checkpoints) {
+                    if (statusFilter !== "all" && checkpoint.status !== statusFilter) continue;
+                    const grade = checkpoint.course.grade || null;
+                    const group = grades.get(grade);
+                    if (group) group.push(checkpoint);
+                    else grades.set(grade, [checkpoint]);
+                  }
+                  return [...grades].sort(([a], [b]) => (a ?? 0) - (b ?? 0)).map(([grade, group]) => (
+                    <div key={grade ?? "ungraded"} className={styles.grade}>
+                      {grade !== null && <h3 className={styles.gradeLabel}>{gradeLabel(locale, "zakladni", grade)}</h3>}
+                      <ul className={styles.checkpoints}>
+                        {group.map(({ course, status }) => (
+                          <li key={course.id}>
+                            <Link href={href(course)} prefetch={false} className={styles.checkpoint} data-status={status}>
+                              <span className={styles.marker} data-status={status} aria-hidden="true" />
+                              <span className={styles.checkpointInfo}>
+                                <strong>{course.title}</strong>
+                                <small>
+                                  {label[status]}
+                                  {status !== "new" && ` · ${fill(t.best, progress[course.id].best)}`}
+                                </small>
+                              </span>
+                              <span className={styles.arrow} aria-hidden="true">→</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ));
+                }}
+              </CourseTrail>
             </section>
           );
         })}

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { EnterprisePlanner } from "./EnterprisePlanner";
 import type { Locale } from "@/i18n/config";
 import type { EconomyText } from "@/i18n/economy";
@@ -117,6 +118,8 @@ type Common = {
 export function CompanyTab(props: Common & Pick<Payload, "now" | "learning"> & { locale: Locale }) {
   const { state, clock, multiplier, t, m, busy, act } = props;
   const [selected, setSelected] = useState<CompanyId | null>(null);
+  const detailTriggers = useRef(new Map<CompanyId, HTMLButtonElement>());
+  const detail = useExitPresence(selected && (state.companies[selected] ?? 0) > 0 ? selected : null);
   const ev = currentEvent(clock);
   const phase = state.phase;
   const income = companyRates(state, clock).companies;
@@ -233,6 +236,10 @@ export function CompanyTab(props: Common & Pick<Payload, "now" | "learning"> & {
                 {owned > 0 && (
                   <button
                     type="button"
+                    ref={(button) => {
+                      if (button) detailTriggers.current.set(c.id, button);
+                      else detailTriggers.current.delete(c.id);
+                    }}
                     onClick={() => setSelected((cur) => (cur === c.id ? null : c.id))}
                     className="btn-bouncy flex-1 bg-[var(--surface)] px-3 py-2 text-sm font-bold"
                     aria-expanded={selected === c.id}
@@ -254,9 +261,10 @@ export function CompanyTab(props: Common & Pick<Payload, "now" | "learning"> & {
           );
         })}
       </div>
-      {selected && (state.companies[selected] ?? 0) > 0 && (
+      {detail.value && (
         <CompanyDetail
-          id={selected}
+          id={detail.value}
+          exitProps={detail.exitProps}
           state={state}
           clock={clock}
           multiplier={multiplier}
@@ -264,7 +272,10 @@ export function CompanyTab(props: Common & Pick<Payload, "now" | "learning"> & {
           m={m}
           busy={busy}
           act={act}
-          onClose={() => setSelected(null)}
+          onClose={() => {
+            if (selected) detailTriggers.current.get(selected)?.focus({ preventScroll: true });
+            setSelected(null);
+          }}
         />
       )}
     </section>
@@ -326,7 +337,11 @@ function Slider({
   );
 }
 
-function CompanyDetail({ id, state, clock, multiplier, t, m, busy, act, onClose }: Common & { id: CompanyId; onClose: () => void }) {
+function CompanyDetail({ id, state, clock, multiplier, t, m, busy, act, onClose, exitProps }: Common & {
+  id: CompanyId;
+  onClose: () => void;
+  exitProps: ReturnType<typeof useExitPresence>["exitProps"];
+}) {
   const owned = state.companies[id] ?? 0;
   const s: CompanySetup = setupOf(state, id);
   const style = COMPANY_STYLE[id];
@@ -368,7 +383,7 @@ function CompanyDetail({ id, state, clock, multiplier, t, m, busy, act, onClose 
   ];
 
   return (
-    <section className="card mt-6 flex flex-col gap-6 p-5" style={{ borderTop: `6px solid ${style.color}` }}>
+    <section {...exitProps} className="card mt-6 flex flex-col gap-6 p-5" style={{ borderTop: `6px solid ${style.color}` }}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-xl font-bold">
           <span aria-hidden><Ico e={style.emoji} /></span> {t.companies[id]} · {fill(t.owned, { n: owned })}

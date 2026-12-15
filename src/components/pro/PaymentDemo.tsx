@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { BuilderText } from "@/i18n/pro-builder";
 import { checkoutPrice, type CheckoutPlan } from "@/lib/pro-checkout";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { PRO_ITEMS } from "@/lib/pro-prices";
 import { ProPixelIcon } from "@/components/pro/ProPixelIcon";
 
@@ -13,7 +14,9 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
   const [selected, setSelected] = useState(initial.selected);
   const [yearly, setYearly] = useState(initial.yearly);
   const [plan, setPlan] = useState(initial.plan);
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkout, setCheckout] = useState<number | null>(null);
+  const checkoutSequence = useRef(0);
+  const { value: retainedCheckout } = useExitPresence(checkout);
   const [finished, setFinished] = useState(false);
   const checkoutTitle = useRef<HTMLHeadingElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -73,7 +76,7 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
   const openCheckout = (nextPlan: CheckoutPlan) => {
     setPlan(nextPlan);
     setFinished(false);
-    setCheckoutOpen(true);
+    setCheckout(++checkoutSequence.current);
     dialog.current?.showModal();
   };
   const toggleFeature = (id: string) => {
@@ -160,7 +163,7 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
       ref={dialog}
       className="ps-dialog"
       aria-labelledby={dialogTitle}
-      onClose={() => setCheckoutOpen(false)}
+      onClose={(event) => { if (!event.currentTarget.open) setCheckout(null); }}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
     >
       <div className="ps-dialog-inner">
@@ -185,8 +188,8 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
               <p>{cs ? "Simulace byla úspěšná. Nic se nestrhlo a předplatné se neaktivovalo." : "The simulation succeeded. No charge was made and no subscription was activated."}</p>
               <button type="button" className="ps-button ps-button-gold" onClick={() => dialog.current?.close()}>{cs ? "Zpět k tarifům" : "Back to plans"}</button>
             </div>
-          ) : checkoutOpen && (
-            <DemoCardForm cs={cs} onSuccess={() => {
+          ) : retainedCheckout !== null && (
+            <DemoCardForm key={retainedCheckout} cs={cs} onSuccess={() => {
               setFinished(true);
               requestAnimationFrame(() => checkoutTitle.current?.focus());
             }} />

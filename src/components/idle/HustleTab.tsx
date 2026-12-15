@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import {
   HUSTLES,
   HUSTLE_MAX_EXPERIENCE,
@@ -81,6 +82,12 @@ function Dots({ n }: { n: number }) {
       ))}
     </span>
   );
+}
+
+function SetupPresence({ open, children }: { open: boolean; children: ReactNode }) {
+  const presence = useExitPresence(open ? true : null);
+  if (!presence.value) return null;
+  return <div {...presence.exitProps} className="flex flex-col gap-2 border-t border-[var(--border)] pt-3">{children}</div>;
 }
 
 export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, act }: Props) {
@@ -316,39 +323,37 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
                     >
                       {busyHere ? <><Ico e="✓" /> {t.running}</> : open ? <><Ico e="▲" /> {t.openCard}</> : <><Ico e="▼" /> {t.openCard}</>}
                     </button>
-                    {open && !busyHere && (
-                      <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3">
-                        <div className="flex gap-1.5">
-                          <input
-                            type="number"
-                            inputMode="numeric"
-                            min={1}
-                            step={1}
-                            disabled={busy}
-                            aria-label={t.stakeLabel}
-                            value={stake || ""}
-                            onChange={(e) => setStakes((prev) => ({ ...prev, [h.id]: Math.max(0, Math.floor(Number(e.target.value)) || 0) }))}
-                            className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-transparent px-2.5 py-1.5 text-sm"
-                          />
-                          <button
-                            type="button"
-                            disabled={busy || liveCash < 1}
-                            onClick={() => setStakes((prev) => ({ ...prev, [h.id]: Math.floor(liveCash) }))}
-                            className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs font-bold disabled:opacity-45"
-                          >
-                            {t.all}
-                          </button>
-                        </div>
+                    <SetupPresence open={open && !busyHere}>
+                      <div className="flex gap-1.5">
+                        <input
+                          type="number"
+                          inputMode="numeric"
+                          min={1}
+                          step={1}
+                          disabled={busy}
+                          aria-label={t.stakeLabel}
+                          value={stake || ""}
+                          onChange={(e) => setStakes((prev) => ({ ...prev, [h.id]: Math.max(0, Math.floor(Number(e.target.value)) || 0) }))}
+                          className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-transparent px-2.5 py-1.5 text-sm"
+                        />
                         <button
                           type="button"
-                          disabled={busy || !canAfford}
-                          onClick={() => void act({ action: "startHustle", id: h.id, stake })}
-                          className="btn-bouncy bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
+                          disabled={busy || liveCash < 1}
+                          onClick={() => setStakes((prev) => ({ ...prev, [h.id]: Math.floor(liveCash) }))}
+                          className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs font-bold disabled:opacity-45"
                         >
-                          {fill(t.startBtn, { n: m(stake) })}
+                          {t.all}
                         </button>
                       </div>
-                    )}
+                      <button
+                        type="button"
+                        disabled={busy || !canAfford}
+                        onClick={() => void act({ action: "startHustle", id: h.id, stake })}
+                        className="btn-bouncy bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
+                      >
+                        {fill(t.startBtn, { n: m(stake) })}
+                      </button>
+                    </SetupPresence>
                   </>
                 )}
               </article>

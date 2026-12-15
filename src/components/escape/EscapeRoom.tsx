@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useExitPresence } from "@/lib/use-exit-presence";
 import Link from "next/link";
 import Image from "next/image";
 import { GameResultStat } from "@/components/arena/GameResultStat";
@@ -67,7 +68,10 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   const [mistakes, setMistakes] = useState(0);
   const [hints, setHints] = useState(0);
   const [puzzleHints, setPuzzleHints] = useState<Record<string, number>>({});
-  const [active, setActive] = useState<{ puzzle: Puzzle; layout: number[] } | null>(null);
+  const [active, setActive] = useState<{ puzzle: Puzzle; layout: number[]; entry: number } | null>(null);
+  const puzzleEntry = useRef(0);
+  const puzzlePresence = useExitPresence(active);
+  const presentedPuzzle = puzzlePresence.value;
   const [message, setMessage] = useState<string | null>(null);
   const [loseReason, setLoseReason] = useState<"time" | "danger">("time");
   const [saveState, setSaveState] = useState<SaveState>("idle");
@@ -202,7 +206,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         : puzzle.type === "match"
           ? shuffleIndices(puzzle.pairs.length)
           : [];
-    setActive({ puzzle, layout });
+    setActive({ puzzle, layout, entry: ++puzzleEntry.current });
   }
 
   function hintsFor(puzzle: Puzzle) {
@@ -636,20 +640,21 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         </aside>
       </div>
 
-      {active && (
+      {presentedPuzzle && (
         <PuzzleModal
-          key={active.puzzle.id}
-          puzzle={active.puzzle}
+          key={presentedPuzzle.entry}
+          closing={puzzlePresence.closing}
+          puzzle={presentedPuzzle.puzzle}
           roomId={room.id}
           locale={locale}
           notes={referenceNotes(notes, book, journalCopy.guess[locale])}
           pinnedEvidence={pin}
-          help={hintsFor(active.puzzle)}
-          layout={active.layout}
+          help={hintsFor(presentedPuzzle.puzzle)}
+          layout={presentedPuzzle.layout}
           ui={ui}
-          hintsShown={puzzleHints[active.puzzle.id] ?? 0}
-          onHint={() => handleHint(active.puzzle)}
-          onSolved={() => handleSolved(active.puzzle)}
+          hintsShown={puzzleHints[presentedPuzzle.puzzle.id] ?? 0}
+          onHint={() => handleHint(presentedPuzzle.puzzle)}
+          onSolved={() => handleSolved(presentedPuzzle.puzzle)}
           onWrong={handleWrong}
           onClose={() => setActive(null)}
         />

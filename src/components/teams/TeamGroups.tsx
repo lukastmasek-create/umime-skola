@@ -1,7 +1,9 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
+
 import { Glyph } from "./Glyph";
-import { useRef, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent, type DragStartEvent } from "@dnd-kit/core";
 import { tfill } from "@/i18n/teams";
 import type { TeamsAll } from "@/i18n/teams-more";
@@ -51,6 +53,18 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
   const students = team.members.filter((m) => m.role === "STUDENT");
   const [name, setName] = useState("");
   const [adding, setAdding] = useState(false);
+  const addPanel = useExitPresence(adding ? name : null);
+  const addPanelId = useId();
+  const addButton = useRef<HTMLButtonElement>(null);
+  const addForm = useRef<HTMLFormElement>(null);
+  const addInput = useRef<HTMLInputElement>(null);
+  useLayoutEffect(() => {
+    if (adding) addInput.current?.focus({ preventScroll: true });
+  }, [adding]);
+  function closeAddGroup() {
+    if (addForm.current?.contains(document.activeElement)) addButton.current?.focus({ preventScroll: true });
+    setAdding(false);
+  }
   const [count, setCount] = useState(3);
   const [q, setQ] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -104,16 +118,16 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
               <Glyph name="dice" className="mr-1.5 size-[1.1em]" />{t.shuffle}
             </button>
           </form>
-          <button type="button" onClick={() => setAdding((v) => !v)} aria-expanded={adding} className="rounded-full bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">+ {e.gAdd}</button>
+          <button type="button" ref={addButton} onClick={() => adding ? closeAddGroup() : setAdding(true)} aria-expanded={adding} aria-controls={addPanelId} className="rounded-full bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">+ {e.gAdd}</button>
         </div>
       </div>
 
-      {adding && (
-        <form className="card flex flex-wrap items-center gap-2 p-4" onSubmit={async (ev) => { ev.preventDefault(); if (await post({ action: "createGroup", name })) { setName(""); setAdding(false); } }}>
+      {addPanel.value !== null && (
+        <form id={addPanelId} ref={addForm} {...addPanel.exitProps} className="card flex flex-wrap items-center gap-2 p-4" onSubmit={async (ev) => { ev.preventDefault(); if (await post({ action: "createGroup", name })) { setName(""); closeAddGroup(); } }}>
           <label htmlFor="new-group" className="sr-only">{t.newGroup}</label>
-          <input id="new-group" value={name} onChange={(ev) => setName(ev.target.value)} maxLength={40} placeholder={t.groupNamePh} className={`${field} min-w-0 flex-1`} required autoFocus />
+          <input id="new-group" ref={addInput} value={addPanel.closing ? addPanel.value : name} onChange={(ev) => setName(ev.target.value)} maxLength={40} placeholder={t.groupNamePh} className={`${field} min-w-0 flex-1`} required />
           <button className="rounded-full bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.add}</button>
-          <button type="button" onClick={() => setAdding(false)} className="px-3 text-sm font-bold text-[var(--muted)]">{e.gCancel}</button>
+          <button type="button" onClick={closeAddGroup} className="px-3 text-sm font-bold text-[var(--muted)]">{e.gCancel}</button>
         </form>
       )}
 

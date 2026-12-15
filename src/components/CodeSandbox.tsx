@@ -1,8 +1,9 @@
 "use client";
 
+import { useExitPresence } from "@/lib/use-exit-presence";
 import { setAssistContext } from "@/lib/code-assist";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { CodeArea } from "@/components/CodeArea";
 import { SketchIcon } from "@/components/SketchIcons";
 import { useCodeKeys } from "@/components/useCodeKeys";
@@ -86,6 +87,13 @@ export function CodeSandbox() {
   const [creating, setCreating] = useState(false);
   const [newName, setNewName] = useState("");
   const [newError, setNewError] = useState("");
+  const newFile = useExitPresence(creating ? newName : null);
+  const newFilePanelId = useId();
+  const newFileButton = useRef<HTMLButtonElement>(null);
+  const newFileInput = useRef<HTMLInputElement>(null);
+  useLayoutEffect(() => {
+    if (creating) newFileInput.current?.focus({ preventScroll: true });
+  }, [creating]);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [renameTo, setRenameTo] = useState("");
   const [renameError, setRenameError] = useState("");
@@ -258,6 +266,7 @@ export function CodeSandbox() {
     }
     setFiles((f) => ({ ...f, [r.name]: "" }));
     setActive(r.name);
+    newFileButton.current?.focus({ preventScroll: true });
     setNewName("");
     setNewError("");
     setCreating(false);
@@ -491,7 +500,9 @@ export function CodeSandbox() {
               <button
                 type="button"
                 onClick={() => setCreating((c) => !c)}
+                ref={newFileButton}
                 aria-expanded={creating}
+                aria-controls={newFilePanelId}
                 className="rounded-md border-2 border-[#ffc933] accent-fill [--control-accent:#ffc933] px-2 py-1 text-xs font-bold"
               >
                 + Nový soubor
@@ -523,8 +534,8 @@ export function CodeSandbox() {
               </button>
             </div>
 
-            {creating && (
-              <form
+            {newFile.value !== null && (
+              <form id={newFilePanelId} {...newFile.exitProps}
                 onSubmit={(e) => {
                   e.preventDefault();
                   createFile();
@@ -532,14 +543,14 @@ export function CodeSandbox() {
                 className="flex flex-col gap-1.5"
               >
                 <input
-                  value={newName}
+                  ref={newFileInput}
+                  value={newFile.closing ? newFile.value : newName}
                   onChange={(e) => {
                     setNewName(e.target.value);
                     setNewError("");
                   }}
                   placeholder="např. js/app.js"
                   aria-label="Jméno nového souboru"
-                  autoFocus
                   className="w-full rounded-md border-2 border-[#35305f] bg-[#0f0d24] px-2.5 py-1.5 font-mono text-sm text-white outline-none placeholder:text-[#bbb5d8] focus:border-[#ffc933]"
                 />
                 {newError && <p className="text-xs text-[#ff9a8a]">{newError}</p>}

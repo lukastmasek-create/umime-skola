@@ -14,6 +14,7 @@ export function ConfirmUnsaved({
   onSave,
   onDiscard,
   onContinue,
+  onCloseAutoFocus,
 }: {
   open: boolean;
   locale: Locale;
@@ -22,13 +23,21 @@ export function ConfirmUnsaved({
   onSave: () => void;
   onDiscard: () => void;
   onContinue: () => void;
+  onCloseAutoFocus?: (event: Event) => void;
 }) {
   const w = getWardrobeText(locale);
   return (
     <Dialog.Root open={open} onOpenChange={(o) => { if (!o) onContinue(); }}>
       <Dialog.Portal container={typeof document !== "undefined" ? (document.querySelector(".profile-page.sx") as HTMLElement | null) : null}>
         <Dialog.Overlay className="wd-confirm-overlay" />
-        <Dialog.Content className="wd-confirm sx-frame" data-tone="gold" aria-describedby="wd-confirm-desc">
+        <Dialog.Content
+          className="wd-confirm sx-frame"
+          data-tone="gold"
+          inert={!open}
+          aria-hidden={!open}
+          aria-describedby="wd-confirm-desc"
+          onCloseAutoFocus={onCloseAutoFocus}
+        >
           <span className="sx-frame-sweep" aria-hidden="true" />
           <div className="sx-frame-body wd-confirm-body">
             <Dialog.Title className="sx-title">{w.confirmTitle}</Dialog.Title>
