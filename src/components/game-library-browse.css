@@ -418,3 +418,102 @@
   from { opacity: .8; translate: 0 6px; }
   to { opacity: 1; translate: 0 0; }
 }
+
+.escape-first-room {
+  display: grid;
+  gap: clamp(.85rem, 3vw, 1.65rem);
+  margin: 0 0 clamp(1.25rem, 4vw, 2rem);
+  padding: clamp(.85rem, 2.5vw, 1.45rem);
+  border: 1px solid #816fa8;
+  border-radius: .85rem;
+  background: linear-gradient(120deg, #232445, #18213c);
+  box-shadow: inset 0 2px #d8c6ff29, 0 4px #0a1328;
+  color: #fff3da;
+  overflow-wrap: anywhere;
+}
+
+.escape-first-room-pick,
+.escape-first-room-modes > div { min-width: 0; }
+
+.escape-first-room-pick h2 {
+  margin: 0;
+  font: 800 clamp(1.35rem, 3.5vw, 1.9rem) / 1.25 var(--font-heading);
+}
+
+.escape-first-room-level {
+  margin: .25rem 0 .65rem;
+  color: #ddd4eb;
+  font-weight: 650;
+}
+
+.escape-first-room-link {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  gap: .55rem;
+  padding: .5rem .75rem;
+  border: 1px solid #ffe6a4;
+  border-radius: .45rem;
+  background: #ffe091;
+  box-shadow: inset 0 -3px #55380749;
+  color: #231831;
+  font-weight: 800;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.escape-first-room-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.escape-first-room-link:focus-visible {
+  outline: 2px solid #fff3da;
+  outline-offset: 3px;
+}
+
+.escape-first-room-modes {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+}
+
+.escape-first-room-modes > div {
+  padding: .5rem .65rem;
+  border: 1px solid #58658e;
+  border-radius: .45rem;
+  background: #151e37;
+}
+
+.escape-first-room-modes dt {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 800;
+}
+
+.escape-first-room-modes .px-icon { color: #d7bcff; }
+
+.escape-first-room .px-icon,
+.escape-first-room-link [aria-hidden] { flex: none; }
+
+.escape-first-room-modes dd {
+  margin: .18rem 0 0;
+  color: #e1e6f4;
+  line-height: 1.45;
+}
+
+@media (min-width: 50rem) {
+  .escape-first-room {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+
+  .escape-first-room-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (forced-colors: active) {
+  .escape-first-room-link { border-color: LinkText; color: LinkText; }
+  .escape-first-room-link:focus-visible { outline-color: Highlight; }
+}
