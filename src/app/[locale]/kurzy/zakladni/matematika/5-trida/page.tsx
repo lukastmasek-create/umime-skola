@@ -15,21 +15,9 @@ const catalogHref = (locale: Locale) =>
   `/${locale}/kurzy/zakladni${courseCatalogQuery("matematika", 5)}#${COURSE_RESULTS_ANCHOR}`;
 const materialBase = "/cs/materialy/matematika";
 
+const fractionsCourse = `${courseBase}/mat-zlomky-pocitani`;
+
 const topics = [
-  {
-    id: "zlomky",
-    title: "Zlomky se stejným jmenovatelem",
-    intro: "Jmenovatel říká, na kolik stejných částí jsme celek rozdělili. Když sčítáš části stejné velikosti, sečti jen čísla nahoře.",
-    question: "Kolik je 1/5 + 2/5?",
-    answer: "1/5 + 2/5 = 3/5",
-    steps: "Dílky jsou pětiny, takže číslo 5 dole zůstává. Z jedné pětiny a dvou pětin jsou dohromady tři pětiny.",
-    exercise: "Zkus: Kolik je 3/8 + 2/8?",
-    solution: "5/8. Sečti 3 + 2 a jmenovatel 8 nech stejný.",
-    lesson: "zlomky-zaklad",
-    lessonLabel: "Výklad: Co je zlomek",
-    course: "mat-zlomky-pocitani",
-    courseLabel: "Procvičit zlomky",
-  },
   {
     id: "desetinna-cisla",
     title: "Násobení a dělení desetinných čísel",
@@ -106,6 +94,47 @@ export default async function GradeFiveMathPage({ params }: Props) {
 
       <section aria-labelledby="priklady">
         <h2 id="priklady" className="type-h2">Řešené příklady a cvičení</h2>
+        <section
+          id="zlomky"
+          tabIndex={-1}
+          className="grade-math-panel grade-math-topic grade-math-fraction"
+          aria-labelledby="zlomky-nadpis"
+        >
+          <p className="grade-math-kicker">Začni tady · zlomky</p>
+          <h3 id="zlomky-nadpis" className="type-h3">Zlomky se stejným jmenovatelem</h3>
+
+          <div className="grade-math-fraction-work">
+            <figure className="grade-math-fraction-model">
+              <div className="grade-math-fraction-strip" aria-hidden="true">
+                <span data-piece="first" />
+                <span data-piece="added" />
+                <span data-piece="added" />
+                <span />
+                <span />
+              </div>
+              <p className="grade-math-equation"><strong>1/5 + 2/5 = 3/5</strong></p>
+              <figcaption>Tři vybarvené díly z pěti stejných dílů celku.</figcaption>
+            </figure>
+            <ol className="grade-math-fraction-steps">
+              <li><strong>Sečti počet dílů:</strong> 1 + 2 = 3.</li>
+              <li><strong>Ponech jmenovatel 5:</strong> celek je pořád rozdělený na pět stejných dílů. Výsledek jsou tři pětiny.</li>
+            </ol>
+          </div>
+
+          <div className="grade-math-actions">
+            <Link prefetch={false} className="grade-math-action grade-math-action-main" href={`${fractionsCourse}/test/1`}>Procvičit zlomky – 1. úroveň</Link>
+            <Link prefetch={false} className="grade-math-action" href={fractionsCourse}>Všechny úrovně kurzu</Link>
+            <Link prefetch={false} className="grade-math-action" href={`${materialBase}/zlomky-zaklad`}>Výklad: Co je zlomek</Link>
+          </div>
+
+          <div className="grade-math-practice">
+            <p>Zkus: Kolik je 3/8 + 2/8?</p>
+            <details>
+              <summary>Zobrazit řešení</summary>
+              <p>5/8. Sečti 3 + 2 a jmenovatel 8 nech stejný.</p>
+            </details>
+          </div>
+        </section>
         <div className="grade-math-tiles">
           {topics.map((topic) => (
             <section id={topic.id} key={topic.id} className="grade-math-panel grade-math-topic" aria-labelledby={`${topic.id}-nadpis`}>

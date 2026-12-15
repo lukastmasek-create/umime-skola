@@ -191,3 +191,89 @@
 @media (forced-colors: active) {
   .grade-math :is(a, summary):focus-visible { outline-color: Highlight; }
 }
+
+
+.grade-math-fraction {
+  --grade-fraction-line: #f0c65e;
+  --grade-fraction-first: #ffdb77;
+  --grade-fraction-added: #7fe6d0;
+  margin-block-start: .8rem;
+  border-color: var(--grade-fraction-line);
+}
+
+:root[data-theme="light"] .grade-math-fraction {
+  --grade-fraction-line: #946200;
+  --grade-fraction-first: #ffcf52;
+  --grade-fraction-added: #55c5a6;
+}
+
+.grade-math-fraction:target {
+  box-shadow: 0 0 0 2px var(--grade-fraction-line), 0 4px var(--grade-shadow);
+}
+
+.grade-math-fraction-work {
+  display: grid;
+  gap: clamp(.65rem, 2vw, 1.35rem);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.grade-math-fraction-model {
+  display: grid;
+  min-inline-size: 0;
+  gap: .45rem;
+  margin: 0;
+  padding: .8rem;
+  background: var(--grade-inset);
+  border: 1px solid var(--grade-border);
+  border-radius: .4rem;
+}
+
+.grade-math-fraction-model figcaption {
+  color: var(--grade-muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.grade-math-fraction-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  min-block-size: 1.7rem;
+}
+
+.grade-math-fraction-strip span {
+  border: 1px solid var(--grade-border);
+  border-radius: 2px;
+}
+
+.grade-math-fraction-strip [data-piece="first"] {
+  border-color: #9c690c;
+  background: var(--grade-fraction-first);
+}
+
+.grade-math-fraction-strip [data-piece="added"] {
+  border-color: #278271;
+  background: var(--grade-fraction-added);
+}
+
+.grade-math p.grade-math-equation {
+  color: var(--grade-fg);
+  font-size: clamp(1.3rem, 4vw, 1.85rem);
+  letter-spacing: .02em;
+}
+
+.grade-math-fraction-steps {
+  display: grid;
+  gap: .35rem;
+  margin: 0;
+  padding-inline-start: 1.7rem;
+  line-height: 1.5;
+  color: var(--grade-muted);
+}
+
+.grade-math-fraction-steps strong { color: var(--grade-fg); }
+
+@media (min-width: 46rem) {
+  .grade-math-fraction-work { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
+}
