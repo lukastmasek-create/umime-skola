@@ -5,6 +5,8 @@ export const siteSearch = {
   submit: tr8("Hledat", "Search", "Suchen", "Найти", "Шукати", "検索", "Buscar", "Rechercher"),
   clear: tr8("Vymazat hledání", "Clear search", "Suche leeren", "Очистить поиск", "Очистити пошук", "検索をクリア", "Borrar búsqueda", "Effacer la recherche"),
   browseCategories: tr8("Procházet podle kategorií", "Browse by category", "Nach Kategorie stöbern", "Смотреть по категориям", "Переглянути за категоріями", "カテゴリから探す", "Explorar por categoría", "Parcourir par catégorie"),
+  resultGroups: tr8("Výsledky podle kategorií", "Results by category", "Ergebnisse nach Kategorie", "Результаты по категориям", "Результати за категоріями", "カテゴリ別の検索結果", "Resultados por categoría", "Résultats par catégorie"),
+  backToGroups: tr8("Přehled výsledků", "Results overview", "Ergebnisübersicht", "Обзор результатов", "Огляд результатів", "検索結果の概要", "Resumen de resultados", "Aperçu des résultats"),
   courses: tr8("Kurzy", "Courses", "Kurse", "Курсы", "Курси", "コース", "Cursos", "Cours"),
   materials: tr8("Materiály", "Materials", "Materialien", "Материалы", "Матеріали", "教材", "Materiales", "Ressources"),
   games: tr8("Hry", "Games", "Spiele", "Игры", "Ігри", "ゲーム", "Juegos", "Jeux"),

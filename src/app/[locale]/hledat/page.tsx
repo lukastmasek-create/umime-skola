@@ -84,10 +84,13 @@ export default async function SiteSearchPage({ params, searchParams }: {
     const page = typeof input === "string" && /^[1-9]\d*$/.test(input)
       ? Math.min(Number(input), total)
       : 1;
-    return { ...section, page, total, items: matches.slice((page - 1) * pageSize, page * pageSize) };
+    return { ...section, page, total, matchCount: matches.length, items: matches.slice((page - 1) * pageSize, page * pageSize) };
   });
 
-  const hasResults = sections.some(section => section.items.length > 0);
+  const resultSections = sections.filter(section => section.matchCount > 0);
+  const hasResults = resultSections.length > 0;
+  const hasGroupOverview = resultSections.length > 1;
+  const countFormat = new Intl.NumberFormat(locale);
 
   const pageTemplate = t.pageOf[locale];
   function pagePosition(page: number, total: number) {
@@ -150,13 +153,35 @@ export default async function SiteSearchPage({ params, searchParams }: {
           </ul>
         </nav>
       )}
-      {sections.filter(section => section.items.length).map(section => (
+      {hasGroupOverview && (
+        <nav className="site-search-overview" aria-labelledby="search-group-overview">
+          <h2 id="search-group-overview" tabIndex={-1}>{t.resultGroups[locale]}</h2>
+          <ul>
+            {resultSections.map(section => (
+              <li key={section.kind} data-search-kind={section.kind}>
+                <a href={`#search-results-${section.kind}`}>
+                  <span>{section.label}</span>{" "}
+                  <span className="site-search-overview-count">{countFormat.format(section.matchCount)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {resultSections.map((section, index) => (
         <section key={section.kind} className="site-search-section" data-search-kind={section.kind}>
-          <h2
-            id={`search-results-${section.kind}`}
-            tabIndex={section.total > 1 ? -1 : undefined}
-            aria-describedby={section.total > 1 ? `search-page-${section.kind}` : undefined}
-          >{section.label}</h2>
+          <div className="site-search-section-heading">
+            <h2
+              id={`search-results-${section.kind}`}
+              tabIndex={hasGroupOverview || section.total > 1 ? -1 : undefined}
+              aria-describedby={section.total > 1 ? `search-page-${section.kind}` : undefined}
+            >{section.label}</h2>
+            {hasGroupOverview && index > 0 && (
+              <a className="site-search-back-overview" href="#search-group-overview">
+                <span aria-hidden="true">↑</span> {t.backToGroups[locale]}
+              </a>
+            )}
+          </div>
           {section.total > 1 && (
             <p className="site-search-page-position" id={`search-page-${section.kind}`}>
               {pagePosition(section.page, section.total)}
