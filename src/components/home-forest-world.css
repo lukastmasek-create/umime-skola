@@ -78,6 +78,8 @@
 }
 /* In motion mode the landscape holds its horizon while the trail moves past it. */
 .hp-home-forest[data-cinematic] .hp-landscape-planes {
+  --meadow-mix: 0;
+  --lake-mix: 0;
   display: block;
   position: sticky;
   top: var(--home-header-height);
@@ -90,7 +92,32 @@
 }
 .hp-home-forest[data-cinematic] .hp-home-scene::before,
 .hp-home-forest[data-cinematic] .hp-glade-picture { position: relative; top: 0; }
-.hp-home-forest[data-cinematic] :is(.hp-scene-meadow, .hp-scene-lake) { opacity: var(--scene-opacity, 0); }
+.hp-home-forest[data-cinematic] .hp-scene-meadow { opacity: var(--meadow-mix); }
+.hp-home-forest[data-cinematic] .hp-scene-lake { opacity: var(--lake-mix); }
+
+/* Homepage only: follow the clearing to the right, then turn uphill toward the lake.
+   Move the pictures, not the trail. Each scale covers twice the largest translation
+   so the crop never exposes a seam, even on the short portrait illustrations. */
+.home-landscape .hp-home-forest[data-cinematic] .hp-landscape-planes {
+  overflow: clip;
+  --from-glade: calc(1 - var(--meadow-mix));
+  --before-lake: calc(1 - var(--lake-mix));
+}
+.home-landscape .hp-home-forest[data-cinematic] .hp-glade-picture {
+  transform: translate3d(calc(-7% * var(--meadow-mix)), calc(-2% * var(--meadow-mix)), 0)
+    scale(calc(1 + .16 * var(--meadow-mix)));
+}
+.home-landscape .hp-home-forest[data-cinematic] .hp-scene-meadow::before {
+  transform: translate3d(
+    calc(7% * var(--from-glade) + 3% * var(--lake-mix)),
+    calc(2% * var(--from-glade) + 6% * var(--lake-mix)), 0
+  ) scale(calc(1 + .16 * var(--from-glade) + .14 * var(--lake-mix)));
+}
+.home-landscape .hp-home-forest[data-cinematic] .hp-scene-lake::before {
+  transform: translate3d(calc(-3% * var(--before-lake)), calc(-6% * var(--before-lake)), 0)
+    scale(calc(1 + .14 * var(--before-lake)));
+}
+
 .home-px .hp-home-forest::after {
   content: "";
   position: absolute;
