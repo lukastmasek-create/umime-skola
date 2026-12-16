@@ -1,0 +1,170 @@
+:root .game-page-scenery.course-game-recovery .game-page-sparks {
+  animation: none;
+}
+
+.game-shell.course-game-recovery-shell {
+  display: grid;
+  place-items: start center;
+  padding-block: clamp(2.5rem, 11svh, 8rem);
+  padding-inline: clamp(.85rem, 4vw, 2rem);
+}
+
+.course-game-recovery-card {
+  --recovery-rim: #5b628c;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(.85rem, 3vw, 1.5rem);
+  row-gap: 1.2rem;
+  inline-size: min(100%, 38rem);
+  padding: clamp(1.05rem, 3vw, 2rem);
+  color: #fff3e5;
+  font-family: var(--font-copy);
+  overflow-wrap: anywhere;
+}
+
+.course-game-recovery-card::before,
+.course-game-recovery-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px);
+}
+
+.course-game-recovery-card::before {
+  inset: 0 0 -7px;
+  background: linear-gradient(160deg, var(--recovery-rim), #39426d 58%, #0a1024 90%);
+}
+
+.course-game-recovery-card::after {
+  inset: 2px 2px 0;
+  background: radial-gradient(ellipse at 2% 1%, #293656, transparent 70%), #141c34;
+}
+
+.course-game-recovery-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.85rem;
+  aspect-ratio: 1;
+  border: 2px solid #cc987b;
+  border-radius: 6px;
+  align-self: start;
+  background: #422d37;
+  box-shadow: inset 0 -4px #2c202d;
+  color: #ffc49e;
+}
+
+.course-game-recovery-mark svg {
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+}
+
+.course-game-recovery-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+  align-items: baseline;
+  color: #cbd9ff;
+  font-weight: 750;
+}
+
+.course-game-recovery-context span {
+  padding: .18rem .48rem;
+  border: 1px solid #536287;
+  border-radius: 4px;
+  background: #1b2846;
+}
+
+.course-game-recovery-copy h1 {
+  margin-block: .52rem .45rem;
+  font-family: var(--font-heading);
+  font-size: var(--type-h1);
+  line-height: var(--lh-heading);
+}
+
+.course-game-recovery-copy > p:last-child {
+  max-inline-size: 44ch;
+  color: #e0e6f8;
+  font-size: var(--type-ui);
+  line-height: var(--lh-body);
+}
+
+.course-game-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: .7rem;
+}
+
+.course-game-recovery-actions a {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: .52rem .8rem;
+  border: 1px solid #7789b4;
+  border-radius: 6px;
+  background: #283859;
+  box-shadow: 0 3px #0a1024;
+  color: #f0f3ff;
+  text-align: center;
+  text-decoration: none;
+  font-size: var(--type-ui);
+  font-weight: 750;
+  line-height: var(--lh-snug);
+}
+
+.course-game-recovery-actions a[data-retry] {
+  border-color: #ffde9a;
+  background: #ffd16b;
+  box-shadow: 0 3px #a26532;
+  color: #201733;
+}
+
+.course-game-recovery-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.course-game-recovery-actions a:focus-visible {
+  outline: 3px solid #c9e7ff;
+  outline-offset: 3px;
+}
+
+@media (width <= 36rem) {
+  .course-game-recovery-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-game-recovery-actions {
+    display: grid;
+    grid-column: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .course-game-recovery .game-page-backdrop,
+  .course-game-recovery-card::before,
+  .course-game-recovery-card::after {
+    display: none;
+  }
+
+  .course-game-recovery-card {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .course-game-recovery-copy > p,
+  .course-game-recovery-context span {
+    color: CanvasText;
+  }
+
+  .course-game-recovery-actions a:focus-visible {
+    outline-color: Highlight;
+  }
+}
