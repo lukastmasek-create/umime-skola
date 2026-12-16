@@ -80,10 +80,15 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   const timerRef = useRef<number | null>(null);
   const messageTimerRef = useRef<number | null>(null);
   const secondsRef = useRef(0);
-  const completionHeading = useRef<HTMLHeadingElement>(null);
+  const phaseHeading = useRef<HTMLHeadingElement>(null);
+  const playingPanel = useRef<HTMLDivElement>(null);
+  const previousPhase = useRef<Phase>("mode");
+  const focusOnLoss = useRef(false);
 
   useEffect(() => {
-    if (phase === "between" || phase === "won") completionHeading.current?.focus();
+    if (previousPhase.current === phase) return; // Do not steal focus on arrival.
+    previousPhase.current = phase;
+    if (phase !== "lost" || focusOnLoss.current) phaseHeading.current?.focus();
   }, [phase]);
 
   useEffect(() => {
@@ -159,6 +164,9 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   }
 
   function lose(reason: "time" | "danger") {
+    const focused = document.activeElement;
+    // The timer can expire while the player is using the site header.
+    focusOnLoss.current = !focused || focused === document.body || Boolean(playingPanel.current?.contains(focused));
     stopTimer();
     setActive(null);
     setLoseReason(reason);
@@ -386,7 +394,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
             </div>
           </div>
           <div>
-            <h2 className="mb-3 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+            <h2 ref={phaseHeading} tabIndex={-1} className="escape-phase-heading mb-3 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
               {ui.modeTitle}
             </h2>
             <div className="grid gap-3">
@@ -410,7 +418,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
     return (
       <div className="escape-voxel-game escape-voxel-panel card flex flex-col items-start gap-5 p-4 sm:p-6">
         {stepper}
-        <h2 ref={completionHeading} tabIndex={-1} className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 ref={phaseHeading} tabIndex={-1} className="escape-phase-heading text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {fill(ui.roomDone, { n: stage + 1 })}
         </h2>
         <RoomScene room={room} solved={solved} used={used} completed />
@@ -444,7 +452,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
       <div className="escape-voxel-game game-result">
         <header className="escape-voxel-panel game-result-hero flex flex-col items-start gap-3" data-arena={won ? "race" : "streak"}>
           {stepper}
-          <h2 ref={won ? completionHeading : undefined} tabIndex={won ? -1 : undefined} className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          <h2 ref={phaseHeading} tabIndex={-1} className="escape-phase-heading font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {won ? ui.winTitle : loseReason === "time" ? ui.loseTime : ui.loseDanger}
           </h2>
           <p className="max-w-2xl text-[var(--muted)]">{won ? room.winMessage : ui.loseText}</p>
@@ -517,14 +525,14 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   const puzzlesHere = room.puzzles.length;
 
   return (
-    <div className="escape-voxel-game flex flex-col gap-4">
+    <div ref={playingPanel} className="escape-voxel-game flex flex-col gap-4">
       <div className="escape-voxel-panel escape-room-hud card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3">
         <div className="flex flex-wrap items-center gap-3">
           {stepper}
-          <div className="leading-tight">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{progressLabel(stage + 1)}</p>
-            <p className="text-sm font-bold">{room.theme?.title ?? ""}</p>
-          </div>
+          <h2 ref={phaseHeading} tabIndex={-1} className="escape-phase-heading leading-tight">
+            <span className="block text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{progressLabel(stage + 1)}</span>
+            {room.theme?.title && <span className="block text-sm font-bold">{room.theme.title}</span>}
+          </h2>
         </div>
         <div className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm" aria-live="off">
           {relaxed ? ui.elapsed : ui.time}:{" "}
