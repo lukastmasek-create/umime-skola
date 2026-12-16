@@ -1,0 +1,43 @@
+.practice-shell .daily-setup-receipt {
+  display: grid;
+  gap: .55rem;
+  min-inline-size: 0;
+  padding: clamp(.65rem, 2vw, .9rem);
+  border: 1px solid var(--practice-edge);
+  border-inline-start: 3px solid var(--practice-accent);
+  border-radius: 8px;
+  corner-shape: notch;
+  background: var(--practice-inset);
+  color: var(--foreground);
+  font-family: var(--font-copy);
+}
+
+.daily-setup-receipt h3 {
+  font-size: var(--type-ui);
+  font-weight: 800;
+}
+
+.daily-setup-receipt dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .45rem;
+}
+
+.daily-setup-receipt dl > div {
+  min-inline-size: 0;
+  padding: .45rem .55rem;
+  border: 1px solid var(--practice-edge);
+  border-radius: 4px;
+  corner-shape: notch;
+  background: var(--practice-panel);
+}
+
+.daily-setup-receipt dt,
+.daily-setup-receipt dd {
+  overflow-wrap: anywhere;
+  font-size: var(--type-ui);
+  line-height: var(--lh-snug);
+}
+
+.daily-setup-receipt dt { color: var(--muted); }
+.daily-setup-receipt dd { font-weight: 700; }

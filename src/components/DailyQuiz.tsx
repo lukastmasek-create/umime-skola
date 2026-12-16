@@ -7,7 +7,7 @@ import { practiceItem, type PracticeItem } from "./daily-practice";
 import { Icon } from "@/components/Icon";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import {CompanionLoading} from "@/components/CompanionMoments";
-import { dailyQuizNewDayLabel, dailyQuizRetryLabel, getDailyQuizText } from "@/i18n/daily-quiz";
+import { dailyQuizNewDayLabel, dailyQuizRetryLabel, dailyQuizSetupReceipt, getDailyQuizText } from "@/i18n/daily-quiz";
 import { getSubjectText } from "@/i18n/subjects";
 import { SUBJECTS } from "@/lib/taxonomy";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -17,6 +17,7 @@ import { QuestionCard } from "@/components/classic/QuestionCard";
 import { formatTime } from "@/lib/classic-games";
 import { DAY_MS } from "@/lib/gamify";
 import type { Locale } from "@/i18n/config";
+import "./daily-quiz-setup.css";
 
 type Q = { id: string; prompt: string; options: string[] };
 type Row = { name: string; score: number; points: number; difficulty: number; seconds: number; you: boolean };
@@ -427,6 +428,20 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
               ⏱ {t.timedLabel} <span className="font-normal text-[var(--muted)]">({t.timedHint.replace("{s}", String(data.timedSeconds))})</span>
             </span>
           </label>
+
+          <section className="daily-setup-receipt" aria-labelledby="daily-setup-receipt-title">
+            <h3 id="daily-setup-receipt-title">{dailyQuizSetupReceipt.title[locale]}</h3>
+            <dl>
+              <div><dt>{t.topic}</dt><dd>{subjectName(subject)}</dd></div>
+              <div><dt>{t.difficulty}</dt><dd>{difficulty} · {t.levels[difficulty - 1]}</dd></div>
+              <div>
+                <dt>{dailyQuizSetupReceipt.timer[locale]}</dt>
+                <dd>{timed
+                  ? dailyQuizSetupReceipt.perQuestion[locale].replace("{s}", String(data.timedSeconds))
+                  : dailyQuizSetupReceipt.untimed[locale]}</dd>
+              </div>
+            </dl>
+          </section>
 
           <p role="status" className={setupError ? "text-sm font-bold text-[var(--danger)]" : "sr-only"}>{setupError}</p>
           <div className="flex flex-wrap items-center gap-3">

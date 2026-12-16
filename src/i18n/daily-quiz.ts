@@ -5,6 +5,13 @@ export const dailyQuizRetryLabel = tr8("Zkusit znovu", "Try again", "Erneut vers
 
 export const dailyQuizNewDayLabel = tr8("Otevřít nový kvíz", "Open the new quiz", "Neues Quiz öffnen", "Открыть новый квиз", "Відкрити нову вікторину", "新しいクイズを開く", "Abrir el nuevo quiz", "Ouvrir le nouveau quiz");
 
+export const dailyQuizSetupReceipt = {
+  title: tr8("Před startem", "Before you start", "Vor dem Start", "Перед началом", "Перед початком", "始める前に", "Antes de empezar", "Avant de commencer"),
+  timer: tr8("Časový limit", "Time limit", "Zeitlimit", "Лимит времени", "Обмеження часу", "制限時間", "Límite de tiempo", "Temps limite"),
+  untimed: tr8("Bez časového limitu", "No time limit", "Ohne Zeitlimit", "Без ограничения времени", "Без обмеження часу", "制限時間なし", "Sin límite de tiempo", "Sans limite de temps"),
+  perQuestion: tr8("{s} s na otázku", "{s}s per question", "{s} s pro Frage", "{s} с на вопрос", "{s} с на запитання", "1問につき{s}秒", "{s} s por pregunta", "{s} s par question"),
+};
+
 export type DailyQuizText = {
   nav: string;
   title: string;
