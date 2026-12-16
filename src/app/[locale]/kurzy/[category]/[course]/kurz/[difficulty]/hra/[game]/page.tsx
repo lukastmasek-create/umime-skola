@@ -1,3 +1,4 @@
+import { courseCatalogReturnQuery, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { loadGameQuestions } from "@/lib/game-questions";
@@ -27,6 +28,7 @@ const CLASSIC_POOL_SIZE = 40;
 
 export default async function CourseGamePage({
   params,
+  searchParams,
 }: {
   params: Promise<{
     locale: string;
@@ -35,6 +37,7 @@ export default async function CourseGamePage({
     difficulty: string;
     game: string;
   }>;
+  searchParams: Promise<CourseCatalogParams>;
 }) {
   const {
     locale,
@@ -87,7 +90,7 @@ export default async function CourseGamePage({
   }
   if (!title) notFound();
 
-  const backHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}`;
+  const backHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}${courseCatalogReturnQuery(category.slug, await searchParams)}`;
   let gameContent: React.ReactNode;
 
   if (game.slug === "runner") {

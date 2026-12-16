@@ -1,3 +1,4 @@
+import { courseCatalogReturnQuery, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -25,8 +26,10 @@ function shuffle<T>(items: T[]): T[] {
 
 export default async function CourseTestPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; category: string; course: string; difficulty: string }>;
+  searchParams: Promise<CourseCatalogParams>;
 }) {
   const { locale, category: categorySlug, course: courseSlug, difficulty: difficultyParam } =
     await params;
@@ -97,7 +100,7 @@ export default async function CourseTestPage({
         categorySlug={categorySlug}
         loggedIn={!!userId}
         initialRounds={rounds}
-        backHref={`/${locale}/kurzy/${categorySlug}/${courseSlug}`}
+        backHref={`/${locale}/kurzy/${categorySlug}/${courseSlug}${courseCatalogReturnQuery(category.slug, await searchParams)}`}
       />
     </div>
   );

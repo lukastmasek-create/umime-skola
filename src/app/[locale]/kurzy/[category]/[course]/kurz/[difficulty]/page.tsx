@@ -1,3 +1,4 @@
+import { courseCatalogReturnQuery, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
@@ -24,8 +25,10 @@ export const revalidate = 0;
 
 export default async function CourseGamesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; category: string; course: string; difficulty: string }>;
+  searchParams: Promise<CourseCatalogParams>;
 }) {
   const { locale, category: categorySlug, course: courseSlug, difficulty: difficultyParam } =
     await params;
@@ -53,6 +56,7 @@ export default async function CourseGamesPage({
   }
   if (!courseTitle || !available) notFound();
 
+  const returnSuffix = courseCatalogReturnQuery(category.slug, await searchParams);
   const courseHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}`;
   // Hry, které se z odpovědí kurzu nedají sestavit (osmisměrka z čísel apod.), se nenabízejí.
   const eligible = ACTIVE_GAMES.filter((g) => g.available && !g.setOnly && (g.slug !== "runner" || runnerAllowed(difficulty)));
@@ -76,7 +80,7 @@ export default async function CourseGamesPage({
       <ReturnNudgeSlot />
       <div className="sw-wrap">
         <LastCourseMark category={categorySlug} course={courseSlug} title={courseTitle} kind="kurz" difficulty={difficulty} />
-        <Link href={courseHref} className="sw-back course-action btn-bouncy">
+        <Link href={`${courseHref}${returnSuffix}`} className="sw-back course-action btn-bouncy">
           <span aria-hidden>←</span>
           <span>{courseTitle}</span>
         </Link>
@@ -126,7 +130,7 @@ export default async function CourseGamesPage({
                   const i = order++;
                   return (
                     <li key={game.slug} className="sw-game sw-up" style={{ "--i": Math.min(i, 5) } as CSSProperties}>
-                      <Link href={`${courseHref}/kurz/${difficulty}/hra/${game.slug}`} className="sw-game-link">
+                      <Link href={`${courseHref}/kurz/${difficulty}/hra/${game.slug}${returnSuffix}`} className="sw-game-link">
                         <span className="sw-game-in">
                           <span className="sw-game-emoji" aria-hidden>{game.emoji}</span>
                           <span className="sw-game-body">
