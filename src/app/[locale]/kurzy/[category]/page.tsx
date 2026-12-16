@@ -13,7 +13,6 @@ import {
   type SubjectValue,
 } from "@/lib/taxonomy";
 import { getDictionary } from "@/i18n/dictionaries";
-import { siteSearch } from "@/i18n/site-search";
 import { getSubjectText } from "@/i18n/subjects";
 import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -31,6 +30,7 @@ import { tr8 } from "@/i18n/config";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { CourseCatalogGrid } from "./CourseCatalogGrid";
+import { CourseCatalogRecovery } from "./CourseCatalogRecovery";
 
 const ALL_COURSE_SECTIONS = tr8(
   "Všechny sekce kurzů",
@@ -64,8 +64,6 @@ const RETRY_COURSES = tr8(
   "Volver a cargar los cursos",
   "Réessayer de charger les cours",
 );
-
-const CLEAR_FILTERS = tr8("Zrušit filtry", "Clear filters", "Filter zurücksetzen", "Сбросить фильтры", "Скинути фільтри", "絞り込みを解除", "Quitar filtros", "Effacer les filtres");
 
 // Use a count label rather than a noun that needs separate plural forms.
 const COURSE_SEARCH_COUNT = tr8(
@@ -107,12 +105,11 @@ export default async function CategoryPage({
   const { subject: selectedSubject, grade: selectedGrade, query } = readCourseCatalogState(category.slug, await searchParams);
   const availableGrades = GRADES[category.slug];
   const courseReturnQuery = courseCatalogQuery(selectedSubject?.slug, selectedGrade, query);
-  const clearFiltersHref = `/${locale}/kurzy/${category.slug}${courseCatalogQuery(undefined, undefined, query)}#${COURSE_RESULTS_ANCHOR}`;
 
-  // Výběr předmětu a vymazání hledání odkazují přímo na seznam kurzů.
-  const filterHref = (subjectSlug?: string, grade?: number, { clearSearch = false } = {}) => {
-    const suffix = courseCatalogQuery(subjectSlug, grade, clearSearch ? undefined : query);
-    return `/${locale}/kurzy/${category.slug}${suffix}${subjectSlug || clearSearch ? `#${COURSE_RESULTS_ANCHOR}` : ""}`;
+  // Výběr předmětu odkazuje přímo na seznam kurzů.
+  const filterHref = (subjectSlug?: string, grade?: number) => {
+    const suffix = courseCatalogQuery(subjectSlug, grade, query);
+    return `/${locale}/kurzy/${category.slug}${suffix}${subjectSlug ? `#${COURSE_RESULTS_ANCHOR}` : ""}`;
   };
 
   const previewSubjects = !selectedSubject && !query;
@@ -161,8 +158,11 @@ export default async function CategoryPage({
   // Hledání mezi právě zobrazenými kurzy (po filtru předmětu a třídy).
   const hasSearchCandidates = courses.length > 0;
   if (query) courses = courses.filter(courseQueryFilter(query));
-  const canClearSearch = !loadFailed && query && hasSearchCandidates;
-  const canClearFilters = !loadFailed && (selectedSubject || selectedGrade);
+  // Without a grade, a successful empty category read cannot be improved by resetting.
+  const canRecoverEmpty = selectedGrade !== undefined || ((selectedSubject || query) &&
+    (hasSearchCandidates || [...counts.values()].some((count) => count > 0)));
+  const canWidenSubject = selectedSubject !== undefined &&
+    [...counts].some(([subject, count]) => subject !== selectedSubject.value && count > 0);
 
   const totals = previewSubjects ? counts : new Map<SubjectValue | null, number>();
   const groups = new Map<SubjectValue | null, CatalogCourse[]>();
@@ -259,46 +259,32 @@ export default async function CategoryPage({
         />
       )}
       {courses.length === 0 ? (
-        <div className="card p-10 text-center text-[var(--muted)]">
-          <p role={loadFailed ? "alert" : undefined}>
-            {loadFailed
-              ? dict.category.loadFailed
-              : query
-                ? dict.category.noSearchResults
-                : selectedSubject || selectedGrade
-                  ? dict.category.noCoursesFiltered
-                  : dict.category.noCourses}
-          </p>
-          {loadFailed && (
-            <form method="get" action={`/${locale}/kurzy/${category.slug}`}>
-              {selectedSubject && <input type="hidden" name="predmet" value={selectedSubject.slug} />}
-              {selectedGrade && <input type="hidden" name="trida" value={selectedGrade} />}
-              {query && <input type="hidden" name="q" value={query} />}
-              <button type="submit" className="catalog-retry">{RETRY_COURSES[locale]}</button>
-            </form>
-          )}
-          {(canClearSearch || canClearFilters) && (
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              {canClearSearch && (
-                <Link
-                  prefetch={false}
-                  href={filterHref(selectedSubject?.slug, selectedGrade, { clearSearch: true })}
-                  className="inline-flex min-h-11 max-w-full items-center px-3 py-2 font-semibold text-[var(--foreground)] underline underline-offset-4"
-                >
-                  {siteSearch.clear[locale]}
-                </Link>
-              )}
-              {canClearFilters && (
-                <a
-                  href={clearFiltersHref}
-                  className="inline-flex min-h-11 max-w-full items-center px-3 py-2 font-semibold text-[var(--foreground)] underline underline-offset-4"
-                >
-                  {CLEAR_FILTERS[locale]}
-                </a>
-              )}
-            </div>
-          )}
-        </div>
+        !loadFailed && canRecoverEmpty ? (
+          <CourseCatalogRecovery
+            locale={locale}
+            category={category.slug}
+            message={query ? dict.category.noSearchResults : dict.category.noCoursesFiltered}
+            subject={selectedSubject ? { slug: selectedSubject.slug, label: subjectText.labels[selectedSubject.value] } : undefined}
+            grade={selectedGrade}
+            query={query}
+            hasSearchCandidates={hasSearchCandidates}
+            canWidenSubject={canWidenSubject}
+          />
+        ) : (
+          <div className="card p-10 text-center text-[var(--muted)]">
+            <p role={loadFailed ? "alert" : undefined}>
+              {loadFailed ? dict.category.loadFailed : dict.category.noCourses}
+            </p>
+            {loadFailed && (
+              <form method="get" action={`/${locale}/kurzy/${category.slug}`}>
+                {selectedSubject && <input type="hidden" name="predmet" value={selectedSubject.slug} />}
+                {selectedGrade && <input type="hidden" name="trida" value={selectedGrade} />}
+                {query && <input type="hidden" name="q" value={query} />}
+                <button type="submit" className="catalog-retry">{RETRY_COURSES[locale]}</button>
+              </form>
+            )}
+          </div>
+        )
       ) : (
         <div className="flex flex-col gap-12">
           {[...groups].map(([subjectKey, items]) => {
