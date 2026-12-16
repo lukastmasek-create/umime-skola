@@ -27,6 +27,7 @@ export function PuzzleModal({
   help,
   layout,
   ui,
+  dangerPercent,
   hintsShown,
   onHint,
   onSolved,
@@ -42,6 +43,7 @@ export function PuzzleModal({
   help: readonly string[];
   layout: number[];
   ui: UI;
+  dangerPercent: string;
   hintsShown: number;
   onHint: () => void;
   onSolved: () => void;
@@ -436,7 +438,11 @@ export function PuzzleModal({
         </div>
         <div role="status" aria-atomic="true" className="text-sm font-semibold text-[var(--danger)]">
           {/* Update the live region on repeat misses without expiring the readable feedback. */}
-          {wrongAttempts > 0 && <p key={wrongAttempts} className="escape-puzzle-feedback">{ui.wrong}</p>}
+          {wrongAttempts > 0 && (
+            <p key={wrongAttempts} className="escape-puzzle-feedback">
+              {ui.wrong} <span className="tabular-nums">{ui.danger}: {dangerPercent}</span>
+            </p>
+          )}
         </div>
       </div>
     </dialog>
