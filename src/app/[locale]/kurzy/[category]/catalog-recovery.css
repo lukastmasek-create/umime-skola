@@ -1,0 +1,79 @@
+/* Scoped to a successful catalog read with no results for the current filters. */
+.course-catalog .catalog-recovery {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--edge);
+  border-block-start: 3px solid var(--catalog-accent);
+  border-radius: .75rem;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 4px var(--shadow-ink);
+  overflow-wrap: anywhere;
+}
+
+.course-catalog .catalog-recovery h2 {
+  margin: 0;
+  font: 800 1.25rem/1.35 var(--font-body), system-ui, sans-serif;
+}
+
+.catalog-recovery-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .55rem;
+  margin: 0;
+}
+
+.catalog-recovery-filter {
+  min-inline-size: 0;
+  padding: .6rem .75rem;
+  border: 1px solid var(--edge);
+  border-inline-start: 3px solid var(--catalog-accent);
+  border-radius: .5rem;
+  background: var(--surface-muted);
+}
+
+.catalog-recovery-filter dt { color: var(--muted); }
+.catalog-recovery-filter dd { display: grid; justify-items: start; gap: .15rem; margin: 0; min-inline-size: 0; }
+.catalog-recovery-filter bdi { font-weight: 750; max-inline-size: 100%; }
+
+.catalog-recovery-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--edge);
+}
+
+.course-catalog .catalog-recovery-action {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  color: var(--foreground);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.catalog-recovery-footer .catalog-recovery-action {
+  padding: .35rem .65rem;
+  border: 1px solid var(--edge);
+  border-radius: .5rem;
+  background: var(--surface-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .course-catalog .catalog-recovery-action:hover { color: var(--catalog-accent-hover); }
+}
+
+.course-catalog .catalog-recovery-action:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .catalog-recovery-filter, .catalog-recovery-footer .catalog-recovery-action { border-color: ButtonText; }
+  .course-catalog .catalog-recovery-action { color: LinkText; }
+  .course-catalog .catalog-recovery-action:focus-visible { outline-color: Highlight; }
+}
