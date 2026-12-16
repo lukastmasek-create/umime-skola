@@ -3,6 +3,7 @@
 import { useExitPresence } from "@/lib/use-exit-presence";
 
 import { setAssistContext } from "@/lib/code-assist";
+import { prefersReducedMotion } from "@/lib/motion";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -125,14 +126,21 @@ function ExerciseList({ open, children }: { open: boolean; children: () => React
   return presence.value ? <ul className="mt-0.5 flex flex-col gap-0.5" {...presence.exitProps}>{children()}</ul> : null;
 }
 
-export function CodeExercises() {
-  const {cue,emit}=useCompanionController();
+export function useExerciseWorkspace() {
   const [activeId, setActiveId] = useState(EXERCISES[0].id);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [results, setResults] = useState<Record<string, Result>>({});
   const [panel, setPanel] = useState<Panel>("problems");
   const [query, setQuery] = useState("");
   const [closed, setClosed] = useState<Record<string, boolean>>({});
+  return { activeId, setActiveId, answers, setAnswers, results, setResults, panel, setPanel, query, setQuery, closed, setClosed };
+}
+
+export function CodeExercises({ workspace }: { workspace: ReturnType<typeof useExerciseWorkspace> }) {
+  const {cue,emit}=useCompanionController();
+  const { activeId, setActiveId, answers, setAnswers, results, setResults, panel, setPanel, query, setQuery, closed, setClosed } = workspace;
+  const scrollTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(scrollTimer.current), []);
 
   const ex = EXERCISES.find((e) => e.id === activeId) ?? EXERCISES[0];
   const starter = fillStarter(ex);
@@ -176,8 +184,9 @@ export function CodeExercises() {
     }));
     setPanel("problems");
     // Na mobilu je panel pod dlouhým kódem, tak ho přivedeme do záběru.
-    window.setTimeout(() => {
-      document.getElementById("ex-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(() => {
+      document.getElementById("ex-panel")?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth", block: "nearest" });
     }, 60);
   }
 
