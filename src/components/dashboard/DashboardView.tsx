@@ -11,7 +11,8 @@ import { notifyAccountChanged } from "@/lib/account-events";
 import { isFrameId } from "@/lib/cosmetics";
 import { fill } from "@/i18n/profile";
 import { fillAB, getDashboardText, type DashboardText } from "@/i18n/dashboard";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
+import { dailyQuizRetryLabel } from "@/i18n/daily-quiz";
 import type { QuestId, WeeklyId } from "@/lib/gamify";
 import type { Snapshot } from "@/components/DailyChallenges";
 import { DashSidebar, NAV_ICONS, type DashNavKey } from "./DashSidebar";
@@ -50,20 +51,101 @@ const DASHBOARD_ART = {
 
 const nf = (locale: Locale, n: number) => new Intl.NumberFormat(locale).format(n);
 
-// Načte JSON z API přehledu; null = host (nepřihlášený), "error" = výpadek.
-function useJson<T>(url: string, enabled: boolean) {
-  const [state, setState] = useState<Load<T>>("loading");
-  const reload = useCallback(() => {
-    fetch(url)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((data) => setState(data?.loggedIn === false || data?.error ? "error" : (data as T)))
-      .catch(() => setState("error"));
-  }, [url]);
+const readRecovery = {
+  tasks: tr8("Úkoly se nenačetly", "Tasks couldn’t load", "Aufgaben konnten nicht geladen werden", "Не удалось загрузить задания", "Не вдалося завантажити завдання", "課題を読み込めませんでした", "No se pudieron cargar las tareas", "Impossible de charger les tâches"),
+  details: tr8("Aktivita a další údaje se nenačetly", "Activity and other details couldn’t load", "Aktivität und weitere Daten konnten nicht geladen werden", "Не удалось загрузить активность и другие данные", "Не вдалося завантажити активність та інші дані", "学習履歴などを読み込めませんでした", "No se pudieron cargar la actividad y otros datos", "Impossible de charger l’activité et les autres données"),
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function hasTaskData(value: Record<string, unknown>) {
+  return isRecord(value.streak) && typeof value.streak.current === "number" &&
+    typeof value.streak.best === "number" &&
+    [value.quests, value.weekly, value.achievements].every((rows) => Array.isArray(rows) && rows.every(isRecord));
+}
+
+function hasOverviewData(value: Record<string, unknown>) {
+  // A null chart is a supported *partial* response, not an outage of this request.
+  return value.days === null || (Array.isArray(value.days) && value.days.every((day) =>
+    isRecord(day) && typeof day.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day.day) &&
+    Number.isFinite(Date.parse(day.day)) && typeof day.xp === "number" && Number.isFinite(day.xp)
+  ));
+}
+
+function useJson<T>(url: string, scope: string | null, valid: (data: Record<string, unknown>) => boolean) {
+  const [entry, setEntry] = useState<{ scope: string; value: Load<T> }>();
+  const request = useRef<AbortController | null>(null);
+  const reload = useCallback(async () => {
+    if (!scope || request.current) return false;
+    const controller = new AbortController();
+    request.current = controller;
+    try {
+      const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+      if (!res.ok) throw new Error("unavailable");
+      const data = await res.json();
+      if (!isRecord(data) || data.loggedIn === false || data.error || !valid(data)) throw new Error("unavailable");
+      if (controller.signal.aborted) return false;
+      setEntry({ scope, value: data as T });
+      return true;
+    } catch {
+      if (!controller.signal.aborted) setEntry({ scope, value: "error" });
+      return false;
+    } finally {
+      if (request.current === controller) request.current = null;
+    }
+  }, [scope, url, valid]);
   useEffect(() => {
-    if (!enabled) return;
-    reload();
-  }, [enabled, reload]);
-  return [state, setState, reload] as const;
+    void reload();
+    return () => {
+      request.current?.abort();
+      request.current = null;
+    };
+  }, [reload]);
+  const setState = useCallback((value: T) => {
+    if (scope) setEntry((current) => current && current.scope !== scope ? current : { scope, value });
+  }, [scope]);
+  return [scope && entry?.scope === scope ? entry.value : "loading", setState, reload] as const;
+}
+
+function ReadRetry({ failed, title, loading, retryLabel, target, reload }: {
+  failed: boolean;
+  title: string;
+  loading: string;
+  retryLabel: string;
+  target: string;
+  reload: () => Promise<boolean>;
+}) {
+  const [pending, setPending] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const locked = useRef(false);
+  if (!failed && !pending) return null;
+
+  async function retry() {
+    if (locked.current) return;
+    locked.current = true;
+    setPending(true);
+    const ok = await reload();
+    if (ok && button.current && document.activeElement === button.current) {
+      document.getElementById(target)?.focus();
+    }
+    locked.current = false;
+    setPending(false);
+  }
+
+  return (
+    <section className="dash-read-retry" aria-labelledby={`${target}-retry`}>
+      <h2 id={`${target}-retry`}>{title}</h2>
+      <span className="sr-only" role="status">{pending ? loading : failed ? title : ""}</span>
+      <button
+        ref={button} type="button" className="dash-btn dash-btn--ghost" aria-disabled={pending || undefined}
+        aria-describedby={`${target}-retry`} onClick={retry}
+      >
+          {pending ? loading : retryLabel}
+      </button>
+    </section>
+  );
 }
 
 // Výšku lepivé hlavičky webu předá CSS proměnné, aby postranní panel začínal přesně pod ní.
@@ -100,10 +182,10 @@ export function DashboardView({
   const t = getDashboardText(locale);
   const {cue,emit}=useCompanionController();
   const [account] = useAccount();
-  const loggedIn = !!account && account.loggedIn;
   const guest = !!account && !account.loggedIn;
-  const [snap, setSnap] = useJson<Snapshot>("/api/denni-vyzvy", loggedIn);
-  const [extra] = useJson<Extra>("/api/prehled", loggedIn);
+  const readScope = account?.loggedIn ? account.userId ?? "signed-in" : null;
+  const [snap, setSnap, reloadSnap] = useJson<Snapshot>("/api/denni-vyzvy", readScope, hasTaskData);
+  const [extra, , reloadExtra] = useJson<Extra>("/api/prehled", readScope, hasOverviewData);
   useHeaderOffset();
 
   const p = `/${locale}`;
@@ -145,8 +227,14 @@ export function DashboardView({
       <ReturnNudgeSlot />
       <DashSidebar t={t} hrefs={hrefs} settingsHref={`${p}/nastaveni`} settingsLabel={settingsLabel} />
       <div className="dash-main">
-        <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
+        <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} tasksUnavailable={snap === "error"} achievementsDone={achievementsDone} auth={auth} />
 
+        {readScope && (
+          <div className="dash-read-retries" key={readScope}>
+            <ReadRetry failed={snap === "error"} title={readRecovery.tasks[locale]} loading={t.loading} retryLabel={dailyQuizRetryLabel[locale]} target="dash-recovered-tasks" reload={reloadSnap} />
+            <ReadRetry failed={extra === "error"} title={readRecovery.details[locale]} loading={t.loading} retryLabel={dailyQuizRetryLabel[locale]} target="dash-recovered-activity" reload={reloadExtra} />
+          </div>
+        )}
         {cue.kind !== "idle" && (
           <div className="dashboard-companion-slot"><CourseCompanion cue={cue} locale={locale} light settings={false} /></div>
         )}
@@ -215,6 +303,7 @@ function Hero({
   ready,
   guest,
   snap,
+  tasksUnavailable,
   achievementsDone,
   auth,
 }: {
@@ -225,6 +314,7 @@ function Hero({
   ready: boolean;
   guest: boolean;
   snap: Snapshot | null;
+  tasksUnavailable: boolean;
   achievementsDone: number | null;
   auth: { login: string; register: string };
 }) {
@@ -247,18 +337,18 @@ function Hero({
         <p className="dash-hero-sub">{guest ? t.subtitleGuest : t.subtitle}</p>
         {me && (
           <ul className="dash-chips">
-            <li>
+            {!tasksUnavailable && <li>
               <DashSprite kind="flame" size={20} />
-              {snap ? (snap.streak.current > 0 ? fill(t.streakChip, snap.streak.current) : t.streakNone) : <span className="dash-skel dash-skel--chip" />}
-            </li>
+              {snap ? (snap.streak.current > 0 ? fill(t.streakChip, snap.streak.current) : t.streakNone) : <span className="dash-skel dash-skel--chip" aria-hidden />}
+            </li>}
             <li>
               <DashSprite kind="crown" size={20} />
               {fill(t.level, me.level)}
             </li>
-            <li>
+            {!tasksUnavailable && <li>
               <DashSprite kind="star" size={20} />
-              {achievementsDone !== null ? fill(t.achievementsChip, achievementsDone) : <span className="dash-skel dash-skel--chip" />}
-            </li>
+              {achievementsDone !== null ? fill(t.achievementsChip, achievementsDone) : <span className="dash-skel dash-skel--chip" aria-hidden />}
+            </li>}
             <li>
               <DashSprite kind="coin" size={20} />
               {fill(t.points, nf(locale, me.points))}
@@ -367,12 +457,12 @@ function SmallCard({ tone, href, title, desc, stat, compactStat, open }: { tone:
 
 /* ------------------------------------------------------------------ panels */
 
-function Panel({ icon, title, extra, children, className = "", tone, doneLabel }: { icon: DashSpriteKind; title: string; extra?: ReactNode; children: ReactNode; className?: string; tone?: string; doneLabel?: string }) {
+function Panel({ icon, title, extra, children, className = "", tone, doneLabel, headingId }: { icon: DashSpriteKind; title: string; extra?: ReactNode; children: ReactNode; className?: string; tone?: string; doneLabel?: string; headingId?: string }) {
   return (
     <section className={`dash-panel ${className}`} data-tone={tone}>
       <header className="dash-panel-head">
         <DashSprite kind={icon} size={26} />
-        <h2>{title}</h2>
+        <h2 id={headingId} tabIndex={headingId ? -1 : undefined}>{title}</h2>
         {extra !== undefined && <span className="dash-panel-extra">{extra}<span className="sr-only"> {doneLabel}</span></span>}
       </header>
       {children}
@@ -523,7 +613,7 @@ function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText
   const { busy, failed, live, claim, focusAfterClaim } = useClaim(onSnap, t);
   const s = typeof snap === "object" ? snap : null;
   return (
-    <Panel icon="scroll" title={t.dailyTasks} tone="gold" doneLabel={t.done} extra={s ? `${s.quests.filter((q) => q.done).length}/${s.quests.length}` : undefined}>
+    <Panel icon="scroll" title={t.dailyTasks} headingId="dash-recovered-tasks" tone="gold" doneLabel={t.done} extra={s ? `${s.quests.filter((q) => q.done).length}/${s.quests.length}` : undefined}>
       {s ? (
         <ul className="dash-tasks">
           {s.quests.map((q) => (
@@ -740,7 +830,7 @@ function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale;
   const days = typeof extra === "object" ? extra.days : null;
   if (!days) {
     return (
-      <Panel icon="chart" title={t.activity} tone="sky">
+      <Panel icon="chart" title={t.activity} headingId="dash-recovered-activity" tone="sky">
         <PanelState state={extra === "loading" ? "loading" : "error"} t={t} rows={2} />
       </Panel>
     );
@@ -753,7 +843,7 @@ function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale;
   const fmt = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
   const delta = prev > 0 ? Math.round(((total - prev) / prev) * 100) : null;
   return (
-    <Panel icon="chart" title={t.activity} tone="sky">
+    <Panel icon="chart" title={t.activity} headingId="dash-recovered-activity" tone="sky">
       <p className="dash-activity-hint">{t.activityHint}</p>
       <div className="dash-activity">
         <ol className="dash-chart">
