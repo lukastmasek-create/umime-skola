@@ -1,0 +1,36 @@
+.weak-spots-retry {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  margin-block-start: 0.65rem;
+  min-inline-size: 0;
+  padding: clamp(0.75rem, 3vw, 1rem);
+}
+
+.weak-spots-retry :is(p, button) {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.weak-spots-retry-button {
+  min-block-size: 44px;
+}
+
+.weak-spots-retry-button[aria-disabled="true"] {
+  cursor: wait;
+}
+
+.weak-spots-retry-target {
+  scroll-margin-block-start: 6rem;
+}
+
+:is(.weak-spots-retry-target, .weak-spots-retry-button):focus-visible {
+  outline: 2px solid var(--focus-ring, var(--brand-500));
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :is(.weak-spots-retry-target, .weak-spots-retry-button):focus-visible {
+    outline-color: Highlight;
+  }
+}

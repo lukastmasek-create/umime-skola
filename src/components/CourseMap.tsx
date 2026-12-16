@@ -179,7 +179,7 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
         <Campfire locale={locale} data={data} />
       </div>
 
-      {data?.loggedIn && <WeakSpots locale={locale} />}
+      {data?.loggedIn && <WeakSpots locale={locale} viewer={true} />}
 
       {routes.length > 0 && (
         <div className={styles.filters}>

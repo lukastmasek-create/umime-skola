@@ -37,7 +37,11 @@ function judge(q: Question, typed: string[], choice: number | null) {
 }
 
 // Opakování otázek, které hráč dřív zkazil: po jedné, s okamžitou kontrolou.
-export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: string }) {
+export function ReviewRunner({ locale, courseId, onViewerStatus }: {
+  locale: Locale;
+  courseId?: string;
+  onViewerStatus?: (signedIn: boolean) => void;
+}) {
   const t = getReviewText(locale);
   const {cue,emit}=useCompanionController();
   const submitted=useRef<string|null>(null);
@@ -82,6 +86,8 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
     fetch(courseId ? `/api/opakovani?course=${encodeURIComponent(courseId)}` : "/api/opakovani")
       .then((r) => r.json())
       .then((d) => {
+        if (cancelled) return;
+        if (typeof d.loggedIn === "boolean") onViewerStatus?.(d.loggedIn);
         if (d.loggedIn === false) settle({ state: "guest" });
         else if (d.error) settle({ state: "error" });
         else settle({ state: "ready", due: d.due, questions: d.questions });
@@ -90,7 +96,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
     return () => {
       cancelled = true;
     };
-  }, [round, courseId]);
+  }, [round, courseId, onViewerStatus]);
 
   function restart() {
     submitted.current=null;
