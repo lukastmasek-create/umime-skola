@@ -46,7 +46,7 @@ function OptionButton({
   );
 }
 
-export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function SettingsForm({ locale, dict, initialSchool = false }: { locale: Locale; dict: Dictionary; initialSchool?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -55,7 +55,7 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
   const [fontSize, setFontSize] = useState<FontSize>("medium");
   const [saved, setSaved] = useState(false);
   const savedTimer = useRef<number | null>(null);
-  const [section, setSection] = useState<Section>("graphics");
+  const [section, setSection] = useState<Section>(initialSchool ? "school" : "graphics");
   const look = getSettingsLookText(locale);
   const sectionLabels = { ...getSettingsExtraText(locale).sections, a11y: look.a11y, shortcuts: look.shortcuts, notify: look.notify, plan: look.plan, privacy: look.privacy };
 
