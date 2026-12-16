@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { fill } from "@/i18n/profile";
 import { getSocialText } from "@/i18n/social";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 
 type Person = { id: string; name: string | null; avatar: string | null; icon?: string | null };
 type Group = {
@@ -45,6 +45,9 @@ type League = {
   rows: (Person & { me: boolean; xp: number })[];
 };
 
+const shortcutsLabel = tr8("Na této stránce", "On this page", "Auf dieser Seite", "На этой странице", "На цій сторінці", "このページの内容", "En esta página", "Sur cette page");
+const sectionIds = { groups: "moje-party", duels: "souboje", league: "tydenni-liga" } as const;
+
 const TIER_COLORS = ["#cd7f32", "#b8c0cc", "#ffc933", "#7fd6e8", "#8f9bff"];
 
 // Parta, souboje a týdenní liga: společný cíl, soutěž jeden na jednoho
@@ -57,6 +60,7 @@ export function SocialView({ locale }: { locale: Locale }) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const initialJump = useRef(false);
 
   const load = useCallback(async () => {
     try {
@@ -74,6 +78,18 @@ export function SocialView({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
   }, [load]);
+
+  // The fragment can arrive before the first client-loaded headings exist.
+  useEffect(() => {
+    if (parta === null || initialJump.current) return;
+    initialJump.current = true;
+    if (typeof parta !== "object" || document.activeElement !== document.body || window.scrollY > 0) return;
+    const target = Object.values(sectionIds).find((id) => window.location.hash === `#${id}`);
+    const heading = target && document.getElementById(target);
+    if (!heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView();
+  }, [parta]);
 
   async function act(payload: Record<string, string>) {
     setBusy(true);
@@ -123,13 +139,21 @@ export function SocialView({ locale }: { locale: Locale }) {
 
   return (
     <div className="parta-content flex flex-col gap-8 wrap-anywhere [&_button]:min-h-11">
+      <nav className="parta-shortcuts card" aria-labelledby="parta-shortcuts-label">
+        <p id="parta-shortcuts-label">{shortcutsLabel[locale]}</p>
+        <ul role="list">
+          <li><a href={`#${sectionIds.groups}`}><span>{t.groups}</span><span aria-hidden>↓</span></a></li>
+          <li><a href={`#${sectionIds.duels}`}><span>{t.duels}</span><span aria-hidden>↓</span></a></li>
+          {league && <li><a href={`#${sectionIds.league}`}><span>{t.league}</span><span aria-hidden>↓</span></a></li>}
+        </ul>
+      </nav>
       {message && <p className="card p-3 text-sm font-semibold text-[var(--danger)]">{message}</p>}
 
       {league && (
-        <section className="card parta-league flex flex-col gap-4 p-5 sm:p-6">
+        <section aria-labelledby={sectionIds.league} className="card parta-league flex flex-col gap-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="mb-2 flex flex-wrap items-center gap-2 text-xl font-extrabold" style={heading}>
+              <h2 id={sectionIds.league} tabIndex={-1} className="parta-destination mb-2 flex flex-wrap items-center gap-2 text-xl font-extrabold" style={heading}>
                 {t.league}:{" "}
                 <span className="inline-block rounded-md bg-[#151b35] px-2 py-1" style={{ color: TIER_COLORS[league.tier] }}>{t.tiers[league.tier]}</span>
               </h2>
@@ -168,9 +192,9 @@ export function SocialView({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      <section className="flex flex-col gap-4">
+      <section aria-labelledby={sectionIds.groups} className="flex flex-col gap-4">
         <div className="card parta-section-head grid gap-2 p-4 sm:p-5">
-          <h2 className="text-xl font-extrabold" style={heading}>
+          <h2 id={sectionIds.groups} tabIndex={-1} className="parta-destination text-xl font-extrabold" style={heading}>
             {t.groups}
           </h2>
           <p className="text-sm text-[var(--muted)]">{t.groupsHint}</p>
@@ -255,9 +279,9 @@ export function SocialView({ locale }: { locale: Locale }) {
         ))}
       </section>
 
-      <section className="flex flex-col gap-3">
+      <section aria-labelledby={sectionIds.duels} className="flex flex-col gap-3">
         <div className="card parta-section-head grid gap-2 p-4 sm:p-5">
-          <h2 className="text-xl font-extrabold" style={heading}>
+          <h2 id={sectionIds.duels} tabIndex={-1} className="parta-destination text-xl font-extrabold" style={heading}>
             {t.duels}
           </h2>
           <p className="text-sm text-[var(--muted)]">{t.duelsHint}</p>
