@@ -64,7 +64,7 @@ export default async function CourseGamePage({
     notFound();
   }
 
-  let title: string | null = null;
+  let courseTitle: string | null = null;
   let questions: GameQuestion[] = [];
   let seen = 0;
   try {
@@ -82,13 +82,14 @@ export default async function CourseGamePage({
       rounds,
     );
     if (data) {
-      title = `${data.title} · ${getTestText(locale as Locale).difficulties[difficulty - 1]}`;
+      courseTitle = data.title;
       questions = data.questions;
     }
   } catch {
-    title = null;
+    courseTitle = null;
   }
-  if (!title) notFound();
+  if (courseTitle === null) notFound();
+  const difficultyLabel = getTestText(locale).difficulties[difficulty - 1];
 
   const backHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}${courseCatalogReturnQuery(category.slug, await searchParams)}`;
   let gameContent: React.ReactNode;
@@ -98,14 +99,14 @@ export default async function CourseGamePage({
     gameContent = <RunnerGame locale={locale} courseSlug={courseSlug} backHref={backHref} questions={questions} level={difficulty} />;
   } else if (isClassicSlug(game.slug)) {
     gameContent = (
-      <ClassicGame locale={locale as Locale} game={game.slug} questions={questions} difficulty={difficulty} courseSlug={courseSlug} backHref={backHref} />
+      <ClassicGame locale={locale as Locale} game={game.slug} questions={questions} difficulty={difficulty} courseSlug={courseSlug} backHref={backHref} courseTitle={courseTitle} />
     );
   } else {
     gameContent = (
       <SpaceQuizGame
         locale={locale as Locale}
         courseSlug={courseSlug}
-        courseTitle={title}
+        courseTitle={`${courseTitle} · ${difficultyLabel}`}
         backHref={backHref}
         questions={questions}
         game={game.slug}
