@@ -15,6 +15,7 @@ import { ClassicGame } from "@/components/ClassicGame";
 import { RunnerGame } from "@/components/RunnerGame";
 import { GamePageScenery, getGameScenery } from "@/components/arena/GamePageScenery";
 import { runnerAllowed, runnerPlayable } from "@/lib/runner";
+import { CourseGameRecovery } from "./CourseGameRecovery";
 
 export const revalidate = 0;
 
@@ -64,6 +65,7 @@ export default async function CourseGamePage({
     notFound();
   }
 
+  const difficultyLabel = getTestText(locale).difficulties[difficulty - 1];
   let courseTitle: string | null = null;
   let questions: GameQuestion[] = [];
   let seen = 0;
@@ -86,10 +88,22 @@ export default async function CourseGamePage({
       questions = data.questions;
     }
   } catch {
-    courseTitle = null;
+    // A thrown read did not establish that the course was missing. Keep the
+    // selected difficulty and validated catalog context in both recovery links.
+    if (!courseSlug || courseSlug === "." || courseSlug === "..") notFound();
+    const chooser = `/${locale}/kurzy/${category.slug}/${encodeURIComponent(courseSlug)}/kurz/${difficulty}`;
+    const returnSuffix = courseCatalogReturnQuery(category.slug, await searchParams);
+    return (
+      <CourseGameRecovery
+        locale={locale}
+        game={game.slug}
+        difficultyLabel={difficultyLabel}
+        retryHref={`${chooser}/hra/${game.slug}${returnSuffix}`}
+        chooserHref={`${chooser}${returnSuffix}`}
+      />
+    );
   }
   if (courseTitle === null) notFound();
-  const difficultyLabel = getTestText(locale).difficulties[difficulty - 1];
 
   const backHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}${courseCatalogReturnQuery(category.slug, await searchParams)}`;
   let gameContent: React.ReactNode;
