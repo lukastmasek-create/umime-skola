@@ -71,3 +71,61 @@
   from { opacity: .8; transform: translateY(3px); }
   to { opacity: 1; transform: none; }
 }
+
+.parta-shortcuts {
+  display: grid;
+  gap: .65rem;
+  padding: clamp(.85rem, 3vw, 1.25rem);
+}
+.parta-shortcuts p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-ui);
+  font-weight: 700;
+}
+.parta-shortcuts ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.parta-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem;
+  min-block-size: 44px;
+  block-size: 100%;
+  padding: .5rem .7rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-btn);
+  background: var(--surface-muted);
+  color: var(--foreground);
+  box-shadow: inset 0 -2px var(--parta-shadow);
+  font-size: var(--type-ui);
+  font-weight: 700;
+  text-decoration: none;
+}
+.parta-shortcuts a:is(:hover, :focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.parta-destination {
+  /* Shared HTML scroll padding already accounts for the sticky header. */
+  scroll-margin-block-start: .5rem;
+}
+.parta-destination:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+@media (forced-colors: active) {
+  .parta-shortcuts a {
+    border-color: ButtonText;
+  }
+  .parta-destination:focus {
+    outline-color: Highlight;
+  }
+}
