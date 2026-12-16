@@ -55,9 +55,42 @@ test("scoped Materials return works without JavaScript", async ({ browser, baseU
     await page.goto(index + "?uroven=2#materialy-podle-tridy");
     await page.locator(".materials-index .px-card").filter({ hasText: "Matematika" }).click();
     await expect(page.locator("#uroven-2")).toBeVisible();
+    await page.locator(".materials-topic-grid").getByRole("link", { name: /^Zlomky\b/ }).press("Enter");
+    await expect(page).toHaveURL(/\/matematika\/zlomky-zaklad\?uroven=2$/);
+    await expect(page.locator(".materials-trail-index")).toHaveText("Materiály · 4.–6. třída");
+    await page.locator(".materials-trail").getByRole("link", { name: "Matematika", exact: true }).press("Enter");
+    await expect(page).toHaveURL(/\/matematika\?uroven=2#uroven-2$/);
     await page.locator(".materials-band-back").click();
     await expect(page.getByRole("link", { name: "4.–6. třída", exact: true })).toHaveAttribute("aria-current", "page");
   } finally {
     await context.close();
   }
+});
+
+test("explicit grade survives cross-band lesson navigation without changing the lesson anchor or canonical", async ({ page }) => {
+  const subject = index + "/matematika";
+  const filter = index + "?uroven=2#materialy-podle-tridy";
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.goto(subject + "?uroven=2#uroven-2");
+  await page.locator('.materials-topic-grid a[href*="/procenta-uvod"]').click();
+  await expect(page).toHaveURL(/\/procenta-uvod\?uroven=2$/);
+  await page.locator('.materials-page-links a[href*="/cela-racionalni-cisla"]').click();
+  await expect(page).toHaveURL(/\/cela-racionalni-cisla\?uroven=2$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/cs\/materialy\/matematika\/cela-racionalni-cisla$/);
+  await expect(page.locator(".materials-trail-index")).toHaveAttribute("href", filter);
+  await page.locator(".materials-trail").getByRole("link", { name: "Matematika", exact: true }).click();
+  await expect(page).toHaveURL(/\/matematika\?uroven=2#uroven-3$/);
+  await expect(page.locator(".materials-subject-back")).toHaveAttribute("href", filter);
+});
+
+test("direct and invalid lesson scopes keep clean navigation", async ({ page }) => {
+  for (const suffix of ["", "?uroven=02", "?uroven=2&uroven=2", "?uroven=9"]) {
+    await page.goto(index + "/matematika/zlomky-zaklad" + suffix);
+    await expect(page.locator(".materials-trail-index")).toHaveAttribute("href", index);
+    await expect(page.locator(".materials-trail").getByRole("link", { name: "Matematika", exact: true })).toHaveAttribute("href", index + "/matematika#uroven-2");
+    await expect(page.locator('.materials-page-links a[href*="/desetinna-cisla"]')).toHaveAttribute("href", index + "/matematika/desetinna-cisla");
+  }
+  await page.goto(index + "/fyzika/fyzikalni-veliciny?uroven=4");
+  await expect(page.locator(".materials-trail-index")).toHaveAttribute("href", index);
+  await expect(page.locator(".materials-trail").getByRole("link", { name: "Fyzika", exact: true })).toHaveAttribute("href", index + "/fyzika#uroven-2");
 });

@@ -2,14 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { getMaterialSubject, getTopic, materialSubjectLabel } from "@/lib/materials";
+import { getMaterialSubject, getTopic, getTopics, materialSubjectLabel } from "@/lib/materials";
 import type { Block } from "@/lib/materials/types";
 import { getMaterialsText } from "@/i18n/materials";
-import { defaultLocale, isLocale, tr8, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, tr8 } from "@/i18n/config";
 import { CardsBlock, QuizBlock, TopicPractice, type InteractiveLabels } from "@/components/MaterialInteractive";
 import { topicPractice } from "@/lib/materials/practice";
 import { relatedCourses } from "@/lib/materials/courses";
 import { pageMetadata } from "@/lib/seo";
+import { materialGradeIndexHref, materialGradeSubjectHref, materialGradeTopicHref, readMaterialLevel } from "@/lib/material-grade-context";
 import "../../materials.css";
 
 type Params = { locale: string; subject: string; topic: string };
@@ -98,15 +99,21 @@ function BlockView({ block, labels, live, headingId }: { block: Block; headingId
   }
 }
 
-export default async function MaterialTopicPage({ params }: { params: Promise<Params> }) {
+export default async function MaterialTopicPage({ params, searchParams }: {
+  params: Promise<Params>;
+  searchParams: Promise<{ uroven?: string | string[] }>;
+}) {
   const { locale, subject: slug, topic: topicSlug } = await params;
   if (!isLocale(locale)) notFound();
   const subject = getMaterialSubject(slug);
   const found = getTopic(slug, topicSlug);
   if (!subject || !found) notFound();
   const { topic, prev, next } = found;
-  const t = getMaterialsText(locale as Locale);
-  const label = materialSubjectLabel(subject, locale as Locale);
+  const t = getMaterialsText(locale);
+  const label = materialSubjectLabel(subject, locale);
+  // Preserve the explicitly selected grade, even if a pupil opens a lesson in another band.
+  const scopedLevel = readMaterialLevel((await searchParams).uroven, getTopics(slug).map((item) => item.level));
+  const gradeLabel = scopedLevel === undefined ? undefined : t.levels[scopedLevel][scopedLevel === 4 ? "title" : "hint"];
   const practiceHref = `/${locale}/kurzy/${topic.level === 4 ? "prijimacky" : "zakladni"}?predmet=${slug}`;
   const practice = topicPractice(topic);
   const courses = await relatedCourses(subject.value, topic);
@@ -118,12 +125,14 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
       <nav className="materials-trail" aria-label={t.title}>
         <ol role="list">
           <li>
-            <Link href={`/${locale}/materialy`} className="materials-back">{t.nav}</Link>
+            <Link href={scopedLevel === undefined ? `/${locale}/materialy` : materialGradeIndexHref(locale, scopedLevel)} className="materials-back materials-trail-index">
+              {gradeLabel ? `${t.nav} · ${gradeLabel}` : t.nav}
+            </Link>
           </li>
           <li>
             <span aria-hidden="true">›</span>
             {/* Native fragment navigation also moves focus to the matching level heading. */}
-            <a href={`/${locale}/materialy/${slug}#uroven-${topic.level}`} className="materials-back">
+            <a href={materialGradeSubjectHref(locale, slug, scopedLevel, topic.level)} className="materials-back">
               {label}
             </a>
           </li>
@@ -215,13 +224,13 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
 
       <div className="materials-page-links">
         {prev ? (
-          <Link href={`/${locale}/materialy/${slug}/${prev.slug}`} className="materials-topic-link">
+          <Link href={materialGradeTopicHref(locale, slug, prev.slug, scopedLevel)} className="materials-topic-link">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">← {t.prev}</span>
             <span className="mt-1 block font-semibold">{prev.title}</span>
           </Link>
         ) : null}
         {next && (
-          <Link href={`/${locale}/materialy/${slug}/${next.slug}`} className="materials-topic-link">
+          <Link href={materialGradeTopicHref(locale, slug, next.slug, scopedLevel)} className="materials-topic-link">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{t.next} →</span>
             <span className="mt-1 block font-semibold">{next.title}</span>
           </Link>

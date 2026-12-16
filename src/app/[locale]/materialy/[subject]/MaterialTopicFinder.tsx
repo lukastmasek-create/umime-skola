@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { tr8, type Locale } from "@/i18n/config";
+import { materialGradeTopicHref, type MaterialLevel } from "@/lib/material-grade-context";
 import "./material-topic-finder.css";
 
 const searchText = tr8("Najdi téma v předmětu", "Find a topic in this subject", "Thema in diesem Fach finden", "Найди тему по этому предмету", "Знайди тему з цього предмета", "この科目のテーマを探す", "Busca un tema de esta asignatura", "Trouve un sujet dans cette matière");
@@ -24,7 +25,7 @@ export function MaterialTopicFinder({ locale, subject, topics, levels, contentsL
   topics: TopicItem[];
   levels: TopicLevel[];
   contentsLabel: string;
-  gradeReturn?: { level: number; href: string; label: string };
+  gradeReturn?: { level: MaterialLevel; href: string; label: string };
 }) {
   const enhanced = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const [query, setQuery] = useState("");
@@ -106,7 +107,7 @@ export function MaterialTopicFinder({ locale, subject, topics, levels, contentsL
                 <Link
                   key={topic.slug}
                   prefetch={false}
-                  href={`/${locale}/materialy/${subject}/${topic.slug}`}
+                  href={materialGradeTopicHref(locale, subject, topic.slug, gradeReturn?.level)}
                   className="materials-topic-link"
                   data-motion-reveal=""
                 >

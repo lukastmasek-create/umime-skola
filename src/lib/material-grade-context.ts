@@ -10,10 +10,19 @@ export function readMaterialLevel(value: string | string[] | undefined, availabl
 }
 
 export function materialGradeIndexHref(locale: Locale, level?: MaterialLevel) {
-  return `/${locale}/materialy${level === undefined ? "" : `?uroven=${level}`}#${MATERIAL_GRADE_FILTER_ID}`;
+  return `/${locale}/materialy${materialGradeQuery(level)}#${MATERIAL_GRADE_FILTER_ID}`;
 }
 
-export function materialGradeSubjectHref(locale: Locale, subject: string, level?: MaterialLevel) {
+function materialGradeQuery(level?: MaterialLevel) {
+  return level === undefined ? "" : `?uroven=${level}`;
+}
+
+export function materialGradeSubjectHref(locale: Locale, subject: string, level?: MaterialLevel, anchorLevel = level) {
   const subjectPath = `/${locale}/materialy/${encodeURIComponent(subject)}`;
-  return level === undefined ? subjectPath : `${subjectPath}?uroven=${level}#uroven-${level}`;
+  const anchor = anchorLevel === undefined ? "" : `#uroven-${anchorLevel}`;
+  return `${subjectPath}${materialGradeQuery(level)}${anchor}`;
+}
+
+export function materialGradeTopicHref(locale: Locale, subject: string, topic: string, level?: MaterialLevel) {
+  return `${materialGradeSubjectHref(locale, subject)}/${encodeURIComponent(topic)}${materialGradeQuery(level)}`;
 }

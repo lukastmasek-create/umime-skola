@@ -142,6 +142,8 @@
   text-decoration: underline;
 }
 
+.materials-trail-index { overflow-wrap: anywhere; }
+
 .materials-hero {
   display: flex;
   align-items: center;
