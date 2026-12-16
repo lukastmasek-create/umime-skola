@@ -12,10 +12,9 @@ const snapshot = {
 };
 const details = {
   rank: 20, pet: { owned: 0, species: "" }, cards: null, friends: null,
-  days: Array.from({ length: 14 }, (_, i) => ({ day: `2026-12-${i + 1 < 10 ? "0" : ""}${i + 1}`, xp: 10 })),
 };
 
-for (const [locale, width, which] of [["cs", 320, "tasks"], ["en", 1280, "activity"]]) {
+for (const [locale, width, which] of [["cs", 320, "tasks"], ["en", 1280, "details"]]) {
   test(`overview recovers only failed ${which} reads in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: which === "tasks" ? "no-preference" : "reduce" });
@@ -29,7 +28,7 @@ for (const [locale, width, which] of [["cs", 320, "tasks"], ["en", 1280, "activi
     let release;
     const hold = new Promise((resolve) => { release = resolve; });
     await page.route("**/api/profil?summary=1", route => route.fulfill({ json: account }));
-    const endpoints = [["**/api/denni-vyzvy", "tasks", snapshot], ["**/api/prehled", "activity", details]];
+    const endpoints = [["**/api/denni-vyzvy", "tasks", snapshot], ["**/api/prehled", "details", details]];
     for (const [pattern, name, json] of endpoints) {
       await page.route(pattern, async (route) => {
         if (route.request().method() !== "GET") mutations.push(route.request().method());
@@ -46,7 +45,7 @@ for (const [locale, width, which] of [["cs", 320, "tasks"], ["en", 1280, "activi
     await page.goto(`/${locale}/prehled`);
     const button = page.locator(".dash-read-retry button");
     await expect(button).toHaveCount(1);
-    const working = page.locator(which === "tasks" ? ".dash-chart-select" : ".dash-claim").first();
+    const working = page.locator(which === "tasks" ? '.dash-stat-link[href$="/zebricky"]' : ".dash-claim").first();
     await expect(working).toBeVisible();
     await button.focus();
     await page.keyboard.press("Enter");

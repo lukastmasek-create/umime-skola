@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Avatar } from "@/components/Avatar";
+import { LobbyScene } from "@/components/LobbyScene";
 import { CourseCompanion,useCompanionController } from "@/components/CourseCompanion";
 import {progressActionCue} from "@/lib/companion-reactions";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
@@ -19,7 +20,6 @@ import { DashSidebar, NAV_ICONS, type DashNavKey } from "./DashSidebar";
 import { DashSprite, type DashSpriteKind } from "./DashSprites";
 import "./dashboard.css";
 
-type SubLink = { key: string; href: string; label: string };
 type DailyLabels = {
   quests: string;
   questNames: Record<QuestId, string>;
@@ -31,29 +31,31 @@ type DailyLabels = {
 };
 type Extra = {
   rank: number | null;
-  pet: { owned: number; species: string; name: string; level: number; percent: number; mood: string } | null;
+  pet: { owned: number } | null;
   cards: { unique: number; total: number } | null;
-  days: { day: string; xp: number }[] | null;
-  friends: { groups: number; people: number } | null;
+  friends: { people: number } | null;
 };
 type Load<T> = "loading" | "error" | T;
 
-const DASHBOARD_ART = {
-  courses: "/home/overview/night-village/courses.webp?v=2",
-  games: "/home/overview/night-village/games.webp?v=2",
-  boards: "/home/overview/night-village/boards.webp?v=2",
-  pets: "/home/overview/night-village/pets.webp?v=2",
-  inventory: "/home/overview/night-village/inventory.webp?v=2",
-  achievements: "/home/overview/night-village/achievements.webp?v=2",
-  friends: "/home/overview/night-village/friends.webp?v=2",
-  shop: "/home/overview/night-village/shop.webp?v=2",
-};
+// Use the very same horizons and pixel illustrations as the home lobby.
+// Where the lobby has no matching subject, put the navigation sprite in front.
+const destinations = [
+  ["courses", "review"],
+  ["games", "city"],
+  ["boards", "boards"],
+  ["pets", "pets"],
+  ["inventory", "economy"],
+  ["achievements", "escape"],
+  ["friends", "together"],
+  ["shop", "shop"],
+] as const;
+type Destination = (typeof destinations)[number];
 
 const nf = (locale: Locale, n: number) => new Intl.NumberFormat(locale).format(n);
 
 const readRecovery = {
   tasks: tr8("Úkoly se nenačetly", "Tasks couldn’t load", "Aufgaben konnten nicht geladen werden", "Не удалось загрузить задания", "Не вдалося завантажити завдання", "課題を読み込めませんでした", "No se pudieron cargar las tareas", "Impossible de charger les tâches"),
-  details: tr8("Aktivita a další údaje se nenačetly", "Activity and other details couldn’t load", "Aktivität und weitere Daten konnten nicht geladen werden", "Не удалось загрузить активность и другие данные", "Не вдалося завантажити активність та інші дані", "学習履歴などを読み込めませんでした", "No se pudieron cargar la actividad y otros datos", "Impossible de charger l’activité et les autres données"),
+  details: tr8("Údaje přehledu se nenačetly", "Overview details couldn’t load", "Übersichtsdaten konnten nicht geladen werden", "Не удалось загрузить данные обзора", "Не вдалося завантажити дані огляду", "概要データを読み込めませんでした", "No se pudieron cargar los datos del resumen", "Impossible de charger les données du tableau de bord"),
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -67,11 +69,11 @@ function hasTaskData(value: Record<string, unknown>) {
 }
 
 function hasOverviewData(value: Record<string, unknown>) {
-  // A null chart is a supported *partial* response, not an outage of this request.
-  return value.days === null || (Array.isArray(value.days) && value.days.every((day) =>
-    isRecord(day) && typeof day.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day.day) &&
-    Number.isFinite(Date.parse(day.day)) && typeof day.xp === "number" && Number.isFinite(day.xp)
-  ));
+  // The endpoint may return null for individual, temporarily unavailable stats.
+  return (value.rank === null || Number.isFinite(value.rank)) &&
+    (value.pet === null || (isRecord(value.pet) && Number.isFinite(value.pet.owned))) &&
+    (value.cards === null || (isRecord(value.cards) && Number.isFinite(value.cards.unique) && Number.isFinite(value.cards.total))) &&
+    (value.friends === null || (isRecord(value.friends) && Number.isFinite(value.friends.people)));
 }
 
 function useJson<T>(url: string, scope: string | null, valid: (data: Record<string, unknown>) => boolean) {
@@ -166,16 +168,12 @@ function useHeaderOffset() {
 
 export function DashboardView({
   locale,
-  courseLinks,
-  gameLinks,
   daily,
   auth,
   settingsLabel,
 }: {
   settingsLabel: string;
   locale: Locale;
-  courseLinks: SubLink[];
-  gameLinks: SubLink[];
   daily: DailyLabels;
   auth: { login: string; register: string };
 }) {
@@ -232,7 +230,7 @@ export function DashboardView({
         {readScope && (
           <div className="dash-read-retries" key={readScope}>
             <ReadRetry failed={snap === "error"} title={readRecovery.tasks[locale]} loading={t.loading} retryLabel={dailyQuizRetryLabel[locale]} target="dash-recovered-tasks" reload={reloadSnap} />
-            <ReadRetry failed={extra === "error"} title={readRecovery.details[locale]} loading={t.loading} retryLabel={dailyQuizRetryLabel[locale]} target="dash-recovered-activity" reload={reloadExtra} />
+            <ReadRetry failed={extra === "error"} title={readRecovery.details[locale]} loading={t.loading} retryLabel={dailyQuizRetryLabel[locale]} target="dash-recovered-details" reload={reloadExtra} />
           </div>
         )}
         {cue.kind !== "idle" && (
@@ -242,30 +240,19 @@ export function DashboardView({
           <div className="dash-primary">
             <h2 className="sr-only">{t.destinations}</h2>
             <ul className="dash-cards">
-              <BigCard
-                tone="courses"
-                href={hrefs.courses}
-                art={DASHBOARD_ART.courses}
-                title={t.nav.courses}
-                desc={t.desc.courses}
-                action={t.continueCourses}
-                icon="book"
-                links={courseLinks}
-                linkIcons
-              />
-              <BigCard
-                tone="games"
-                href={hrefs.games}
-                art={DASHBOARD_ART.games}
-                title={t.nav.games}
-                desc={t.desc.games}
-                action={t.playGames}
-                icon="gamepad"
-                links={gameLinks}
-              />
-              {(["boards", "pets", "inventory", "achievements", "friends", "shop"] as const).map((key) => (
-                <SmallCard key={key} tone={key} href={hrefs[key]} title={t.nav[key]} desc={t.desc[key]} stat={stats[key]} compactStat={key === "achievements" && s ? `${achievementsDone} / ${s.achievements.length}` : undefined} open={t.open} />
-              ))}
+              {destinations.map((destination) => {
+                const [key] = destination;
+                return (
+                  <DestinationCard
+                    key={key}
+                    destination={destination}
+                    href={hrefs[key]}
+                    t={t}
+                    stat={stats[key]}
+                    compactStat={key === "achievements" && s ? `${achievementsDone} / ${s.achievements.length}` : undefined}
+                  />
+                );
+              })}
             </ul>
 
             {guest ? (
@@ -282,9 +269,6 @@ export function DashboardView({
             <div className="dash-aside">
               <ProfilePanel t={t} locale={locale} me={me} degraded={!!account && account.loggedIn && !!account.degraded} href={`${p}/profil`} />
               <ProgressPanel t={t} locale={locale} me={me} snap={s} extra={x} loading={!account || snap === "loading" || extra === "loading"} />
-              <RecommendPanel t={t} snap={s} extra={x} hrefs={hrefs} p={p} loading={!account || snap === "loading"} />
-              <ActivityPanel t={t} locale={locale} extra={extra} />
-              <PetPanel t={t} extra={extra} href={hrefs.pets} />
             </div>
           )}
         </div>
@@ -372,84 +356,44 @@ function Hero({
 
 /* ------------------------------------------------------------------ destination cards */
 
-function BigCard({
-  tone,
-  href,
-  art,
-  title,
-  desc,
-  action,
-  icon,
-  links,
-  linkIcons = false,
-}: {
-  tone: string;
+function DestinationCard({ destination, href, t, stat, compactStat }: {
+  destination: Destination;
   href: string;
-  art: string;
-  title: string;
-  desc: string;
-  action: string;
-  icon: DashSpriteKind;
-  links: SubLink[];
-  linkIcons?: boolean;
+  t: DashboardText;
+  stat?: string;
+  compactStat?: string;
 }) {
+  const [tone, scene] = destination;
+  const action = tone === "courses" ? t.continueCourses : tone === "games" ? t.playGames : null;
+  const useSprite = tone === "games" || tone === "inventory" || tone === "achievements";
   return (
-    <li className="dash-card dash-card--big" data-tone={tone}>
+    <li className={`dash-card dash-card--${action ? "big" : "small"}`} data-tone={tone}>
       <Link href={href} className="dash-card-link" data-motion-card>
-        <span className="dash-card-art">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={art} alt="" width={504} height={336} loading="eager" decoding="async" />
-          <span className="motion-card-corners" aria-hidden="true" />
-          <span className="dash-card-badge">
-            <DashSprite kind={icon} size={34} />
-          </span>
+        <span className="dash-card-art" aria-hidden="true">
+          <LobbyScene name={scene}>
+            {useSprite ? <DashSprite kind={NAV_ICONS[tone]} className="dash-card-emblem" /> : null}
+          </LobbyScene>
+          <span className="motion-card-corners" />
         </span>
         <div className="dash-card-body">
-          <h3 className="dash-card-title">{title}</h3>
-          <p className="dash-card-desc">{desc}</p>
+          <h3 className="dash-card-title">{t.nav[tone]}</h3>
+          <p className="dash-card-desc">{t.desc[tone]}</p>
+        </div>
+        {action ? (
           <span className="dash-card-action">
             <span>{action}</span>
             <DashSprite kind="arrow" size={16} />
           </span>
-        </div>
-      </Link>
-      <ul className="dash-sublinks" aria-label={title}>
-        {links.map((l) => (
-          <li key={l.key}>
-            <Link href={l.href}>
-              {linkIcons && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={`/ikony/${l.key}.webp`} alt="" width={22} height={22} loading="lazy" />
-              )}
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </li>
-  );
-}
-
-function SmallCard({ tone, href, title, desc, stat, compactStat, open }: { tone: keyof typeof DASHBOARD_ART; href: string; title: string; desc: string; stat?: string; compactStat?: string; open: string }) {
-  return (
-    <li className="dash-card dash-card--small" data-tone={tone}>
-      <Link href={href} className="dash-card-link" data-motion-card>
-        <span className="dash-card-art">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={DASHBOARD_ART[tone]} alt="" width={504} height={336} loading="lazy" decoding="async" />
-          <span className="motion-card-corners" aria-hidden="true" />
-          <span className="dash-card-badge">
-            <DashSprite kind={NAV_ICONS[tone]} size={26} />
-          </span>
-        </span>
-        <div className="dash-card-body">
-          <h3 className="dash-card-title">{title}</h3>
-          <p className="dash-card-desc">{desc}</p>
+        ) : (
           <span className="dash-card-foot">
-            {stat ? <span className="dash-card-stat" title={stat} aria-label={stat}>{compactStat ?? stat}</span> : <span className="dash-card-stat dash-card-stat--plain">{open}</span>}
+            {stat ? (
+              <span className="dash-card-stat" title={stat} aria-label={stat}>{compactStat ?? stat}</span>
+            ) : (
+              <span className="dash-card-stat dash-card-stat--plain">{t.open}</span>
+            )}
             <DashSprite kind="arrow" size={14} />
           </span>
-        </div>
+        )}
       </Link>
     </li>
   );
@@ -686,43 +630,6 @@ function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardTex
   );
 }
 
-function PetPanel({ t, extra, href }: { t: DashboardText; extra: Load<Extra>; href: string }) {
-  const pet = typeof extra === "object" ? extra.pet : null;
-  const mood = pet && (["happy", "ok", "sad", "hungry"] as const).find((m) => m === pet.mood);
-  return (
-    <Panel icon="paw" title={t.pet} tone="mint" className="dash-pet">
-      {typeof extra !== "object" ? (
-        <PanelState state={extra} t={t} rows={3} />
-      ) : pet && pet.species ? (
-        <Link href={href} className="dash-pet-link dash-panel-target">
-          <span className="dash-pet-stage">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/pets/${pet.species}-${mood ?? "ok"}.webp`} alt="" width={112} height={112} loading="lazy" />
-          </span>
-          <span className="dash-pet-name">{pet.name || t.nav.pets}</span>
-          <span className="dash-pet-meta">
-            {fill(t.petLevel, pet.level)}
-            {mood && <> · {t.mood[mood]}</>}
-          </span>
-          <span className="dash-pet-bar">
-            <DashSprite kind="heart" size={18} />
-            <Bar value={pet.percent} max={100} tone="pink" label={t.petGrowth} valueText={`${pet.percent} %`} />
-          </span>
-        </Link>
-      ) : (
-        <div className="dash-pet-empty">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={DASHBOARD_ART.pets} alt="" width={504} height={336} loading="lazy" />
-          <p>{t.petNone}</p>
-          <Link href={href} className="dash-btn dash-btn--mint dash-panel-target">
-            {t.petAdopt}
-          </Link>
-        </div>
-      )}
-    </Panel>
-  );
-}
-
 type Me = Extract<NonNullable<ReturnType<typeof useAccount>[0]>, { loggedIn: true }> | null;
 
 function ProfilePanel({ t, locale, me, degraded, href }: { t: DashboardText; locale: Locale; me: Me; degraded: boolean; href: string }) {
@@ -762,7 +669,7 @@ function ProgressPanel({ t, locale, me, snap, extra, loading }: { t: DashboardTe
   if (snap) items.push({ icon: "trophy", value: nf(locale, snap.streak.best), label: t.progressStats.best, tone: "violet", href: `${profile}#ukoly` });
   if (extra?.rank) items.push({ icon: "chart", value: fill(t.rankValue, nf(locale, extra.rank)), label: t.progressStats.rank, tone: "mint", href: `/${locale}/zebricky` });
   return (
-    <Panel icon="chart" title={t.progress} tone="violet">
+    <Panel icon="chart" title={t.progress} headingId="dash-recovered-details" tone="violet">
       {items.length === 0 ? (
         <PanelState state={loading ? "loading" : "error"} t={t} rows={2} />
       ) : (
@@ -781,112 +688,6 @@ function ProgressPanel({ t, locale, me, snap, extra, loading }: { t: DashboardTe
           ))}
         </ul>
       )}
-    </Panel>
-  );
-}
-
-function RecommendPanel({ t, snap, extra, hrefs, p, loading }: { t: DashboardText; snap: Snapshot | null; extra: Extra | null; hrefs: Record<DashNavKey, string>; p: string; loading: boolean }) {
-  const recs: { key: string; href: string; title: string; hint: string; icon: DashSpriteKind; art: string }[] = [];
-  if (snap) {
-    const claimable = [...snap.quests, ...snap.weekly].filter((q) => q.done && !q.claimed).length + snap.achievements.filter((a) => a.done && !a.claimed).length;
-    if (claimable > 0) recs.push({ key: "claim", href: hrefs.achievements, title: fill(t.rec.claim, claimable), hint: t.rec.claimHint, icon: "chest", art: DASHBOARD_ART.inventory });
-    if (snap.streak.atRisk) recs.push({ key: "streak", href: hrefs.courses, title: fill(t.rec.streak, snap.streak.current), hint: t.rec.streakHint, icon: "flame", art: DASHBOARD_ART.courses });
-    if (snap.reviewDue > 0) recs.push({ key: "review", href: `${p}/opakovani`, title: fill(t.rec.review, snap.reviewDue), hint: t.rec.reviewHint, icon: "book", art: DASHBOARD_ART.courses });
-    if (snap.pet && snap.pet.hunger < 40) recs.push({ key: "pet", href: hrefs.pets, title: fill(t.rec.pet, snap.pet.name || t.nav.pets), hint: t.rec.petHint, icon: "paw", art: DASHBOARD_ART.pets });
-  }
-  recs.push({ key: "quiz", href: `${p}/denni-kviz`, title: t.rec.quiz, hint: t.rec.quizHint, icon: "target", art: DASHBOARD_ART.games });
-  recs.push({ key: "explore", href: hrefs.courses, title: t.rec.explore, hint: t.rec.exploreHint, icon: "book", art: DASHBOARD_ART.courses });
-  const shown = recs.slice(0, 3);
-  return (
-    <Panel icon="target" title={t.recommended} tone="coral">
-      {loading && !snap && !extra ? (
-        <PanelState state="loading" t={t} rows={2} />
-      ) : (
-        <ul className="dash-recs">
-          {shown.map((r) => (
-            <li key={r.key}>
-              <Link href={r.href} className="dash-rec">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={r.art} alt="" width={96} height={64} loading="lazy" />
-                <span className="dash-rec-text">
-                  <span className="dash-rec-title">{r.title}</span>
-                  <span className="dash-rec-hint">
-                    <DashSprite kind={r.icon} size={14} />
-                    {r.hint}
-                  </span>
-                </span>
-                <DashSprite kind="arrow" size={14} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Panel>
-  );
-}
-
-function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale; extra: Load<Extra> }) {
-  const [selectedDay, setSelectedDay] = useState<string | null>(null);
-  const days = typeof extra === "object" ? extra.days : null;
-  if (!days) {
-    return (
-      <Panel icon="chart" title={t.activity} headingId="dash-recovered-activity" tone="sky">
-        <PanelState state={extra === "loading" ? "loading" : "error"} t={t} rows={2} />
-      </Panel>
-    );
-  }
-  const week = days.slice(-7);
-  const selected = week.find((d) => d.day === selectedDay);
-  const prev = days.slice(0, 7).reduce((a, d) => a + d.xp, 0);
-  const total = week.reduce((a, d) => a + d.xp, 0);
-  const max = Math.max(1, ...week.map((d) => d.xp));
-  const fmt = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
-  const delta = prev > 0 ? Math.round(((total - prev) / prev) * 100) : null;
-  return (
-    <Panel icon="chart" title={t.activity} headingId="dash-recovered-activity" tone="sky">
-      <p className="dash-activity-hint">{t.activityHint}</p>
-      <div className="dash-activity">
-        <ol className="dash-chart">
-          {week.map((d) => {
-            const label = fmt.format(new Date(`${d.day}T12:00:00Z`));
-            return (
-              <li key={d.day}>
-                <button
-                  type="button"
-                  className="dash-chart-select"
-                  aria-label={fillAB(t.chartLabel, new Intl.DateTimeFormat(locale, { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${d.day}T12:00:00Z`)), nf(locale, d.xp))}
-                  aria-pressed={selectedDay === d.day}
-                  onClick={() => setSelectedDay(selectedDay === d.day ? null : d.day)}
-                >
-                  <span className="dash-chart-col">
-                    <span style={{ height: `${Math.max(d.xp > 0 ? 8 : 3, (d.xp / max) * 100)}%` }} data-empty={d.xp === 0 || undefined} />
-                  </span>
-                  <span className="dash-chart-day" aria-hidden>
-                    {label}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="dash-activity-sum" aria-live="polite" aria-atomic="true">
-          <p>
-            <DashSprite kind="clock" size={20} />
-            <span>
-              <strong>{nf(locale, selected ? selected.xp : total)} XP</strong>
-              <small>{selected ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${selected.day}T12:00:00Z`)) : t.weekXp}</small>
-            </span>
-          </p>
-          {!selected && (
-            <p data-trend={delta === null ? undefined : delta >= 0 ? "up" : "down"}>
-              {delta === null ? <small>{t.noLastWeek}</small> : <small>{fill(t.vsLastWeek, `${delta >= 0 ? "+" : ""}${delta}`)}</small>}
-            </p>
-          )}
-        </div>
-      </div>
-      <Link href={`/${locale}/profil#ukoly`} className="dash-panel-link dash-panel-target">
-        {t.allTasks} <DashSprite kind="arrow" size={12} />
-      </Link>
     </Panel>
   );
 }

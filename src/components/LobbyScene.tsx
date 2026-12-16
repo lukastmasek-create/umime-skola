@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 // The horizon spans the entire link. The near plane keeps a square pixel grid
 // and moves above the copy when there isn't space beside it.
 const palettes: Record<string, [string, string, string, string]> = {
@@ -84,7 +86,7 @@ const places = {
   </>,
 };
 
-export function LobbyScene({ name }: { name: string }) {
+export function LobbyScene({ name, children }: { name: string; children?: ReactNode }) {
   const [sky, horizon, hills, ground] = palettes[name];
   return (
     <span className="play-scene-art" aria-hidden="true" style={{ background: `linear-gradient(${sky}, ${horizon} 72%)` }}>
@@ -95,10 +97,12 @@ export function LobbyScene({ name }: { name: string }) {
         <path fill="#192649" opacity=".55" d="M0 51h56v-4h32v3h24v3h31v-4h17v11H0z"/>
         <path fill="#ffed95" d="M88 46h3v1h-3zm12 8h5v1h-5zm49-2h5v1h-5zm-27 4h5v1h-5z"/>
       </svg>
-      <svg viewBox="0 0 60 60" preserveAspectRatio="xMaxYMid meet" shapeRendering="crispEdges">
-        <path fill="#101832" opacity=".5" d="M3 47h52v5H3z"/>
-        {places[name as keyof typeof places]}
-      </svg>
+      {children ?? (
+        <svg viewBox="0 0 60 60" preserveAspectRatio="xMaxYMid meet" shapeRendering="crispEdges">
+          <path fill="#101832" opacity=".5" d="M3 47h52v5H3z"/>
+          {places[name as keyof typeof places]}
+        </svg>
+      )}
     </span>
   );
 }

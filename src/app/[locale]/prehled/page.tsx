@@ -4,11 +4,6 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getDashboardText } from "@/i18n/dashboard";
 import { getDailyText } from "@/i18n/daily";
-import { getDailyQuizText } from "@/i18n/daily-quiz";
-import { getEscapeText } from "@/i18n/escape";
-import { getIdleText } from "@/i18n/idle";
-import { getLiveText } from "@/i18n/live";
-import { CATEGORIES } from "@/lib/taxonomy";
 import { DashboardView } from "@/components/dashboard/DashboardView";
 
 // Osobní stránka: bez indexace, stejně jako profil.
@@ -27,21 +22,10 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const dict = getDictionary(l);
   const daily = getDailyText(l);
 
-  // Odkazy uvnitř velkých karet Kurzy a Hry: skutečné stránky webu s jejich vlastními názvy.
-  const courseLinks = CATEGORIES.map((c) => ({ key: c.slug, href: `/${l}/kurzy/${c.slug}`, label: dict.categories[c.slug].label }));
-  const gameLinks = [
-    { key: "daily", href: `/${l}/denni-kviz`, label: getDailyQuizText(l).nav },
-    { key: "escape", href: `/${l}/unikovky`, label: getEscapeText(l).nav },
-    { key: "idle", href: `/${l}/stale-hry`, label: getIdleText(l).nav },
-    { key: "live", href: `/${l}/hrat-spolecne`, label: getLiveText(l).nav },
-  ];
-
   return (
     <DashboardView
       locale={l}
       settingsLabel={dict.nav.settings}
-      courseLinks={courseLinks}
-      gameLinks={gameLinks}
       daily={{
         quests: daily.quests,
         questNames: daily.questNames,
