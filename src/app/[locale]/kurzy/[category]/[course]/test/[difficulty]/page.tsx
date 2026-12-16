@@ -1,4 +1,4 @@
-import { courseCatalogReturnQuery, type CourseCatalogParams } from "@/lib/course-catalog-state";
+import { COURSE_RESULTS_ANCHOR, courseCatalogReturnQuery, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -11,6 +11,7 @@ import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 import { loadRotation, optionalUserId, rotationKey } from "@/lib/game-progress";
 import { COURSE_TEST_BANK_SIZE, QUESTIONS_PER_TEST, rotationOrder, type SeenRounds } from "@/lib/game-rotation";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import { TestLoadRecovery } from "./TestLoadRecovery";
 import "./course-test.css";
 
 export const revalidate = 0;
@@ -66,7 +67,23 @@ export default async function CourseTestPage({
         : q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4;
     }).slice(0, COURSE_TEST_BANK_SIZE).map(polishQuestion);
   } catch {
-    courseTitle = null;
+    // A failed read does not prove that the course is missing. Return to the
+    // validated catalog rather than assuming this course exists.
+    if (!courseSlug || courseSlug === "." || courseSlug === "..") notFound();
+    const categoryHref = `/${locale}/kurzy/${category.slug}`;
+    const filters = courseCatalogReturnQuery(category.slug, await searchParams);
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+        <PageBackdrop variant="library" tone="dark" />
+        <TestLoadRecovery
+          locale={locale}
+          testLabel={t.test}
+          difficultyLabel={t.difficulties[difficulty - 1]}
+          retryHref={`${categoryHref}/${encodeURIComponent(courseSlug)}/test/${difficulty}${filters}`}
+          catalogHref={`${categoryHref}${filters}${filters ? `#${COURSE_RESULTS_ANCHOR}` : ""}`}
+        />
+      </div>
+    );
   }
   if (!courseTitle) notFound();
 
