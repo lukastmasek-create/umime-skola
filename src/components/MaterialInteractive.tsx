@@ -5,7 +5,11 @@ import { seededShuffle, type PracticeCard, type PracticeQuestion } from "@/lib/m
 import { StudyChoices, StudyProgress } from "./StudyChoices";
 
 // Interaktivní části výukových materiálů: mini kvíz v textu, otáčecí kartičky a procvičování na konci tématu.
-export type InteractiveLabels = { check: string; right: string; wrong: string; cards: string; flip: string; practice: string; again: string; score: string };
+export type InteractiveLabels = {
+  check: string; right: string; wrong: string; cards: string;
+  cardPrompt: string; cardAnswer: string; hideCardAnswers: string; cardAnswersHidden: string;
+  practice: string; again: string; score: string;
+};
 
 export function QuizBlock({ question, options, answer, why, labels }: { question: string; options: string[]; answer: number; why?: string; labels: InteractiveLabels }) {
   // pořadí možností podle otázky, ať první není vždy správná
@@ -30,17 +34,35 @@ export function QuizBlock({ question, options, answer, why, labels }: { question
 
 export function CardsBlock({ items, labels }: { items: PracticeCard[]; labels: InteractiveLabels }) {
   const flipHintId = useId();
+  const deckId = useId();
   const [open, setOpen] = useState<Set<number>>(new Set());
-  const [lastFlipped, setLastFlipped] = useState<number | null>(null);
-  const announced = lastFlipped === null ? null : items[lastFlipped]?.[open.has(lastFlipped) ? 1 : 0];
+  const [lastAction, setLastAction] = useState<number | "hide" | null>(null);
+  const announced = lastAction === "hide" ? labels.cardAnswersHidden
+    : lastAction === null ? null : items[lastAction]?.[open.has(lastAction) ? 1 : 0];
   return (
-    <div>
-      <p className="study-label">{labels.cards}</p>
-      <span id={flipHintId} className="sr-only">{labels.flip}</span>
-      <div className="sr-only" role="status">
-        {announced && <span key={`${lastFlipped}:${announced}`}>{announced}</span>}
+    <div className="study-flashcards">
+      <div className="study-flashcards-header">
+        <p id={flipHintId} className="study-label">{labels.cards}</p>
+        {items.length > 1 && (
+          <button
+            type="button"
+            className="study-deck-reset"
+            aria-controls={deckId}
+            aria-disabled={open.size === 0}
+            onClick={() => {
+              if (open.size === 0) return;
+              setOpen(new Set());
+              setLastAction("hide");
+            }}
+          >
+            {labels.hideCardAnswers}
+          </button>
+        )}
       </div>
-      <div className="materials-flashcards study-deck">
+      <div className="sr-only" role="status">
+        {announced && <span key={String(lastAction) + ":" + announced}>{announced}</span>}
+      </div>
+      <div id={deckId} className="materials-flashcards study-deck study-deck-enhanced">
         {items.map(([front, back], i) => {
           const on = open.has(i);
           return (
@@ -50,18 +72,28 @@ export function CardsBlock({ items, labels }: { items: PracticeCard[]; labels: I
               aria-describedby={flipHintId}
               onClick={() => {
                 setOpen((s) => new Set(s.has(i) ? [...s].filter((x) => x !== i) : [...s, i]));
-                setLastFlipped(i);
+                setLastAction(i);
               }}
               className="study-tile study-flip"
               data-turned={on || undefined}
             >
               {/* Both faces size the same grid cell, so flipping cannot move the next row. */}
-              <span aria-hidden={on}>{front}</span>
-              <span aria-hidden={!on}>{back}</span>
+              <span aria-hidden={on}><span className="study-card-side" aria-hidden="true">{labels.cardPrompt}</span>{front}</span>
+              <span aria-hidden={!on}><span className="study-card-side" aria-hidden="true">{labels.cardAnswer}</span>{back}</span>
             </button>
           );
         })}
       </div>
+      <noscript>
+        <div className="materials-flashcards study-deck study-deck-fallback">
+          {items.map(([front, back], i) => (
+            <details key={i} className="study-deck-native">
+              <summary>{front}</summary>
+              <p>{back}</p>
+            </details>
+          ))}
+        </div>
+      </noscript>
     </div>
   );
 }
