@@ -230,6 +230,17 @@
 .edx-workspace .edx-stats span { font-size: 1rem; line-height: 1.35; color: var(--muted); }
 .edx-workspace .edx-task { flex: 1 1 14rem; }
 .edx-workspace .edx-task-list .edx-play { flex: 1 0 auto; }
+.edx-workspace .edx-task-list .edx-task-jump { flex: 0 0 100%; }
+.edx-workspace .edx-task-jump {
+  --edx-rim: var(--brand-500);
+  color: var(--foreground);
+  font-size: var(--type-ui);
+  text-align: center;
+}
+.edx-workspace .edx-task-details h3:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
 .edx-workspace .edx-index {
   display: inline-grid;
   place-items: center;
