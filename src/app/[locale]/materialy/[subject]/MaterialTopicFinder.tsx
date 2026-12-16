@@ -18,12 +18,13 @@ const normalize = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "")
 type TopicItem = { slug: string; level: number; title: string; intro: string };
 type TopicLevel = { level: number; title: string; hint: string };
 
-export function MaterialTopicFinder({ locale, subject, topics, levels, contentsLabel }: {
+export function MaterialTopicFinder({ locale, subject, topics, levels, contentsLabel, gradeReturn }: {
   locale: Locale;
   subject: string;
   topics: TopicItem[];
   levels: TopicLevel[];
   contentsLabel: string;
+  gradeReturn?: { level: number; href: string; label: string };
 }) {
   const enhanced = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const [query, setQuery] = useState("");
@@ -95,6 +96,11 @@ export function MaterialTopicFinder({ locale, subject, topics, levels, contentsL
               {title}
             </h2>
             <p className="mb-5 text-sm font-semibold uppercase tracking-wide text-[var(--brand-600)]">{hint}</p>
+            {gradeReturn?.level === level && (
+              <a href={gradeReturn.href} className="materials-back materials-band-back">
+                <span aria-hidden="true">←</span> <span>{gradeReturn.label}</span>
+              </a>
+            )}
             <div className="materials-topic-grid">
               {items.map((topic) => (
                 <Link

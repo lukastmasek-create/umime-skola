@@ -18,14 +18,46 @@ test("the Materials grade chooser opens existing topic sections", async ({ page 
   await page.keyboard.press("Enter");
   await expect(scope).toHaveAttribute("aria-current", "page");
   await expect(page.getByText(/^Zobrazená témata: \d/)).toBeVisible();
-  await expect(math).toHaveAttribute("href", index + "/matematika#uroven-2");
+  await expect(math).toHaveAttribute("href", index + "/matematika?uroven=2#uroven-2");
   await math.click();
-  await expect(page).toHaveURL(/\/materialy\/matematika#uroven-2$/);
+  await expect(page).toHaveURL(/\/materialy\/matematika\?uroven=2#uroven-2$/);
   await expect(page.locator("#uroven-2")).toBeVisible();
-  await page.goBack();
+  const contextualBack = page.locator(".materials-band-back");
+  await expect(contextualBack).toHaveText("← Zpět na výběr předmětu: 4.–6. třída");
+  await expect(contextualBack).toHaveAttribute("href", index + "?uroven=2#materialy-podle-tridy");
+  await contextualBack.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/materialy\?uroven=2#materialy-podle-tridy$/);
   await expect(scope).toHaveAttribute("aria-current", "page");
   await all.click();
   await expect(math).toHaveAttribute("href", index + "/matematika");
   await page.goto(index + "?uroven=2&uroven=3");
   await expect(all).toHaveAttribute("aria-current", "page");
+});
+
+test("only an available explicit grade enables a contextual subject link", async ({ page }) => {
+  const subject = index + "/matematika";
+  const back = page.locator(".materials-subject-back");
+  for (const suffix of ["#uroven-2", "?uroven=02#uroven-2", "?uroven=2&uroven=3#uroven-2", "?uroven=9"]) {
+    await page.goto(subject + suffix);
+    await expect(back).toHaveAttribute("href", index);
+    await expect(page.locator(".materials-band-back")).toHaveCount(0);
+  }
+  await page.goto(index + "/fyzika?uroven=4");
+  await expect(page.locator("#uroven-4")).toHaveCount(0);
+  await expect(back).toHaveAttribute("href", index);
+});
+
+test("scoped Materials return works without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(index + "?uroven=2#materialy-podle-tridy");
+    await page.locator(".materials-index .px-card").filter({ hasText: "Matematika" }).click();
+    await expect(page.locator("#uroven-2")).toBeVisible();
+    await page.locator(".materials-band-back").click();
+    await expect(page.getByRole("link", { name: "4.–6. třída", exact: true })).toHaveAttribute("aria-current", "page");
+  } finally {
+    await context.close();
+  }
 });
