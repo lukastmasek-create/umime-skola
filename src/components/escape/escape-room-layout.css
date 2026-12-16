@@ -29,6 +29,35 @@
   flex: 1 1 11rem;
   min-inline-size: 0;
   max-inline-size: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(2rem, 1fr);
+  align-items: center;
+  gap: .75rem;
+}
+
+.escape-room-danger-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .45rem;
+  align-items: baseline;
+  min-inline-size: 0;
+}
+
+.escape-room-danger-value { white-space: nowrap; }
+.escape-room-danger-fill { transform-origin: left center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .escape-room-danger-fill {
+    transition: transform var(--dur-base, 240ms) var(--ease-out, ease-out);
+  }
+}
+
+@media (forced-colors: active) {
+  .escape-room-danger-meter { border-color: CanvasText; }
+  .escape-room-danger-fill {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
 }
 
 .escape-room-route .escape-voxel-game :is(.escape-voxel-panel, .escape-voxel-mode, .escape-room-inventory),

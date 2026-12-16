@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useExitPresence } from "@/lib/use-exit-presence";
 import Link from "next/link";
 import Image from "next/image";
@@ -50,6 +50,8 @@ const fill = (template: string, values: Record<string, string | number>) =>
 export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string }) {
   const escape = useMemo(() => getEscape(roomId, locale)!, [roomId, locale]);
   const ui = getEscapeText(locale).ui;
+  const dangerLabelId = useId();
+  const formatPercent = useMemo(() => new Intl.NumberFormat(locale, { style: "percent" }), [locale]);
   const listHref = `/${locale}/unikovky`;
   const limitSeconds = escape.timeLimitSeconds;
 
@@ -65,6 +67,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   const [used, setUsed] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [danger, setDanger] = useState(0);
+  const dangerPercent = formatPercent.format(danger / 100);
   const [mistakes, setMistakes] = useState(0);
   const [hints, setHints] = useState(0);
   const [puzzleHints, setPuzzleHints] = useState<Record<string, number>>({});
@@ -543,13 +546,25 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         <div className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm">
           {ui.solvedCount}: <span className="ml-1 font-bold tabular-nums">{solvedHere}/{puzzlesHere}</span>
         </div>
-        <div className="escape-room-danger flex flex-1 items-center gap-3 text-sm font-semibold">
-          <span>{ui.danger}</span>
-          <div className="h-3 flex-1 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
+        <div className="escape-room-danger text-sm font-semibold">
+          <div className="escape-room-danger-label">
+            <span id={dangerLabelId}>{ui.danger}</span>
+            <span className="escape-room-danger-value tabular-nums" aria-hidden="true">{dangerPercent}</span>
+          </div>
+          <div
+            role="meter"
+            aria-labelledby={dangerLabelId}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={danger}
+            aria-valuetext={dangerPercent}
+            className="escape-room-danger-meter h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]"
+          >
             <div
-              className="h-full transition-all"
+              aria-hidden="true"
+              className="escape-room-danger-fill h-full"
               style={{
-                width: `${danger}%`,
+                transform: `scaleX(${danger / 100})`,
                 background: danger < 50 ? "var(--accent-green)" : danger < 80 ? "var(--accent-yellow)" : "var(--danger)",
               }}
             />
@@ -660,6 +675,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
           help={hintsFor(presentedPuzzle.puzzle)}
           layout={presentedPuzzle.layout}
           ui={ui}
+          dangerPercent={dangerPercent}
           hintsShown={puzzleHints[presentedPuzzle.puzzle.id] ?? 0}
           onHint={() => handleHint(presentedPuzzle.puzzle)}
           onSolved={() => handleSolved(presentedPuzzle.puzzle)}
