@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const hub = "/cs/kurzy/zakladni/matematika/5-trida";
-const exercise = "/cs/kurzy/zakladni/mat-zlomky-pocitani/test/1";
+const fractions = "/cs/kurzy/zakladni/mat-zlomky-pocitani";
+const scope = "?predmet=matematika&trida=5";
 
 test.use({ viewport: { width: 320, height: 900 }, reducedMotion: "reduce" });
 
@@ -20,7 +21,9 @@ test("the Czech course catalog leads to the worked fractions example", async ({ 
   const lesson = page.getByRole("region", { name: "Zlomky se stejným jmenovatelem" });
   await expect(lesson.getByText("1/5 + 2/5 = 3/5")).toBeVisible();
   const next = lesson.getByRole("link", { name: "Procvičit zlomky – 1. úroveň" });
-  await expect(next).toHaveAttribute("href", exercise);
+  await expect(next).toHaveAttribute("href", `${fractions}/test/1${scope}`);
+  await expect(lesson.getByRole("link", { name: "Všechny úrovně kurzu" }))
+    .toHaveAttribute("href", `${fractions}${scope}`);
 
   await lesson.locator("summary").focus();
   await page.keyboard.press("Enter");

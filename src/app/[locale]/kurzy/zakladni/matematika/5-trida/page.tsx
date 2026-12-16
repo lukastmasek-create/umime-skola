@@ -11,8 +11,9 @@ const title = "Matematika pro 5. třídu: příklady a procvičování";
 const description =
   "Procvič si matematiku pro 5. třídu. Zlomky, desetinná čísla a obvod i obsah obdélníku: řešené příklady krok za krokem a další úlohy s vysvětlením.";
 const courseBase = "/cs/kurzy/zakladni";
+const gradeFiveMathQuery = courseCatalogQuery("matematika", 5);
 const catalogHref = (locale: Locale) =>
-  `/${locale}/kurzy/zakladni${courseCatalogQuery("matematika", 5)}#${COURSE_RESULTS_ANCHOR}`;
+  `/${locale}/kurzy/zakladni${gradeFiveMathQuery}#${COURSE_RESULTS_ANCHOR}`;
 const materialBase = "/cs/materialy/matematika";
 
 const fractionsCourse = `${courseBase}/mat-zlomky-pocitani`;
@@ -122,8 +123,8 @@ export default async function GradeFiveMathPage({ params }: Props) {
           </div>
 
           <div className="grade-math-actions">
-            <Link prefetch={false} className="grade-math-action grade-math-action-main" href={`${fractionsCourse}/test/1`}>Procvičit zlomky – 1. úroveň</Link>
-            <Link prefetch={false} className="grade-math-action" href={fractionsCourse}>Všechny úrovně kurzu</Link>
+            <Link prefetch={false} className="grade-math-action grade-math-action-main" href={`${fractionsCourse}/test/1${gradeFiveMathQuery}`}>Procvičit zlomky – 1. úroveň</Link>
+            <Link prefetch={false} className="grade-math-action" href={`${fractionsCourse}${gradeFiveMathQuery}`}>Všechny úrovně kurzu</Link>
             <Link prefetch={false} className="grade-math-action" href={`${materialBase}/zlomky-zaklad`}>Výklad: Co je zlomek</Link>
           </div>
 
