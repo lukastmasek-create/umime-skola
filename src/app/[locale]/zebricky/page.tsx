@@ -2,6 +2,9 @@ import { rankingAlias } from "@/lib/ranking-alias";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { authEntryHref } from "@/lib/auth-next";
+import { getDictionary } from "@/i18n/dictionaries";
+import { schoolRankingLinks } from "@/lib/school-ranking-navigation";
 import { prisma } from "@/lib/prisma";
 import { getCommunityText } from "@/i18n/community";
 import { isLocale, tr8, type Locale } from "@/i18n/config";
@@ -85,6 +88,12 @@ const filterNames = {
   sort: tr8("Řazení škol", "School ranking order", "Schulrangliste sortieren", "Порядок школ", "Порядок шкіл", "学校ランキングの並び順", "Orden de las escuelas", "Ordre des écoles"),
 };
 
+const schoolRecoveryText = {
+  login: tr8("Přihlas se, pokud chceš vidět výsledky své školy.", "Log in to see results for your school.", "Melde dich an, um die Ergebnisse deiner Schule zu sehen.", "Войди, чтобы увидеть результаты своей школы.", "Увійди, щоб побачити результати своєї школи.", "自分の学校の結果を見るにはログインしてください。", "Inicia sesión para ver los resultados de tu colegio.", "Connecte-toi pour voir les résultats de ton école."),
+  schools: tr8("Zobrazit všechny školy", "See all schools", "Alle Schulen ansehen", "Посмотреть все школы", "Переглянути всі школи", "すべての学校を見る", "Ver todos los colegios", "Voir toutes les écoles"),
+  players: tr8("Zobrazit všechny hráče", "See all players", "Alle Spielenden ansehen", "Посмотреть всех игроков", "Переглянути всіх гравців", "すべてのプレイヤーを見る", "Ver todos los jugadores", "Voir tous les joueurs"),
+};
+
 function RankingFilter({ href, current, children }: { href: string; current?: "page" | "true"; children: React.ReactNode }) {
   return (
     <Link
@@ -119,7 +128,7 @@ export default async function LeaderboardPage({
       ? tabParam
       : "hraci";
   const sortByAverage = razeni === "prumer";
-  const roomId = roomParam && roomParam in ROOMS ? roomParam : "lab";
+  const roomId = typeof roomParam === "string" && Object.hasOwn(ROOMS, roomParam) ? roomParam : "lab";
   const schoolScope = rozsah === "skola";
   let escapeRows: EscapeRow[] = [];
 
@@ -230,6 +239,9 @@ export default async function LeaderboardPage({
 
   const base = `/${locale}/zebricky`;
 
+  const schoolRanking = tab === "skola" ? { tab } as const
+    : tab === "unikovky" && schoolScope ? { tab, room: roomId } as const : null;
+  const needsSchool = schoolRanking !== null && (!userId || !mySchool);
   let stageEntries: StageEntry[] = [];
   let content: React.ReactNode;
   if (tab === "sezony") {
@@ -254,9 +266,24 @@ export default async function LeaderboardPage({
     );
   } else if (failed) {
     content = <div className="card p-8 text-center text-[var(--muted)]">{t.unavailable}</div>;
-  } else if ((tab === "skola" || (tab === "unikovky" && schoolScope)) && !userId) {
-    content = <div className="card p-8 text-center login-prompt-text">{t.loginHint}</div>;
-  } else if (tab === "unikovky" && !(schoolScope && !mySchool)) {
+  } else if (needsSchool && schoolRanking) {
+    const links = schoolRankingLinks(locale, schoolRanking);
+    const primary = userId ? links.settings : authEntryHref(locale, "prihlaseni", { next: links.current });
+    content = (
+      <section className="card leaderboard-school-recovery" aria-labelledby="school-ranking-recovery">
+        <h2 id="school-ranking-recovery">{t.tabMySchool}</h2>
+        <p>{userId ? t.noSchool : schoolRecoveryText.login[locale]}</p>
+        <div className="leaderboard-school-actions">
+          <Link href={primary} className="leaderboard-school-action" data-primary>
+            {userId ? t.chooseSchool : getDictionary(locale).nav.login}
+          </Link>
+          <Link href={links.public} className="leaderboard-school-action">
+            {schoolRecoveryText[tab === "unikovky" ? "players" : "schools"][locale]}
+          </Link>
+        </div>
+      </section>
+    );
+  } else if (tab === "unikovky") {
     stageEntries = escapeRows.map((row) => ({
       id: row.id,
       name: row.name || t.anonymous,
@@ -265,18 +292,6 @@ export default async function LeaderboardPage({
       stars: row.stars,
     }));
     content = escapeRows.length === 0 ? <div className="card p-8 text-center text-[var(--muted)]">{t.noRuns}</div> : null;
-  } else if ((tab === "skola" || tab === "unikovky") && !mySchool) {
-    content = (
-      <div className="card p-8 text-center">
-        <p className="mb-3 text-[var(--muted)]">{t.noSchool}</p>
-        <Link
-          href={`/${locale}/nastaveni`}
-          className="text-sm font-bold text-[var(--brand-600)] hover:underline"
-        >
-          {t.chooseSchool}
-        </Link>
-      </div>
-    );
   } else if (tab === "skoly") {
     stageEntries = schools.map(school => ({ id: school.id, name: school.name, avatar: null, kind: "emblem" as const, value: String(sortByAverage ? school.average : school.total), detail: [school.city, school.players + " " + t.players.toLowerCase(), sortByAverage ? t.average : t.total].filter(Boolean).join(" · ") }));
     content =
@@ -390,7 +405,7 @@ export default async function LeaderboardPage({
             </nav>
           )}
 
-          {tab !== "hry" && tab !== "liga" && tab !== "sezony" && <LeaderboardRefresh key={scopeKey} locale={locale}/>}
+          {tab !== "hry" && tab !== "liga" && tab !== "sezony" && (!needsSchool || failed) && <LeaderboardRefresh key={scopeKey} locale={locale}/>}
 
           {tab === "hraci" &&
             (!userId ? (
