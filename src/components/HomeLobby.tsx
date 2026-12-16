@@ -2,8 +2,8 @@
 
 import { HomeGameScene } from "./HomeGameScene";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import { Gamepad2, Flame, Users } from "lucide-react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from "react";
+import { ChevronLeft, ChevronRight, Gamepad2, Flame, Users } from "lucide-react";
 import { dailyQuizMsToReset } from "@/lib/daily-quiz";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 import "./home-trail.css";
@@ -36,12 +36,11 @@ const OPEN_DESTINATION: Record<string, string> = {
   uk: "Відкрити", ja: "開く", es: "Abrir", fr: "Ouvrir",
 };
 
-// Pixel-edged controls share the scene's grid; text stays in the page font.
-function StepArrow({ back = false }: { back?: boolean }) {
+// Reserve the pixel arrow for the primary action, not the preview controls.
+function PlayArrow() {
   return (
     <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
-      <path transform={back ? "translate(16 0) scale(-1 1)" : undefined}
-        d="M1 7h9V5H8V3h3v2h2v2h2v2h-2v2h-2v2H8v-2h2V9H1z" />
+      <path d="M1 7h9V5H8V3h3v2h2v2h2v2h-2v2h-2v2H8v-2h2V9H1z" />
     </svg>
   );
 }
@@ -151,7 +150,7 @@ function FeaturedMap({ tab, locale, t, paused, onToggle }: {
             {hydrated && (
               <button type="button" className="wm-key" onClick={() => step(-1)}
                 aria-label={t.scene.prev} title={t.scene.prev}>
-                <StepArrow back />
+                <ChevronLeft aria-hidden="true" size={22} strokeWidth={2.5} />
               </button>
             )}
             <span className="wm-index" aria-hidden="true">{number(position + 1)} / {number(keys.length)}</span>
@@ -159,7 +158,7 @@ function FeaturedMap({ tab, locale, t, paused, onToggle }: {
               <>
                 <button type="button" className="wm-key" onClick={() => step(1)}
                   aria-label={t.scene.next} title={t.scene.next}>
-                  <StepArrow />
+                  <ChevronRight aria-hidden="true" size={22} strokeWidth={2.5} />
                 </button>
                 <button type="button" className="wm-key wm-toggle" onClick={onToggle}
                   aria-label={paused ? t.scene.resume : t.scene.pause} title={paused ? t.scene.resume : t.scene.pause}>
@@ -170,13 +169,16 @@ function FeaturedMap({ tab, locale, t, paused, onToggle }: {
               </>
             )}
           </div>
-          <h3 id={`${id}-title`} className="wm-title">{copy.name}</h3>
+          <h3 id={`${id}-title`} className="wm-title" title={copy.name}
+            style={{ "--wm-name-length": copy.name.length } as CSSProperties}>
+            {copy.name}
+          </h3>
           <p id={`${id}-description`} className="wm-description">{copy.tag}</p>
           {selected === "daily" && <DailyCountdown label={t.endsIn} />}
           <Link className="wm-play" href={`/${locale}${item.path}`}
             aria-labelledby={`${id}-action ${id}-title`} aria-describedby={`${id}-description`}>
             <span id={`${id}-action`}>{action}</span>
-            <span className="wm-action-arrow" aria-hidden="true"><StepArrow /></span>
+            <span className="wm-action-arrow" aria-hidden="true"><PlayArrow /></span>
           </Link>
         </div>
       </div>
