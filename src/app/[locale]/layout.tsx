@@ -191,7 +191,7 @@ export default async function LocaleLayout({
           <FooterScene />
           <span className="sf-stripe-shade" aria-hidden="true" />
           <div className="sf-shell">
-            <div className="sf-panel">
+            <div className="sf-panel sf-info">
               <div className="sf-brand">
                 <Link href={`/${locale}`} aria-label={SITE_NAME} className="sf-logo"><SiteLogo /></Link>
                 <p className="sf-copy">&copy; {new Date().getFullYear()} {dict.footer.rights}</p>
@@ -214,46 +214,33 @@ export default async function LocaleLayout({
                 <Link href={`/${locale}/podminky`} className="footer-link sf-terms"><SketchIcon kind="scroll" size={20} />{footer.terms}</Link>
                 <CookieNotice locale={locale} />
               </nav>
-              <Link href={`/${locale}/pro`} className="footer-link sf-shop">
-                <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-                  <path fill="#24172b" d="M5 4h22v3h2v3h2v8h-4v12H5V18H1v-8h2V7h2z" />
-                  <path fill="#b46a4d" d="M7 16h18v12H7z" />
-                  <path fill="#f3bd6a" d="M9 17h14v9H9z" />
-                  <path fill="#452f48" d="M12 19h8v9h-8z" />
-                  <path fill="#ffc676" d="M14 21h4v7h-4z" />
-                  <path fill="#ffe5ab" d="M7 6h18v3h2v3h2v3H3v-3h2V9h2z" />
-                  <path fill="#ec6d50" d="M8 6h4v6h-2v3H5v-3h2V9h1zm10 0h4v3h1v3h2v3h-5v-3h-2z" />
-                  <path fill="#f79864" d="M3 15h26v2H3z" />
-                </svg>
-                {dict.nav.shop}
-              </Link>
             </div>
-            <section className="sf-panel sf-partners" aria-label={PARTNERS_LABEL[locale]}>
-              {PARTNERS.map(({ name, href, logo, width, height, theme }) => (
-                <a key={name} href={href} target="_blank" rel="noopener noreferrer"
-                  className={`footer-link sf-partner sf-partner--${theme}`}
-                  aria-label={`${name} (${OPENS_IN_NEW_TAB[locale]})`}>
-                  <Image src={logo} alt={name} width={width} height={height} unoptimized className="sf-partner-logo" />
-                </a>
-              ))}
-            </section>
-            <div className="sf-bar">
-              <div className="sf-contact">
+            <div className="sf-panel sf-dock">
+              <section className="sf-partners" aria-label={PARTNERS_LABEL[locale]}>
+                {PARTNERS.map(({ name, href, logo, width, height, theme }) => (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                    className={`footer-link sf-partner sf-partner--${theme}`}
+                    aria-label={`${name} (${OPENS_IN_NEW_TAB[locale]})`}>
+                    <Image src={logo} alt={name} width={width} height={height} unoptimized className="sf-partner-logo" />
+                  </a>
+                ))}
+              </section>
+              <div className="sf-bar">
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link sf-instagram">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
                     <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none" />
                   </svg>
                   <span>Instagram <span className="sf-handle">@{INSTAGRAM_HANDLE}</span><span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span></span>
                 </a>
+                <div className="sf-tools">
+                  <Link href={`/${locale}/kurzy`} prefetch={false} className="footer-link">{dict.kurzyPage.title}</Link>
+                  <Link href={`/${locale}/materialy`} prefetch={false} className="footer-link">{getMaterialsText(locale).nav}</Link>
+                  <PageGuide locale={locale} />
+                </div>
+                <a href="#page-top" className="footer-link sf-top">
+                  <span aria-hidden="true">↑</span>{BACK_TO_TOP[locale]}
+                </a>
               </div>
-              <a href="#page-top" className="footer-link sf-top">
-                <span aria-hidden="true">↑</span>{BACK_TO_TOP[locale]}
-              </a>
-            </div>
-            <div className="sf-tools">
-              <Link href={`/${locale}/kurzy`} prefetch={false} className="footer-link">{dict.kurzyPage.title}</Link>
-              <Link href={`/${locale}/materialy`} prefetch={false} className="footer-link">{getMaterialsText(locale).nav}</Link>
-              <PageGuide locale={locale} />
             </div>
           </div>
         </footer>

@@ -40,7 +40,7 @@ for (const [width, route] of [[320, "/fr/o-nas"], [390, "/cs"], [820, "/de/o-nas
     });
     expect(problems).toEqual([]);
 
-    // Reading order follows the new panel: logo, email, legal links, shop.
+    // Reading order follows the new panel: logo, email, legal links, then partners.
     await footer.locator(".sf-logo").focus();
     await page.keyboard.press("Tab");
     await expect(footer.locator(".sf-email")).toBeFocused();
@@ -49,7 +49,18 @@ for (const [width, route] of [[320, "/fr/o-nas"], [390, "/cs"], [820, "/de/o-nas
     await expect(navigation.getByRole("link").first()).toBeFocused();
     await navigation.getByRole("button").focus();
     await page.keyboard.press("Tab");
-    await expect(footer.locator(".sf-shop")).toBeFocused();
+    const proPath = `/${route.split("/")[1]}/pro`;
+    await expect(footer.locator(`a[href="${proPath}"]`)).toHaveCount(0);
+    if (width >= 1280) {
+      const shortcut = page.locator(".site-header .header-shop");
+      await expect(shortcut).toBeVisible();
+      await expect(shortcut).toHaveAttribute("href", proPath);
+    }
+    await expect(footer.locator(".sf-partner").first()).toBeFocused();
+    await footer.locator(".sf-instagram").focus();
+    await page.keyboard.press("Tab");
+    await expect(footer.locator(".sf-tools a").first()).toBeFocused();
+    await expect(footer.locator(".sf-tools a")).toHaveCount(2);
   });
 }
 
@@ -57,7 +68,7 @@ test("footer, guide and header share the same lift and honor both motion prefere
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
   await page.goto("/cs/o-nas");
-  const controls = [".site-search-link", ".sf-shop", ".page-guide-trigger"].map(selector => page.locator(selector));
+  const controls = [".site-search-link", ".sf-partner--infis", ".sf-top", ".page-guide-trigger"].map(selector => page.locator(selector));
   for (const control of controls) {
     await control.hover();
     await expect(control).toHaveCSS("translate", "0px -2px");

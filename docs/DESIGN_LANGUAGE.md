@@ -89,7 +89,7 @@ The homepage keeps one helper below the primary actions; its options help new vi
 
 The footer uses the header's midnight-blue trim, cream copy, rainbow rule and raised controls over its own pixel-art mountain lake. The art is decorative and has separate desktop and mobile crops. Keep the opaque link faces readable regardless of the image, and let long translated labels, email addresses and the utility row wrap without shrinking the font or overlapping. Use the same short lift, press and gold keyboard focus treatments as the header, and respect both motion settings. Preserve the legal links, cookie settings, real contacts and back-to-top link.
 
-On the landing, About, Contact, PRO and legal pages, use a compact public footer with a two-column legal/contact layout on narrow screens. Give its keys shallow raised faces, a stable border glow and one short light pass along the rim on fine-pointer hover or keyboard focus. Keep 44px hit areas and the distinct gold focus indicator, and keep hover and press feedback static when either motion setting is off. Leave the existing footer and chrome on game, lesson and other routes unchanged.
+Keep the shop shortcut in the header, not the shared footer. Give the brand and legal links their own upper panel. Group the two partner marks above a single lower row of Instagram, Courses, Materials, the optional page guide and Back to top. On narrow screens, stack these in reading order. Keep the 44px targets, shallow raised faces, clear keyboard focus, and short partner and arrow feedback without a passing glow.
 
 ## Závod proměn (2026-12-04)
 
