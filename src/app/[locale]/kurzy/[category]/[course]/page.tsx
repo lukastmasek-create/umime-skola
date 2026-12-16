@@ -28,6 +28,10 @@ const questionsLabel = tr8("Počet otázek", "Questions", "Anzahl der Fragen", "
 
 const sectionNavLabel = tr8("Sekce kurzu", "Course sections", "Kursbereiche", "Разделы курса", "Розділи курсу", "コースのセクション", "Secciones del curso", "Sections du cours");
 
+const backToResultsLabel = tr8("Zpět na výsledky", "Back to results", "Zurück zu den Ergebnissen", "Назад к результатам", "Назад до результатів", "検索結果に戻る", "Volver a los resultados", "Retour aux résultats");
+
+const catalogFiltersLabel = tr8("Filtry katalogu", "Catalog filters", "Katalogfilter", "Фильтры каталога", "Фільтри каталогу", "カタログの絞り込み", "Filtros del catálogo", "Filtres du catalogue");
+
 const sampleLabel = tr8("Ukázková otázka", "Sample question", "Beispielfrage", "Пример вопроса", "Приклад запитання", "例題", "Pregunta de ejemplo", "Question d’exemple");
 const solutionLabel = tr8("Zobrazit řešení", "Show solution", "Lösung anzeigen", "Показать решение", "Показати розв’язок", "解答を見る", "Mostrar solución", "Afficher la solution");
 const hideSolutionLabel = tr8("Skrýt řešení", "Hide solution", "Lösung ausblenden", "Скрыть решение", "Приховати розв’язок", "解答を隠す", "Ocultar solución", "Masquer la solution");
@@ -124,7 +128,7 @@ export default async function CoursePage({
       className="sw-back course-action btn-bouncy"
     >
       <span aria-hidden="true">←</span>
-      <span>{dict.course.backToCategory}</span>
+      <span>{returnSuffix ? backToResultsLabel[locale] : dict.course.backToCategory}</span>
     </a>
   );
 
@@ -150,7 +154,7 @@ export default async function CoursePage({
         return (
           <li key={n} className="sw-stage sw-up" data-state={available ? "open" : "locked"} style={{ "--i": n } as CSSProperties}>
             {available ? (
-              <Link href={`${base}/${kind}/${n}`} className="sw-stage-link">{content}</Link>
+              <Link href={`${base}/${kind}/${n}${returnSuffix}`} className="sw-stage-link">{content}</Link>
             ) : (
               <div className="sw-stage-link">{content}</div>
             )}
@@ -173,7 +177,16 @@ export default async function CoursePage({
       <div className="sw-wrap">
         {locale === defaultLocale && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />}
         <LastCourseMark category={category.slug} course={course.slug} title={course.title} kind="overview" />
-        {backToCategory}
+        {returnSuffix ? (
+          <div className="sw-catalog-return">
+            {backToCategory}
+            <ul className="sw-catalog-scope" role="list" aria-label={catalogFiltersLabel[locale]}>
+              {returnSubject && <li>{getSubjectText(locale).labels[returnSubject.value]}</li>}
+              {returnGrade && <li>{gradeLabel(locale, category.slug, returnGrade)}</li>}
+              {returnQuery && <li><bdi>“{returnQuery}”</bdi></li>}
+            </ul>
+          </div>
+        ) : backToCategory}
         <div className="sw-shadow sw-up">
           <header className="sw-hero">
             <div className="sw-hero-in">

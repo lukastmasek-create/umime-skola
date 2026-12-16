@@ -223,6 +223,36 @@
 }
 .sw-overview-details .sw-chips { margin: 0; }
 
+/* The actual catalog return is an action; its saved filters are plain text. */
+.sw-catalog-return {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  margin-block-end: 1rem;
+}
+.sw-catalog-return .sw-back { margin: 0; max-inline-size: 100%; }
+.sw-catalog-scope {
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sw-catalog-scope li {
+  max-inline-size: 100%;
+  padding: .2em .65em;
+  border: 1px solid #6b7391;
+  border-radius: .25rem;
+  background: #101c34;
+  color: #fff3da;
+  font-size: var(--type-small, 1rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 /* Shortcuts from the course overview to its two level grids. */
 .sw-section-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
 .sw-section-nav > a:nth-child(2) { --k: var(--sw-b); }

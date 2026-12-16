@@ -24,6 +24,11 @@ export function courseCatalogQuery(subjectSlug?: string, grade?: number, query?:
   return params.size ? `?${params}` : "";
 }
 
+/** Keep only the catalog filters that apply to this course category. */
+export function courseCatalogReturnQuery(category: CategorySlug, params: CourseCatalogParams) {
+  const { subject, grade, query } = readCourseCatalogState(category, params);
+  return courseCatalogQuery(subject?.slug, grade, query);
+}
 
 type CourseSubjectScope = { category?: string; grade?: number };
 
