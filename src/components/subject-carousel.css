@@ -80,6 +80,8 @@
     transform: scale(calc(1 + .14 * var(--lift, 0))) rotate(calc(-5deg * var(--lift, 0)));
   }
 }
+@media (width >= 88rem) { .subject-slide { flex-basis: calc(100% / 7); } }
+@media (width >= 120rem) { .subject-slide { flex-basis: calc(100% / 9); } }
 @media (width < 62rem) { .subject-slide { flex-basis: 33.333333%; } }
 @media (width < 38rem) { .subject-slide { flex-basis: 58%; } }
 @media (width < 27rem) { .subject-heading h2 { flex-basis: 100%; } }

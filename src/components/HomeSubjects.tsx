@@ -11,9 +11,10 @@ import { SUBJECTS } from "@/lib/taxonomy";
 
 export function HomeSubjects({ locale }: { locale: Locale }) {
   const { labels } = getSubjectText(locale);
-  const { prev, next } = getHomeWorldCarouselsText(locale).subjects;
+  const { subjects, banner } = getHomeWorldCarouselsText(locale);
   return (
-    <SubjectCarousel title={getHomeHeroText(locale).subjectsTitle} prev={prev} next={next}
+    <SubjectCarousel title={getHomeHeroText(locale).subjectsTitle} prev={subjects.prev} next={subjects.next}
+      pause={banner.pause} play={banner.play}
       labels={SUBJECTS.map(({ value }) => labels[value])}>
       {SUBJECTS.map(({ slug, value, color }) => (
         <div key={slug} className="subject-slide" style={{ "--subject": color } as CSSProperties}>

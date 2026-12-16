@@ -114,6 +114,51 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
   });
 }
 
+test("the guest lobby fills the desktop width and pairs the game illustrations", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
+  await page.goto("/cs");
+  await expect(page.locator(".home-hero-note")).toBeVisible();
+  await expect(page.locator(".home-dashboard-entry")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".home-lobby-zone")).toHaveCSS("background-image", "none");
+  for (const selector of [".home-dashboard-entry", ".home-subject-strip", ".pixel-lobby", ".home-game-shortcuts"]) {
+    const box = await page.locator(selector).boundingBox();
+    expect(box.width).toBeGreaterThan(1920 * .9);
+  }
+  const pairs = await page.getByRole("tabpanel").getByRole("link").evaluateAll(cards => cards.map(card => {
+    const copy = card.querySelector(".play-scene-copy").getBoundingClientRect();
+    const art = card.querySelector(".play-scene-art svg:last-child path").getBoundingClientRect();
+    return copy.left + copy.width / 2 < art.left + art.width / 2;
+  }));
+  expect(pairs).toEqual([true, false, true, false]);
+});
+
+test("subjects move continuously and can be paused and restarted", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.goto("/cs");
+  const carousel = page.locator(".home-subject-strip");
+  await carousel.scrollIntoViewIfNeeded();
+  const position = () => carousel.locator(".subject-track").evaluate(el => el.style.transform);
+  const pause = carousel.getByRole("button", { name: "Zastavit přehrávání" });
+  await expect(pause).toBeVisible();
+  const start = await position();
+  await expect.poll(position).not.toBe(start);
+  await pause.click();
+  const play = carousel.getByRole("button", { name: "Spustit přehrávání" });
+  await expect(play).toBeVisible();
+  const held = await carousel.locator(".subject-track").evaluate(async el => {
+    const frame = () => new Promise(resolve => requestAnimationFrame(() => resolve(el.style.transform)));
+    await frame();
+    return [await frame(), await frame(), await frame()];
+  });
+  expect(new Set(held).size).toBe(1);
+  await play.click();
+  await expect.poll(position).not.toBe(held[0]);
+});
+
 test("the subjects loop in both directions and follow keyboard focus", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));

@@ -10,6 +10,7 @@ export function HomeRegistrationNote({ locale, hint, linkLabel }: {
   linkLabel: string;
 }) {
   const [account] = useAccount();
+  if (account?.loggedIn) return null;
   const visible = account?.loggedIn === false;
 
   // Reserve the actual translated text's wrapped height while the guest check runs.

@@ -44,9 +44,15 @@ body:has(> main.world > .home-landscape) {
   inset: 0;
   background: radial-gradient(ellipse 52% 54% at 50% 42%, #061631ed 0%, #091b37bb 46%, transparent 100%);
 }
+/* The registration note occupies the same space while the account loads. */
+.space-page.home-landscape .home-panorama:has(.home-hero-note) {
+  min-block-size: min(70svh, 42rem);
+  padding-block-end: 0;
+}
 .space-page.home-landscape .home-lobby-zone {
-  padding-block: 1rem 2rem;
-  background: linear-gradient(#07152b88, #07152bc9) !important;
+  --journey-gutter: clamp(1rem, 2.5vw, 3rem);
+  padding: 0 var(--journey-gutter) 1rem;
+  background: transparent !important;
 }
 @media (width < 54rem), (height < 43rem) {
   .home-landscape .home-panorama::before {
@@ -148,12 +154,10 @@ body:has(> main.world > .home-landscape) {
 
 .home-landscape #home-lobby-intro {
   position: relative;
-  width: min(100%, var(--journey-width));
-  margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  padding: 1rem var(--journey-gutter);
+  padding-block: 1rem;
 }
 .home-landscape #home-lobby-intro > .home-dashboard-entry-depth { max-width: none; margin: 0; }
 .home-landscape #home-lobby-intro > section { width: 100%; min-width: 0; max-width: none; margin: 0; padding: 0; }
@@ -181,9 +185,11 @@ body:has(> main.world > .home-landscape) {
     max-width: 100%;
   }
 }
-.home-landscape .home-daily-status:empty { display: none; }
-.home-landscape .home-continue-depth { max-width: none; }
-.home-landscape .home-advent-depth { max-width: none; }
+.home-landscape .home-daily-status:not(:has(.home-daily-card)) { display: none; }
+.home-landscape #home-lobby-intro :is(.home-continue-depth, .home-advent-depth) { max-width: none; }
+@media (width >= 100rem) {
+  .home-landscape .home-advent .advent-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
 .home-landscape.home-px .home-daily-card {
   --frame-fill: linear-gradient(110deg, #102840, #25345d);
 }

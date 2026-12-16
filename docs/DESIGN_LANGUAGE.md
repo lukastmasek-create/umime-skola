@@ -79,7 +79,7 @@ Czech Christmas quiz (2026-12-04): every door carries one multiple-choice questi
 
 ## Homepage game lobby
 
-Use two columns of full-bleed pixel scenes in the lobby and a smaller group of four quick links. Each link has a scenic backdrop and a destination-specific motif drawn by `LobbyScene.tsx`. Keep the HTML name and description in front of a dark gradient. The motif moves above the copy on narrow cards. Leave out photo backgrounds and cutout stickers.
+Use two columns of full-bleed pixel scenes in the lobby and a smaller group of four quick links. Each link has a scenic backdrop and a destination-specific motif drawn by `LobbyScene.tsx`. Pair the main cards with artwork toward the center and copy at the outer edges. Flip the artwork and gradient in the right column, keeping text and play symbols upright. On narrow cards center the motif above the copy. Keep the four shortcuts in their original orientation.
 
 `HomeLobby.tsx` and `home-lobby.css` own the layout. Preserve all ten localized routes, Hry/Výzvy/Spolu keyboard navigation, the `#hrat` heading, both UTC daily quiz countdowns and accessible links before hydration. Hover lifts a card and zooms its art briefly when motion is enabled.
 
@@ -352,13 +352,13 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-Keep the opening centered and leave the badge, title and subtitle clear of stickers and edge illustrations. Use navy shading behind the cream and gold heading. Reserve space below the controls for the street.
+Keep the opening centered and leave the badge, title and subtitle clear of stickers and edge illustrations. Limit the navy shading to the hero. Let guests reach the dashboard directly below the registration note. The signed-in hero reserves space for the street. Use common side gutters across the full width of the dashboard, personal panels, subject strip, games and quick links.
 
 Use two equal-width, raised pixel actions under the copy. The gold “Začít hrát” button links to courses and the sky-blue “Připojit se ke hře” button links to group play. Stack them below 40rem and let translated labels wrap. Follow the main actions with the guide and guest registration.
 
 The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 
-After the account panels, `HomeSubjects` renders one localized link per taxonomy entry. `SubjectCarousel` adds looping, drag, previous and next keys, a position indicator and keyboard navigation. The center link lifts as the track moves. Keep all links accessible by native scrolling before hydration.
+After the account panels, `HomeSubjects` renders one localized link per taxonomy entry. `SubjectCarousel` scrolls continuously while visible and resumes after dragging or stepping with the arrows. Keep a pause control and suspend motion while a link has keyboard focus or either motion preference disables animation. The center link lifts as the track moves. Keep all links accessible by native scrolling before hydration.
 
 ### Homepage craft pass (2026-12-14)
 

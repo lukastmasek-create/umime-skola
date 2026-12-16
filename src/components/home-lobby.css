@@ -1,7 +1,7 @@
 /* Four destinations at a glance. Each list item owns the available card width. */
 .home-px .home-games.pixel-lobby {
-  max-width: var(--journey-width);
-  padding: .5rem var(--journey-gutter) 1.5rem;
+  max-width: none;
+  padding: .5rem 0 1.5rem;
   --card-gap: clamp(.65rem, 1.4vw, 1.1rem);
 }
 .play-scene-header {
@@ -18,6 +18,8 @@
   border: 0;
   box-shadow: none;
   padding: 0;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #061426;
   text-shadow: 0 3px #061426, 0 0 12px #061426;
 }
 .home-px .play-scene-header .home-game-tabs { flex: 1 1 26rem; margin: 0; max-width: 35rem; }
@@ -51,9 +53,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  min-height: clamp(9rem, 14vw, 11rem);
+  min-height: clamp(9rem, min(15vw, 22svh), 16rem);
   clip-path: var(--lobby-cut);
-  padding: 1.15rem 37% 1.15rem 1.2rem;
+  --copy-inset: clamp(1.2rem, 4cqi, 3rem);
+  padding: 1.15rem 37% 1.15rem var(--copy-inset);
   background: var(--tone);
   border-radius: 0;
   color: #fff9ec;
@@ -108,11 +111,28 @@
   background: var(--tone);
   box-shadow: inset 0 2px #fff6db, inset 0 -3px #06112d66;
 }
+/* Pair the illustrations at the middle seam. Keep the labels and play glyph upright. */
+.play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-art,
+.play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-card::after {
+  transform: scaleX(-1);
+}
+.play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-play {
+  left: .65rem;
+  right: auto;
+}
+@container (width >= 21rem) {
+  .play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-card {
+    padding-inline: 37% var(--copy-inset);
+    text-align: right;
+  }
+}
 .home-px .pixel-lobby .home-game-shortcut-group { margin-top: 1.25rem; padding: 0; border: 0; }
 .pixel-lobby .home-game-shortcut-heading {
   display: flex;
   align-items: center;
   gap: .75rem;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #061326;
   text-shadow: 0 2px 4px #061326;
 }
 .pixel-lobby .home-game-shortcut-heading::after {
