@@ -7,6 +7,13 @@ export const roomCodeCopy = {
   cancel: tr8("Zrušit změnu", "Cancel change", "Änderung abbrechen", "Отменить изменение", "Скасувати зміну", "変更を取り消す", "Cancelar el cambio", "Annuler la modification"),
 };
 
+export const roomLookupCopy = {
+  unavailable: tr8("Hru se teď nepodařilo načíst.", "The game couldn’t load right now.", "Das Spiel konnte gerade nicht geladen werden.", "Не удалось загрузить игру.", "Не вдалося завантажити гру.", "ゲームを読み込めませんでした。", "No se pudo cargar la partida.", "Impossible de charger la partie pour le moment."),
+  hint: tr8("Kód nemusíš zadávat znovu.", "You don’t need to re-enter the code.", "Du musst den Code nicht erneut eingeben.", "Не нужно вводить код заново.", "Не потрібно вводити код повторно.", "コードを入力し直す必要はありません。", "No hace falta volver a introducir el código.", "Tu n’as pas besoin de saisir à nouveau le code."),
+  checking: tr8("Ověřujeme kód hry…", "Checking the game code…", "Der Spielcode wird geprüft…", "Проверяем код игры…", "Перевіряємо код гри…", "ゲームコードを確認しています…", "Comprobando el código de la partida…", "Vérification du code de la partie…"),
+  retry: tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Повторить попытку", "Спробувати ще раз", "再試行", "Volver a intentar", "Réessayer"),
+};
+
 export const liveCoursePicker = {
   selected: tr8("Vybraný kurz", "Selected course", "Ausgewählter Kurs", "Выбранный курс", "Вибраний курс", "選択中のコース", "Curso seleccionado", "Cours sélectionné"),
   removeSelection: tr8("Zrušit výběr kurzu", "Clear course selection", "Kursauswahl aufheben", "Снять выбор курса", "Скасувати вибір курсу", "コースの選択を解除", "Quitar la selección del curso", "Effacer le choix du cours"),

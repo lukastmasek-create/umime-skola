@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import "../game-entry.css";
 import "./live-room.css";
-import { useCallback, useEffect, useId, useRef, useState, useTransition, type FormEvent } from "react";
-import { fmt, getLiveText, roomCodeCopy, type LiveText } from "@/i18n/live";
+import { useCallback, useEffect, useId, useRef, useState, useTransition, type FormEvent, type RefObject } from "react";
+import { fmt, getLiveText, roomCodeCopy, roomLookupCopy, type LiveText } from "@/i18n/live";
 import { tr8, type Locale } from "@/i18n/config";
 import { useAccount } from "@/lib/use-account";
 import { forget, liveApi, savePlayer, useLiveView, useStoredIdentity, type ApiResult } from "./api";
@@ -108,6 +108,41 @@ function RoomError({ locale, pin, error }: { locale: Locale; pin: string; error:
   );
 }
 
+function RoomLookupRecovery({ locale, pin, retrying, status, onRetry, retryButton }: {
+  locale: Locale;
+  pin: string;
+  retrying: boolean;
+  status: string;
+  onRetry: () => void;
+  retryButton: RefObject<HTMLButtonElement | null>;
+}) {
+  const t = getLiveText(locale);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const titleId = useId();
+  const hintId = useId();
+
+  useEffect(() => {
+    if (document.activeElement === document.body) heading.current?.focus();
+  }, []);
+
+  return (
+    <section className="live-join card live-lookup-recovery mx-auto max-w-md" aria-labelledby={titleId}>
+      <h1 ref={heading} id={titleId} tabIndex={-1} className="live-lookup-focus">
+        {roomLookupCopy.unavailable[locale]}
+      </h1>
+      <p className="live-lookup-code"><span>{t.join.pin}</span><strong className="font-mono">{pin}</strong></p>
+      <p id={hintId}>{roomLookupCopy.hint[locale]}</p>
+      <div className="live-lookup-actions">
+        <button ref={retryButton} type="button" className="btn-primary live-lookup-focus" aria-disabled={retrying} aria-describedby={hintId} onClick={onRetry}>
+          {roomLookupCopy.retry[locale]}
+        </button>
+        <Link href={`/${locale}/hrat-spolecne`} className="live-code-action live-lookup-focus">{t.title}</Link>
+      </div>
+      <p role="status" className={retrying ? "live-lookup-status" : "sr-only"}>{status}</p>
+    </section>
+  );
+}
+
 function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
   const t = getLiveText(locale);
   const [account] = useAccount();
@@ -116,6 +151,12 @@ function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
   const [busy, setBusy] = useState(false);
   const [editingPin, setEditingPin] = useState(false);
   const editButton = useRef<HTMLButtonElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const joinHeading = useRef<HTMLHeadingElement>(null);
+  const activeLookup = useRef<AbortController | null>(null);
+  const focusJoin = useRef(false);
+  const [retrying, setRetrying] = useState(false);
+  const [lookupStatus, setLookupStatus] = useState("");
   const restoreFocus = useRef(false);
   const cancelEdit = useCallback(() => {
     restoreFocus.current = true;
@@ -124,13 +165,41 @@ function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
   const [error, setError] = useState<string | null>(null);
   const loggedIn = account && account.loggedIn ? account : null;
 
+  const checkRoom = useCallback(async (retry = false) => {
+    if (activeLookup.current) return;
+    const request = new AbortController();
+    activeLookup.current = request;
+    if (retry) {
+      setRetrying(true);
+      setLookupStatus(roomLookupCopy.checking[locale]);
+    }
+    // GET checks that the linked room exists; only the nickname form sends POST.
+    const result = await liveApi(`/rooms/${pin}/join`, { method: "GET", signal: request.signal });
+    if (request.signal.aborted || activeLookup.current !== request) return;
+    activeLookup.current = null;
+    if (retry) {
+      const focused = document.activeElement;
+      focusJoin.current = result.ok && (focused === retryButton.current || focused === document.body);
+      setRetrying(false);
+      setLookupStatus(result.ok ? "" : roomLookupCopy.unavailable[locale]);
+    }
+    setRoomCheck(result);
+  }, [locale, pin]);
+
   useEffect(() => {
-    let ignore = false;
-    void liveApi(`/rooms/${pin}/join`).then((result) => {
-      if (!ignore) setRoomCheck(result);
-    });
-    return () => { ignore = true; };
-  }, [pin]);
+    void checkRoom();
+    return () => {
+      activeLookup.current?.abort();
+      activeLookup.current = null;
+    };
+  }, [checkRoom]);
+
+  useEffect(() => {
+    if (roomCheck?.ok && focusJoin.current) {
+      focusJoin.current = false;
+      joinHeading.current?.focus();
+    }
+  }, [roomCheck]);
 
   useEffect(() => {
     if (!editingPin && restoreFocus.current && editButton.current) {
@@ -150,7 +219,12 @@ function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
   }
 
   if (!roomCheck) return <p role="status" className="p-6 text-center">{t.create.loading}</p>;
-  if (!roomCheck.ok) return <RoomError locale={locale} pin={pin} error={roomCheck.error} />;
+  if (!roomCheck.ok) {
+    if (roomCheck.status === 0 || (roomCheck.status >= 500 && roomCheck.status < 600)) return (
+      <RoomLookupRecovery locale={locale} pin={pin} retrying={retrying} status={lookupStatus} retryButton={retryButton} onRetry={() => void checkRoom(true)} />
+    );
+    return <RoomError locale={locale} pin={pin} error={roomCheck.error} />;
+  }
   if (error === "room-not-found") return <RoomError locale={locale} pin={pin} error={error} />;
 
   if (editingPin) return (
@@ -164,7 +238,7 @@ function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
 
   return (
     <form onSubmit={submit} className="live-join card mx-auto flex max-w-md flex-col gap-4 p-4 sm:p-6">
-      <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 ref={joinHeading} tabIndex={-1} className="live-lookup-focus text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         {t.join.title}
       </h1>
       <div className="live-code-summary">
