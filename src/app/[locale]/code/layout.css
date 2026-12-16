@@ -99,3 +99,32 @@
   .code-public .sk-ai form > :is(input, button) { flex: 1 1 100%; }
   .code-public .code-toolbar > div { width: 100%; }
 }
+
+.code-public .code-workspace-note {
+  margin-block: 0 .65rem;
+  color: #ddd6f0;
+  font-size: var(--type-small, 1rem);
+}
+
+.code-public .code-workspace-tabs .sk-tab {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Mode changes reveal the retained work immediately, without moving the controls. */
+.code-public .code-workspace-tabs .sk-tab[aria-selected="true"],
+.code-public .code-shell .code-workspace-panel > * {
+  animation: none;
+}
+
+.code-public .code-workspace-tabs .sk-tab[aria-selected="true"] { border-color: #ffc933; }
+
+.code-public :is(.code-workspace-tabs .sk-tab, .code-workspace-panel):focus-visible {
+  outline: 3px solid #ffc933;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .code-public .code-workspace-tabs .sk-tab[aria-selected="true"] { border-color: Highlight; }
+  .code-public :is(.code-workspace-tabs .sk-tab, .code-workspace-panel):focus-visible { outline-color: Highlight; }
+}

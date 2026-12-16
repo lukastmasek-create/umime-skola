@@ -13,17 +13,21 @@ import { TEMPLATES } from "@/lib/code-playground";
 
 const LIVE_DELAY = 250;
 
-export function CodePlayground() {
+export function usePlaygroundWorkspace() {
   const [tid, setTid] = useState(TEMPLATES[0].id);
   const [drafts, setDrafts] = useState<Record<string, string>>(() =>
     Object.fromEntries(TEMPLATES.map((t) => [t.id, t.code])),
   );
   const [wrap, setWrap] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
-  const [preview, setPreview] = useState(TEMPLATES[0].code);
+  return { tid, setTid, drafts, setDrafts, wrap, setWrap, showPreview, setShowPreview };
+}
 
+export function CodePlayground({ workspace }: { workspace: ReturnType<typeof usePlaygroundWorkspace> }) {
+  const { tid, setTid, drafts, setDrafts, wrap, setWrap, showPreview, setShowPreview } = workspace;
   const tpl = TEMPLATES.find((t) => t.id === tid) ?? TEMPLATES[0];
   const code = drafts[tpl.id] ?? tpl.code;
+  const [preview, setPreview] = useState(code);
   const changed = code !== tpl.code;
 
   useEffect(() => {
