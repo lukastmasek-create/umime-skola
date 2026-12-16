@@ -1,4 +1,4 @@
-import { withFallbacks } from "./config";
+import { tr8, withFallbacks } from "./config";
 import type { Locale } from "./config";
 
 // Texty nových částí Nastavení: animace, účet (e-mail, heslo) a rodičovská kontrola.
@@ -340,3 +340,14 @@ const texts: Record<Locale, SettingsExtraText> = {
   },
 };
 export const getSettingsExtraText = (locale: Locale) => texts[locale];
+
+export const motionDeviceHint = tr8(
+  "Zařízení má zapnuté omezení pohybu. Tvoje volba pro web se nemění.",
+  "Your device is set to reduce motion. Your site preference stays the same.",
+  "Auf deinem Gerät ist „Bewegung reduzieren“ aktiv. Deine Einstellung für die Website bleibt unverändert.",
+  "На устройстве включено уменьшение движения. Твоя настройка сайта не меняется.",
+  "На пристрої ввімкнено зменшення руху. Твоє налаштування сайту не змінюється.",
+  "端末で動きを抑える設定がオンです。このサイトでの設定は変わりません。",
+  "Tu dispositivo está configurado para reducir el movimiento. Tu preferencia para el sitio no cambia.",
+  "Ton appareil est réglé pour réduire les animations. Ton choix pour le site reste inchangé.",
+);

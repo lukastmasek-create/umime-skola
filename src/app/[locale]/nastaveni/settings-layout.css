@@ -144,6 +144,26 @@
 .settings-page .settings-switch[aria-checked="true"]::before { background: #70deb8; border-color: var(--field-border); }
 .settings-page .settings-switch[aria-checked="true"] > span { background: #0b2f3c; }
 .settings-page .settings-switch[aria-disabled] { opacity: .7; cursor: wait; }
+.settings-page .settings-motion-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .45rem;
+  max-width: 100%;
+  color: var(--foreground);
+  font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
+}
+.settings-page .settings-motion-state { text-align: end; overflow-wrap: anywhere; }
+.settings-page .settings-motion-control[data-system] .settings-switch {
+  cursor: not-allowed;
+  opacity: 1;
+}
+.settings-page .settings-motion-description {
+  margin-block-start: -.75rem;
+  color: var(--muted);
+  font-size: var(--type-ui);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .settings-page .settings-switch:not([aria-disabled]):hover::before { border-color: var(--foreground); }
 }

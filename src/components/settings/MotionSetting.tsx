@@ -1,37 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getSettingsExtraText } from "@/i18n/settings-extra";
+import { useId } from "react";
+import { useMotionSource } from "@/components/useMotionPreference";
+import { getSettingsExtraText, motionDeviceHint } from "@/i18n/settings-extra";
 import type { Locale } from "@/i18n/config";
 import { SettingRow, Switch } from "./ui-kit";
 
 export function MotionSetting({ locale }: { locale: Locale }) {
   const t = getSettingsExtraText(locale);
-  const [motionOff, setMotionOff] = useState(false);
+  const source = useMotionSource();
+  const descriptionId = useId();
+  const systemOff = source === "system";
+  const on = source === "on";
 
-  useEffect(() => {
-    /* eslint-disable react-hooks/set-state-in-effect */
+  function toggleMotion(enable: boolean) {
+    // A media change can arrive before React has rendered the new state.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (enable) document.documentElement.removeAttribute("data-motion");
+    else document.documentElement.setAttribute("data-motion", "off");
     try {
-      setMotionOff(localStorage.getItem("motion") === "off");
+      if (enable) localStorage.removeItem("motion");
+      else localStorage.setItem("motion", "off");
     } catch {
-      // bez localStorage zůstanou animace zapnuté
+      // The preference still applies on this page without storage.
     }
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
-
-  function toggleMotion(on: boolean) {
-    setMotionOff(!on);
-    try {
-      if (!on) localStorage.setItem("motion", "off");
-      else localStorage.removeItem("motion");
-    } catch {
-      // ignorovat
-    }
-    if (!on) document.documentElement.setAttribute("data-motion", "off");
-    else document.documentElement.removeAttribute("data-motion");
   }
 
   return (
-    <SettingRow title={t.motion} hint={t.motionHint} control={<Switch checked={!motionOff} onChange={toggleMotion} label={t.motion} />} />
+    <SettingRow title={t.motion} control={
+      <span className="settings-motion-control" data-system={systemOff || undefined}>
+        <span className="settings-motion-state" aria-hidden="true">
+          {source !== null && (on ? t.motionOn : t.motionOff)}
+        </span>
+        <Switch checked={on} label={t.motion} disabled={systemOff || source === null}
+          describedBy={descriptionId} onChange={toggleMotion} />
+      </span>
+    }>
+      <p className="settings-motion-description" id={descriptionId} aria-live="polite">
+        {systemOff ? motionDeviceHint[locale] : t.motionHint}
+      </p>
+    </SettingRow>
   );
 }
