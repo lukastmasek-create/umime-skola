@@ -14,15 +14,15 @@ Starý `ProfileView.tsx` nabízel a nové rozhraní musí zachovat:
 | Klik na avatara cyklí proměny (letadlo, loď, auto, tematické) | `ProfileAvatar` | Beze změny (stejný renderer) |
 | Snímek ikony přebarvené postavy (`icon`) | `snapshotRef` při ukládání vzhledu | Při uložení vzhledu |
 | Přehled: XP, úroveň, body, pořadí, počet hráčů | Přehled | Karta Postup |
-| Nedávno získané, Oblíbené | Přehled | Karty Nedávné, Oblíbené |
-| Rychlé odkazy `/kurzy`, `/opakovani`, `/obchod` | Přehled | Karta Procvičuj a opakuj + odkaz Obchod v přepínači |
+| Nedávno získané, Oblíbené | Přehled | Sbírka a šatník, bez samostatných karet na přehledu |
+| Rychlé odkazy `/kurzy`, `/opakovani`, `/obchod` | Přehled | Kurzy a opakování mimo přehled profilu, Obchod v Postupu a menu profilu |
 | Vitrína odměn (`ProfileShowcase`) | Přehled | Sekce Odměny → holografická galerie |
 | Odznaky předmětů (`SubjectMedals`) | Sbírka | Sekce Odměny |
 | Craftování (`CraftPanel`) | záložka | Sekce Craftování (beze změny) |
-| Denní výzvy, týdenní cíle, milníky, úspěchy, série (`DailyChallenges`) | záložka Úkoly | Karta Denní úkoly (rozbalitelná) + sekce Úkoly |
+| Denní výzvy, týdenní cíle, milníky, úspěchy, série (`DailyChallenges`) | záložka Úkoly | Samostatná sekce Úkoly |
 | Tým (`/api/tymy`): můj tým / připojit se | hlavička | Hlavička a menu profilu |
 | Úprava profilu a nastavení (`/nastaveni`) | hlavička | Menu profilu |
-| Žebříček (`/zebricky`) | dlaždice pořadí | Karta Postup + odkaz v přepínači |
+| Žebříček (`/zebricky`) | dlaždice pořadí | Karta Postup + menu profilu |
 | Hash v adrese `#prehled #sbirka #craftovani #ukoly`, starý `#satnik` → sbírka | `ProfileView` | `SanctuaryProfile` (+ nový `#odmeny`) |
 | Host: odkaz na přihlášení | `ProfileView` | `SanctuaryProfile` |
 | Degradovaný režim (`degraded`) | oznámení | oznámení |
@@ -32,7 +32,7 @@ Starý `ProfileView.tsx` nabízel a nové rozhraní musí zachovat:
 * **Vzhled** se ukládá existujícími POSTy `/api/profil` (jeden požadavek = jedna věc). Šuplík drží *koncept* (`Appearance`, `src/lib/appearance-draft.ts`), na server nic neposílá, dokud hráč nestiskne Uložit. `diffAppearance` vyrobí seznam požadavků, `conflictingFields` zjistí, že se vzhled mezitím změnil jinde.
 * Titul server umí jen nastavit, ne zrušit; koncept s `title: null` se bere jako „beze změny“.
 * **Barvy po avatarech** už existují (`ProfileStyle.custom[avatarId]` v `IdleState` hra `profile-style`), nová pole nevznikají.
-* **Rozložení HUD** (pořadí a skrytí karet): `IdleState` hra `profile-hud`, JSON `{ order: HudCardId[], hidden: HudCardId[] }` (`src/lib/hud-prefs.ts`), čtení v `GET /api/profil` jako `hud`, zápis `POST { hud }`. Ukládají se jen ID karet, žádné souřadnice, takže rozvržení platí na každé šířce. Migrace není potřeba.
+* **Rozložení HUD**: přehled má vždy jedinou kartu Postup. Starší předvolby `profile-hud` zůstávají na serveru kvůli kompatibilitě, ale přehled jimi neřídí viditelnost a nic do nich nezapisuje.
 * **Kvalita vykreslování** (Nízká / Střední / Vysoká) je vlastnost zařízení: `localStorage` klíč `umime:profile-quality`. Výchozí stupeň odvozuje `defaultQuality` z jader, paměti a typu ukazatele.
 * Pohyb: systémové `prefers-reduced-motion` i přepínač webu `html[data-motion="off"]` platí nezávisle na kvalitě (`prefersReducedMotion()` z `src/lib/motion.ts`).
 
@@ -43,13 +43,13 @@ Stránka je `div.profile-page.sx[data-quality]`. Obsah `.sx-content` je kontejne
 ```
 .sx-shell
   .sx-content
-    .sx-topbar            jméno, titul, úroveň, menu profilu
+    .sx-topbar            uprostřed jméno a úroveň, pod nimi případný titul a škola, pak akce
     .sx-switcher          šest pojmenovaných částí (role=tablist)
-    .sx-main[data-empty]  scéna a karty v Přehledu; jinde je scéna skrytá, dokud není potřeba
-      .sx-zone[data-zone=left|right]   display:contents na úzkém, sloupec na širokém
-        <karta style={{order}}>        HudFrame
-      .sx-stage-slot      <CharacterStage/>
-    .sx-section           aktivní část
+    .sx-tab-content       jediný panel svázaný s aktivním tlačítkem
+      .sx-main            v ostatních sekcích skrytá, dokud není potřeba pro šatník nebo panorama
+        .sx-stage-slot    <CharacterStage/> (při přepínání se neodpojuje)
+        .sx-zone          Postup, jen v přehledu mimo panorama
+      .sx-section         obsah aktivní záložky (v přehledu samotná .sx-zone)
   .sx-drawer-slot[data-open]   <WardrobeDrawer/> (vedle obsahu na široké ploše, jinak modální)
 ```
 

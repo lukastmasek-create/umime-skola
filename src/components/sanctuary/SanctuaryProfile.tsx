@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { DndContext, KeyboardSensor, PointerSensor, TouchSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
-import { SortableContext, rectSortingStrategy, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
-import { ArrowDown, ArrowUp, Check, Eye, EyeOff, GripVertical, LayoutDashboard, Menu as MenuIcon, RotateCcw, Settings2, ShoppingBag, Trophy, Users } from "lucide-react";
+import {
+  Backpack, Check, ClipboardList, Gift, Hammer, House, Image as ImageIcon,
+  Menu as MenuIcon, School, Settings2, Shirt, ShoppingBag, Trophy, Users,
+} from "lucide-react";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getProfileText } from "@/i18n/profile";
 import { getCustomText } from "@/i18n/avatar-custom";
@@ -23,10 +24,8 @@ import { authEntryHref } from "@/lib/auth-next";
 import { useExitPresence } from "@/lib/use-exit-presence";
 import { notifyAccountChanged } from "@/lib/account-events";
 import type { Appearance } from "@/lib/appearance-draft";
-import {
-  DEFAULT_HUD_PREFS, QUALITY_LEVELS, QUALITY_STORAGE_KEY, defaultQuality, isQuality, moveCard, normalizeHudPrefs, reorderVisible, samePrefs, setHidden, splitZones, visibleCards,
-  type HudCardId, type HudPrefs, type Quality,
-} from "@/lib/hud-prefs";
+import { QUALITY_LEVELS, QUALITY_STORAGE_KEY, defaultQuality, isQuality, type Quality } from "@/lib/hud-prefs";
+import { prefersReducedMotion } from "@/lib/motion";
 import type { Locale } from "@/i18n/config";
 import { HudFrame } from "./HudFrame";
 import { CharacterStage } from "./CharacterStage";
@@ -35,7 +34,7 @@ import { WardrobeDrawer, type WardrobeTab } from "./WardrobeDrawer";
 import { ConfirmUnsaved } from "./ConfirmUnsaved";
 import { useAppearanceDraft } from "./useAppearanceDraft";
 import { CollectionSection } from "./CollectionSection";
-import { DailyCard, FavoritesCard, PracticeCard, ProgressCard, RecentCard } from "./LearningCards";
+import { ProgressCard } from "./LearningCards";
 import HoloGallery from "./HoloGallery";
 import { SocialSection } from "./SocialSection";
 import { LEGACY_SECTION_HASH, SECTIONS, SECTION_HASH, type SanctuaryProfileData, type SectionId } from "./types";
@@ -58,45 +57,14 @@ function sectionFromHash(): SectionId | null {
   return SECTIONS.find((x) => x === h || SECTION_HASH[x] === h) ?? null;
 }
 
-// Karta HUD v obalu, který umí přetažení (jen v režimu úprav) a ruční přesun pro klávesnici a dotyk.
-function CardSlot({
-  id, order, editing, label, onMove, onHide, canUp, canDown, text, children,
-}: {
-  id: HudCardId; order: number; editing: boolean; label: string;
-  onMove: (dir: -1 | 1) => void; onHide: () => void; canUp: boolean; canDown: boolean;
-  text: { moveUp: string; moveDown: string; hideCard: string; dragCard: string };
-  children: ReactNode;
-}) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id, disabled: !editing });
-  const style = {
-    order,
-    transform: transform ? `translate3d(${Math.round(transform.x)}px, ${Math.round(transform.y)}px, 0)` : undefined,
-    transition,
-    zIndex: isDragging ? 5 : undefined,
-    opacity: isDragging ? 0.85 : undefined,
-  };
-  return (
-    <div ref={setNodeRef} style={style} className="sx-card-slot" data-editing={editing || undefined} data-card={id}>
-      {editing && (
-        <div className="sx-card-tools" role="group" aria-label={label}>
-          <button type="button" className="sx-btn" data-variant="ghost" aria-label={`${text.dragCard}: ${label}`} style={{ touchAction: "none" }} {...attributes} {...listeners}>
-            <GripVertical size={18} aria-hidden="true" />
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" onClick={() => onMove(-1)} disabled={!canUp} aria-label={`${text.moveUp}: ${label}`}>
-            <ArrowUp size={18} aria-hidden="true" />
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" onClick={() => onMove(1)} disabled={!canDown} aria-label={`${text.moveDown}: ${label}`}>
-            <ArrowDown size={18} aria-hidden="true" />
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" onClick={onHide} aria-label={`${text.hideCard}: ${label}`}>
-            <EyeOff size={18} aria-hidden="true" />
-          </button>
-        </div>
-      )}
-      {children}
-    </div>
-  );
-}
+const sectionIcons = {
+  overview: House,
+  collection: Backpack,
+  craft: Hammer,
+  tasks: ClipboardList,
+  rewards: Gift,
+  social: Users,
+} as const;
 
 function StageSkeleton({locale}:{locale:Locale}) {
   return (
@@ -108,13 +76,8 @@ function StageSkeleton({locale}:{locale:Locale}) {
         </div>
       </div>
       <div className="sx-main">
-        <div className="sx-zone" data-zone="left">
-          <div className="sx-skel sx-skel-card" />
-          <div className="sx-skel sx-skel-card" />
-        </div>
         <div className="sx-stage-slot"><div className="sx-skel sx-skel-stage grid place-items-center"><CompanionLoading locale={locale}/></div></div>
-        <div className="sx-zone" data-zone="right">
-          <div className="sx-skel sx-skel-card" />
+        <div className="sx-zone">
           <div className="sx-skel sx-skel-card" />
         </div>
       </div>
@@ -169,27 +132,28 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
 
   // ---- section (hash) ----
   const [section, setSectionState] = useState<SectionId>("overview");
-  const [editingLayout, setEditingLayout] = useState(false);
-  const selectSection = useCallback((next: SectionId) => {
-    if (next !== "overview") setEditingLayout(false);
-    setSectionState(next);
-  }, []);
+  const switcherRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const fromHash = () => {
       const found = sectionFromHash();
-      if (found) selectSection(found);
+      if (found) setSectionState(found);
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
-  }, [selectSection]);
-  const setSection = useCallback((next: SectionId) => {
-    selectSection(next);
+  }, []);
+  const setSection = (next: SectionId) => {
+    setSectionState(next);
     window.history.replaceState(null, "", `#${SECTION_HASH[next]}`);
-  }, [selectSection]);
+    // Scroll after React has swapped the panel, keeping all tabs below the site header.
+    requestAnimationFrame(() => switcherRef.current?.scrollIntoView({
+      block: "start",
+      behavior: prefersReducedMotion() ? "instant" : "smooth",
+    }));
+  };
   const openCollection = () => {
     setSection("collection");
-    document.getElementById("sx-tab-collection")?.focus();
+    document.getElementById("sx-tab-collection")?.focus({ preventScroll: true });
   };
   const onTabKeys = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -214,7 +178,7 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
       default: return;
     }
     event.preventDefault();
-    tabs[next].focus();
+    tabs[next].focus({ preventScroll: true });
     tabs[next].click();
   };
 
@@ -247,50 +211,6 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
     ro.observe(header);
     return () => ro.disconnect();
   }, [loggedIn]);
-
-  // ---- HUD layout (per account) ----
-  const [hudLocal, setHudLocal] = useState<HudPrefs | null>(null);
-  const [layoutError, setLayoutError] = useState(false);
-  const hud = hudLocal ?? normalizeHudPrefs(profile?.hud);
-  const hudTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hudPending = useRef<HudPrefs | null>(null);
-  const flushHud = useCallback(async (keepalive = false) => {
-    const next = hudPending.current;
-    if (!next) return;
-    hudPending.current = null;
-    try {
-      const res = await fetch("/api/profil", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hud: next }), keepalive });
-      if (!res.ok) throw new Error();
-      setLayoutError(false);
-    } catch {
-      setLayoutError(true);
-    }
-  }, []);
-  const changeHud = (next: HudPrefs) => {
-    setHudLocal(next);
-    hudPending.current = next;
-    if (hudTimer.current) clearTimeout(hudTimer.current);
-    hudTimer.current = setTimeout(() => void flushHud(), 500);
-  };
-  useEffect(() => {
-    const onHide = () => void flushHud(true);
-    window.addEventListener("pagehide", onHide);
-    return () => {
-      window.removeEventListener("pagehide", onHide);
-      if (hudTimer.current) clearTimeout(hudTimer.current);
-      void flushHud(true);
-    };
-  }, [flushHud]);
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 160, tolerance: 8 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  );
-  const onDragEnd = (e: DragEndEvent) => {
-    if (!e.over || e.active.id === e.over.id) return;
-    changeHud(reorderVisible(hud, e.active.id as HudCardId, e.over.id as HudCardId));
-  };
 
   // ---- appearance draft + wardrobe ----
   const snapshotRef = useRef<(() => string | null) | null>(null);
@@ -400,58 +320,6 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
   const level = profile.level ?? 1;
   const titleName = look.title ? getTitle(look.title)?.names[locale] : null;
   const overview = section === "overview";
-  const shown = visibleCards(hud);
-  const zones = splitZones(shown);
-  const orderOf = (id: HudCardId) => shown.indexOf(id);
-  const cardText = { moveUp: sh.moveUp, moveDown: sh.moveDown, hideCard: sh.hideCard, dragCard: sh.dragCard };
-  const unlocks = profile.unlocks ?? [];
-
-  const cardBody = (id: HudCardId, i: number): ReactNode => {
-    const delay = 120 + i * 90;
-    switch (id) {
-      case "practice": return <PracticeCard locale={locale} delay={delay} />;
-      case "progress": return <ProgressCard locale={locale} profile={profile} celebration={celebration} delay={delay} />;
-      case "daily": return <DailyCard locale={locale} onClaimed={onClaimed} delay={delay} />;
-      case "recent": return <RecentCard locale={locale} unlocks={unlocks} delay={delay} />;
-      case "favorites": return <FavoritesCard locale={locale} profile={profile} delay={delay} onOpenCollection={openCollection} />;
-    }
-  };
-  const slot = (id: HudCardId) => {
-    const i = orderOf(id);
-    return (
-      <CardSlot
-        key={id}
-        id={id}
-        order={i}
-        editing={editingLayout}
-        label={sh.cardNames[id]}
-        text={cardText}
-        canUp={i > 0}
-        canDown={i < shown.length - 1}
-        onMove={(dir) => changeHud(moveCard(hud, id, dir))}
-        onHide={() => changeHud(setHidden(hud, id, true))}
-      >
-        {cardBody(id, i)}
-      </CardSlot>
-    );
-  };
-
-  const hiddenCards = hud.hidden;
-  const layoutIsDefault = samePrefs(hud, DEFAULT_HUD_PREFS);
-  const stat = (key: string, label: string, value: ReactNode, href?: string) => {
-    const body = (
-      <>
-        <p className="sx-stat-value">{value}</p>
-        <p className="sx-muted">{label}</p>
-      </>
-    );
-    return (
-      <HudFrame key={key} tone="violet" className="sx-stat">
-        {href ? <Link href={href} className="sx-stat-link">{body}</Link> : body}
-      </HudFrame>
-    );
-  };
-
   return (
     <div ref={shellRef} className="sx-shell" data-quality={quality} data-drawer={drawerOpen ? "open" : "closed"} data-scenic={scenic || undefined}>
       <ProfilePanorama banner={look.banner} avatar={look.avatar} quality={quality} scenic={scenic}/>
@@ -459,18 +327,16 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
         <div className="sx-topbar">
           <div className="sx-identity">
             <h1 className="sx-name">{profile.name || t.anonymous}</h1>
-            <div className="sx-subline">
-              {titleName && <span className="sx-chip">{titleName}</span>}
-              <div className="sx-chip" data-kind="level">
-                <LevelBadge level={level} locale={locale} size={28} />
-                <span>{sh.levelWord} {level}</span>
-              </div>
-              {profile.school ? (
-                <span className="sx-school-plate">{profile.school.name}</span>
-              ) : (
-                <Link href={`/${locale}/nastaveni`} className="sx-link sx-school-plate">{t.chooseSchool} <span aria-hidden="true">→</span></Link>
-              )}
+            <div className="sx-chip" data-kind="level">
+              <LevelBadge level={level} locale={locale} size={28} />
+              <span>{sh.levelWord} {level}</span>
             </div>
+            {(titleName || profile.school) && (
+              <div className="sx-subline">
+                {titleName && <span className="sx-chip">{titleName}</span>}
+                {profile.school && <span className="sx-school-plate">{profile.school.name}</span>}
+              </div>
+            )}
           </div>
           <div className="sx-topbar-actions">
             <button
@@ -481,11 +347,11 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
               aria-controls="sx-wardrobe"
               aria-expanded={drawerOpen}
             >
-              {sh.editLook}
+              <Shirt size={19} aria-hidden="true" /> <span>{sh.editLook}</span>
             </button>
             <Menu.Root open={profileMenuOpen} onOpenChange={setProfileMenuOpen}>
               <Menu.Trigger className="sx-btn sx-profile-menu" aria-label={sh.menu}>
-                <MenuIcon size={20} aria-hidden="true" /> <span className="sx-hide-narrow">{sh.menu}</span>
+                <MenuIcon size={20} aria-hidden="true" /> <span>{sh.menu}</span>
               </Menu.Trigger>
               <Menu.Portal>
                 <Menu.Content className="sx-menu" align="end" sideOffset={8} collisionPadding={12} inert={!profileMenuOpen} aria-hidden={!profileMenuOpen}>
@@ -497,17 +363,6 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
                   )}
                   <Menu.Item asChild className="sx-menu-item"><Link href={`/${locale}/zebricky`}><Trophy size={18} aria-hidden="true" /> {sh.leaderboard}</Link></Menu.Item>
                   <Menu.Item asChild className="sx-menu-item"><Link href={`/${locale}/obchod`}><ShoppingBag size={18} aria-hidden="true" /> {sh.shop}</Link></Menu.Item>
-                  <Menu.Separator className="sx-menu-sep" />
-                  <Menu.Item className="sx-menu-item" onSelect={() => {
-                    setScenic(false);
-                    if (!overview) setSection("overview");
-                    setEditingLayout((v) => !v);
-                  }}>
-                    <LayoutDashboard size={18} aria-hidden="true" /> {editingLayout ? sh.doneLayout : sh.customizeLayout}
-                  </Menu.Item>
-                  {!layoutIsDefault && (
-                    <Menu.Item className="sx-menu-item" onSelect={() => changeHud(DEFAULT_HUD_PREFS)}><RotateCcw size={18} aria-hidden="true" /> {sh.resetLayout}</Menu.Item>
-                  )}
                   <Menu.Separator className="sx-menu-sep" />
                   <Menu.Label className="sx-menu-label">{sh.quality}</Menu.Label>
                   <Menu.RadioGroup value={quality} onValueChange={(v) => isQuality(v) && setQuality(v)}>
@@ -528,55 +383,40 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
               disabled={drawerOpen}
               onClick={() => setScenic((v) => !v)}
             >
-              {scenic ? sh.showProfile : sh.panorama}
+              <ImageIcon size={19} aria-hidden="true" /> <span>{scenic ? sh.showProfile : sh.panorama}</span>
             </button>
+            {!profile.school && (
+              <Link href={`/${locale}/nastaveni`} className="sx-btn">
+                <School size={19} aria-hidden="true" /> <span>{t.chooseSchool}</span>
+              </Link>
+            )}
           </div>
         </div>
 
         {profile.degraded && <p className="sx-notice" role="status">{t.degraded}</p>}
-        {(error || layoutError) && <p className="sx-notice" data-kind="error" role="alert">{error ?? sh.layoutSaveFailed}</p>}
+        {error && <p className="sx-notice" data-kind="error" role="alert">{error}</p>}
 
-        {editingLayout && (
-          <HudFrame tone="gold" className="sx-layout-bar">
-            <div className="sx-layout-row">
-              <p className="sx-title">{sh.customizeLayout}</p>
-              <div className="sx-layout-actions">
-                {!layoutIsDefault && <button type="button" className="sx-btn" onClick={() => changeHud(DEFAULT_HUD_PREFS)}><RotateCcw size={18} aria-hidden="true" /> {sh.resetLayout}</button>}
-                <button type="button" className="sx-btn" data-variant="primary" onClick={() => setEditingLayout(false)}><Check size={18} aria-hidden="true" /> {sh.doneLayout}</button>
-              </div>
-            </div>
-            <p className="sx-muted sx-layout-caption">{sh.hiddenCards}</p>
-            {hiddenCards.length === 0 ? (
-              <p className="sx-muted sx-layout-caption">{sh.noHiddenCards}</p>
-            ) : (
-              <ul className="sx-hidden-list">
-                {hiddenCards.map((id) => (
-                  <li key={id}>
-                    <button type="button" className="sx-btn" onClick={() => changeHud(setHidden(hud, id, false))}><Eye size={18} aria-hidden="true" /> {sh.restoreCard}: {sh.cardNames[id]}</button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </HudFrame>
-        )}
-
-        <nav className="sx-switcher" aria-label={sh.sectionsLabel}>
+        <nav ref={switcherRef} className="sx-switcher" aria-label={sh.sectionsLabel} data-motion-reveal>
           <div role="tablist" aria-label={sh.sectionsLabel} onKeyDown={onTabKeys}>
-            {SECTIONS.map((x) => (
-              <button
-                key={x}
-                id={`sx-tab-${x}`}
-                type="button"
-                role="tab"
-                className="sx-btn"
-                aria-selected={section === x}
-                aria-controls="sx-panel"
-                tabIndex={section === x ? 0 : -1}
-                onClick={() => setSection(x)}
-              >
-                <span>{sh.sections[x]}</span>
-              </button>
-            ))}
+            {SECTIONS.map((x) => {
+              const Icon = sectionIcons[x];
+              return (
+                <button
+                  key={x}
+                  id={`sx-tab-${x}`}
+                  type="button"
+                  role="tab"
+                  className="sx-btn"
+                  aria-selected={section === x}
+                  aria-controls="sx-panel"
+                  tabIndex={section === x ? 0 : -1}
+                  onClick={() => setSection(x)}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  <span>{sh.sections[x]}</span>
+                </button>
+              );
+            })}
           </div>
         </nav>
 
@@ -588,67 +428,53 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
           aria-label={scenic ? sh.stageLabel : undefined}
           tabIndex={0}
         >
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-            <SortableContext items={shown} strategy={rectSortingStrategy}>
-              {/* Keep the same stage mounted for wardrobe previews and saved snapshots. */}
-              <div className="sx-main" hidden={!overview && !scenic && !drawerOpen} data-empty={!overview || shown.length === 0 || undefined}>
-                <div className="sx-zone" data-zone="left">{overview && zones.left.map(slot)}</div>
-                <div className="sx-stage-slot">
-                  <CharacterStage
-                    locale={locale}
-                    appearance={look}
-                    avatarLabel={getAvatar(look.avatar).names[locale]}
-                    icon={profile.icon}
-                    quality={quality}
-                    snapshotRef={snapshotRef}
-                    onParts={(p) => setParts({ avatar: look.avatar, parts: p })}
-                    transformLabels={{ to: c.transform, back: c.transformBack }}
-                    highlightSlot={drawerOpen ? highlightSlot : null}
-                    wardrobeOpen={drawerOpen}
-                    floatingEnabled={overview && !drawerOpen && !scenic}
-                  />
-                </div>
-                <div className="sx-zone" data-zone="right">{overview && zones.right.map(slot)}</div>
-              </div>
-            </SortableContext>
-          </DndContext>
-          {overview && !scenic && shown.length === 0 && (
-            <p className="sx-notice" role="status">
-              {sh.allHidden}{" "}
-              <button type="button" className="sx-btn" onClick={() => changeHud(DEFAULT_HUD_PREFS)}><RotateCcw size={18} aria-hidden="true" /> {sh.resetLayout}</button>
-            </p>
-          )}
-
-          <div key={section} className="sx-section" data-anim>
-            {overview && (
-              <section aria-labelledby="sx-overview-title">
-                <h2 id="sx-overview-title" className="sx-title">{sh.overviewTitle}</h2>
-                <div className="sx-stats">
-                  {stat("points", sh.statPoints, profile.points ?? "—")}
-                  {stat("rank", sh.statRank, profile.rank != null ? `#${profile.rank}` : "—", `/${locale}/zebricky`)}
-                  {stat("players", sh.statPlayers, profile.players ?? "—")}
-                  {profile.pets && stat("pets", sh.statPets, profile.pets.owned, `/${locale}/stale-hry/mazlicci`)}
-                  {profile.city && stat("city", sh.statCity, profile.city.buildings, `/${locale}/stale-hry/mesto`)}
-                </div>
-                <div className="sx-overview-actions">
-                  <Link href={`/${locale}/zebricky`} className="sx-btn">{sh.leaderboard}</Link>
-                  <Link href={`/${locale}/obchod`} className="sx-btn">{sh.shop}</Link>
-                </div>
-              </section>
-            )}
-            {section === "collection" && (
-              <CollectionSection locale={locale} profile={profile} api={api} onOpenWardrobe={openWardrobe} onToggleFavorite={toggleFavorite} />
-            )}
-            {section === "craft" && <CraftPanel locale={locale} onUnlocked={() => void reload()} onWardrobe={openCollection} />}
-            {section === "tasks" && <DailyChallenges locale={locale} showAchievements variant="tabs" onClaimed={onClaimed} />}
-            {section === "rewards" && (
-              <div className="sx-stack">
-                <HoloGallery locale={locale} profile={profile} />
-                <SubjectMedals locale={locale} />
+          {/* Keep the same stage mounted for wardrobe previews and saved snapshots. */}
+          <div className="sx-main" hidden={!overview && !scenic && !drawerOpen} data-solo={!overview || scenic || undefined}>
+            <div className="sx-stage-slot">
+              <CharacterStage
+                locale={locale}
+                appearance={look}
+                avatarLabel={getAvatar(look.avatar).names[locale]}
+                icon={profile.icon}
+                quality={quality}
+                snapshotRef={snapshotRef}
+                onParts={(p) => setParts({ avatar: look.avatar, parts: p })}
+                transformLabels={{ to: c.transform, back: c.transformBack }}
+                highlightSlot={drawerOpen ? highlightSlot : null}
+                wardrobeOpen={drawerOpen}
+                floatingEnabled={overview && !drawerOpen && !scenic}
+              />
+            </div>
+            {overview && !scenic && (
+              <div className="sx-zone sx-section" data-anim>
+                <ProgressCard locale={locale} profile={profile} celebration={celebration}>
+                  <div className="sx-overview-actions">
+                    <Link href={`/${locale}/zebricky`} className="sx-btn"><Trophy size={18} aria-hidden="true" /> {sh.leaderboard}</Link>
+                    <Link href={`/${locale}/obchod`} className="sx-btn"><ShoppingBag size={18} aria-hidden="true" /> {sh.shop}</Link>
+                    {profile.pets && <Link href={`/${locale}/stale-hry/mazlicci`} className="sx-btn">{sh.statPets}: {profile.pets.owned}</Link>}
+                    {profile.city && <Link href={`/${locale}/stale-hry/mesto`} className="sx-btn">{sh.statCity}: {profile.city.buildings}</Link>}
+                  </div>
+                </ProgressCard>
               </div>
             )}
-            {section === "social" && <SocialSection locale={locale} />}
           </div>
+
+          {!overview && (
+            <div key={section} className="sx-section" data-anim>
+              {section === "collection" && (
+                <CollectionSection locale={locale} profile={profile} api={api} onOpenWardrobe={openWardrobe} onToggleFavorite={toggleFavorite} />
+              )}
+              {section === "craft" && <CraftPanel locale={locale} onUnlocked={() => void reload()} onWardrobe={openCollection} />}
+              {section === "tasks" && <DailyChallenges locale={locale} showAchievements variant="tabs" onClaimed={onClaimed} />}
+              {section === "rewards" && (
+                <div className="sx-stack">
+                  <HoloGallery locale={locale} profile={profile} />
+                  <SubjectMedals locale={locale} />
+                </div>
+              )}
+              {section === "social" && <SocialSection locale={locale} />}
+            </div>
+          )}
         </div>
       </div>
 
