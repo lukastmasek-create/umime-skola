@@ -65,7 +65,7 @@ export function LeaderboardStage(props: Props) {
   }, []);
   const inspect = (id: string) => { setSelection(id); setGallery(false); setPartner(""); audio.current?.cue("select"); };
   const inspectorOpen = Boolean(selected || gallery);
-  const inspector = useExitPresence(gallery ? "gallery" : selected);
+  const inspector = useExitPresence<StageEntry | "gallery">(gallery ? "gallery" : selected);
   const inspectedEntry = inspector.value === "gallery" ? null : inspector.value;
   useEffect(() => { if (inspectorOpen) inspectorHost.current?.scrollIntoView({ block: "nearest", behavior: "auto" }); }, [selection, gallery, inspectorOpen]);
   const toggleSound = async () => {

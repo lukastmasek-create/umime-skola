@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { DotGothic16, Jersey_10, Onest, Pangolin, Pixelify_Sans } from "next/font/google";
+import { Jersey_10, Onest, Pangolin, Pixelify_Sans } from "next/font/google";
+// Bundle the Japanese fallback so the build does not download its many Google Fonts slices.
+import "@fontsource/dotgothic16/400.css";
 import "../globals.css";
 import "../site-chrome.css";
 import "../learning-motion.css";
@@ -84,15 +86,6 @@ const arcade = Jersey_10({
   variable: "--font-arcade",
 });
 
-// Pixel display face for Japanese headings: Pixelify Sans and Jersey 10 have no kana or kanji.
-// Not preloaded; the browser fetches only the unicode-range slices a Japanese page uses.
-const pixelJapanese = DotGothic16({
-  weight: "400",
-  display: "swap",
-  preload: false,
-  variable: "--font-pixel-jp",
-});
-
 const body = Onest({
   subsets: ["latin", "latin-ext", "cyrillic"],
   display: "swap",
@@ -138,7 +131,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`h-full antialiased ${body.variable} ${heading.variable} ${hero.variable} ${arcade.variable} ${pixelJapanese.variable}`}
+      className={`h-full antialiased ${body.variable} ${heading.variable} ${hero.variable} ${arcade.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

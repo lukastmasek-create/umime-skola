@@ -48,6 +48,7 @@ html {
   /* Font chains: each display face falls through to one that has the glyph
      (Jersey 10 has no Cyrillic, none of the playful faces has Japanese). */
   --font-copy: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-pixel-jp: "DotGothic16";
   --font-heading: var(--font-display), var(--font-pixel-jp), var(--font-body), system-ui, sans-serif;
   --font-pixel: var(--font-arcade), var(--font-heading);
   --font-hero: var(--font-handwritten), var(--font-heading);
