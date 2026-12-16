@@ -12,6 +12,8 @@ export type ScratchText = {
   palette: string;
   workspace: string;
   stage: string;
+  studioJumps: string;
+  scriptBlockCount: string;
   stageHint: string;
   noHat: string;
   loginHint: string;
@@ -75,6 +77,8 @@ const CS: ScratchText = {
   palette: "Bloky",
   workspace: "Tvoje skripty",
   stage: "Jeviště",
+  studioJumps: "Části studia",
+  scriptBlockCount: "Bloků ve skriptu: {count}",
   stageHint: "Začni blokem „Po kliknutí na vlajku“, pak přidej další bloky pod něj.",
   noHat: "Nejdřív přidej blok „Po kliknutí na vlajku“, ten spustí skript.",
   loginHint: "Přihlas se, aby se tvoje skripty uložily do účtu.",
@@ -233,6 +237,8 @@ const EN: ScratchText = {
   palette: "Blocks",
   workspace: "Your scripts",
   stage: "Stage",
+  studioJumps: "Studio sections",
+  scriptBlockCount: "Blocks in the script: {count}",
   stageHint: "Start with the “When flag clicked” block, then add more blocks under it.",
   noHat: "First add a “When flag clicked” block. That is what starts a script.",
   loginHint: "Log in to save your scripts to your account.",
