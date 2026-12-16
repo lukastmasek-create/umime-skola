@@ -31,21 +31,31 @@ for (const [locale, width, failureFirst] of [["cs", 390, false], ["en", 1280, tr
     const dialog = page.getByRole("dialog", { name: cs ? "Dárek z okénka 6" : "Gift from door 6" });
     const button = dialog.locator(".advent-wear");
     await expect(button).toBeFocused();
+    const action = cs ? "Použít rámeček „Cukrová hůl“" : "Use the Candy cane frame";
+    await expect(button).toHaveAccessibleName(action);
     await page.keyboard.press("Enter");
     await expect.poll(() => calls).toBe(1);
     await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button).toHaveText(cs ? "Nastavuji rámeček „Cukrová hůl“…" : "Applying the Candy cane frame…");
+    await expect(dialog.getByRole("status")).toBeEmpty();
+    const pendingColor = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
     await expect(button).toBeFocused({ timeout: 800 });
     await page.keyboard.press("Space");
     expect(calls).toBe(1);
     releaseFirst();
     if (failureFirst) {
-      await expect(dialog.getByRole("alert")).toHaveText("Could not wear it.");
+      await expect(dialog.getByRole("alert")).toHaveText("Could not apply the Candy cane frame. Try again.");
+      await expect(button).toHaveAccessibleName(action);
       await expect(button).toBeEnabled();
       await expect(button).toBeFocused({ timeout: 800 });
       await page.keyboard.press("Enter");
     }
-    const result = cs ? "Nasazeno: Cukrová hůl" : "Worn: Candy cane";
+    const result = cs ? "Používáš rámeček „Cukrová hůl“" : "Using the Candy cane frame";
     await expect(button).toHaveText(result);
+    await expect(button).not.toHaveAttribute("aria-busy", "true");
+    await expect(button).not.toHaveCSS("background-color", pendingColor);
+    await expect(dialog.getByRole("alert")).toHaveCount(0);
     await expect(button).toBeFocused({ timeout: 800 });
     await expect(dialog.getByRole("status")).toHaveText(result);
     await page.keyboard.press("Enter");
@@ -55,6 +65,45 @@ for (const [locale, width, failureFirst] of [["cs", 390, false], ["en", 1280, tr
     await expect(door).toBeFocused();
   });
 }
+
+test("Czech Advent rewards name the object, including the winter avatar", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  const applied = [];
+  await page.route(/\/api\/profil(?:\?|$)/, (route) => {
+    if (route.request().method() !== "POST") return route.fulfill({ json: account });
+    applied.push(route.request().postDataJSON());
+    return route.fulfill({ json: { ok: true } });
+  });
+  const gifts = new Map([
+    [6, ["rámeček „Cukrová hůl“"]],
+    [9, ["titul „Snílek“"]],
+    [12, ["pozadí „Sníh“"]],
+    [14, ["titul „Přítel víl“"]],
+    [16, ["zimního avatara"]],
+    [18, ["rámeček „Ledové krystaly“"]],
+    [20, ["pozadí „Polární záře“"]],
+    [21, ["titul „Světluška“"]],
+    [22, ["avatara „Víla“"]],
+    [24, ["pozadí „Vánoční vesnička“", "avatara „Skřítek“"]],
+  ]);
+  await page.route("**/api/advent", (route) => route.fulfill({ json: { active: true, today: 24, opened: [...gifts.keys()] } }));
+  await page.goto("/cs");
+  for (const [day, names] of gifts) {
+    const door = page.locator(".advent-door").nth(day - 1);
+    if (day === 16) await expect(door).toHaveAccessibleName(/zimní avatar/);
+    await door.click();
+    const buttons = page.getByRole("dialog").locator(".advent-wear");
+    await expect(buttons).toHaveText(names.map((name) => `Použít ${name}`));
+    if (day === 16) {
+      await buttons.click();
+      await expect(buttons).toHaveAccessibleName("Používáš zimního avatara");
+    }
+    await page.keyboard.press("Escape");
+  }
+  expect(applied).toEqual([{ avatar: "winter" }]);
+});
 
 test("the two final-door wearables keep independent controls and status", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -76,14 +125,14 @@ test("the two final-door wearables keep independent controls and status", async 
   const avatar = prizes.nth(1).getByRole("button");
   await expect(banner).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(prizes.nth(0).getByRole("status")).toHaveText(/^Worn:/);
+  await expect(prizes.nth(0).getByRole("status")).toHaveText("Using the Christmas village banner");
   await expect(prizes.nth(1).getByRole("status")).toBeEmpty();
   await expect(banner).toBeFocused();
   await expect(avatar).toBeEnabled();
   await page.keyboard.press("Tab");
   await expect(avatar).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(prizes.nth(1).getByRole("status")).toHaveText(/^Worn:/);
+  await expect(prizes.nth(1).getByRole("status")).toHaveText("Using the Gnome avatar");
   await expect(avatar).toBeFocused();
   expect(applied).toEqual([{ banner: "christmas" }, { avatar: "skritek" }]);
   await page.keyboard.press("Escape");

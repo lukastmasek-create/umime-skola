@@ -39,10 +39,12 @@ export function AdventQuizCard({ locale, day, year, practice, onAnswer }: {
       </p>
       <div className="advent-quiz-options" role="group" aria-labelledby="advent-quiz-question">
         {quiz.options.map((option, index) => {
-          const isAnswer = index === quiz.answer;
+          const revealAnswer = answered && index === quiz.answer;
           const isChosen = index === choice;
-          const state = !answered ? "" : isAnswer ? "is-right" : isChosen ? "is-wrong" : "is-dim";
-          const mark = answered ? [isAnswer ? t.quizCorrectMark : "", isChosen ? t.quizYourMark : ""].filter(Boolean).join(", ") : "";
+          const state = revealAnswer ? "is-right" : isChosen ? "is-wrong" : answered ? "is-dim" : "";
+          const mark = revealAnswer
+            ? (isChosen ? t.quizRight : t.quizCorrectMark)
+            : isChosen ? t.quizYourMark : null;
           return (
             <button
               key={index}
@@ -54,22 +56,22 @@ export function AdventQuizCard({ locale, day, year, practice, onAnswer }: {
               <b className="advent-quiz-key" aria-hidden="true">
                 {KEYS[index]}
               </b>
-              <span>
-                {option[locale]}
-                {mark && <span className="advent-quiz-mark"> ({mark})</span>}
+              <span className="advent-quiz-copy">
+                <span>{option[locale]}</span>
+                {mark && <span className="advent-quiz-mark">{mark}</span>}
               </span>
             </button>
           );
         })}
       </div>
-      <div className="advent-quiz-result" aria-live="polite">
+      <div className="advent-quiz-result" aria-live="polite" aria-atomic="true">
         {answered && (
-          <>
-            <p tabIndex={-1} className={`advent-quiz-verdict ${correct ? "is-right" : "is-wrong"}`}>
+          <div tabIndex={-1} className="advent-quiz-verdict">
+            <p className="sr-only">
               {correct ? t.quizRight : `${t.quizWrong} ${fillAdvent(t.quizAnswerWas, { i: quiz.options[quiz.answer][locale] })}`}
             </p>
             <p className="advent-quiz-why"><strong>{t.fact}</strong> {quiz.why[locale]}</p>
-          </>
+          </div>
         )}
       </div>
     </section>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import type { Locale } from "@/i18n/config";
-import { fillAdvent, getAdventText } from "@/i18n/advent";
+import { adventGiftName, fillAdvent, getAdventText } from "@/i18n/advent";
 import { adventQuiz } from "@/i18n/advent-quiz";
 import { Avatar } from "@/components/Avatar";
 import { AdventPrizeDialog, type PrizeView } from "@/components/AdventPrizeDialog";
@@ -531,8 +531,9 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
         });
         setFresh(day);
         const names = ((data.items ?? []) as { id: string; duplicate: boolean }[])
-          .map((entry) => getShopItem(entry.id)?.names[locale])
-          .filter(Boolean)
+          .map((entry) => getShopItem(entry.id))
+          .filter((item): item is ShopItem => Boolean(item))
+          .map((item) => adventGiftName(item, locale))
           .join(", ");
         const dupe = ((data.items ?? []) as { duplicate: boolean }[]).some((entry) => entry.duplicate);
         const base = names ? fillAdvent(t.wonItems, { d: day, n: data.amount, i: names }) : fillAdvent(t.won, { d: day, n: data.amount });
@@ -663,12 +664,12 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
               const amount = prize?.points ?? 0;
               const shown = shownPrize(day);
               const hasGift = shown.shop.length > 0;
-              const giftNames = shown.shop.map((item) => item.names[locale]).join(", ");
+              const giftNames = shown.shop.map((item) => adventGiftName(item, locale)).join(", ");
               const color = day === ADVENT_DOORS ? FINALE_COLOR : DOOR_COLORS[index % DOOR_COLORS.length];
               const glyph = SPRITES[GLYPH_CYCLE[index % GLYPH_CYCLE.length]];
               const special = hasGift ? ` ${t.special}.` : "";
               const label = past
-                ? [fillAdvent(t.door, { d: day }), topic, t.practice, earned ? t.collected : ""].filter(Boolean).join(". ")
+                ? [fillAdvent(t.door, { d: day }), topic, t.practice, earned ? t.collected : "", earned ? giftNames : ""].filter(Boolean).join(". ")
                 : isOpen
                 ? `${fillAdvent(t.door, { d: day })}. ${giftNames ? `${giftNames}. ` : ""}${fillAdvent(t.opened, { n: amount })}`
                 : locked

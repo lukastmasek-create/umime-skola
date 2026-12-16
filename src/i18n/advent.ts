@@ -1,4 +1,5 @@
 import { tr8, type Locale } from "@/i18n/config";
+import type { ShopItem } from "@/lib/shop";
 
 // Texty adventního kalendáře. Šablony používají {d} (číslo okénka) a {n} (počet bodů nebo otevřených okének).
 const TEXT = {
@@ -59,18 +60,23 @@ const TEXT = {
   lights: tr8("Rozsvítit světýlka", "Light up the lights", "Lichter anschalten", "Зажечь гирлянду", "Засвітити гірлянду", "ライトをつける", "Encender las luces", "Allumer les guirlandes"),
   snow: tr8("Zatřást sněhem", "Shake the snow", "Schnee schütteln", "Встряхнуть снег", "Струсити сніг", "雪をふらせる", "Sacudir la nieve", "Secouer la neige"),
   giftTitle: tr8("Dárek z okénka {d}", "Gift from door {d}", "Geschenk aus Türchen {d}", "Подарок из окошка {d}", "Подарунок із віконця {d}", "{d}日目のプレゼント", "Regalo de la ventana {d}", "Cadeau de la case {d}"),
-  wear: tr8("Nasadit: {i}", "Wear: {i}", "Tragen: {i}", "Надеть: {i}", "Одягнути: {i}", "つける：{i}", "Usar: {i}", "Porter : {i}"),
-  worn: tr8("Nasazeno: {i}", "Worn: {i}", "Getragen: {i}", "Надето: {i}", "Одягнено: {i}", "つけました：{i}", "Puesto: {i}", "Porté : {i}"),
-  wearFailed: tr8("Nasazení se nepovedlo.", "Could not wear it.", "Das Anlegen hat nicht geklappt.", "Не удалось надеть.", "Не вдалося одягнути.", "つけられませんでした。", "No se pudo usar.", "Impossible de le porter."),
+  wear: tr8("Použít {i}", "Use the {i}", "{i} verwenden", "Применить {i}", "Застосувати {i}", "{i}を使う", "Usar {i}", "Utiliser {i}"),
+  wearing: tr8("Nastavuji {i}…", "Applying the {i}…", "{i} wird übernommen…", "Применяем {i}…", "Застосовуємо {i}…", "{i}を設定中…", "Aplicando {i}…", "Activation en cours : {i}…"),
+  worn: tr8("Používáš {i}", "Using the {i}", "{i} ist aktiv", "Используешь {i}", "Використовуєш {i}", "{i}を使用中", "Estás usando {i}", "Tu utilises {i}"),
+  wearFailed: tr8(
+    "Nepodařilo se nastavit {i}. Zkus to znovu.", "Could not apply the {i}. Try again.", "{i} konnte nicht übernommen werden. Versuch es erneut.",
+    "Не удалось применить {i}. Попробуй ещё раз.", "Не вдалося застосувати {i}. Спробуй ще раз.", "{i}を設定できませんでした。もう一度試してね。",
+    "No se pudo aplicar {i}. Inténtalo de nuevo.", "Impossible d’utiliser {i}. Réessaie.",
+  ),
   quizTag: tr8("Vánoční výzva", "Christmas challenge", "Weihnachtsaufgabe", "Рождественское задание", "Різдвяне завдання", "クリスマスチャレンジ", "Reto navideño", "Défi de Noël"),
   quizRight: tr8("Správně!", "Correct!", "Richtig!", "Верно!", "Правильно!", "正解！", "¡Correcto!", "Exact !"),
   quizWrong: tr8("Tentokrát ne.", "Not this time.", "Diesmal nicht.", "В этот раз нет.", "Цього разу ні.", "おしい！", "Esta vez no.", "Pas cette fois."),
   quizAnswerWas: tr8(
-    "Správná odpověď: {i}.", "Correct answer: {i}.", "Richtige Antwort: {i}.", "Правильный ответ: {i}.",
-    "Правильна відповідь: {i}.", "正解：{i}", "Respuesta correcta: {i}.", "Bonne réponse : {i}.",
+    "Správná odpověď: {i}", "Correct answer: {i}", "Richtige Antwort: {i}", "Правильный ответ: {i}",
+    "Правильна відповідь: {i}", "正解：{i}", "Respuesta correcta: {i}", "Bonne réponse : {i}",
   ),
-  quizCorrectMark: tr8("správná odpověď", "correct answer", "richtige Antwort", "правильный ответ", "правильна відповідь", "正解", "respuesta correcta", "bonne réponse"),
-  quizYourMark: tr8("tvoje odpověď", "your answer", "deine Antwort", "твой ответ", "твоя відповідь", "あなたの答え", "tu respuesta", "ta réponse"),
+  quizCorrectMark: tr8("Správná odpověď", "Correct answer", "Richtige Antwort", "Правильный ответ", "Правильна відповідь", "正解", "Respuesta correcta", "Bonne réponse"),
+  quizYourMark: tr8("Tvoje odpověď", "Your answer", "Deine Antwort", "Твой ответ", "Твоя відповідь", "あなたの答え", "Tu respuesta", "Ta réponse"),
   close: tr8("Zavřít", "Close", "Schließen", "Закрыть", "Закрити", "閉じる", "Cerrar", "Fermer"),
   today: tr8(
     "Dnes na tebe čeká okénko {d}.", "Door {d} is waiting for you today.", "Heute wartet Türchen {d} auf dich.", "Сегодня тебя ждёт окошко {d}.",
@@ -107,3 +113,20 @@ export function getAdventText(locale: Locale): AdventText {
 
 export const fillAdvent = (template: string, values: { d?: number; n?: number; i?: string }) =>
   template.replace("{d}", String(values.d ?? "")).replace("{n}", String(values.n ?? "")).replace("{i}", values.i ?? "");
+
+const GIFT_NAMES = {
+  avatar: tr8("avatar „{i}“", "{i} avatar", "Avatar „{i}“", "аватар «{i}»", "аватар «{i}»", "「{i}」のアバター", "el avatar «{i}»", "l’avatar « {i} »"),
+  frame: tr8("rámeček „{i}“", "{i} frame", "Rahmen „{i}“", "рамка «{i}»", "рамка «{i}»", "「{i}」のフレーム", "el marco «{i}»", "le cadre « {i} »"),
+  banner: tr8("pozadí „{i}“", "{i} banner", "Banner „{i}“", "баннер «{i}»", "банер «{i}»", "「{i}」のバナー", "el fondo «{i}»", "la bannière « {i} »"),
+  title: tr8("titul „{i}“", "{i} title", "Titel „{i}“", "титул «{i}»", "титул «{i}»", "「{i}」の称号", "el título «{i}»", "le titre « {i} »"),
+};
+
+// V oznámení je dárek v prvním pádě, po slovese na tlačítku ve čtvrtém.
+export function adventGiftName(item: ShopItem, locale: Locale, form: "label" | "action" = "label"): string {
+  const { kind, names } = item;
+  if (kind === "pet" || kind === "city") return names[locale];
+  if (locale === "cs" && item.id === "avatar-winter") return form === "action" ? "zimního avatara" : "zimní avatar";
+  if (form === "action" && locale === "cs" && kind === "avatar") return `avatara „${names.cs}“`;
+  if (form === "action" && (locale === "ru" || locale === "uk") && kind === "frame") return `рамку «${names[locale]}»`;
+  return fillAdvent(GIFT_NAMES[kind][locale], { i: names[locale] });
+}

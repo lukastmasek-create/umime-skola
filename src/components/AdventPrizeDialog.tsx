@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import type { Locale } from "@/i18n/config";
-import { fillAdvent, getAdventText } from "@/i18n/advent";
+import { adventGiftName, fillAdvent, getAdventText } from "@/i18n/advent";
 import { Avatar } from "@/components/Avatar";
 import { AdventQuizCard } from "@/components/AdventQuizCard";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
@@ -99,8 +99,6 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, open, onClose 
     event.currentTarget.style.removeProperty("--sy");
   }
 
-  const failed = items.some((item) => wear[item.id] === "error");
-
   return (
     <dialog
       ref={ref}
@@ -142,34 +140,36 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, open, onClose 
 
           {items.length > 0 && (
             <ul className="advent-gifts">
-              {items.map((item) => (
-                <li key={item.id}>
-                  {wearBody(item) ? (
-                    <>
-                      <button
-                        type="button"
-                        className="advent-wear"
-                        onClick={() => void wearItem(item)}
-                        aria-disabled={wear[item.id] === "busy" || wear[item.id] === "done" || undefined}
-                      >
-                        {fillAdvent(wear[item.id] === "done" ? t.worn : t.wear, { i: item.names[locale] })}
-                      </button>
-                      <span className="sr-only" role="status">
-                        {wear[item.id] === "done" ? fillAdvent(t.worn, { i: item.names[locale] }) : ""}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="advent-gift-name">{item.names[locale]}</span>
-                  )}
-                </li>
-              ))}
+              {items.map((item) => {
+                if (!wearBody(item)) return <li key={item.id} className="advent-gift-name">{adventGiftName(item, locale)}</li>;
+                const state = wear[item.id] ?? "idle";
+                const name = adventGiftName(item, locale, "action");
+                const label = fillAdvent(state === "done" ? t.worn : state === "busy" ? t.wearing : t.wear, { i: name });
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      className="advent-wear"
+                      data-wear-state={state}
+                      onClick={() => void wearItem(item)}
+                      aria-busy={state === "busy" || undefined}
+                      aria-disabled={state === "busy" || state === "done" || undefined}
+                    >
+                      {label}
+                    </button>
+                    <span className="sr-only" role="status">{state === "done" ? label : ""}</span>
+                    {state === "error" && (
+                      <p className="advent-note is-error" role="alert">{fillAdvent(t.wearFailed, { i: name })}</p>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           )}
 
           {view.fresh && <p className="advent-points">+{points} {t.unit}</p>}
           {!view.fresh && !view.unclaimed && <p className="advent-note">{t.collected}</p>}
           {view.duplicate && <p className="advent-note">{t.dupe}</p>}
-          {failed && <p className="advent-note is-error" role="alert">{t.wearFailed}</p>}
 
           <div className="companion-inline-slot center"><CourseCompanion cue={cue} locale={locale} avatarOverride={avatarId}/></div>
           <AdventQuizCard practice={Boolean(view.practice)} locale={locale} day={view.day} year={year} onAnswer={correct=>emit(correct?"correct":"incorrect",`advent-quiz:${year}:${view.day}`)} />
