@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import Link from "next/link";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import { getTeamsEdx } from "@/i18n/teams-edx";
 import { getTeamsAll } from "@/i18n/teams-more";
 import { tfill } from "@/i18n/teams";
@@ -13,6 +13,27 @@ import { EdxStats, type Stat } from "./EdxStats";
 
 const ICON_PLAY = <path d="M8 5v14l11-7z" fill="currentColor" />;
 
+const jumpToDetails = tr8(
+  "Přejít na podrobnosti",
+  "Jump to details",
+  "Zu den Details",
+  "К подробностям",
+  "До подробиць",
+  "詳細へ移動",
+  "Ir a los detalles",
+  "Aller aux détails",
+);
+const returnToSelection = tr8(
+  "Zpět na vybrané zadání",
+  "Back to selected assignment",
+  "Zurück zur ausgewählten Aufgabe",
+  "К выбранному заданию",
+  "До вибраного завдання",
+  "選択した課題に戻る",
+  "Volver a la tarea seleccionada",
+  "Revenir au devoir sélectionné",
+);
+
 type Props = { locale: Locale; teamId: string; teacher: boolean; active: Assignment[]; visible: Assignment[]; students: number; isDone: (a: Assignment) => boolean };
 
 /** Zadání v týmu: pruh se statistikami, seznam zadání s výsledkem a tlačítkem Hrát a detail vybraného zadání. */
@@ -21,6 +42,10 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
   const e = getTeamsEdx(locale);
   const [sel, setSel] = useState<string | null>(null);
   const cur = visible.find((a) => a.id === sel) ?? visible[0];
+  const instanceId = useId();
+  const detailsId = `task-details-${instanceId}`;
+  const detailsHeadingId = `${detailsId}-title`;
+  const selectionId = `task-selection-${instanceId}`;
 
   const sumDone = active.reduce((n, a) => n + (a.done ?? 0), 0);
   const sumTotal = active.reduce((n, a) => n + (a.students ?? 0), 0);
@@ -77,7 +102,7 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
             <ul className="flex flex-col gap-3">
               {visible.map((a) => (
                 <li key={a.id} className="flex flex-wrap items-center gap-2">
-                  <button type="button" onClick={() => setSel(a.id)} aria-pressed={cur.id === a.id} className="edx-task flex flex-wrap items-center justify-between gap-2 px-3 py-3">
+                  <button type="button" id={cur.id === a.id ? selectionId : undefined} onClick={() => setSel(a.id)} aria-controls={detailsId} aria-pressed={cur.id === a.id} className="edx-task flex flex-wrap items-center justify-between gap-2 px-3 py-3">
                     <b>{a.title}</b>
                     <span className="font-bold tabular-nums">{value(a)}</span>
                     <span className="w-full text-sm text-[var(--muted)]">
@@ -88,14 +113,19 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
                     </span>
                   </button>
                   {play(a)}
+                  {cur.id === a.id && (
+                    <a className="edx-action edx-task-jump inline-flex items-center justify-center gap-2 px-3 py-2 font-bold" href={`#${detailsHeadingId}`}>
+                      <span>{jumpToDetails[locale]}</span><span aria-hidden="true">↓</span>
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
           </section>
 
-          <aside className="card edx-task-details flex flex-col gap-4 p-5" aria-label={cur.title}>
+          <aside id={detailsId} className="card edx-task-details flex flex-col gap-4 p-5" aria-labelledby={detailsHeadingId}>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 key={cur.id} className="edx-pop text-lg font-extrabold leading-tight">{cur.title}</h3>
+              <h3 id={detailsHeadingId} tabIndex={-1} key={cur.id} className="edx-pop text-lg font-extrabold leading-tight">{cur.title}</h3>
               {teacher && (cur.students ?? 0) - (cur.done ?? 0) > 0 && <Pill tone="danger">{tfill(e.missing, (cur.students ?? 0) - (cur.done ?? 0))}</Pill>}
               {!teacher && cur.due === "overdue" && !isDone(cur) && <Pill tone="danger">{t.afterDeadline}</Pill>}
               {!teacher && cur.due === "soon" && !isDone(cur) && <Pill tone="warn">{t.dueSoon}</Pill>}
@@ -129,6 +159,9 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
             <div className="flex flex-col gap-2 border-t border-[var(--border-soft)] pt-4">
               {play(cur, true)}
               <Link href={`/${locale}/tymy/${teamId}/zadani/${cur.id}`} className="edx-action px-5 py-2.5 text-center text-sm font-bold">{e.openTask}</Link>
+              <a className="edx-action edx-task-jump inline-flex items-center justify-center gap-2 px-3 py-2 font-bold" href={`#${selectionId}`}>
+                <span aria-hidden="true">↑</span><span>{returnToSelection[locale]}</span>
+              </a>
             </div>
           </aside>
         </div>
