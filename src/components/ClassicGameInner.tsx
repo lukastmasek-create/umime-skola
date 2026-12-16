@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getClassicText } from "@/i18n/classic";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import type { GameQuestion } from "@/i18n/game";
 import { getGamesUiText } from "@/i18n/games-meta";
+import { getTestText } from "@/i18n/test";
 import { readBest, type Best } from "@/lib/game-best";
 import { GAMES, type ArenaTone, type ClassicSlug } from "@/lib/games";
 import { Bingo } from "./classic/Bingo";
@@ -37,6 +38,12 @@ const CLASSIC_TONES: Record<ClassicSlug, ArenaTone> = {
   blesk: "race", obrana: "survival", oblekani: "teams",
 };
 
+const courseLabel = tr8("Kurz", "Course", "Kurs", "Курс", "Курс", "コース", "Curso", "Cours");
+const difficultyLabel = tr8(
+  "Zvolená obtížnost", "Selected difficulty", "Gewählte Schwierigkeit",
+  "Выбранная сложность", "Вибрана складність", "選択した難易度", "Dificultad elegida", "Difficulté choisie",
+);
+
 // Klasické hry nad otázkami kurzu. Nejdřív jednotná úvodní obrazovka (jak hrát, rekord, start),
 // pak samotná hra. Míchání je náhodné, proto se vykresluje jen v prohlížeči.
 export function ClassicGameInner({
@@ -47,6 +54,7 @@ export function ClassicGameInner({
   courseSlug,
   backHref,
   backLabel,
+  courseTitle,
 }: {
   locale: Locale;
   game: ClassicSlug;
@@ -55,6 +63,7 @@ export function ClassicGameInner({
   courseSlug: string;
   backHref: string;
   backLabel?: string;
+  courseTitle?: string;
 }) {
   const t = getClassicText(locale);
   const ui = getGamesUiText(locale);
@@ -93,6 +102,18 @@ export function ClassicGameInner({
             </p>
           )}
         </div>
+        {courseTitle?.trim() && (
+          <dl className="classic-guide-context">
+            <div>
+              <dt>{courseLabel[locale]}</dt>
+              <dd>{courseTitle}</dd>
+            </div>
+            <div>
+              <dt>{difficultyLabel[locale]}</dt>
+              <dd>{getTestText(locale).difficulties[difficulty - 1]}</dd>
+            </div>
+          </dl>
+        )}
         <section className="game-instructions classic-guide-goal">
           <h2>{ui.howTo}</h2>
           <p><ClassicGoal locale={locale} intro={meta.intro} /></p>

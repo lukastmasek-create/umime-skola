@@ -564,3 +564,33 @@
   .classic-guide-stage .classic-guide-toggle,
   .classic-guide-stage .classic-guide-start { flex: 1 1 100%; }
 }
+
+/* Course rounds can share the same game title. Keep this context distinct
+   from the instructions and optional record, without adding another action. */
+.game-page .classic-guide-stage .classic-guide-context {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .45rem .65rem;
+  margin: 0;
+  font: 650 var(--type-ui)/var(--lh-snug) var(--font-sans);
+}
+
+.classic-guide-context div {
+  min-inline-size: 0;
+  padding: .5rem .65rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--classic-cut);
+  corner-shape: notch;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.classic-guide-context dt {
+  color: var(--muted);
+}
+
+.classic-guide-context dd {
+  margin: .15rem 0 0;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}

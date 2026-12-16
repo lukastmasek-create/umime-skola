@@ -9,6 +9,7 @@ for (const options of [
   { width: 1440, locale: "en", game: "milionar", title: "Summit Climb" },
 ]) {
   const { width, locale, game, title } = options;
+  const difficulty = { cs: "Nejsnazší", de: "Am leichtesten", en: "Easiest" }[locale];
   test(`${game} instructions fit with Large Text at ${width}px (${locale})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -20,8 +21,15 @@ for (const options of [
     await page.goto(`${course}/kurz/1/hra/${game}`);
     const start = page.locator(".fs-classic button.arena-btn.self-start");
     await expect(start).toBeVisible();
+    const context = page.locator(".classic-guide-context");
+    await expect(context.locator("dd").first()).not.toBeEmpty();
+    await expect(context.locator("dd").last()).toHaveText(difficulty);
+    expect(await context.evaluate((node) => node.scrollWidth)).toBeLessThanOrEqual(
+      Math.ceil((await context.boundingBox()).width),
+    );
     await expect(page.locator(".glife .course-companion")).toHaveCount(0);
     await start.press("Enter");
+    await expect(context).toHaveCount(0);
     const header = page.locator("header.game-instructions");
     const heading = header.getByRole("heading", { name: title });
     await expect(heading).toBeVisible();
