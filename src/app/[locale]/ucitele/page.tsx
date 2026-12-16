@@ -25,10 +25,6 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
   if (!isLocale(locale)) notFound();
   const t = getAudiencePagesText(locale as Locale).teachers;
   const intro = getTeacherIntro(locale);
-  const screenshots = [
-    { src: "/home/ucitele-nova-hra.webp", width: 896, height: 406, caption: intro.setup },
-    { src: "/home/ucitele-kod-hry.webp", width: 1080, height: 287, caption: intro.join },
-  ];
   const heading = { fontFamily: "var(--font-heading)" };
 
   return (
@@ -52,6 +48,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
             <p className="text-sm text-[var(--muted)]">{t.ctaHint}</p>
           </div>
           <nav aria-label={t.nav} className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <a href="#jak-spustit-kviz" className="audience-help-link">{intro.guideTitle}</a>
             <a href="#ceny" className="audience-help-link">{intro.costsTitle}</a>
             <a href="#faq" className="audience-help-link">{t.faqTitle}</a>
           </nav>
@@ -63,6 +60,35 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
       </noscript>
 
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+        <section className="teacher-quiz-guide audience-note mb-12" aria-labelledby="jak-spustit-kviz">
+          <h2 id="jak-spustit-kviz" tabIndex={-1} className="mb-5 text-xl font-bold sm:text-2xl" style={heading}>{intro.guideTitle}</h2>
+          <ol className="teacher-quiz-steps" role="list">
+            {intro.guideSteps.map((step, i) => (
+              <li key={step.title}>
+                <span className="teacher-quiz-number" aria-hidden="true">{i + 1}</span>
+                <div className="teacher-quiz-step-copy">
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                  {i === 1 && <a href={`/${locale}/hrat-spolecne#live-pin`} className="audience-help-link">{intro.pupilLink}</a>}
+                </div>
+                {i < 2 && (
+                  <figure>
+                    <Image
+                      src={i === 0 ? "/home/ucitele-nova-hra.webp" : "/home/ucitele-kod-hry.webp"}
+                      width={i === 0 ? 896 : 1080}
+                      height={i === 0 ? 406 : 287}
+                      alt=""
+                      sizes="(min-width: 896px) 410px, (min-width: 768px) 45vw, 100vw"
+                      className="h-auto w-full rounded-xl"
+                    />
+                    <figcaption>{i === 0 ? intro.setup : intro.join}</figcaption>
+                  </figure>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {/* Tři kroky jako zvýrazněné karty; prostřední je vybraná */}
         <section className="mb-16">
           <p className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{t.stepsTitle}</p>
@@ -105,18 +131,6 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
             </LiveCardItem>
           ))}
         </ul>
-
-        <section className="mb-12">
-          <h2 className="mb-5 text-xl font-bold sm:text-2xl" style={heading}>{intro.screenshots}</h2>
-          <div className="grid items-start gap-6 sm:grid-cols-2">
-            {screenshots.map(({ caption, ...image }) => (
-              <figure key={image.src} className="audience-note">
-                <Image {...image} alt="" sizes="(min-width: 896px) 420px, (min-width: 640px) 50vw, 100vw" className="h-auto w-full rounded-xl" />
-                <figcaption className="mt-2 text-sm text-[var(--muted)]">{caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
 
         <section className="audience-note mb-12">
           <h2 id="ceny" tabIndex={-1} className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.costsTitle}</h2>

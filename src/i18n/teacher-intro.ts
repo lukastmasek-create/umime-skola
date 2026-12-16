@@ -65,7 +65,41 @@ const operator = tr8(
 
 const contact = tr8("Kontaktovat tým", "Contact the team", "Team kontaktieren", "Связаться с командой", "Написати команді", "運営チームへのお問い合わせ", "Contactar con el equipo", "Contacter l’équipe");
 const quiz = tr8("Založit živý kvíz", "Start a live quiz", "Live-Quiz starten", "Запустить викторину", "Запустити вікторину", "ライブクイズを作成する", "Crear un quiz en directo", "Créer un quiz en direct");
-const screenshots = tr8("Jak vypadá živý kvíz", "What a live quiz looks like", "So sieht ein Live-Quiz aus", "Как выглядит викторина", "Як виглядає вікторина", "ライブクイズの画面", "Así es un quiz en directo", "À quoi ressemble un quiz en direct ?");
+const guideTitle = tr8("Jak spustit kvíz ve třídě", "How to run a class quiz", "So startest du ein Quiz in der Klasse", "Как провести викторину в классе", "Як провести вікторину в класі", "クラスでクイズを始めるには", "Cómo dirigir un quiz en clase", "Comment animer un quiz en classe");
+const chooseTitle = tr8("Založ kvíz", "Create a quiz", "Quiz erstellen", "Создайте викторину", "Створіть вікторину", "クイズを作る", "Crea un quiz", "Crée un quiz");
+const chooseText = tr8(
+  "Otevři „Založit živý kvíz“, vyber kurz a vytvoř hru. Otevře se čekárna.",
+  "Open “Start a live quiz”, choose a course and create the game to open the lobby.",
+  "Öffne „Live-Quiz starten“, wähle einen Kurs und erstelle das Spiel. So gelangst du in den Warteraum.",
+  "Нажмите «Запустить викторину», выберите курс и создайте игру. Откроется зал ожидания.",
+  "Натисніть «Запустити вікторину», виберіть курс і створіть гру. Відкриється кімната очікування.",
+  "「ライブクイズを作成する」を開き、コースを選んでゲームを作ると、待機画面が表示されます。",
+  "Abre «Crear un quiz en directo», elige un curso y crea la partida para abrir la sala de espera.",
+  "Ouvre « Créer un quiz en direct », choisis un cours et crée la partie pour ouvrir la salle d’attente.",
+);
+const shareTitle = tr8("Pozvi žáky", "Invite pupils", "Lernende einladen", "Пригласите учеников", "Запросіть учнів", "生徒を招待する", "Invita al alumnado", "Invite les élèves");
+const shareText = tr8(
+  "V čekárně ukaž QR kód nebo šestimístný kód hry. Po načtení QR kódu či zadání kódu hry žáci vyplní přezdívku. Účet nepotřebují.",
+  "Show the QR code or six-digit game code from the lobby. Pupils scan the QR code or enter the game code, then type a nickname. They don’t need an account.",
+  "Zeige den QR-Code oder den sechsstelligen Spielcode aus dem Warteraum. Lernende scannen den QR-Code oder geben den Spielcode ein und wählen dann einen Spitznamen. Ein Konto brauchen sie nicht.",
+  "Покажите QR-код или шестизначный код игры из зала ожидания. Ученики сканируют QR-код или вводят код игры, а затем вводят псевдоним. Аккаунт им не нужен.",
+  "Покажіть QR-код або шестизначний код гри з кімнати очікування. Учні сканують QR-код або вводять код гри, а потім зазначають нікнейм. Обліковий запис не потрібен.",
+  "待機画面のQRコードか6桁のゲームコードを見せます。生徒はQRコードを読み取るかゲームコードを入力し、次にニックネームを入力します。アカウントは不要です。",
+  "Muestra el código QR o el código de seis cifras de la sala de espera. El alumnado escanea el QR o introduce el código de la partida y después escribe un alias. No necesita cuenta.",
+  "Montre le QR code ou le code à six chiffres de la salle d’attente. Les élèves scannent le QR code ou saisissent le code de la partie, puis entrent un pseudo. Aucun compte n’est nécessaire.",
+);
+const startTitle = tr8("Spusť hru, až jsou všichni připravení", "Start when everyone is ready", "Wenn alle bereit sind, starte das Spiel", "Начните игру, когда все будут готовы", "Почніть гру, коли всі будуть готові", "全員そろったらゲームを始める", "Empieza cuando todo el grupo esté listo", "Lance la partie quand tout le monde est prêt");
+const startText = tr8(
+  "Počkej, až v seznamu hráčů uvidíš přezdívky všech, kdo mají hrát. Pak spusť hru.",
+  "Wait until the player list shows the nicknames of everyone who should play. Then start the game.",
+  "Warte, bis die Spitznamen aller Mitspielenden in der Liste stehen. Starte dann das Spiel.",
+  "Дождитесь, пока в списке игроков появятся псевдонимы всех участников. Затем начните игру.",
+  "Дочекайтеся, поки в списку гравців з’являться нікнейми всіх учасників. Потім почніть гру.",
+  "参加する全員のニックネームがプレイヤー一覧に表示されたら、ゲームを始めます。",
+  "Espera a que aparezcan en la lista los alias de todas las personas que van a jugar. Después, inicia la partida.",
+  "Attends que les pseudos de toutes les personnes qui vont jouer figurent dans la liste. Puis lance la partie.",
+);
+const pupilLink = tr8("Otevřít stránku pro zadání kódu", "Open the page to enter a game code", "Seite zur Code-Eingabe öffnen", "Открыть страницу ввода кода", "Відкрити сторінку для введення коду", "ゲームコードの入力ページを開く", "Abrir la página para introducir el código", "Ouvrir la page de saisie du code");
 const setup = tr8("Výběr otázek při založení hry", "Choosing questions for a new game", "Fragen für ein neues Spiel auswählen", "Выбор вопросов для новой игры", "Вибір запитань для нової гри", "新しいゲームの問題を選ぶ画面", "Selección de preguntas al crear una partida", "Choisir les questions d’une nouvelle partie");
 const join = tr8("Připojení zadáním kódu hry", "Joining with a game code", "Mit einem Spielcode teilnehmen", "Вход в игру по коду", "Приєднання до гри за кодом", "ゲームコードで参加する画面", "Acceso a una partida mediante un código", "Rejoindre une partie avec un code");
 
@@ -74,6 +108,12 @@ export function getTeacherIntro(locale: Locale) {
     title: title[locale], subtitle: subtitle[locale], quiz: quiz[locale],
     costsTitle: costsTitle[locale], free: free[locale], paid: paid[locale],
     operatorTitle: operatorTitle[locale], operator: operator[locale], contact: contact[locale],
-    screenshots: screenshots[locale], setup: setup[locale], join: join[locale],
+    guideTitle: guideTitle[locale], pupilLink: pupilLink[locale],
+    guideSteps: [
+      { title: chooseTitle[locale], text: chooseText[locale] },
+      { title: shareTitle[locale], text: shareText[locale] },
+      { title: startTitle[locale], text: startText[locale] },
+    ],
+    setup: setup[locale], join: join[locale],
   };
 }
