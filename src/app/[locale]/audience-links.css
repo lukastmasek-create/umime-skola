@@ -127,3 +127,72 @@
 @media (forced-colors: active) {
   .audience-page .student-start-actions .btn-bouncy:focus-visible { outline-color: Highlight; }
 }
+
+
+/* The live-quiz guide is instructional text, not an interactive progress tracker. */
+.teacher-quiz-guide #jak-spustit-kviz {
+  scroll-margin-block-start: 7rem;
+}
+
+.teacher-quiz-guide #jak-spustit-kviz:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: .2rem;
+}
+
+.teacher-quiz-steps {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teacher-quiz-steps > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem .8rem;
+  padding: clamp(.8rem, 2.5vw, 1.15rem);
+  border: 1px solid #495c8d;
+  border-radius: var(--radius-card);
+  corner-shape: notch;
+  background: #101a34;
+}
+
+.teacher-quiz-steps > li:last-child { border-inline-start: .25rem solid #94efca; }
+
+.teacher-quiz-number {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75em;
+  block-size: 1.75em;
+  border-radius: 4px;
+  corner-shape: notch;
+  background: #94efca;
+  color: #101a34;
+  font-weight: 800;
+}
+
+.teacher-quiz-step-copy h3 {
+  color: var(--foreground);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.teacher-quiz-step-copy p { margin-block-start: .35rem; color: var(--muted); line-height: 1.55; }
+.teacher-quiz-step-copy a { margin-block-start: .3rem; }
+
+.teacher-quiz-steps figure { grid-column: 1 / -1; min-inline-size: 0; margin: 0; }
+.teacher-quiz-steps figure img { display: block; inline-size: 100%; block-size: auto; }
+.teacher-quiz-steps figcaption { margin-block-start: .35rem; color: var(--muted); }
+
+@media (min-width: 48rem) {
+  .teacher-quiz-steps > li:has(figure) { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.05fr); }
+  .teacher-quiz-steps figure { grid-column: 3; }
+}
+
+@media (forced-colors: active) {
+  .teacher-quiz-guide #jak-spustit-kviz:focus-visible { outline-color: Highlight; }
+  .teacher-quiz-number { border: 1px solid CanvasText; }
+}
