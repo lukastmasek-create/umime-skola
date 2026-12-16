@@ -62,8 +62,9 @@ export function ProgressCard({
   locale,
   profile,
   celebration,
+  children,
   delay = 0,
-}: CardProps & { profile: SanctuaryProfileData; celebration: CelebrationInput }) {
+}: CardProps & { profile: SanctuaryProfileData; celebration: CelebrationInput; children?: ReactNode }) {
   const t = getHudText(locale);
   const active = useCelebration(celebration);
   const { level, xp, intoLevel, neededForNext, percent, rank, players, points } = profile;
@@ -152,6 +153,7 @@ export function ProgressCard({
             </div>
           )}
         </dl>
+        {children}
       </div>
     </HudFrame>
   );

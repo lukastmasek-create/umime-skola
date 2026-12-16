@@ -21,7 +21,7 @@ export function HudFrame({
   children: ReactNode;
 } & Record<string, unknown>) {
   return (
-    <Tag className={`sx-frame ${className}`} data-tone={tone} style={{ ...style, ["--sx-delay" as string]: `${delay}ms` }} {...rest}>
+    <Tag className={`sx-frame ${className}`} data-motion-reveal data-tone={tone} style={{ ...style, ["--sx-delay" as string]: `${delay}ms` }} {...rest}>
       <div className="sx-frame-body">{children}</div>
     </Tag>
   );

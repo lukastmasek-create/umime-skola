@@ -5,6 +5,7 @@ const account = {
   school: { name: "Collège international des sciences et des technologies", city: "Lyon" },
   level: 8, xp: 1624, percent: 71, neededForNext: 200, intoLevel: 142, rank: 27, players: 123456,
   unlocks: [], title: null,
+  hud: { order: ["practice", "daily", "progress", "favorites", "recent"], hidden: ["progress"] },
 };
 const challenges = {
   streak: { current: 3, best: 7, doneToday: true, atRisk: false },
@@ -78,7 +79,16 @@ for (const [locale, width, height] of [["fr", 320, 568], ["de", 320, 690], ["cs"
     await expect(page.locator(".sx-section")).toHaveCSS("animation-name", "none");
     await expect(overview).toHaveAttribute("aria-selected", "true");
     await page.evaluate(() => document.fonts.ready);
-    await expectFit(page.locator(".sx-topbar button:visible, .sx-switcher [role=tab]"));
+    await expectFit(page.locator(".sx-topbar button:visible, .sx-topbar a:visible, .sx-switcher [role=tab]"));
+    await expect(page.locator(".sx-main .sx-learning")).toHaveCount(1);
+    await expect(page.locator("#sx-progress-title")).toBeVisible();
+    await expect(page.locator(".sx-stage-slot")).toBeVisible();
+    await expect(page.locator(".sx-stats, .sx-card-tools, .sx-layout-bar")).toHaveCount(0);
+    const topbar = await page.locator(".sx-topbar").boundingBox();
+    const level = await page.locator('.sx-identity [data-kind="level"]').boundingBox();
+    const actions = await page.locator(".sx-topbar-actions").boundingBox();
+    expect(Math.abs(level.x + level.width / 2 - topbar.x - topbar.width / 2)).toBeLessThan(1);
+    expect(actions.y).toBeGreaterThan(level.y + level.height);
     await overview.press("ArrowRight");
     await expect(collection).toBeFocused();
     await expect(page).toHaveURL(/#sbirka$/);
