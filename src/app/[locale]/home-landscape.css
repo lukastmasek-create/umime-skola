@@ -1,4 +1,4 @@
-/* Center the introduction and its primary actions in the forest clearing. */
+/* Keep the street visible below the hero controls. */
 body:has(> main.world > .home-landscape) {
   --journey-width: 76rem;
   --journey-gutter: clamp(1rem, 4vw, 3rem);
@@ -6,38 +6,55 @@ body:has(> main.world > .home-landscape) {
 .space-page.home-landscape {
   --home-header-height: var(--site-header-height);
   --home-viewport: max(0px, 100dvh - var(--home-header-height));
-  padding-block-start: 0;
+  padding-block: 0;
+  position: relative;
+  isolation: isolate;
+  background: #101f40;
 }
-.home-landscape .home-panorama {
-  --panorama-fade: clamp(2.5rem, 9vw, 7rem);
+.home-landscape .winter-world {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.winter-viewport {
+  position: sticky;
+  top: var(--home-header-height);
+  height: var(--home-viewport);
+  background: linear-gradient(#11254e, #546999 55%, #cbdced 80%, #31416b);
+}
+.winter-viewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+.space-page.home-landscape .home-panorama {
   display: grid;
   place-items: center;
-  min-block-size: max(0px, var(--home-viewport) - 5rem);
+  min-block-size: var(--home-viewport);
+  padding-block-end: clamp(5.5rem, 15svh, 9rem);
+  background: transparent;
 }
-.home-landscape .home-panorama::before,
-.home-landscape .home-panorama::after {
+.home-landscape .home-panorama::before {
   content: "";
   position: absolute;
   pointer-events: none;
   z-index: -1;
-}
-.home-landscape .home-panorama::before {
-  inset: 0 0 calc(-1 * var(--panorama-fade));
-  background:
-    radial-gradient(ellipse at 50% 40%, #0a1a2ef2, #0a1a2eb8 34%, transparent 73%),
-    radial-gradient(ellipse at 12% 66%, #235c7b66, transparent 47%),
-    radial-gradient(ellipse at 91% 11%, #c289504f, transparent 46%),
-    radial-gradient(ellipse 52% 21% at 50% 100%, #43858749, transparent),
-    linear-gradient(to bottom, #07142638, transparent 28%, #081827ec calc(100% - var(--panorama-fade)), transparent);
-}
-.home-landscape .home-panorama::after {
   inset: 0;
-  background: conic-gradient(from 196deg at 83% -14%,
-    transparent 0deg, #f8cb8438 9deg, #f8cb8412 15deg, transparent 17deg,
-    #f8cb841f 22deg, #f8cb8445 27deg, transparent 34deg,
-    #a0dfff24 41deg, transparent 48deg
-  );
-  mask-image: radial-gradient(ellipse 75% 85% at 79% 0%, #000 20%, transparent 92%);
+  background: radial-gradient(ellipse 52% 54% at 50% 42%, #061631ed 0%, #091b37bb 46%, transparent 100%);
+}
+.space-page.home-landscape .home-lobby-zone {
+  padding-block: 1rem 2rem;
+  background: linear-gradient(#07152b88, #07152bc9) !important;
+}
+@media (width < 54rem), (height < 43rem) {
+  .home-landscape .home-panorama::before {
+    background: linear-gradient(#08173270, #081732bb 30%, #081732ad 78%, transparent);
+  }
+}
+@media (forced-colors: active), print {
+  .winter-world, .home-landscape .home-panorama::before { display: none; }
 }
 .home-landscape.home-px .home-hero-layout {
   width: min(100%, var(--journey-width));
@@ -46,7 +63,7 @@ body:has(> main.world > .home-landscape) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: clamp(1.25rem, 3svh, 2rem);
+  gap: clamp(.85rem, 2.45svh, 1.65rem);
   text-align: center;
 }
 .home-landscape.home-px .home-hero-copy {
@@ -106,9 +123,6 @@ body:has(> main.world > .home-landscape) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .home-landscape .home-panorama::after {
-    animation: home-hero-rays-in 1.1s var(--ease-out) backwards;
-  }
   :root:not([data-motion="off"]) .home-hero-action-depth {
     animation: home-hero-arrive 570ms var(--motion-ease) 200ms backwards;
   }
@@ -126,14 +140,7 @@ body:has(> main.world > .home-landscape) {
     translate: none !important;
   }
 }
-@keyframes home-hero-rays-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 @media (forced-colors: active) {
-  .home-landscape .home-panorama::after,
-  .home-landscape .home-hero-motes { visibility: hidden; }
   .home-hero-action-depth { filter: none; }
   .home-landscape.home-px .home-hero-action { clip-path: none; }
   .home-landscape .home-hero-action:focus-visible { outline-color: Highlight; }
@@ -178,8 +185,7 @@ body:has(> main.world > .home-landscape) {
 .home-landscape .home-continue-depth { max-width: none; }
 .home-landscape .home-advent-depth { max-width: none; }
 .home-landscape.home-px .home-daily-card {
-  --frame-fill: linear-gradient(90deg, #102840fc 28%, #102840c9),
-    url('/home/lobby/daily-scene-v1.webp') right center / auto 100% no-repeat #102840;
+  --frame-fill: linear-gradient(110deg, #102840, #25345d);
 }
 @media (forced-colors: active) {
   /* The quiz result and its link need separate edges when the picture and fill disappear. */
@@ -204,7 +210,7 @@ body:has(> main.world > .home-landscape) {
   }
 }
 
-/* Craft pass: tactile faces, ink joinery, and one small trail sign per place. */
+/* Raised hero actions. */
 .home-landscape.home-px .home-hero-action-depth {
   filter: drop-shadow(0 4px #071426) drop-shadow(0 7px 3px #050e2080);
 }
@@ -252,108 +258,6 @@ body:has(> main.world > .home-landscape) {
   box-shadow: inset 0 3px var(--key-well), inset 0 -2px var(--key-shadow);
 }
 
-/* Keep the title clear of the notched rim and let long translated tabs
-   determine their own widths instead of splitting single words. */
-@media (width < 30rem) {
-  .home-landscape .home-trail .home-games-heading { padding-inline: .8rem; }
-  .home-landscape .home-trail .home-games-heading > svg { display: none; }
-  .home-landscape .home-trail .home-games-heading:lang(fr) h2 { font-size: var(--type-h3); }
-}
-@media (width < 55rem) {
-  .home-landscape .home-trail .home-game-tabs:not(:lang(cs)) {
-    display: flex;
-    flex-wrap: wrap;
-  }
-  .home-landscape .home-trail .home-game-tabs:not(:lang(cs)) button {
-    flex: 1 1 0;
-    min-inline-size: max-content;
-    padding-inline: .6rem;
-  }
-  /* The sliding line assumes three equal columns. The raised gold face
-     and keyboard focus ring still identify the active tab. */
-  .home-landscape .home-trail .home-game-tabs:not(:lang(cs))::after { content: none; }
-}
-.home-landscape .home-trail .home-game-tabs button {
-  background: #193449;
-  box-shadow: inset 0 2px #466176, inset 0 -4px #0a1c2d;
-}
-.home-landscape .home-trail .home-game-tabs button[aria-selected="true"] {
-  background: #f6cc78;
-  box-shadow: inset 0 2px #ffe7b0, inset 0 -4px #a16a2a;
-}
-.home-landscape .home-trail .home-game-tabs button:active {
-  box-shadow: inset 0 3px #07142655, inset 0 -1px #07142655;
-}
-
-.space-page.home-px.home-landscape .home-trail .home-destination.home-main-frame {
-  --frame-edge: linear-gradient(
-    to bottom, color-mix(in srgb, var(--tone) 56%, #213b50),
-    #3b5163 38%, #263c50 82%, #0c1928
-  );
-  --frame-fill: #10283d;
-  --scene-border: color-mix(in srgb, var(--tone) 48%, #25374a);
-}
-.space-page.home-px.home-landscape .home-trail .home-destination.home-main-frame::before {
-  box-shadow: inset 0 1px #ffffff1a, inset 0 -3px #0714268c;
-}
-.home-landscape .home-trail .home-destination .home-destination-art {
-  /* No scanlines or gloss. A shaded edge seats the scene into its frame. */
-  box-shadow: inset 0 0 0 1px var(--scene-border);
-}
-.home-landscape.home-px .home-trail .home-destination:focus-visible .home-destination-art img {
-  transform: none;
-}
-.home-landscape .home-trail .home-destination-art::after {
-  background: linear-gradient(0deg, #0714267a, transparent 22%);
-  box-shadow: inset 0 0 0 1px var(--scene-border), inset 0 -3px #07142670;
-}
-.home-landscape .home-trail-mark {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  z-index: 1;
-  inset-inline-start: .55rem;
-  inset-block-end: .55rem;
-  inline-size: 31px;
-  block-size: 31px;
-  clip-path: var(--pixel-corner-cut);
-  border: 1px solid var(--scene-border);
-  background: #102437;
-  color: var(--tone);
-  box-shadow: inset 0 1px #ffffff25, inset 0 -3px #071426;
-  pointer-events: none;
-}
-.home-landscape .home-trail-mark > svg { shape-rendering: crispEdges; }
-.home-landscape .home-destination--compact .home-trail-mark {
-  inline-size: 26px;
-  block-size: 26px;
-}
-.home-landscape .home-trail .home-destination-action {
-  --trail-face: color-mix(in srgb, var(--tone), #fff2d4 14%);
-  --trail-base: color-mix(in srgb, var(--tone) 55%, #152338);
-  max-inline-size: 100%;
-  border-color: transparent;
-  background: var(--trail-face);
-  box-shadow: inset 0 2px #ffffff58, inset 0 -4px var(--trail-base);
-}
-.home-landscape .home-trail .home-destination--compact .home-destination-action {
-  --trail-face: #1b354b;
-  --trail-base: #0a1e2e;
-  border-color: var(--scene-border);
-}
-.home-landscape .home-trail .home-destination:active .home-destination-action {
-  box-shadow: inset 0 3px #07142642, inset 0 -1px var(--trail-base);
-}
-.space-page.home-px.home-landscape .home-trail .home-destination.home-main-frame:focus-visible {
-  --frame-edge: #fff3cc;
-  --scene-border: #b6a57b;
-}
-@media (hover: hover) and (pointer: fine) {
-  .space-page.home-px.home-landscape .home-trail .home-destination.home-main-frame:hover:where(:not(:focus-visible)) {
-    --frame-edge: linear-gradient(to bottom, var(--tone), #556b7c 52%, #183043);
-  }
-}
-
 .home-landscape.home-px #home-lobby-intro .home-dashboard-entry-link {
   border-radius: 0;
   clip-path: var(--pixel-corner-cut);
@@ -369,150 +273,13 @@ body:has(> main.world > .home-landscape) {
 }
 
 @media (forced-colors: active) {
-  .space-page.home-px.home-landscape .home-trail .home-destination.home-main-frame {
-    clip-path: none;
-    border: 1px solid LinkText;
-  }
-  .space-page.home-px.home-landscape .home-trail .home-destination.home-main-frame:focus-visible {
-    outline-color: Highlight;
-  }
-  .home-landscape .home-trail .home-trail-mark,
-  .home-landscape .home-trail .home-destination-action,
   .home-landscape.home-px #home-lobby-intro .home-dashboard-entry-link {
     clip-path: none;
     border: 1px solid LinkText;
   }
-  .home-landscape.home-px :is(.home-hero-action, #home-lobby-intro .home-dashboard-entry-link):focus-visible {
-    outline-color: Highlight;
-  }
+  .home-landscape.home-px #home-lobby-intro .home-dashboard-entry-link:focus-visible { outline-color: Highlight; }
 }
 
-/* Glade staging: foreground banks frame the view instead of competing with the copy. */
-.home-landscape .home-forest-edges {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  overflow: clip;
-  pointer-events: none;
-  z-index: 0;
-  mask-image: linear-gradient(black calc(100% - 12px), transparent 100%);
-}
-.home-landscape .home-forest-bank {
-  display: block;
-  flex: none;
-  width: min(31vw, 29rem);
-  height: auto;
-}
-.home-landscape .home-forest-bank--east { width: min(33vw, 32rem); }
-.home-landscape.home-px .home-hero-layout {
-  position: relative;
-  z-index: 1;
-  row-gap: clamp(.85rem, 2.45svh, 1.65rem);
-}
-.home-landscape .home-glade-signs {
-  width: min(100%, 28rem);
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.45rem, 2vw, .75rem);
-}
-.home-landscape .home-glade-sign {
-  --sign-accent: #ffd88e;
-  --sign-rim: #806544;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .45rem;
-  min-block-size: 44px;
-  min-inline-size: 0;
-  padding: .38rem .55rem;
-  clip-path: var(--pixel-corner-cut);
-  border: 1px solid var(--sign-rim);
-  background: #122a3c;
-  box-shadow: inset 0 1px #ffffff18, inset 0 -3px #081824;
-  color: #fff2d4;
-  font: 750 var(--type-ui)/var(--lh-snug) var(--font-body), sans-serif;
-  text-align: start;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.home-landscape .home-glade-sign--games {
-  --sign-accent: #a4e1c4;
-  --sign-rim: #497969;
-}
-.home-landscape .home-glade-sign-mark {
-  display: grid;
-  place-items: center;
-  inline-size: 29px;
-  block-size: 29px;
-  background: #0a1e2d;
-  clip-path: var(--pixel-corner-cut);
-  box-shadow: inset 0 1px #ffffff21, inset 0 -2px #071426;
-  color: var(--sign-accent);
-}
-.home-landscape .home-glade-sign-arrow { color: var(--sign-accent); }
-.home-landscape .home-glade-sign:focus-visible {
-  outline: 3px solid #fff3cc;
-  outline-offset: -5px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .home-landscape .home-glade-sign:hover {
-    background: #1c3a4b;
-    border-color: var(--sign-accent);
-  }
-}
-.home-landscape .home-glade-sign:active { box-shadow: inset 0 3px #071426; }
-
-.home-landscape .home-trail-stops > li::after {
-  border: 0;
-  background: #ffe0a2;
-  box-shadow: inset 0 0 0 3px #695638, inset 0 0 0 5px #253c40;
-}
-@media (width < 56rem) {
-  .home-landscape .home-trail-stops {
-    background:
-      repeating-linear-gradient(to bottom, #bf955f 0 3px, #3b5350 3px 10px) .44rem center / .12rem 100% no-repeat,
-      linear-gradient(#0a1c29, #0a1c29) .31rem center / .4rem 100% no-repeat;
-  }
-}
-@media (width < 40rem) {
-  .home-landscape .home-forest-bank,
-  .home-landscape .home-forest-bank--east { width: 35vw; }
-  .home-landscape .home-glade-signs { width: min(100%, 24rem); }
-}
-@media (width < 24rem) {
-  .home-landscape .home-glade-sign { grid-template-columns: auto minmax(0, 1fr); }
-  .home-landscape .home-glade-sign-arrow { display: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .home-landscape .home-glade-sign {
-    transition: translate 140ms steps(2, end);
-  }
-  :root:not([data-motion="off"]) .home-landscape .home-glade-sign:active { translate: 0 2px; }
-  :root:not([data-motion="off"]) .home-landscape .home-forest-lamp {
-    animation: home-forest-lamp-wake 1.3s steps(4, end) both;
-  }
-  :root:not([data-motion="off"]) .home-landscape .home-forest-bank--east .home-forest-lamp {
-    animation-delay: .18s;
-  }
-}
-@keyframes home-forest-lamp-wake {
-  0% { opacity: .58; }
-  52% { opacity: .84; }
-  71% { opacity: .73; }
-  100% { opacity: 1; }
-}
-@media (forced-colors: active) {
-  .home-landscape .home-forest-edges { display: none; }
-  .home-landscape .home-glade-sign { clip-path: none; border-color: LinkText; }
-  .home-landscape .home-glade-sign:focus-visible { outline-color: Highlight; }
-  .home-landscape .home-trail-stops > li::after { border: 2px solid CanvasText; background: Canvas; }
-}
-
-/* The badge shares the headline's center. Keep the two cutouts in the side
-   gutters on broad screens and move them beside the badge on phones. */
 .home-hero-badge {
   display: flex;
   align-items: center;
@@ -531,55 +298,3 @@ body:has(> main.world > .home-landscape) {
   border-radius: .75rem;
   box-shadow: inset 0 2px #ffffff15, 0 3px #071426;
 }
-.home-hero-badge::before, .home-hero-badge::after {
-  content: "";
-  flex: none;
-  width: clamp(2.4rem, 9vw, 3.6rem);
-  aspect-ratio: 1;
-  background: url("/home/stickers/pack.webp") center / contain no-repeat;
-  filter: drop-shadow(0 2px #bdb8ae) drop-shadow(0 5px 5px #07142699);
-  rotate: -12deg;
-  pointer-events: none;
-}
-.home-hero-badge::after { background-image: url("/home/stickers/owl.webp"); rotate: 10deg; }
-@media (width >= 74rem) {
-  .home-hero-badge::before, .home-hero-badge::after {
-    position: absolute;
-    width: clamp(6.5rem, 9vw, 8.5rem);
-    right: calc(100% + .35rem);
-    top: 16%;
-  }
-  .home-hero-badge::after { right: auto; left: calc(100% + .35rem); top: 42%; }
-}
-.home-subject-strip {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  padding: .35rem .25rem .55rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: .25rem;
-  scrollbar-width: thin;
-  scrollbar-color: #709aba #0b1c34;
-}
-.home-subject-strip a {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  gap: .45rem;
-  padding: .38rem .8rem;
-  min-height: 44px;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  font: 700 1rem/1.25 var(--font-copy);
-  color: #fff6e2;
-  background: #122a46;
-  border: 1px solid;
-  border-radius: .8rem;
-  box-shadow: inset 0 2px #ffffff1a, 0 3px #071426;
-  scroll-snap-align: start;
-  text-decoration: none;
-}
-.home-subject-strip a:is(:hover, :focus-visible) { background: #21466a; }
-.home-subject-strip a:focus-visible { outline: 2px solid #fff3cc; outline-offset: 2px; }

@@ -11,8 +11,8 @@ test("the initial document contains the lobby and its links before hydration", a
     await expect(panel.getByRole("link")).toHaveCount(4);
     await expect(panel.getByRole("link", { name: "Farma" })).toHaveAttribute("href", "/cs/stale-hry/farma");
     await expect(lobby.locator(".home-game-shortcuts a")).toHaveCount(4);
-    await expect(lobby.locator("img.game-sticker[alt='']")).toHaveCount(8);
-    await expect(panel.locator("img.game-sticker").first()).toHaveAttribute("src", "/home/stickers/farm.webp");
+    await expect(lobby.locator('.play-scene-art[aria-hidden="true"]')).toHaveCount(8);
+    await expect(lobby.locator("img")).toHaveCount(0);
   } finally {
     await page.close();
   }

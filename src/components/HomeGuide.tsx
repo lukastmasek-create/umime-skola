@@ -94,7 +94,7 @@ function Guide({ locale, pathname }: { locale: Locale; pathname?: string }) {
       <button
         ref={trigger}
         type="button"
-        className={home ? "home-guide-trigger" : "home-guide-trigger page-guide-trigger"}
+        className={home ? "home-guide-trigger" : "home-guide-trigger page-guide-trigger footer-link"}
         aria-haspopup="dialog"
         aria-controls={id}
         onClick={openGuide}

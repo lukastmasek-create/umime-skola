@@ -11,14 +11,16 @@ for (const [locale, heading, width] of [["cs", "Partneři", 390], ["en", "Partne
     await expect(section.getByRole("link")).toHaveCount(2);
     const legalPanel = await footer.locator(".sf-panel").first().boundingBox();
     const partnerPanel = await section.boundingBox();
-    expect(partnerPanel.x).toBeCloseTo(legalPanel.x, 0);
-    expect(partnerPanel.width).toBeCloseTo(legalPanel.width, 0);
+    expect(partnerPanel.x).toBeGreaterThanOrEqual(legalPanel.x);
+    expect(partnerPanel.x + partnerPanel.width).toBeLessThanOrEqual(legalPanel.x + legalPanel.width);
     for (const [name, url] of [["INFIS", "https://infis.cz/"], ["SIT Port", "https://sitport.cz/"]]) {
       const link = section.getByRole("link", { name: new RegExp(`^${name} \\(`) });
       await expect(link).toHaveAttribute("href", url);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noopener noreferrer");
       await expect(link).toHaveText("");
+      await expect(link).not.toHaveClass(/footer-link/);
+      expect(await link.evaluate(el => getComputedStyle(el, "::before").content)).toBe("none");
       const logo = link.getByRole("img", { name, exact: true });
       await logo.scrollIntoViewIfNeeded();
       await expect(logo).toBeVisible();

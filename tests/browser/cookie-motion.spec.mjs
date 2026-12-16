@@ -5,14 +5,14 @@ test("the cookie notice pauses the blurred page until dismissal", async ({ page 
   await page.goto("/cs");
 
   const dialog = page.getByRole("dialog", { name: /Malé cookies/ });
-  const mote = page.locator(".home-hero-motes i").first();
+  const headline = page.locator(".home-hero-title .hero-w").first();
   await expect(dialog).toBeVisible();
-  await expect(mote).toHaveCSS("animation-play-state", "paused");
+  await expect(headline).toHaveCSS("animation-play-state", "paused");
   await expect(dialog).toHaveCSS("animation-play-state", "running");
 
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-  await expect(mote).toHaveCSS("animation-play-state", "running");
+  await expect(headline).toHaveCSS("animation-play-state", "running");
 });
 
 for (const [mode, width] of [["system", 390], ["site", 1280]]) {

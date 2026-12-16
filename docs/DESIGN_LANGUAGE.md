@@ -65,7 +65,7 @@ The shared pixel cursor switches from a white arrow to an outlined gold pointing
 
 ### Ambient effects
 
-Decorative canvases share `src/lib/fx-canvas.ts`: one animation loop each with elapsed-time motion and capped pixel density, ResizeObserver sizing, and pausing offscreen and in hidden tabs; with either motion preference off they show one still frame. Page CSS animations and decorative canvas loops pause under the blurred cookie notice and resume from where they paused on dismissal. Glows come from pre-drawn images rather than per-frame shadows or gradients. The homepage forest has `ForestFireflies` (pixel fireflies, motes and glints on 3px cells, three depth layers, gentle parallax, thinned behind the headline). Pixel skies twinkle by fading whole star layers. Celebrations use `celebrate()` (`src/lib/celebrate.ts`): a short palette confetti burst followed by a few stars. Escape-room cube bursts pop, hang briefly and fall, with a square shock ring. Decorative CSS animates only transform and opacity, and large static layers use `contain: strict` (only on elements with explicit size).
+Decorative canvases share `src/lib/fx-canvas.ts`: one animation loop each with elapsed-time motion and capped pixel density, ResizeObserver sizing, and pausing offscreen and in hidden tabs; with either motion preference off they show one still frame. Page CSS animations and decorative canvas loops pause under the blurred cookie notice and resume from where they paused on dismissal. Glows come from pre-drawn images rather than per-frame shadows or gradients. The About page forest has `ForestFireflies` (pixel fireflies, motes and glints on 3px cells, three depth layers, gentle parallax, thinned behind the headline). Pixel skies twinkle by fading whole star layers. Celebrations use `celebrate()` (`src/lib/celebrate.ts`): a short palette confetti burst followed by a few stars. Escape-room cube bursts pop, hang briefly and fall, with a square shock ring. Decorative CSS animates only transform and opacity, and large static layers use `contain: strict` (only on elements with explicit size).
 
 ### Three.js viewers
 
@@ -79,9 +79,9 @@ Czech Christmas quiz (2026-12-04): every door carries one multiple-choice questi
 
 ## Homepage game lobby
 
-The homepage brings back the two-by-two card layout from PR #200. Each game is a direct link with a name, a short description and a large white-edged sticker over a shaded pixel landscape. Use `public/home/stickers/` for the die-cut WebPs and `public/home/lobby/` for their scenes. Keep the four quick links in a separate, smaller grid with the same sticker for each destination. Preserve all ten localized routes, the Hry/Výzvy/Spolu keyboard navigation, the `#hrat` heading and the UTC daily quiz countdown on both quiz cards.
+Use two columns of full-bleed pixel scenes in the lobby and a smaller group of four quick links. Each link has a scenic backdrop and a destination-specific motif drawn by `LobbyScene.tsx`. Keep the HTML name and description in front of a dark gradient. The motif moves above the copy on narrow cards. Leave out photo backgrounds and cutout stickers.
 
-`HomeLobby.tsx` and `home-stickers.css` own the cards. Put the sticker above the copy when the card becomes narrow. Give labels room to wrap and keep the text on the dark portion of the background. The sticker straightens slightly when a pointer lifts a card. Respect both motion settings.
+`HomeLobby.tsx` and `home-lobby.css` own the layout. Preserve all ten localized routes, Hry/Výzvy/Spolu keyboard navigation, the `#hrat` heading, both UTC daily quiz countdowns and accessible links before hydration. Hover lifts a card and zooms its art briefly when motion is enabled.
 
 ## Site helper and footer (2026-12-14)
 
@@ -89,7 +89,7 @@ The homepage keeps one helper below the primary actions; its options help new vi
 
 The footer uses the header's midnight-blue trim, cream copy, rainbow rule and raised controls over its own pixel-art mountain lake. The art is decorative and has separate desktop and mobile crops. Keep the opaque link faces readable regardless of the image, and let long translated labels, email addresses and the utility row wrap without shrinking the font or overlapping. Use the same short lift, press and gold keyboard focus treatments as the header, and respect both motion settings. Preserve the legal links, cookie settings, real contacts and back-to-top link.
 
-Keep the shop shortcut in the header, not the shared footer. Give the brand and legal links their own upper panel. Group the two partner marks above a single lower row of Instagram, Courses, Materials, the optional page guide and Back to top. On narrow screens, stack these in reading order. Keep the 44px targets, shallow raised faces, clear keyboard focus, and short partner and arrow feedback without a passing glow.
+Keep the shop shortcut in the header. The footer has one compact panel. Put the brand and legal links above the two linked partner logos and the utility controls. Show each partner mark on its own without a button face. On narrow screens wrap the rows in reading order. Give footer keys two stepped corners at each end, a matching inset, a short travelling rim highlight and a soft glow on hover or keyboard focus. Keep targets at least 44px tall and suppress motion for either reduced-motion preference.
 
 ## Závod proměn (2026-12-04)
 
@@ -352,18 +352,18 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-The opening forest panorama makes room for the badge and one horizontally scrollable row of subject links within the existing page length. On wide screens a backpack and owl sticker flank the heading. On phones they sit beside the badge. Center the headline and subtitle at every width. Keep the edges of the glade visible around the feathered navy shade, with blue haze at the left and warm shafts of light from the upper right. Use deeper ink shadows behind the cream and gold headline. The rays fade in once and stay visible with either motion preference disabled.
+Keep the opening centered and leave the badge, title and subtitle clear of stickers and edge illustrations. Use navy shading behind the cream and gold heading. Reserve space below the controls for the street.
 
 Use two equal-width, raised pixel actions under the copy. The gold “Začít hrát” button links to courses and the sky-blue “Připojit se ke hře” button links to group play. Stack them below 40rem and let translated labels wrap. Follow the main actions with the guide and guest registration.
 
 The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 
-The visitor moves from a glade through a meadow to a lake. Use the existing illustrated landscapes as overlapping planes, with a static version when motion is reduced or disabled. The subject row follows the account panels. Keep one link per subject, with keyboard focus visible as the row scrolls. Follow the Homepage game lobby section for the cards.
+After the account panels, `HomeSubjects` renders one localized link per taxonomy entry. `SubjectCarousel` adds looping, drag, previous and next keys, a position indicator and keyboard navigation. The center link lifts as the track moves. Keep all links accessible by native scrolling before hydration.
 
 ### Homepage craft pass (2026-12-14)
 
 Treat the gold and sky hero links as game controls: a bright matte face, a deeper bottom edge, and a small recessed icon tile. Tabs should read as one control bank, with a gold selected face and its existing non-color selection cue. Keep the shortcuts compact. Give actions an immediate pressed state, retain distinct keyboard focus, and honor both reduced-motion settings.
 
-### Glade foreground (2026-12-14)
+### Winter town
 
-The original landscape is the far plane. Frame its lower edges with two asymmetric pixel-art banks and small warm lanterns; leave the headline and controls clear in the middle. These edge illustrations use inline SVG. The small lanterns settle once, with a fully lit static state for either reduced-motion preference.
+`WinterTown` uses the shared canvas loop and `winter-art.ts` to draw snow, mountains, lit buildings, pedestrians and a bus stop. The scenery stays in the viewport below the header. The palette follows the visitor’s local clock, including dawn and dusk. Cache the scenery between minute and size changes. Keep the street and snowfall still with either reduced-motion preference. The About page retains its separate forest.

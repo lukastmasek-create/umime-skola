@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import { LobbyScene } from "./LobbyScene";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Play, Gamepad2, Flame, Users } from "lucide-react";
 import { dailyQuizMsToReset } from "@/lib/daily-quiz";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
-import "./home-stickers.css";
+import "./home-lobby.css";
 
 type TabKey = "play" | "challenge" | "together";
 type Destination = { path: string; tone: string };
@@ -119,27 +119,26 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
         <Link
           href={`/${locale}${path}`}
           prefetch={false}
-          className="sticker-card"
+          className="play-scene-card"
           data-tone={tone}
-          style={compact ? undefined : { "--scene": `url(/home/lobby/${key}-scene-v1.webp)` } as CSSProperties}
           aria-labelledby={`${id}-title`}
           aria-describedby={`${id}-description`}
         >
-          <Image unoptimized src={`/home/stickers/${key}.webp`} width={288} height={288} alt="" className="game-sticker" />
-          <span className="sticker-copy">
-            <span id={`${id}-title`} className="sticker-name">{shortcutLabel ?? name}</span>
-            <span id={`${id}-description`} className="sticker-description">{tag}</span>
+          <LobbyScene name={key} />
+          <span className="play-scene-copy">
+            <span id={`${id}-title`} className="play-scene-name">{shortcutLabel ?? name}</span>
+            <span id={`${id}-description`} className="play-scene-description">{tag}</span>
             {key === "daily" && <DailyCountdown label={t.endsIn} />}
           </span>
-          {!compact && <span className="sticker-play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>}
+          {!compact && <span className="play-scene-play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>}
         </Link>
       </li>
     );
   }
 
   return (
-    <section className="home-games sticker-lobby" aria-labelledby="hrat">
-      <div className="sticker-header">
+    <section className="home-games pixel-lobby" aria-labelledby="hrat">
+      <div className="play-scene-header">
         <div className="home-games-heading">
           <Gamepad2 aria-hidden="true" size={28} />
           <h2 id="hrat" ref={headingRef} className="home-anchor" tabIndex={-1}>{t.title}</h2>
@@ -159,7 +158,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
       {TAB_KEYS.map((key) => (
         <div key={key} id={`home-panel-${key}`} role="tabpanel" aria-labelledby={`home-tab-${key}`} hidden={tab !== key}>
           {tab === key && (
-            <ul className="sticker-grid">
+            <ul className="play-scene-grid">
               {TAB_ITEMS[key].map((game) => card(game))}
             </ul>
           )}
@@ -167,7 +166,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
       ))}
       <div className="home-game-shortcut-group">
         <h3 id={`${cardId}-shortcuts`} className="home-game-shortcut-heading">{t.quickTitle}</h3>
-        <ul className="sticker-grid home-game-shortcuts" aria-labelledby={`${cardId}-shortcuts`}>
+        <ul className="play-scene-grid home-game-shortcuts" aria-labelledby={`${cardId}-shortcuts`}>
           {t.quick.map(({ key, label }) => card(key, label))}
         </ul>
       </div>

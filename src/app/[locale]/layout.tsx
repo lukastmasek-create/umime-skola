@@ -184,55 +184,57 @@ export default async function LocaleLayout({
           <FooterScene />
           <span className="sf-stripe-shade" aria-hidden="true" />
           <div className="sf-shell">
-            <div className="sf-panel sf-info">
-              <div className="sf-brand">
-                <Link href={`/${locale}`} aria-label={SITE_NAME} className="sf-logo"><SiteLogo /></Link>
-                <p className="sf-copy">&copy; {new Date().getFullYear()} {dict.footer.rights}</p>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link sf-email">
-                  <SketchIcon kind="mail" size={18} />
-                  <span>{CONTACT_EMAIL.slice(0, CONTACT_EMAIL_BREAK)}<wbr />{CONTACT_EMAIL.slice(CONTACT_EMAIL_BREAK)}</span>
-                </a>
-              </div>
-              <nav className="sf-links" aria-label={SITE_INFO_LINKS[locale]}>
-                <Link href={`/${locale}/o-nas`} className="footer-link sf-about"><SketchIcon kind="info" size={20} />{home.about.title}</Link>
-                <Link href={`/${locale}/ochrana-soukromi`} className="footer-link sf-privacy"><SketchIcon kind="shield" size={20} />{footer.privacy}</Link>
-                <Link href={`/${locale}/zasady-cookies`} className="footer-link sf-cookies">
-                  <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-                    <path fill="#ffbe72" d="M5 2h5v3h2v2h2v5h-2v2H4v-2H2V6h1V4h2z" />
-                    <path fill="#794335" d="M5 6h2v2H5zm4 3h2v2H9zm-4 2h2v2H5z" />
-                  </svg>
-                  {footer.cookies}
-                </Link>
-                <Link href={`/${locale}/kontakt`} className="footer-link sf-message"><SketchIcon kind="chat" size={20} />{getContactText(locale).nav}</Link>
-                <Link href={`/${locale}/podminky`} className="footer-link sf-terms"><SketchIcon kind="scroll" size={20} />{footer.terms}</Link>
-                <CookieNotice locale={locale} />
-              </nav>
-            </div>
-            <div className="sf-panel sf-dock">
-              <section className="sf-partners" aria-label={PARTNERS_LABEL[locale]}>
-                {PARTNERS.map(({ name, href, logo, width, height, theme }) => (
-                  <a key={name} href={href} target="_blank" rel="noopener noreferrer"
-                    className={`footer-link sf-partner sf-partner--${theme}`}
-                    aria-label={`${name} (${OPENS_IN_NEW_TAB[locale]})`}>
-                    <Image src={logo} alt={name} width={width} height={height} unoptimized className="sf-partner-logo" />
+            <div className="sf-panel">
+              <div className="sf-info">
+                <div className="sf-brand">
+                  <Link href={`/${locale}`} aria-label={SITE_NAME} className="sf-logo"><SiteLogo /></Link>
+                  <p className="sf-copy">&copy; {new Date().getFullYear()} {dict.footer.rights}</p>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link sf-email">
+                    <SketchIcon kind="mail" size={18} />
+                    <span>{CONTACT_EMAIL.slice(0, CONTACT_EMAIL_BREAK)}<wbr />{CONTACT_EMAIL.slice(CONTACT_EMAIL_BREAK)}</span>
                   </a>
-                ))}
-              </section>
-              <div className="sf-bar">
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link sf-instagram">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
-                    <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                  <span>Instagram <span className="sf-handle">@{INSTAGRAM_HANDLE}</span><span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span></span>
-                </a>
-                <div className="sf-tools">
-                  <Link href={`/${locale}/kurzy`} prefetch={false} className="footer-link">{dict.kurzyPage.title}</Link>
-                  <Link href={`/${locale}/materialy`} prefetch={false} className="footer-link">{getMaterialsText(locale).nav}</Link>
-                  <PageGuide locale={locale} />
                 </div>
-                <a href="#page-top" className="footer-link sf-top">
-                  <span aria-hidden="true">↑</span>{BACK_TO_TOP[locale]}
-                </a>
+                <nav className="sf-links" aria-label={SITE_INFO_LINKS[locale]}>
+                  <Link href={`/${locale}/o-nas`} className="footer-link sf-about"><SketchIcon kind="info" size={20} />{home.about.title}</Link>
+                  <Link href={`/${locale}/ochrana-soukromi`} className="footer-link sf-privacy"><SketchIcon kind="shield" size={20} />{footer.privacy}</Link>
+                  <Link href={`/${locale}/zasady-cookies`} className="footer-link sf-cookies">
+                    <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+                      <path fill="#ffbe72" d="M5 2h5v3h2v2h2v5h-2v2H4v-2H2V6h1V4h2z" />
+                      <path fill="#794335" d="M5 6h2v2H5zm4 3h2v2H9zm-4 2h2v2H5z" />
+                    </svg>
+                    {footer.cookies}
+                  </Link>
+                  <Link href={`/${locale}/kontakt`} className="footer-link sf-message"><SketchIcon kind="chat" size={20} />{getContactText(locale).nav}</Link>
+                  <Link href={`/${locale}/podminky`} className="footer-link sf-terms"><SketchIcon kind="scroll" size={20} />{footer.terms}</Link>
+                  <CookieNotice locale={locale} />
+                </nav>
+              </div>
+              <div className="sf-dock">
+                <section className="sf-partners" aria-label={PARTNERS_LABEL[locale]}>
+                  {PARTNERS.map(({ name, href, logo, width, height, theme }) => (
+                    <a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                      className={`sf-partner sf-partner--${theme}`}
+                      aria-label={`${name} (${OPENS_IN_NEW_TAB[locale]})`}>
+                      <Image src={logo} alt={name} width={width} height={height} unoptimized className="sf-partner-logo" />
+                    </a>
+                  ))}
+                </section>
+                <div className="sf-bar">
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link sf-instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+                      <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Instagram <span className="sf-handle">@{INSTAGRAM_HANDLE}</span><span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span></span>
+                  </a>
+                  <div className="sf-tools">
+                    <Link href={`/${locale}/kurzy`} prefetch={false} className="footer-link">{dict.kurzyPage.title}</Link>
+                    <Link href={`/${locale}/materialy`} prefetch={false} className="footer-link">{getMaterialsText(locale).nav}</Link>
+                    <PageGuide locale={locale} />
+                  </div>
+                  <a href="#page-top" className="footer-link sf-top">
+                    <span aria-hidden="true">↑</span>{BACK_TO_TOP[locale]}
+                  </a>
+                </div>
               </div>
             </div>
           </div>

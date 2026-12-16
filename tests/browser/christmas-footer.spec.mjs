@@ -68,7 +68,7 @@ test("footer, guide and header share the same lift and honor both motion prefere
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
   await page.goto("/cs/o-nas");
-  const controls = [".site-search-link", ".sf-partner--infis", ".sf-top", ".page-guide-trigger"].map(selector => page.locator(selector));
+  const controls = [".site-search-link", ".sf-about", ".sf-top", ".page-guide-trigger"].map(selector => page.locator(selector));
   for (const control of controls) {
     await control.hover();
     await expect(control).toHaveCSS("translate", "0px -2px");

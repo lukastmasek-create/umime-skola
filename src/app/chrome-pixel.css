@@ -585,7 +585,7 @@ body > footer.site-footer.chrome-px::before {
 .sf-shell {
   max-inline-size: 72rem;
   margin-inline: auto;
-  padding-block: clamp(1.75rem, 4.6vw, 3.75rem) max(.85rem, env(safe-area-inset-bottom));
+  padding-block: 1rem max(.8rem, env(safe-area-inset-bottom));
   padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
 }
 .sf-panel {
@@ -598,8 +598,14 @@ body > footer.site-footer.chrome-px::before {
   position: relative;
   isolation: isolate;
   display: grid;
-  gap: 1rem;
-  padding: clamp(1rem, 1.75vw, 1.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem;
+  padding: .65rem clamp(.75rem, 1.5vw, 1.25rem) .9rem;
+}
+.sf-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
 }
 .sf-panel::before,
 .sf-panel::after {
@@ -662,18 +668,59 @@ body > footer.site-footer.chrome-px::before {
   scroll-margin-block: .6rem;
 }
 .site-footer.chrome-px .footer-link > svg { flex: none; }
-.site-footer.chrome-px .footer-link::before {
-  --sf-notch: 5px;
-  inset: 0;
-  border-radius: 0;
-  clip-path: polygon(0 var(--sf-notch), var(--sf-notch) var(--sf-notch), var(--sf-notch) 0,
-    calc(100% - var(--sf-notch)) 0, calc(100% - var(--sf-notch)) var(--sf-notch), 100% var(--sf-notch),
-    100% calc(100% - var(--sf-notch)), calc(100% - var(--sf-notch)) calc(100% - var(--sf-notch)),
-    calc(100% - var(--sf-notch)) 100%, var(--sf-notch) 100%,
-    var(--sf-notch) calc(100% - var(--sf-notch)), 0 calc(100% - var(--sf-notch)));
-  background: linear-gradient(var(--header-top), var(--header-face));
-  box-shadow: inset 0 2px #ffffff24, inset 0 calc(-1 * var(--header-depth)) var(--header-wall);
+/* Two stepped cuts on both the luminous rim and the recessed face.
+   The unclipped hit target casts the halo outside its painted pixels. */
+.site-footer.chrome-px .footer-link:not(.sf-email) {
+  --key-cut: polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,
+    calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,
+    8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+  --key-light: color-mix(in srgb, var(--header-rim), #e3faff 48%);
+  padding: 10px 12px 12px;
+  filter: drop-shadow(0 3px #061324);
 }
+.site-footer.chrome-px .footer-link:not(.sf-email)::before,
+.site-footer.chrome-px .footer-link:not(.sf-email)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--key-cut);
+}
+.site-footer.chrome-px .footer-link:not(.sf-email)::before {
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 37%, #fff 50%, transparent 63%) 125% 0 / 500% 100% no-repeat,
+    linear-gradient(var(--key-light), var(--header-rim) 40%, var(--header-wall));
+  box-shadow: none;
+}
+.site-footer.chrome-px .footer-link:not(.sf-email)::after {
+  z-index: -1;
+  inset: 2px 2px 4px;
+  background: linear-gradient(90deg, var(--key-light) 0 5px, transparent 5px calc(100% - 5px), var(--key-light) 0)
+    center 3px / calc(100% - 19px) 2px no-repeat,
+    linear-gradient(var(--header-top), var(--header-face));
+  box-shadow: inset 0 2px #ffffff24, inset 0 -2px #061a3380;
+}
+.site-footer.chrome-px .footer-link:not(.sf-email):is(:hover, :focus-visible) {
+  --key-light: color-mix(in srgb, var(--header-rim), white 78%);
+  filter: drop-shadow(0 3px #061324) drop-shadow(0 0 5px var(--header-rim)) drop-shadow(0 0 9px var(--header-rim));
+}
+.site-footer.chrome-px .footer-link:not(.sf-email):active {
+  filter: drop-shadow(0 1px #061324);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not([data-motion="off"]) .site-footer.chrome-px .footer-link:not(.sf-email) {
+    transition: translate var(--dur-fast) var(--ease-spring), filter var(--dur-base) ease;
+  }
+  html:not([data-motion="off"]) .site-footer.chrome-px .footer-link:not(.sf-email):is(:hover, :focus-visible)::before {
+    animation: sf-rim-light .56s ease-out;
+  }
+}
+@keyframes sf-rim-light { to { background-position: -25% 0, 0 0; } }
 .site-footer.chrome-px .sf-about { --header-top: #254e78; --header-face: #1d3d63; --header-rim: #53799e; }
 .site-footer.chrome-px .sf-privacy { --header-top: #205352; --header-face: #193e44; --header-rim: #43837b; }
 .site-footer.chrome-px .sf-cookies { --header-top: #614735; --header-face: #463541; --header-rim: #87795d; }
@@ -689,36 +736,20 @@ body > footer.site-footer.chrome-px::before {
 .site-footer.chrome-px .sf-email::before { content: none; }
 .site-footer.chrome-px .sf-email:hover { text-decoration: underline; }
 
-/* One lower dock: keep partner identities separate from the utility links.
-   The optional page guide stays inline; its dialog still uses the top layer. */
-.sf-panel.sf-dock {
-  margin-block-start: 1rem;
-  padding: 0;
-  gap: 0;
-  grid-template-columns: minmax(0, 1fr);
-}
-.sf-partners {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 17rem));
-  justify-content: center;
-  gap: clamp(.7rem, 1.5vw, 1.25rem);
-  padding: clamp(1rem, 1.8vw, 1.4rem);
-}
-.sf-bar,
-.sf-tools {
+.sf-dock, .sf-partners, .sf-bar, .sf-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: .75rem;
+  gap: .5rem;
   min-inline-size: 0;
 }
-.sf-bar {
-  margin-inline: clamp(1rem, 1.75vw, 1.5rem);
-  padding-block: 1rem 1.25rem;
+.sf-dock {
+  padding-block-start: .6rem;
   border-block-start: 1px solid #6b91b85c;
-  box-shadow: inset 0 2px #06142685;
 }
+.sf-partners { flex-wrap: nowrap; gap: 1rem; }
+.sf-bar { flex: 1 1 40rem; }
 .site-footer.chrome-px .sf-tools .footer-link {
   min-inline-size: min(100%, 7rem);
   --header-top: #294160;
@@ -726,64 +757,44 @@ body > footer.site-footer.chrome-px::before {
   --header-rim: #577ba0;
   color: #e0edff;
 }
+.site-footer.chrome-px .sf-tools .page-guide-trigger.footer-link {
+  --header-rim: #b59054;
+  box-shadow: none;
+  padding-block: 7px 9px;
+}
 .site-footer.chrome-px .sf-instagram { --header-top: #1f3655; --header-face: #12253f; --header-rim: #8a5c7e; }
 .sf-instagram svg, .sf-handle { color: #ffa8cf; }
 .site-footer.chrome-px .sf-top { --header-top: #1a4550; --header-face: #153043; --header-rim: #3d7e78; color: #b7ffda; }
-.site-footer.chrome-px .sf-partner {
-  min-block-size: clamp(3.75rem, 6vw, 5rem);
-  padding-inline: clamp(.5rem, 2vw, 1.25rem);
-}
-.site-footer.chrome-px .sf-partner--infis {
-  --header-top: #254e78;
-  --header-face: #1d3d63;
-  --header-rim: #53799e;
-}
-.site-footer.chrome-px .sf-partner--sitport {
-  --header-top: #463b69;
-  --header-face: #392f58;
-  --header-rim: #69679e;
+.sf-partner {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: 44px;
 }
 .sf-partner-logo {
-  inline-size: min(100%, 12rem);
-  block-size: clamp(2.15rem, 4vw, 3rem);
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: 1.9rem;
   object-fit: contain;
   image-rendering: auto;
 }
-.sf-partner--infis .sf-partner-logo {
-  background: #f3f6ff;
-  border-radius: 2px;
-  padding: .25rem .4rem;
-}
-
-/* Match the header key lift. A little movement inside a partner key or
-   the return arrow gives direction without a traveling light or idle loop. */
+.sf-partner--infis .sf-partner-logo { filter: brightness(2.9) saturate(.72); }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  html:not([data-motion="off"]) .sf-dock :is(.sf-partner-logo, .sf-top > span) {
-    transition: transform var(--dur-base, 240ms) var(--ease-spring, ease-out);
-  }
-  html:not([data-motion="off"]) .sf-partner:focus-visible .sf-partner-logo { transform: scale(1.035); }
-  html:not([data-motion="off"]) .sf-top:focus-visible > span { transform: translateY(-2px); }
-  @media (hover: hover) and (pointer: fine) {
-    html:not([data-motion="off"]) .sf-partner:hover .sf-partner-logo { transform: scale(1.035); }
-    html:not([data-motion="off"]) .sf-top:hover > span { transform: translateY(-2px); }
-  }
+  html:not([data-motion="off"]) .sf-top > span { transition: transform var(--dur-fast) ease; }
+  html:not([data-motion="off"]) .sf-top:is(:hover, :focus-visible) > span { transform: translateY(-2px); }
 }
 
 @container site-footer (width >= 58rem) {
   .sf-info {
     grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.45fr);
-    gap: clamp(1rem, 2vw, 1.5rem);
+    gap: 1rem;
   }
   .sf-brand {
     border-inline-end: 1px solid #6b91b85c;
     padding-inline-end: .8rem;
   }
-  .sf-bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
-  }
-  .sf-instagram { justify-self: start; }
-  .sf-top { justify-self: end; }
+  .sf-bar { justify-content: flex-end; }
+  .sf-dock { column-gap: 1.25rem; }
 }
 @container site-footer (width >= 43rem) {
   .sf-links { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr) minmax(0, 1.12fr); }
@@ -795,9 +806,10 @@ body > footer.site-footer.chrome-px::before {
 @container site-footer (width < 36rem) {
   .sf-bar { display: grid; grid-template-columns: minmax(0, 1fr); }
   .sf-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sf-dock { display: grid; grid-template-columns: minmax(0, 1fr); }
   .sf-tools .page-guide-trigger { grid-column: 1 / -1; }
 }
-@container site-footer (width < 24rem) {
+@container site-footer (width < 21rem) {
   .sf-links { grid-template-columns: minmax(0, 1fr); }
   .sf-info { gap: .7rem; }
 }
@@ -806,7 +818,7 @@ body > footer.site-footer.chrome-px::before {
 }
 
 @media (forced-colors: active), print {
-  .sf-scene, .sf-panel::before, .sf-panel::after { display: none; }
+  .sf-scene, .sf-panel::before, .sf-panel::after, .site-footer .footer-link::after { display: none; }
   .sf-panel, .site-footer.chrome-px .footer-link { border: 1px solid currentColor; }
 }
 

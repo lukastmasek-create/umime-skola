@@ -49,7 +49,7 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
     await together.tap();
     await expect(together).toHaveAttribute("aria-selected", "true");
     await expect(mobile.locator(".home-game-tabs")).toHaveAttribute("data-tab", "together");
-    const bounds = await mobile.locator(".home-hero-action, .home-dashboard-entry-link, .sticker-card").evaluateAll(controls =>
+    const bounds = await mobile.locator(".home-hero-action, .home-dashboard-entry-link, .play-scene-card").evaluateAll(controls =>
       controls.every(el => {
         const { left, right } = el.getBoundingClientRect();
         return left >= 0 && right <= innerWidth;
@@ -93,7 +93,7 @@ test("the header underline and card feedback respect both motion preferences", a
   await page.evaluate(() => localStorage.setItem("motion", "off"));
   await page.goto("/cs");
   await expect(page.locator(".home-hero-title .hero-w").first()).toHaveCSS("animation-name", "none");
-  await expect(page.locator(".home-hero-motes")).toBeHidden();
+  await expect(page.locator(".winter-world canvas")).toBeVisible();
   await page.locator("#hrat").scrollIntoViewIfNeeded();
   const challenge = page.locator(".home-game-tabs").getByRole("tab").nth(1);
   await challenge.click();
@@ -103,7 +103,7 @@ test("the header underline and card feedback respect both motion preferences", a
   const card = panel.getByRole("link").nth(1);
   await card.hover();
   await expect(card).toHaveCSS("translate", "none");
-  await expect(card.locator(".game-sticker")).toHaveCSS("scale", "none");
+  await expect(card.locator(".play-scene-art svg:last-child")).toHaveCSS("scale", "none");
   await expect(shade).toBeHidden();
   await expect(underline).toBeVisible();
 });

@@ -27,6 +27,8 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
     await page.goto(`/${locale}`);
     const hero = page.locator(".home-panorama");
+    await expect(page.locator(".winter-world canvas")).toBeVisible();
+    await expect(hero.locator('.home-forest-edges, img[src*="/home/stickers/"]')).toHaveCount(0);
     const actions = hero.locator(".home-hero-actions").getByRole("link");
     await expect(actions).toHaveCount(2);
     await expect(actions.first()).toHaveAttribute("href", `/${locale}/kurzy`);
@@ -69,7 +71,8 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
       await expect(cards).toHaveCount(4);
       for (const card of await cards.all()) {
         await expect(card).toBeVisible();
-        await expect(card.locator("img.game-sticker")).toHaveAttribute("alt", "");
+        await expect(card.locator(".play-scene-art")).toHaveAttribute("aria-hidden", "true");
+        await expect(card.locator(".play-scene-art svg:last-child path")).not.toHaveCount(0);
         destinations.add(await card.getAttribute("href"));
       }
       const rows = await cards.evaluateAll(links => links.map(link => Math.round(link.getBoundingClientRect().top)));
@@ -89,13 +92,9 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     await page.keyboard.press("Home");
     await expect(page.locator("#home-tab-play")).toBeFocused();
     await expect(page.locator(".home-game-shortcuts a")).toHaveCount(4);
-    for (const img of await panel.locator("img").all()) {
-      await img.scrollIntoViewIfNeeded();
-      await expect.poll(() => img.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
-    }
     // Measure real element edges: the shared page clips horizontal overflow.
     await page.locator("html").evaluate(el => { el.style.fontSize = "125%"; });
-    const overflow = await page.locator(".home-px a, .home-px button, .sticker-copy, .home-subject-strip").evaluateAll(elements => elements.filter(el => {
+    const overflow = await page.locator(".home-px a, .home-px button, .play-scene-copy, .home-subject-strip").evaluateAll(elements => elements.filter(el => {
       if (!el.getClientRects().length) return false;
       const rect = el.getBoundingClientRect();
       if (el.matches(".home-subject-strip")) return rect.left < -1 || rect.right > innerWidth + 1;
@@ -109,8 +108,29 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     expect(Math.abs(button.x + button.width / 2 - (primary.x + primary.width / 2))).toBeLessThan(1);
     expect(button.y).toBeGreaterThan(primary.y + primary.height);
     expect(note.y).toBeGreaterThan(button.y + button.height);
-    const firstDestination = page.locator(".sticker-card").first();
+    const firstDestination = page.locator(".play-scene-card").first();
     await expect(firstDestination).toHaveCSS("transition-property", "none");
     await expect(firstDestination).toHaveCSS("translate", "none");
   });
 }
+
+test("the subjects loop in both directions and follow keyboard focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.goto("/cs");
+  const carousel = page.getByRole("navigation", { name: "Tvoje předměty" });
+  const links = carousel.getByRole("link");
+  const counter = carousel.locator(".subject-count");
+  await carousel.getByRole("button", { name: "Předchozí" }).click();
+  await expect(counter).toContainText("15 / 15");
+  await expect(links.last()).toBeInViewport({ ratio: 1 });
+  await carousel.getByRole("button", { name: "Další" }).click();
+  await expect(counter).toContainText("1 / 15");
+  await links.first().press("ArrowRight");
+  await expect(links.nth(1)).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(links.last()).toBeFocused();
+  await expect(links.last()).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Home");
+  await expect(links.first()).toBeFocused();
+});

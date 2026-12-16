@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-test("the sticker cards stay still at rest and respect both motion settings", async ({ page }) => {
+test("the illustrated cards stay still at rest and respect both motion settings", async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 720 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.goto("/cs");
 
   const city = page.getByRole("tabpanel").getByRole("link").nth(1);
-  const art = city.locator(".game-sticker");
+  const art = city.locator(".play-scene-art svg:last-child");
   const clock = page.locator(".home-game-shortcuts .home-destination-clock > span");
   await expect(clock).toHaveText(/^\d{2}:\d{2}:\d{2}$/);
   await expect(art).toHaveCSS("animation-name", "none");

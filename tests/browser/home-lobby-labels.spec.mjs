@@ -11,13 +11,13 @@ for (const [locale, width] of [["en", 390], ["cs", 1280]]) {
     await games.locator("#home-tab-challenge").click();
     const panel = games.getByRole("tabpanel");
     const daily = panel.locator(`a[href="/${locale}/denni-kviz"]`);
-    const title = await daily.locator(".sticker-name").innerText();
-    const description = await daily.locator(".sticker-description").innerText();
+    const title = await daily.locator(".play-scene-name").innerText();
+    const description = await daily.locator(".play-scene-description").innerText();
     await expect(daily).toHaveAccessibleName(title);
     await expect(daily).toHaveAccessibleDescription(description);
     await expect(daily.locator(".home-destination-clock")).toBeVisible();
 
-    const refs = await games.locator(".sticker-card").evaluateAll(links => links.flatMap(link =>
+    const refs = await games.locator(".play-scene-card").evaluateAll(links => links.flatMap(link =>
       ["aria-labelledby", "aria-describedby"].map(attr => {
         const id = link.getAttribute(attr);
         return { id, own: link.contains(id && document.getElementById(id)) };

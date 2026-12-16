@@ -5,8 +5,6 @@ import { getLiveText } from "@/i18n/live";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
 import "./home-pixel.css";
 import "./home-motion.css";
-import "@/components/home-trans-cinematic.css";
-import "@/components/home-forest-world.css";
 import "./home-hero-entry.css";
 import "./home-unified.css";
 import "./home-playful-motion.css";
@@ -15,15 +13,14 @@ import "./home-continue.css";
 import "./home-advent.css";
 import "./home-hero-depth.css";
 import "./home-landscape.css";
-import { HomeMarquee } from "@/components/HomeMarquee";
+import { HomeSubjects } from "@/components/HomeSubjects";
 import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
 import { HomeGuide } from "@/components/HomeGuide";
 import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
 import { AdventCalendar } from "@/components/AdventCalendar";
 import { getTestText } from "@/i18n/test";
-import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
-import { HomeForestEdges } from "@/components/HomeForestEdges";
+import { WinterTown } from "@/components/WinterTown";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { HeroTitle } from "@/components/HeroTitle";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
@@ -109,17 +106,13 @@ export default async function Home({
 
   return (
     <div className="space-page home-px home-landscape">
-      <HomeForestBackdrop />
+      <WinterTown />
       <ReturnNudgeSlot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <section className="gradient-hero home-panorama relative isolate" aria-labelledby="home-title">
-        <div className="home-hero-motes" aria-hidden="true">
-          {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
-        </div>
-        <HomeForestEdges />
         <div className="home-hero-layout">
           <div className="home-hero-copy">
             <div className="home-hero-badge">
@@ -174,7 +167,7 @@ export default async function Home({
           <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
             <DailyQuizTeaser locale={locale} />
           </section>
-          <HomeMarquee locale={locale} />
+          <HomeSubjects locale={locale} />
         </div>
 
         {/* 1b) Lobby: co dnes zahrajeme */}
