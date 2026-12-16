@@ -330,6 +330,50 @@
   outline: 3px solid currentColor;
   outline-offset: 3px;
 }
+
+/* Transient pre-join lookup only. Keep the PIN and the recovery action in view. */
+.live-join.live-lookup-recovery {
+  display: grid;
+  gap: .75rem;
+  padding: clamp(.85rem, 4vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.live-lookup-recovery h1 {
+  color: var(--foreground);
+  font: 700 var(--type-h3, 1.5rem)/1.2 var(--font-heading);
+}
+.live-lookup-recovery > p { color: var(--muted); line-height: 1.45; }
+.live-lookup-recovery .live-lookup-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .65rem;
+  padding: .5rem .65rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--surface-muted);
+}
+.live-lookup-code strong { color: var(--foreground); font-size: 1.125em; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.live-lookup-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .6rem;
+  align-items: stretch;
+}
+.live-lookup-actions .btn-primary {
+  min-block-size: 44px;
+  white-space: normal;
+  padding: .5rem .7rem;
+}
+.live-lookup-actions [aria-disabled="true"] { cursor: wait; }
+.live-join .live-lookup-focus { scroll-margin-block-start: calc(var(--site-header-height, 64px) + 1rem); }
+.live-join .live-lookup-focus:is(:focus-visible, h1:focus) { outline: 3px solid #ffd86b; outline-offset: 3px; }
+:root[data-theme="light"] .live-join .live-lookup-focus:is(:focus-visible, h1:focus) { outline-color: #164a9c; }
+@media (forced-colors: active) {
+  .live-join .live-lookup-focus:is(:focus-visible, h1:focus),
+  :root[data-theme="light"] .live-join .live-lookup-focus:is(:focus-visible, h1:focus) { outline-color: Highlight; }
+}
 @media (forced-colors: active) {
   .live-join :is(.live-code-input, .live-code-action):focus-visible { outline-color: Highlight; }
   .live-join .live-code-input[aria-invalid="true"] { border-style: dashed; }

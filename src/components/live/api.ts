@@ -78,13 +78,14 @@ export type ApiResult<T> = ({ ok: true } & T) | { ok: false; error: string; stat
 
 export async function liveApi<T = Record<string, unknown>>(
   path: string,
-  opts: { method?: string; body?: unknown; identity?: Identity | null } = {},
+  opts: { method?: string; body?: unknown; identity?: Identity | null; signal?: AbortSignal } = {},
 ): Promise<ApiResult<T>> {
   try {
     const res = await fetch(`/api/live${path}`, {
       method: opts.method ?? (opts.body ? "POST" : "GET"),
       headers: { "content-type": "application/json", ...headersFor(opts.identity ?? null) },
       body: opts.body ? JSON.stringify(opts.body) : undefined,
+      signal: opts.signal,
       cache: "no-store",
     });
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
