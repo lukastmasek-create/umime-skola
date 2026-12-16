@@ -13,10 +13,16 @@ const slug = `result-navigation-${randomUUID()}`;
 test.beforeAll(async () => {
   await db?.course.create({ data: {
     slug, title: "Test course", category: "ZAKLADNI", subject: "MATEMATIKA", published: true,
-    questions: { create: {
-      prompt: "Fixture result question", options: ["Alpha", "Beta", "Gamma", "Delta"], correctIndex: 2,
-      explanation: "Fixture result explanation", difficulty: 1, answers: [],
-    } },
+    questions: { create: [
+      {
+        prompt: "Fixture result question", options: ["Alpha", "Beta", "Gamma", "Delta"], correctIndex: 2,
+        explanation: "Fixture result explanation", difficulty: 1, answers: [],
+      },
+      {
+        prompt: "Fixture gaps: ___ and ___.", options: [], correctIndex: 0,
+        explanation: "Fixture gap explanation", difficulty: 1, answers: ["first", "second"],
+      },
+    ] },
   } });
 });
 test.afterAll(async () => {
@@ -51,4 +57,41 @@ test("course test sends focus to results and links to the first missed answer", 
   await expect(page.getByRole("heading", { name: "Otázka 1", exact: true })).toBeFocused();
   await expect(page).toHaveURL(/#course-test-first-missed$/);
   await expect(page.getByRole("button", { name: /Nový test/ })).toBeVisible();
+});
+
+test("course test counts filled answers without requiring completion before evaluation", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
+  });
+  const resultRequests = [];
+  await page.route("**/api/opakovani", (route) => {
+    resultRequests.push(route.request().postDataJSON());
+    return route.fulfill({ json: {} });
+  });
+  await page.goto(`/cs/kurzy/zakladni/${slug}/test/1`);
+
+  const check = page.getByRole("button", { name: "Vyhodnotit test" });
+  const jump = page.getByRole("link", { name: "Přejít na první nedokončenou otázku" });
+  const gaps = page.getByRole("textbox").and(page.locator(".course-test-gap"));
+  await expect(check).toHaveAccessibleDescription("Zodpovězené otázky: 0 / 2");
+  await page.getByRole("button", { name: "Alpha", exact: true }).click(); // selected index 0, even when incorrect
+  await gaps.nth(1).fill("second"); // sparse first blank
+  await gaps.nth(0).fill("   "); // whitespace does not count
+  await expect(check).toHaveAccessibleDescription("Zodpovězené otázky: 1 / 2");
+  const target = await gaps.nth(0).locator("xpath=../preceding-sibling::h2").getAttribute("id");
+  await expect(jump).toHaveAttribute("href", `#${target}`);
+  await jump.press("Enter");
+  await expect(page.locator(`[id="${target}"]`)).toBeFocused();
+  await gaps.nth(0).fill("wrong but filled");
+  await expect(check).toHaveAccessibleDescription("Zodpovězené otázky: 2 / 2");
+  await expect(jump).toHaveCount(0);
+  await gaps.nth(1).clear();
+  await expect(check).toHaveAccessibleDescription("Zodpovězené otázky: 1 / 2");
+  await expect(check).toBeEnabled();
+  expect(resultRequests).toHaveLength(0);
+  await check.press("Enter");
+  await expect(page.getByRole("heading", { name: "Výsledek", exact: true })).toBeFocused();
+  await expect(jump).toHaveCount(0);
+  await expect.poll(() => resultRequests.length).toBe(1);
+  expect(resultRequests[0].results.map((r) => r.correct)).toEqual([false, false]);
 });

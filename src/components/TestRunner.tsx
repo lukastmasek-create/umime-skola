@@ -107,6 +107,15 @@ export function TestRunner({
     heading.scrollIntoView({ block: "start", behavior: "instant" });
   }, [submitted]);
 
+  // Completion is independent of correctness: even an incorrect choice or
+  // typed answer counts, but every gap in a multi-gap question must be filled.
+  const completion = submitted ? [] : activeQuestions.map((q) =>
+    q.answers.length > 0
+      ? q.answers.every((_, i) => (typed[q.id]?.[i] ?? "").trim() !== "")
+      : choices[q.id] != null,
+  );
+  const answeredCount = completion.filter(Boolean).length;
+  const firstIncomplete = completion.indexOf(false);
   const firstMissedIndex = submitted
     ? activeQuestions.findIndex((q) => !isCorrect(q, typed[q.id], choices[q.id]))
     : -1;
@@ -251,8 +260,10 @@ export function TestRunner({
             data-answer={submitted ? (ok ? "correct" : "wrong") : undefined}
           >
             <h2
-              id={qi === firstMissedIndex ? "course-test-first-missed" : undefined}
-              tabIndex={qi === firstMissedIndex ? -1 : undefined}
+              id={submitted
+                ? (qi === firstMissedIndex ? "course-test-first-missed" : undefined)
+                : `course-test-question-${qi + 1}`}
+              tabIndex={!submitted || qi === firstMissedIndex ? -1 : undefined}
               className="course-test-question-label course-test-jump-target"
             >
               {t.question} {qi + 1}
@@ -336,10 +347,23 @@ export function TestRunner({
       })}
 
       <div className="course-test-panel flex flex-wrap items-center gap-3">
+        {!submitted && (
+          <div className="course-test-answer-progress">
+            <p id="course-test-answer-progress">
+              {t.answeredQuestions}: <strong>{answeredCount} / {activeQuestions.length}</strong>
+            </p>
+            {firstIncomplete !== -1 && (
+              <a className="course-test-incomplete-link" href={`#course-test-question-${firstIncomplete + 1}`}>
+                <span aria-hidden="true">↑</span> {t.firstIncomplete}
+              </a>
+            )}
+          </div>
+        )}
         <button
           type="button"
           onClick={submitted ? () => window.location.reload() : submitTest}
           disabled={savingRotation}
+          aria-describedby={submitted ? undefined : "course-test-answer-progress"}
           className="course-action btn-bouncy"
           data-primary
         >
