@@ -18,6 +18,24 @@ for (const width of [320, 390, 1024, 1440]) {
     await expect(page.locator(".dash-card-art").first()).toHaveCSS("border-top-left-radius", "13px");
     await expect(page.locator(".dash-card-body").first()).toHaveCSS("border-top-left-radius", "0px");
     await expect(page.locator(".dash-guest")).toBeVisible();
+    const cards = page.locator(".dash-card");
+    await expect(cards.locator("a")).toHaveCount(8);
+    expect(await cards.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual([
+      "/cs/kurzy", "/cs#hrat", "/cs/zebricky", "/cs/stale-hry/mazlicci",
+      "/cs/profil#sbirka", "/cs/profil#ukoly", "/cs/parta", "/cs/obchod",
+    ]);
+    const misaligned = await cards.evaluateAll(items => items.filter(item => {
+      const card = item.getBoundingClientRect();
+      const link = item.querySelector(".dash-card-link").getBoundingClientRect();
+      const art = item.querySelector(".play-scene-art").getBoundingClientRect();
+      const text = item.querySelector(".dash-card-body").getBoundingClientRect();
+      return item.querySelectorAll("a, button").length !== 1 ||
+        card.width - link.width > 4 || card.height - link.height > 5 ||
+        ["top", "bottom", "left", "right"].some(edge => Math.abs(art[edge] - link[edge]) > 1) ||
+        Math.abs(text.left + text.right - link.left - link.right) > 2 ||
+        Math.abs(text.top + text.bottom - link.top - link.bottom) > 2;
+    }).map(item => item.dataset.tone));
+    expect(misaligned).toEqual([]);
     if (width < 1024) await page.locator(".dash-menu-btn").click();
     const settings = page.locator(".dash-customize");
     await expect(settings).toHaveText("Nastavení");
@@ -50,7 +68,7 @@ for (const width of [320, 390, 1024, 1440]) {
       document.documentElement.style.fontSize = "125%";
       for (const title of el.querySelectorAll(".dash-card-title")) title.textContent += " — dlouhý název karty";
     });
-    const overflow = await page.locator(".dash-card-body, .dash-card-action, .dash-sublinks a").evaluateAll(es => es.filter(el => {
+    const overflow = await page.locator(".dash-card-body, .dash-card-action, .dash-card-foot").evaluateAll(es => es.filter(el => {
       const card = el.closest(".dash-card").getBoundingClientRect();
       const rect = el.getBoundingClientRect();
       return el.scrollWidth > el.clientWidth + 1 || rect.left < card.left || rect.right > card.right;
@@ -75,15 +93,19 @@ test("overview artwork loads and the shared footer is visible", async ({ page })
   }, spaceArtworkPath);
   expect(dimensions).toEqual([3840, 2160]);
 
-  const cards = page.locator(".dash-card-art img");
-  await expect(cards).toHaveCount(8);
-  const sources = new Set();
-  for (const art of await cards.all()) {
-    await art.scrollIntoViewIfNeeded();
-    await expect.poll(() => art.evaluate(img => img.naturalWidth)).toBe(504);
-    sources.add(await art.getAttribute("src"));
-  }
-  expect(sources.size).toBe(8);
+  const scenes = page.locator(".dash-card .play-scene-art");
+  await expect(scenes).toHaveCount(8);
+  const art = await scenes.evaluateAll(items => items.map(el => {
+    const layers = el.querySelectorAll('svg[shape-rendering="crispEdges"]');
+    if (layers.length !== 2) return null;
+    const frame = el.getBoundingClientRect();
+    const terrain = layers[0].getBoundingClientRect();
+    // Framing may crop the terrain to keep clouds off the center; no edge can be bare.
+    return terrain.left <= frame.left + 1 && terrain.right >= frame.right - 1 &&
+      terrain.height === frame.height && layers[1].clientWidth > 0 ? layers[1].innerHTML : null;
+  }));
+  expect(art).not.toContain(null);
+  expect(new Set(art).size).toBe(8);
 
   const footer = page.locator("footer.site-footer");
   await expect(footer.locator(".sf-scene")).toBeVisible();

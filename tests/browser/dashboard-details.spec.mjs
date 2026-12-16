@@ -26,7 +26,6 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
     await page.route("**/api/profil?summary=1", r => r.fulfill({ json: account }));
     await page.route("**/api/prehled", r => r.fulfill({ json: {
       rank: 10, pet: null, cards: { unique: 1, total: 16 }, friends: { groups: 0, people: 0 },
-      days: Array.from({ length: 14 }, (_, i) => ({ day: `2026-11-${17 + i}`, xp: i === 13 ? 33 : 0 })),
     } }));
     let claimed = false;
     await page.route("**/api/denni-vyzvy", async r => {
@@ -44,14 +43,11 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
       .toEqual(["/cs/profil#prehled", "/cs/profil#prehled", "/cs/profil#ukoly", "/cs/profil#ukoly", "/cs/profil#ukoly", "/cs/zebricky"]);
     await links.last().focus();
     await expect(links.last()).toBeFocused();
-    const day = page.locator(".dash-chart-select").last();
-    await day.click();
-    await expect(day).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(".dash-activity-sum")).toContainText("33 XP");
-    await expect(page.locator(".dash-activity-sum")).toContainText("30. 11. 2026");
-    await day.press("Enter");
-    await expect(day).toHaveAttribute("aria-pressed", "false");
-    await expect(page.locator(".dash-activity-sum")).toContainText("XP za 7 dní");
+    await expect(page.locator(".dash-aside > .dash-panel")).toHaveCount(2);
+    await expect(page.locator(".dash-profile")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Tvůj pokrok", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^(Aktivita|Doporučeno pro tebe|Tvůj mazlíček)$/ })).toHaveCount(0);
+    await expect(page.locator('.dash-card[data-tone="pets"] a')).toHaveAttribute("href", "/cs/stale-hry/mazlicci");
     const weekly = page.locator(".dash-tasks--weekly");
     await expect(weekly.locator(".dash-task")).toHaveCount(4);
     await weekly.locator(".dash-claim").click();
@@ -68,28 +64,36 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
 
     if (width === 1440) {
       await page.emulateMedia({ reducedMotion: "no-preference" });
+      // Re-enabling motion starts the entry animation. Settle that transform
+      // before measuring the much smaller translation on hover and press.
+      await page.locator(".dash").evaluate(el => Promise.allSettled(el.getAnimations({ subtree: true })
+        .filter(a => a.animationName === "dash-enter").map(a => a.finished)));
       const surfaces = [
         [page.locator(".dash-card-link").first(), page.locator(".dash-card").first()],
         [weekly.locator("..").locator(".dash-panel-target").first(), weekly.locator("..").first()],
         [links.first(), links.first()],
-        [page.locator(".dash-rec").first(), page.locator(".dash-rec").first()],
         [page.locator(".dash-nav-link").last(), page.locator(".dash-nav-link").last()],
         [page.locator(".dash-customize"), page.locator(".dash-customize")],
       ];
       await expect(page.locator(".dash-nav-link").last()).toHaveCSS("border-top-color", "rgb(83, 106, 140)");
       for (const [target, surface] of surfaces) {
-        await target.scrollIntoViewIfNeeded();
-        const bounds = await surface.boundingBox();
+        await surface.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+        const measure = () => surface.evaluate(el => {
+          const {x, y, width, height} = el.getBoundingClientRect();
+          const parent = el.parentElement.getBoundingClientRect();
+          return { x: x - parent.x, y: y - parent.y, width, height };
+        });
+        const bounds = await measure();
         const idleShadow = await surface.evaluate(el => getComputedStyle(el).boxShadow);
         await target.hover({ position: { x: 16, y: 2 } });
         await expect(surface).toHaveCSS("box-shadow", /inset.*0px (7px 5px|8px 8px) 0px$/);
         await expect(surface).not.toHaveCSS("box-shadow", idleShadow);
         await expect(surface).toHaveCSS("translate", "0px -2px");
-        expect(await surface.boundingBox()).toEqual({ ...bounds, y: bounds.y - 2 });
+        expect(await measure()).toEqual({ ...bounds, y: bounds.y - 2 });
         await page.mouse.down();
         await expect(surface).toHaveCSS("box-shadow", /inset.*0px 2px 3px 0px$/);
         await expect(surface).toHaveCSS("translate", "0px 2px");
-        expect(await surface.boundingBox()).toEqual({ ...bounds, y: bounds.y + 2 });
+        expect(await measure()).toEqual({ ...bounds, y: bounds.y + 2 });
         await page.mouse.move(0, 0);
         await page.mouse.up();
       }
@@ -105,7 +109,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
       await cardLink.hover();
       await expect(card).toHaveCSS("transition-property", "translate");
       await expect.poll(() => cardArt.evaluate(el => getComputedStyle(el, "::before").content)).toBe("none");
-      await expect(cardArt.locator("img")).toHaveCSS("scale", "none");
+      await expect(cardArt.locator(".play-scene-art")).toHaveCSS("scale", "none");
       await page.evaluate(() => { document.documentElement.dataset.motion = "off"; });
       await expect(card).toHaveCSS("transition-property", "none");
       await expect(card).toHaveCSS("translate", "none");
@@ -126,7 +130,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
       const footer = card.querySelector(".dash-card-foot").getBoundingClientRect();
       const badge = card.querySelector(".dash-card-stat").getBoundingClientRect();
       const arrow = card.querySelector(".dash-card-foot > svg").getBoundingClientRect();
-      return arrow.left < badge.right || Math.abs(arrow.right - footer.right) > 1 || Math.abs(footer.bottom - arrow.bottom - 6) > 1;
+      return arrow.left < badge.right || Math.abs(arrow.right - footer.right) > 1 || Math.abs(footer.top + footer.bottom - arrow.top - arrow.bottom) > 2;
     }).map(card => card.textContent));
     expect(misaligned).toEqual([]);
 
@@ -143,10 +147,8 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
     expect(await page.locator(".dash").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`overview-details-${width}.png`), fullPage: true });
 
-    const activityHeading = page.getByRole("heading", { name: "Aktivita", exact: true });
-    await activityHeading.evaluate(el => el.scrollIntoView({ block: "center" }));
-    const heading = await activityHeading.boundingBox();
-    await page.mouse.click(heading.x + heading.width / 2, heading.y + heading.height / 2);
+    // A click in the illustrated corner, well outside the label, activates the destination.
+    await page.locator('.dash-card[data-tone="achievements"] .dash-card-link').click({ position: { x: 10, y: 10 } });
     await expect(page).toHaveURL(/\/cs\/profil#ukoly$/);
   });
 }

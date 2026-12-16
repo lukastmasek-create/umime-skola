@@ -30,7 +30,7 @@ for (const [locale, width, which, id, error] of [
       localStorage.setItem("fontSize", "large");
     });
     await page.route("**/api/profil?summary=1", route => route.fulfill({ json: account }));
-    await page.route("**/api/prehled", route => route.fulfill({ json: { days: [] } }));
+    await page.route("**/api/prehled", route => route.fulfill({ json: { rank: null, pet: null, cards: null, friends: null } }));
     const posts = [];
     let releaseFirst;
     const first = new Promise((resolve) => { releaseFirst = resolve; });

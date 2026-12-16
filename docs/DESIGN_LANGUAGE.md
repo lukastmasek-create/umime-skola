@@ -127,8 +127,8 @@ The desktop sidebar spans 256–288px when open. A chevron halfway down its oute
 
 - Scope: Přehled, Kurzy, Hry, Žebříčky, Mazlíčci, Inventář, Úspěchy, Přátelé, Obchod. Laboratoř, 3D encyklopedie, Mapa světa and Simulace are intentionally absent from the dashboard only.
 - A static 3840 × 2160 pixel-art scene (`public/home/overview/space-background-v1.webp`) fills the viewport below the header. The planets, nebulae and comets frame a quiet midnight-blue center. The portrait crop favors the sunlit planet on the right. The welcome panel uses a translucent navy fill and a 1px backdrop blur to keep its copy readable.
-- `DashSprites` supplies the small stickers, and the lantern-lit voxel village in `public/home/overview/night-village/` ties together the destination cards, pet panel and recommendations.
-- Cards: Kurzy and Hry share the full width of the first row or stack at narrow widths, for guests and signed-in users alike. Their quick links are siblings of the card link. Six smaller destination cards fill 2/3/6 columns depending on container width so no grid cell stays empty.
+- Each destination is one link, including the corners, centered text and stat or action. Full-bleed pixel landscapes come from the homepage’s `LobbyScene`. Hry, Inventář and Úspěchy use their matching `DashSprite` in the foreground.
+- Kurzy and Hry share the first row or stack at narrow widths. Six smaller destination cards fill 2/3/6 columns depending on container width. The signed-in sidebar contains just identity and progress; Mazlíčci remains a destination, not a second dashboard panel.
 - Theme: the dashboard uses a fixed dark navy palette in both light and dark themes and honours font-size and motion settings.
 - Data: only real values from `/api/profil?summary=1`, `/api/denni-vyzvy` and `/api/prehled`. Missing data shows nothing or an honest empty state, never placeholder numbers.
 
