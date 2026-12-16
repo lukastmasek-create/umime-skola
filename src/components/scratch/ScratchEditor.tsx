@@ -534,12 +534,18 @@ export function ScratchEditor({
     ) : view === "animator" ? (
       <AnimatorEditor t={animatorText} />
     ) : (
+    <>
+    <nav className="scratch-studio-jumps" aria-label={t.studioJumps}>
+      <a className="scratch-key" href="#scratch-stage">{t.stage}</a>
+      <a className="scratch-key" href="#scratch-blocks">{t.palette}</a>
+      <a className="scratch-key" href="#scratch-scripts">{t.workspace}</a>
+    </nav>
     <div
       className="scratch-grid grid min-w-0 grid-cols-1 gap-5"
       style={{ "--menu-w": MENU_W[prefs.menu], "--stage-w": STAGE_W_COL[prefs.stage] } as CSSProperties}
     >
       {/* Jeviště */}
-      <section className="order-first flex flex-col gap-3 lg:order-last lg:sticky lg:top-24 lg:self-start">
+      <section id="scratch-stage" tabIndex={-1} aria-label={t.stage} className="scratch-jump-target order-first flex flex-col gap-3 lg:order-last lg:sticky lg:top-24 lg:self-start">
         <div className="scratch-run flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -587,10 +593,17 @@ export function ScratchEditor({
       </section>
 
       {/* Nabídka bloků */}
-      <aside className="order-2 flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] scratch-panel p-4 lg:order-first lg:max-h-[78vh] lg:overflow-y-auto">
+      <aside id="scratch-blocks" tabIndex={-1} aria-label={t.palette} className="scratch-jump-target order-2 flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] scratch-panel p-4 lg:order-first lg:max-h-[78vh] lg:overflow-y-auto">
           <SpeedSlider value={prefs.speed} onChange={(speed) => changePrefs({ speed })} t={t} />
 
-          <div role="heading" aria-level={2} className="font-bold">{t.palette}</div>
+          <div className="scratch-jump-row">
+            <h2 className="font-bold">{t.palette}</h2>
+            <a className="scratch-key" href="#scratch-scripts">{t.workspace}</a>
+          </div>
+          <p role="status" className="scratch-script-count">
+            {t.scriptBlockCount.replace("{count}", String(countBlocks(blocks)))}
+          </p>
+          <p className="text-xs text-[var(--muted)]">{t.addHint}</p>
           {CATEGORIES.map((cat) => {
             const types = BLOCK_TYPES.filter((type) => SPECS[type].category === cat && !prefs.hidden.includes(type));
             if (types.length === 0) return null;
@@ -605,14 +618,17 @@ export function ScratchEditor({
               </div>
             );
           })}
-          <div className="text-xs text-[var(--muted)]">{t.addHint}</div>
+          <div className="scratch-jump-row">
+            <a className="scratch-key" href="#scratch-scripts">{t.workspace}</a>
+          </div>
       </aside>
 
       {/* Pracovní plocha se skripty: sdílí DndContext s nabídkou a jevištěm */}
-      <section className="order-3 min-w-0 lg:max-h-[78vh] lg:overflow-y-auto">
+      <section id="scratch-scripts" tabIndex={-1} aria-labelledby="scratch-script-title" className="scratch-jump-target order-3 min-w-0 lg:max-h-[78vh] lg:overflow-y-auto">
         <WorkspaceDrop blocks={blocks} t={t} onArg={setArg} onRemove={removeBlock} onClearAll={clearAll} />
       </section>
     </div>
+    </>
     )}
     <DragOverlay>{activeLabel ? <div className="rounded-xl border-2 border-[#16132b] scratch-key px-3 py-1.5 text-sm font-semibold shadow-[3px_3px_0_#16132b]">{activeLabel}</div> : null}</DragOverlay>
     </DndContext>
@@ -727,7 +743,7 @@ function WorkspaceDrop({
   return (
     <div className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-[#16132b] scratch-panel p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div role="heading" aria-level={2} className="font-bold">{t.workspace}</div>
+        <h2 id="scratch-script-title" className="font-bold">{t.workspace}</h2>
         <button
           type="button"
           onClick={onClearAll}
@@ -736,6 +752,10 @@ function WorkspaceDrop({
         >
           <TrashIcon size={14} /> {t.clearAll}
         </button>
+      </div>
+      <div className="scratch-jump-row">
+        <a className="scratch-key" href="#scratch-stage">{t.stage}</a>
+        <a className="scratch-key" href="#scratch-blocks">{t.palette}</a>
       </div>
       <ListZone parentId={null} list={blocks} t={t} onArg={onArg} onRemove={onRemove} />
     </div>
