@@ -653,3 +653,42 @@ main.world:has(> .dash)::after { display: none; }
   .dash, .dash *, .dash *::before, .dash *::after { animation: none !important; transition: none !important; }
 }
 :root[data-motion="off"] .dash, :root[data-motion="off"] .dash *, :root[data-motion="off"] .dash *::before, :root[data-motion="off"] .dash *::after { animation: none !important; transition: none !important; }
+
+.dash-read-retries {
+  display: grid;
+  gap: 8px;
+}
+.dash-read-retries:empty { display: none; }
+.dash-read-retry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 18px;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 18px);
+  border: 2px solid #a87f90;
+  border-inline-start: 5px solid var(--d-coral);
+  border-radius: 12px;
+  background: #19233d;
+}
+.dash-read-retry h2 {
+  flex: 1 1 13rem;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--d-cream);
+  font: 800 1rem/1.35 var(--font-body), sans-serif;
+}
+.dash-read-retry .dash-btn {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.dash-read-retry .dash-btn[aria-disabled="true"] { cursor: progress; }
+.dash-panel-head h2[tabindex="-1"]:focus-visible {
+  outline: 3px solid var(--d-focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
