@@ -108,6 +108,19 @@
 .materials-back:hover { border-color: var(--materials-line); text-decoration: underline; }
 .materials-back:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
+.materials-subject-back > span:last-child,
+.materials-band-back > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+.materials-band-back {
+  margin-block: -.35rem 1rem;
+  border-color: var(--materials-line);
+  box-shadow: inset 0 -2px var(--materials-line);
+}
+
+@media (forced-colors: active) {
+  .materials-band-back:focus-visible { outline-color: Highlight; }
+}
+
 .materials-trail { margin-block-end: .85rem; }
 .materials-trail > ol {
   display: flex;
