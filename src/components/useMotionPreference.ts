@@ -38,3 +38,15 @@ function getSnapshot() {
 export function useMotionPreference() {
   return useSyncExternalStore(subscribe, getSnapshot, () => true);
 }
+
+type MotionSource = "system" | "site" | "on";
+
+function getMotionSource(): MotionSource {
+  if ((media ?? window.matchMedia("(prefers-reduced-motion: reduce)")).matches) return "system";
+  return document.documentElement.dataset.motion === "off" ? "site" : "on";
+}
+
+/** Settings need to show which preference is keeping motion off. */
+export function useMotionSource() {
+  return useSyncExternalStore<MotionSource | null>(subscribe, getMotionSource, () => null);
+}

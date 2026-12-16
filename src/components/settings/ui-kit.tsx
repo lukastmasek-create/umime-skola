@@ -14,7 +14,7 @@ export function SettingRow({ title, hint, control, children }: { title: string; 
   );
 }
 
-export function Switch({ checked, onChange, label, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
+export function Switch({ checked, onChange, label, disabled, describedBy }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean; describedBy?: string }) {
   return (
     <button
       type="button"
@@ -22,6 +22,7 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
       aria-checked={checked}
       aria-label={label}
       aria-disabled={disabled || undefined}
+      aria-describedby={describedBy}
       onClick={() => !disabled && onChange(!checked)}
       className="settings-switch"
     >
