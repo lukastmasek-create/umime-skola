@@ -1,40 +1,126 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { getReviewText, reviewPaths } from "@/i18n/review";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
+import "./weak-spots.css";
 
-type Weak = { courseId: string; title: string; href: string; count: number; due: number; low: number; best: number | null };
-type State = "loading" | "hidden" | { weak: Weak[] };
+const loadError = tr8(
+  "Kurzy k procvičení se nepodařilo načíst.",
+  "Could not load courses to practise.",
+  "Die Kurse zum Üben konnten nicht geladen werden.",
+  "Не удалось загрузить курсы для тренировки.",
+  "Не вдалося завантажити курси для тренування.",
+  "練習するコースを読み込めませんでした。",
+  "No se pudieron cargar los cursos para practicar.",
+  "Impossible de charger les cours à pratiquer.",
+);
+const retry = tr8(
+  "Načíst kurzy znovu", "Reload practice courses", "Übungskurse neu laden", "Загрузить курсы снова",
+  "Завантажити курси знову", "練習するコースを再読み込み", "Volver a cargar los cursos", "Recharger les cours",
+);
+const retrying = tr8(
+  "Načítám kurzy k procvičení…", "Loading practice courses…", "Übungskurse werden geladen…",
+  "Загружаем курсы для тренировки…", "Завантажуємо курси для тренування…", "練習するコースを読み込んでいます…",
+  "Cargando los cursos para practicar…", "Chargement des cours à pratiquer…",
+);
+
+type Weak = { courseId: string; title: string; href: string; count: number; due: number; best: number | null };
+
+function isWeakEntry(entry: unknown): entry is Weak {
+  if (!entry || typeof entry !== "object") return false;
+  const { courseId, title, href, count, due, best } = entry as Partial<Weak>;
+  return typeof courseId === "string" && typeof title === "string" && typeof href === "string" &&
+    Number.isInteger(count) && Number.isInteger(due) &&
+    (best === null || (typeof best === "number" && Number.isFinite(best)));
+}
+type State = "loading" | "hidden" | "error" | { weak: Weak[] };
 
 // Slabá místa: kurzy, ve kterých hráč nejvíc chybuje; tlačítko spustí opakování jen z jeho chybných otázek.
-export function WeakSpots({ locale, className = "mb-8" }: { locale: Locale; className?: string }) {
+export function WeakSpots({ locale, className = "mb-8", viewer }: {
+  locale: Locale;
+  className?: string;
+  // A transport failure cannot distinguish a guest from a signed-in learner.
+  viewer: boolean | undefined;
+}) {
   const t = getReviewText(locale);
   const headingId = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const retryRef = useRef<HTMLButtonElement>(null);
+  const request = useRef<AbortController | null>(null);
+  const restoreFocus = useRef(false);
   const [state, setState] = useState<State>("loading");
+  const [pending, setPending] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/opakovani?weak=1")
-      .then((r) => r.json())
-      .then((d) => {
-        if (cancelled) return;
-        setState(d.loggedIn === false || d.error ? "hidden" : { weak: d.weak ?? [] });
-      })
-      .catch(() => !cancelled && setState("hidden"));
-    return () => {
-      cancelled = true;
-    };
+  const read = useCallback(async (isRetry = false) => {
+    if (request.current) return;
+    const controller = new AbortController();
+    request.current = controller;
+    if (isRetry) setPending(true);
+    function settle(next: State) {
+      if (controller.signal.aborted || request.current !== controller) return;
+      request.current = null;
+      if (typeof next === "object" && retryRef.current === document.activeElement) {
+        restoreFocus.current = true;
+      }
+      setPending(false);
+      setState(next);
+    }
+    try {
+      const response = await fetch("/api/opakovani?weak=1", { cache: "no-store", signal: controller.signal });
+      if (!response.ok) return settle("error");
+      const data = await response.json();
+      if (data?.loggedIn === false) return settle("hidden");
+      if (data?.loggedIn !== true || data.error || !Array.isArray(data.weak) || !data.weak.every(isWeakEntry)) return settle("error");
+      settle({ weak: data.weak });
+    } catch {
+      settle("error");
+    }
   }, []);
 
-  if (state === "loading" || state === "hidden") return null;
+  useEffect(() => {
+    void read();
+    return () => {
+      request.current?.abort();
+      request.current = null;
+      restoreFocus.current = false;
+    };
+  }, [read]);
+
+  useEffect(() => {
+    if (!restoreFocus.current || typeof state !== "object") return;
+    restoreFocus.current = false;
+    headingRef.current?.focus();
+  }, [state]);
+
+  if (viewer === false || state === "loading" || state === "hidden") return null;
+  if (state === "error") {
+    if (viewer !== true) return null;
+    return (
+      <section className={className} aria-labelledby={headingId}>
+        <h2 className="type-h3 review-path-heading" id={headingId}>{t.weak.title}</h2>
+        <div className="card weak-spots-retry">
+          <p role="status">{pending ? retrying[locale] : loadError[locale]}</p>
+          <button
+            ref={retryRef}
+            type="button"
+            className="course-action weak-spots-retry-button"
+            aria-disabled={pending || undefined}
+            onClick={() => void read(true)}
+          >
+            {retry[locale]}
+          </button>
+        </div>
+      </section>
+    );
+  }
   const heading = { fontFamily: "var(--font-heading)" } as const;
   const max = Math.max(1, ...state.weak.map((w) => w.count));
 
   return (
     <section className={className} aria-labelledby={headingId}>
-      <h2 className="type-h3 review-path-heading" id={headingId} style={heading}>
+      <h2 ref={headingRef} tabIndex={-1} className="type-h3 review-path-heading weak-spots-retry-target" id={headingId} style={heading}>
         {t.weak.title}
       </h2>
       <p className="practice-panel-description review-list-intro">{reviewPaths.listIntro[locale]}</p>

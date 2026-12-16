@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getReviewText, reviewPaths } from "@/i18n/review";
 import { ReviewRunner } from "@/components/ReviewRunner";
-import { WeakSpots } from "@/components/WeakSpots";
+import { ReviewOverview } from "@/components/ReviewOverview";
 import { PracticeShell } from "@/components/PracticeShell";
 import { staticPageMetadata } from "@/lib/seo";
 import "./review-paths.css";
@@ -31,13 +31,7 @@ export default async function ReviewPage({ params, searchParams }: { params: Pro
           <ReviewRunner key={JSON.stringify([locale, courseId])} locale={locale} courseId={courseId} />
         </div>
       ) : (
-        <>
-          <section aria-labelledby="review-today-title" className="review-today-path">
-            <h2 className="type-h3 review-path-heading" id="review-today-title">{reviewPaths.todayTitle[locale]}</h2>
-            <ReviewRunner key={JSON.stringify([locale, null])} locale={locale} />
-          </section>
-          <WeakSpots locale={locale} className="practice-weak-spots review-course-list" />
-        </>
+        <ReviewOverview key={locale} locale={locale} />
       )}
     </PracticeShell>
   );
