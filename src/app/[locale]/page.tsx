@@ -15,6 +15,7 @@ import "./home-continue.css";
 import "./home-advent.css";
 import "./home-hero-depth.css";
 import "./home-landscape.css";
+import { HomeMarquee } from "@/components/HomeMarquee";
 import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
 import { HomeGuide } from "@/components/HomeGuide";
@@ -121,6 +122,9 @@ export default async function Home({
         <HomeForestEdges />
         <div className="home-hero-layout">
           <div className="home-hero-copy">
+            <div className="home-hero-badge">
+              <span>{dict.home.badge.replace(/^[^\p{L}\p{N}]+/u, "")}</span>
+            </div>
             <h1 id="home-title" className={`home-hero-title ${heroDisplay.variable}`}>
               <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
             </h1>
@@ -170,6 +174,7 @@ export default async function Home({
           <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
             <DailyQuizTeaser locale={locale} />
           </section>
+          <HomeMarquee locale={locale} />
         </div>
 
         {/* 1b) Lobby: co dnes zahrajeme */}

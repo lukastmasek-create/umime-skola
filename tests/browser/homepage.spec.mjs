@@ -54,22 +54,28 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
       expect(bounds.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
     }
     const panel = page.getByRole("tabpanel");
-    await expect(panel.getByRole("button")).toHaveCount(4);
-    await expect(panel.getByRole("link")).toHaveCount(1);
+    await expect(panel.getByRole("link")).toHaveCount(4);
+    const subjects = page.locator(".home-subject-strip");
+    await expect(subjects.getByRole("link")).toHaveCount(15);
+    await expect(subjects.locator('[href*="predmet=matematika"]')).toHaveAttribute("href", `/${locale}/kurzy/zakladni?predmet=matematika#vyber-kurzu`);
+    await subjects.getByRole("link").last().focus();
+    await expect(subjects.getByRole("link").last()).toBeInViewport();
     const destinations = new Set();
     for (const key of ["play", "challenge", "together"]) {
       await page.locator(`#home-tab-${key}`).click();
       await expect(page.locator(`#home-tab-${key}`)).toHaveAttribute("aria-selected", "true");
       await expect(panel).toHaveAttribute("id", `home-panel-${key}`);
-      const stops = panel.getByRole("button");
-      await expect(stops).toHaveCount(4);
-      await expect(stops.first()).toHaveAttribute("aria-pressed", "true");
-      for (const stop of await stops.all()) {
-        await stop.click();
-        await expect(stop).toHaveAttribute("aria-pressed", "true");
-        await expect(panel.getByRole("button", { pressed: true })).toHaveCount(1);
-        destinations.add(await panel.getByRole("link").getAttribute("href"));
+      const cards = panel.getByRole("link");
+      await expect(cards).toHaveCount(4);
+      for (const card of await cards.all()) {
+        await expect(card).toBeVisible();
+        await expect(card.locator("img.game-sticker")).toHaveAttribute("alt", "");
+        destinations.add(await card.getAttribute("href"));
       }
+      const rows = await cards.evaluateAll(links => links.map(link => Math.round(link.getBoundingClientRect().top)));
+      expect(rows[0]).toBe(rows[1]);
+      expect(rows[2]).toBe(rows[3]);
+      expect(rows[2]).toBeGreaterThan(rows[0]);
     }
     expect(destinations.size).toBe(10);
     expect(destinations.has(`/${locale}/unikovky`)).toBe(true);
@@ -89,9 +95,11 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     }
     // Measure real element edges: the shared page clips horizontal overflow.
     await page.locator("html").evaluate(el => { el.style.fontSize = "125%"; });
-    const overflow = await page.locator(".home-px a, .home-px button, .home-destination-copy, .wm-detail").evaluateAll(elements => elements.filter(el => {
+    const overflow = await page.locator(".home-px a, .home-px button, .sticker-copy, .home-subject-strip").evaluateAll(elements => elements.filter(el => {
       if (!el.getClientRects().length) return false;
       const rect = el.getBoundingClientRect();
+      if (el.matches(".home-subject-strip")) return rect.left < -1 || rect.right > innerWidth + 1;
+      if (el.closest(".home-subject-strip")) return el.scrollWidth > el.clientWidth + 2;
       return rect.left < -1 || rect.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 2;
     }).map(el => el.textContent));
     expect(overflow).toEqual([]);
@@ -101,7 +109,7 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     expect(Math.abs(button.x + button.width / 2 - (primary.x + primary.width / 2))).toBeLessThan(1);
     expect(button.y).toBeGreaterThan(primary.y + primary.height);
     expect(note.y).toBeGreaterThan(button.y + button.height);
-    const firstDestination = page.locator(".home-destination").first();
+    const firstDestination = page.locator(".sticker-card").first();
     await expect(firstDestination).toHaveCSS("transition-property", "none");
     await expect(firstDestination).toHaveCSS("translate", "none");
   });

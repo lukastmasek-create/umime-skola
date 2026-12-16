@@ -12,7 +12,7 @@ body:has(> main.world > .home-landscape) {
   --panorama-fade: clamp(2.5rem, 9vw, 7rem);
   display: grid;
   place-items: center;
-  min-block-size: var(--home-viewport);
+  min-block-size: max(0px, var(--home-viewport) - 5rem);
 }
 .home-landscape .home-panorama::before,
 .home-landscape .home-panorama::after {
@@ -42,7 +42,7 @@ body:has(> main.world > .home-landscape) {
 .home-landscape.home-px .home-hero-layout {
   width: min(100%, var(--journey-width));
   padding-inline: var(--journey-gutter);
-  padding-block: clamp(2rem, 6svh, 4.5rem) clamp(2.5rem, 9svh, 5.5rem);
+  padding-block: clamp(1.25rem, 3svh, 2rem) clamp(1.5rem, 4svh, 2.75rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
@@ -50,7 +50,7 @@ body:has(> main.world > .home-landscape) {
   text-align: center;
 }
 .home-landscape.home-px .home-hero-copy {
-  gap: clamp(1rem, 2.4svh, 1.5rem);
+  gap: clamp(.7rem, 1.6svh, 1rem);
   width: min(100%, 54rem);
   min-width: 0;
   padding: 0;
@@ -145,8 +145,8 @@ body:has(> main.world > .home-landscape) {
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1rem, 2vw, 2rem);
-  padding: clamp(2rem, 5vw, 4rem) var(--journey-gutter);
+  gap: 1rem;
+  padding: 1rem var(--journey-gutter);
 }
 .home-landscape #home-lobby-intro > .home-dashboard-entry-depth { max-width: none; margin: 0; }
 .home-landscape #home-lobby-intro > section { width: 100%; min-width: 0; max-width: none; margin: 0; padding: 0; }
@@ -196,7 +196,7 @@ body:has(> main.world > .home-landscape) {
   }
 }
 @media (width < 40rem) {
-  .home-landscape.home-px .home-hero-layout { padding-block: clamp(1.75rem, 5svh, 3rem); }
+  .home-landscape.home-px .home-hero-layout { padding-block: 1.15rem; }
   .home-landscape .home-hero-copy .home-hero-lead { font-size: var(--type-ui); }
   .home-landscape.home-px .home-hero-actions {
     width: min(100%, 24rem);
@@ -464,7 +464,7 @@ body:has(> main.world > .home-landscape) {
   }
 }
 .home-landscape .home-glade-sign:active { box-shadow: inset 0 3px #071426; }
-.home-landscape #home-lobby-intro { padding-block-start: clamp(1.35rem, 4vw, 3.25rem); }
+
 .home-landscape .home-trail-stops > li::after {
   border: 0;
   background: #ffe0a2;
@@ -510,3 +510,76 @@ body:has(> main.world > .home-landscape) {
   .home-landscape .home-glade-sign:focus-visible { outline-color: Highlight; }
   .home-landscape .home-trail-stops > li::after { border: 2px solid CanvasText; background: Canvas; }
 }
+
+/* The badge shares the headline's center. Keep the two cutouts in the side
+   gutters on broad screens and move them beside the badge on phones. */
+.home-hero-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  gap: .45rem;
+}
+.home-hero-badge span {
+  padding: .3rem .85rem;
+  font: 750 1rem/1.2 var(--font-copy);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: #ffe294;
+  background: #10233ee8;
+  border: 1px solid #ffdc8580;
+  border-radius: .75rem;
+  box-shadow: inset 0 2px #ffffff15, 0 3px #071426;
+}
+.home-hero-badge::before, .home-hero-badge::after {
+  content: "";
+  flex: none;
+  width: clamp(2.4rem, 9vw, 3.6rem);
+  aspect-ratio: 1;
+  background: url("/home/stickers/pack.webp") center / contain no-repeat;
+  filter: drop-shadow(0 2px #bdb8ae) drop-shadow(0 5px 5px #07142699);
+  rotate: -12deg;
+  pointer-events: none;
+}
+.home-hero-badge::after { background-image: url("/home/stickers/owl.webp"); rotate: 10deg; }
+@media (width >= 74rem) {
+  .home-hero-badge::before, .home-hero-badge::after {
+    position: absolute;
+    width: clamp(6.5rem, 9vw, 8.5rem);
+    right: calc(100% + .35rem);
+    top: 16%;
+  }
+  .home-hero-badge::after { right: auto; left: calc(100% + .35rem); top: 42%; }
+}
+.home-subject-strip {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .35rem .25rem .55rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: .25rem;
+  scrollbar-width: thin;
+  scrollbar-color: #709aba #0b1c34;
+}
+.home-subject-strip a {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: .45rem;
+  padding: .38rem .8rem;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 700 1rem/1.25 var(--font-copy);
+  color: #fff6e2;
+  background: #122a46;
+  border: 1px solid;
+  border-radius: .8rem;
+  box-shadow: inset 0 2px #ffffff1a, 0 3px #071426;
+  scroll-snap-align: start;
+  text-decoration: none;
+}
+.home-subject-strip a:is(:hover, :focus-visible) { background: #21466a; }
+.home-subject-strip a:focus-visible { outline: 2px solid #fff3cc; outline-offset: 2px; }

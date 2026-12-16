@@ -10,7 +10,7 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
   await expect(hero.locator(":scope > .hero-w").first()).toHaveCSS("animation-name", "home-hero-word-rise");
   const action = page.locator(".home-hero-action--gold");
   await action.hover();
-  await expect.poll(() => action.evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("home-action-sheen");
+  await expect(action).toHaveCSS("translate", "0px -3px");
 
   await page.locator("#hrat").scrollIntoViewIfNeeded();
   const tablist = page.locator(".home-game-tabs");
@@ -25,16 +25,14 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
   await expect(challenge).toBeFocused();
   await expect(challenge).toHaveAttribute("aria-selected", "true");
   await expect.poll(indicator).not.toBe(initialPosition);
-  await expect(challenge.locator("svg")).toHaveCSS("animation-name", "home-tab-activate");
+  await expect(challenge.locator("span")).toHaveCSS("text-decoration-line", "underline");
 
   const panel = page.getByRole("tabpanel");
-  const secondStop = panel.getByRole("button").nth(1);
-  await secondStop.focus();
-  await secondStop.press("Space");
-  await expect(secondStop).toBeFocused();
-  await expect(secondStop).toHaveAttribute("aria-pressed", "true");
-  await expect(secondStop.locator(".wm-squirrel")).toHaveCSS("animation-name", "wm-hop");
-  await expect(panel.locator(".wm-art svg.home-game-scene")).toHaveCSS("animation-name", "wm-arrive");
+  await page.keyboard.press("Tab");
+  const firstCard = panel.getByRole("link").first();
+  await expect(firstCard).toBeFocused();
+  await expect(firstCard).toHaveAttribute("href", "/cs/denni-kviz");
+  await expect(firstCard).toHaveCSS("transition-property", "translate");
 
   const phone = await browser.newContext({
     baseURL: new URL(page.url()).origin,
@@ -51,7 +49,7 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
     await together.tap();
     await expect(together).toHaveAttribute("aria-selected", "true");
     await expect(mobile.locator(".home-game-tabs")).toHaveAttribute("data-tab", "together");
-    const bounds = await mobile.locator(".home-hero-action, .home-dashboard-entry-link, .home-destination, .wm-stop, .wm-play").evaluateAll(controls =>
+    const bounds = await mobile.locator(".home-hero-action, .home-dashboard-entry-link, .sticker-card").evaluateAll(controls =>
       controls.every(el => {
         const { left, right } = el.getBoundingClientRect();
         return left >= 0 && right <= innerWidth;
@@ -102,11 +100,10 @@ test("the header underline and card feedback respect both motion preferences", a
   await expect(challenge).toHaveAttribute("aria-selected", "true");
   await expect(challenge.locator("svg")).toHaveCSS("animation-name", "none");
   const panel = page.getByRole("tabpanel");
-  const stop = panel.getByRole("button").nth(1);
-  await stop.click();
-  await expect(stop).toHaveAttribute("aria-pressed", "true");
-  await expect(panel.locator(".wm-art svg.home-game-scene")).toHaveCSS("animation-name", "none");
-  await expect(stop.locator(".wm-squirrel")).toHaveCSS("animation-name", "none");
+  const card = panel.getByRole("link").nth(1);
+  await card.hover();
+  await expect(card).toHaveCSS("translate", "none");
+  await expect(card.locator(".game-sticker")).toHaveCSS("scale", "none");
   await expect(shade).toBeHidden();
   await expect(underline).toBeVisible();
 });

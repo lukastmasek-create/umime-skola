@@ -1,31 +1,27 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { getHomeHeroText } from "@/i18n/home-hero";
+import { getSubjectText } from "@/i18n/subjects";
+import type { Locale } from "@/i18n/config";
+import { courseCatalogQuery, COURSE_RESULTS_ANCHOR } from "@/lib/course-catalog-state";
+import { SUBJECTS } from "@/lib/taxonomy";
 
-type Item = { slug: string; label: string; color: string };
-
-// Nekonečný pás předmětů mezi sekcemi. Obsah je dvakrát za sebou, posun o -50 % dává plynulou smyčku.
-// Druhá kopie je pro čtečky skrytá. Při najetí myší se pás zastaví.
-export function HomeMarquee({ items, locale, label }: { items: Item[]; locale: string; label: string }) {
-  const row = (copy: boolean) =>
-    items.map((s) => (
-      <Link
-        key={`${copy ? "b" : "a"}-${s.slug}`}
-        href={`/${locale}/kurzy/zakladni?predmet=${s.slug}#vyber-kurzu`}
-        className="mq-chip"
-        style={{ ["--ac" as string]: s.color }}
-        tabIndex={copy ? -1 : undefined}
-        aria-hidden={copy || undefined}
-      >
-        <Icon name={s.slug} size={28} />
-        {s.label}
-      </Link>
-    ));
+// A single, manually scrollable row keeps each subject in the tab order once.
+export function HomeMarquee({ locale }: { locale: Locale }) {
+  const { labels } = getSubjectText(locale);
   return (
-    <div className="mq" role="navigation" aria-label={label}>
-      <div className="mq-track">
-        {row(false)}
-        {row(true)}
-      </div>
-    </div>
+    <nav className="home-subject-strip" aria-label={getHomeHeroText(locale).subjectsTitle}>
+      {SUBJECTS.map(({ slug, value, color }) => (
+        <Link
+          key={slug}
+          href={`/${locale}/kurzy/zakladni${courseCatalogQuery(slug)}#${COURSE_RESULTS_ANCHOR}`}
+          prefetch={false}
+          style={{ borderColor: color }}
+        >
+          <Icon name={slug} size={30} />
+          {labels[value]}
+        </Link>
+      ))}
+    </nav>
   );
 }
