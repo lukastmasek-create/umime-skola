@@ -163,3 +163,13 @@
   .escape-room-route .escape-voxel-dialog .escape-puzzle-panel { border-color: CanvasText; }
   .escape-puzzle-feedback { border-color: Mark; }
 }
+
+.escape-voxel-game .escape-phase-heading:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: .2rem;
+}
+
+@media (forced-colors: active) {
+  .escape-voxel-game .escape-phase-heading:focus-visible { outline-color: Highlight; }
+}
