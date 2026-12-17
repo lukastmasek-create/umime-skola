@@ -48,6 +48,21 @@
     repeating-linear-gradient(90deg, #577697 0 4px, transparent 4px 8px) center / 100% 2px no-repeat;
 }
 
+.world-atlas .atlas-account-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .6rem;
+  margin: 0 0 .85rem;
+  font: 500 var(--type-ui)/1.5 var(--font-copy);
+  overflow-wrap: anywhere;
+}
+.world-atlas .atlas-account-note .px-icon {
+  margin-block-start: .25em;
+  color: var(--browse-light);
+}
+.world-atlas .atlas-account-note strong { color: #fff3da; }
+
 /* Clip the artwork and the stepped bevel, never the keyboard focus outline. */
 .world-atlas .game-library-grid { gap: clamp(1rem, 1.7vw, 1.4rem); }
 .world-atlas .game-library-card {
