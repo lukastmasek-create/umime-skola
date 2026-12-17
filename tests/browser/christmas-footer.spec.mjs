@@ -59,8 +59,16 @@ for (const [width, route] of [[320, "/fr/o-nas"], [390, "/cs"], [820, "/de/o-nas
     await expect(footer.locator(".sf-partner").first()).toBeFocused();
     await footer.locator(".sf-instagram").focus();
     await page.keyboard.press("Tab");
-    await expect(footer.locator(".sf-tools a").first()).toBeFocused();
-    await expect(footer.locator(".sf-tools a")).toHaveCount(2);
+    const guide = footer.locator(".page-guide-trigger");
+    if (route.includes("/o-nas")) {
+      await expect(guide).toBeFocused();
+      await page.keyboard.press("Tab");
+    } else {
+      await expect(guide).toHaveCount(0);
+    }
+    await expect(footer.locator(".sf-top")).toBeFocused();
+    const locale = route.split("/")[1];
+    await expect(footer.locator(`a[href="/${locale}/kurzy"], a[href="/${locale}/materialy"]`)).toHaveCount(0);
   });
 }
 

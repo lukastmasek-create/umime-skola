@@ -33,7 +33,6 @@ import { getNavigationGroups, getShortcutGroups } from "@/lib/navigation";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-init-script";
 import { ParentalGuard } from "@/components/ParentalGuard";
 import { getContactText } from "@/i18n/contact";
-import { getMaterialsText } from "@/i18n/materials";
 import { getHomeText } from "@/i18n/home";
 import { getProText } from "@/i18n/pro";
 import { PixelSky } from "@/components/HomePixelScene";
@@ -226,11 +225,7 @@ export default async function LocaleLayout({
                     </svg>
                     <span>Instagram <span className="sf-handle">@{INSTAGRAM_HANDLE}</span><span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span></span>
                   </a>
-                  <div className="sf-tools">
-                    <Link href={`/${locale}/kurzy`} prefetch={false} className="footer-link">{dict.kurzyPage.title}</Link>
-                    <Link href={`/${locale}/materialy`} prefetch={false} className="footer-link">{getMaterialsText(locale).nav}</Link>
-                    <PageGuide locale={locale} />
-                  </div>
+                  <PageGuide locale={locale} />
                   <a href="#page-top" className="footer-link sf-top">
                     <span aria-hidden="true">↑</span>{BACK_TO_TOP[locale]}
                   </a>
