@@ -165,6 +165,8 @@
 .study-feedback[data-correct] { --study-signal: var(--success-text); }
 .study-feedback h2 { color: var(--study-signal); }
 .materials-reading .study-feedback { margin-block-start: .7rem; font-weight: 700; color: var(--study-signal); }
+.study-quiz .study-quiz-retry { margin-block-start: .75rem; --k: var(--focus-ring); }
+.study-quiz .study-prompt:focus { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .study-review .study-feedback .course-action { --k: var(--info-text); }
 .study-topic .course-action { --k: #ffce58; }
 .study-deck { margin-block-start: .7rem; }

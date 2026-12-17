@@ -15,10 +15,18 @@ export function QuizBlock({ question, options, answer, why, labels }: { question
   // pořadí možností podle otázky, ať první není vždy správná
   const order = useMemo(() => seededShuffle(options.map((_, i) => i), question), [options, question]);
   const [picked, setPicked] = useState<number | null>(null);
+  const promptId = useId();
+  const prompt = useRef<HTMLParagraphElement>(null);
+  const retryFocus = useRef(false);
+  useEffect(() => {
+    if (!retryFocus.current || picked !== null) return;
+    retryFocus.current = false;
+    prompt.current?.focus();
+  }, [picked]);
   return (
     <div className="study-panel study-quiz">
       <p className="study-label">{labels.check}</p>
-      <p className="study-prompt">{question}</p>
+      <p id={promptId} ref={prompt} tabIndex={-1} className="study-prompt">{question}</p>
       <StudyChoices options={options} order={order} picked={picked} answer={answer} onPick={(i) => setPicked((current) => current ?? i)} />
       <div role="status">
         {picked !== null && (
@@ -28,6 +36,20 @@ export function QuizBlock({ question, options, answer, why, labels }: { question
           </p>
         )}
       </div>
+      {picked !== null && (
+        <button
+          type="button"
+          className="course-action study-quiz-retry"
+          aria-describedby={promptId}
+          onClick={() => {
+            retryFocus.current = true;
+            setPicked(null);
+          }}
+        >
+          <span aria-hidden="true">↻</span>
+          <span>{labels.again}</span>
+        </button>
+      )}
     </div>
   );
 }
