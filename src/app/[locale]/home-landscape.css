@@ -186,10 +186,7 @@ body:has(> main.world > .home-landscape) {
   }
 }
 .home-landscape .home-daily-status:not(:has(.home-daily-card)) { display: none; }
-.home-landscape #home-lobby-intro :is(.home-continue-depth, .home-advent-depth) { max-width: none; }
-@media (width >= 100rem) {
-  .home-landscape .home-advent .advent-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-}
+.home-landscape #home-lobby-intro .home-continue-depth { max-width: none; }
 .home-landscape.home-px .home-daily-card {
   --frame-fill: linear-gradient(110deg, #102840, #25345d);
 }

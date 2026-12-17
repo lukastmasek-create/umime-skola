@@ -25,10 +25,10 @@ for (const [locale, width, failureFirst] of [["cs", 390, false], ["en", 1280, tr
     await page.route("**/api/advent", (route) => route.fulfill({ json: { active: true, today: 6, opened: [6] } }));
     await page.goto(`/${locale}`);
     const cs = locale === "cs";
-    const door = page.getByRole("button", { name: cs ? /^Okénko 6\./ : /^Door 6\./ });
+    const door = page.getByRole("button", { name: cs ? /^Den 6\./ : /^Day 6\./ });
     await door.focus();
     await page.keyboard.press("Enter");
-    const dialog = page.getByRole("dialog", { name: cs ? "Dárek z okénka 6" : "Gift from door 6" });
+    const dialog = page.getByRole("dialog", { name: cs ? "Ozdoba na 6. prosince" : "Day 6 ornament" });
     const button = dialog.locator(".advent-wear");
     await expect(button).toBeFocused();
     const action = cs ? "Použít rámeček „Cukrová hůl“" : "Use the Candy cane frame";
@@ -116,10 +116,10 @@ test("the two final-door wearables keep independent controls and status", async 
   });
   await page.route("**/api/advent", (route) => route.fulfill({ json: { active: true, today: 24, opened: [24] } }));
   await page.goto("/en");
-  const door = page.getByRole("button", { name: /^Door 24\./ });
+  const door = page.getByRole("button", { name: /^Day 24\./ });
   await door.focus();
   await page.keyboard.press("Enter");
-  const dialog = page.getByRole("dialog", { name: "Gift from door 24" });
+  const dialog = page.getByRole("dialog", { name: "Day 24 ornament" });
   const prizes = dialog.getByRole("listitem");
   const banner = prizes.nth(0).getByRole("button");
   const avatar = prizes.nth(1).getByRole("button");
@@ -157,9 +157,9 @@ test("Advent Close stays reachable on a short phone while the gift scrolls", asy
     await page.goto("/cs");
     await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
     await expect(page.locator("html")).toHaveAttribute("data-font-size", "large");
-    const door = page.getByRole("button", { name: /^Okénko 24\./ });
+    const door = page.getByRole("button", { name: /^Den 24\./ });
     await door.tap();
-    const dialog = page.getByRole("dialog", { name: "Dárek z okénka 24" });
+    const dialog = page.getByRole("dialog", { name: "Ozdoba na 24. prosince" });
     const close = dialog.getByRole("button", { name: "Zavřít", exact: true });
     await expect(close).toBeInViewport({ ratio: 1 });
     const initialClose = await close.boundingBox();
@@ -201,11 +201,14 @@ test("Advent: past doors replay without posting, only today gets a gift", async 
   const door = (day) => calendar.locator(".advent-door").nth(day - 1);
   const dialog = calendar.getByRole("dialog");
   await expect(calendar.locator(".is-practice")).toHaveCount(14);
+  await expect(calendar.locator(".advent-crown .advent-ornament-art")).toHaveCount(1);
+  await expect(door(6)).toHaveAccessibleName(/Cukrová hůl/);
+  await expect(calendar.locator(".advent-count")).toContainText("Ozdoby 1 z 24");
   await expect(door(16)).toBeDisabled();
   await door(12).focus();
   await page.keyboard.press("Enter");
   await expect(dialog.locator(".advent-review")).toContainText("bez odměny");
-  await expect(dialog.locator(".advent-stage, .advent-points, .advent-wear")).toHaveCount(0);
+  await expect(dialog.locator(".advent-collection, .advent-stage, .advent-points, .advent-wear")).toHaveCount(0);
   await page.keyboard.press("Enter");
   await expect(dialog.locator(".advent-quiz-why")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -219,6 +222,9 @@ test("Advent: past doors replay without posting, only today gets a gift", async 
   expect(posted).toEqual([]);
   await door(15).click();
   await expect(dialog.locator(".advent-points")).toContainText("+25");
+  await expect(dialog.locator(".advent-collection")).toContainText("Dárek s mašlí");
+  await expect(door(15).locator(".advent-ornament-art")).toHaveCount(1);
+  await expect(calendar.locator(".advent-count")).toContainText("Ozdoby 2 z 24");
   await page.keyboard.press("Escape");
   await door(15).click();
   await expect(dialog.locator(".advent-note")).toContainText("Dárek už máš");
@@ -227,5 +233,34 @@ test("Advent: past doors replay without posting, only today gets a gift", async 
   await page.evaluate(() => window.dispatchEvent(new Event("online")));
   await expect(door(16)).toHaveAttribute("aria-current", "date");
   await expect(door(15)).toHaveAccessibleName(/bez odměny/);
+  await expect(door(15)).toHaveAccessibleName(/Dárek s mašlí/);
   expect(posted).toEqual([15]);
+});
+
+test("Advent ornaments fit the tree and the star crowns all 24 rewards", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.route(/\/api\/profil(?:\?|$)/, route => route.fulfill({ json: account }));
+  const opened = Array.from({ length: 24 }, (_, i) => i + 1);
+  await page.route("**/api/advent", route => route.fulfill({ json: { active: true, today: 24, opened } }));
+  await page.goto("/cs");
+  const dates = page.locator(".advent-crown button");
+  await expect(dates).toHaveCount(24);
+  await expect(dates.last()).toHaveAccessibleName(/Zlatá hvězda/);
+  const positions = await dates.locator(".advent-ornament-art").evaluateAll(icons =>
+    icons.map(icon => getComputedStyle(icon).backgroundPosition));
+  expect(new Set(positions).size).toBe(24);
+  for (const width of [320, 390, 768, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const boxes = await dates.evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().toJSON()));
+    for (const [i, box] of boxes.entries()) {
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(width);
+      for (const other of boxes.slice(i + 1)) {
+        expect(box.right <= other.left || other.right <= box.left || box.bottom <= other.top || other.bottom <= box.top).toBe(true);
+      }
+    }
+    expect(boxes.slice(0, -1).every(box => box.top > boxes.at(-1).top)).toBe(true);
+  }
 });

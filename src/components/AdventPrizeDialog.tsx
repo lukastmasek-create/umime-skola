@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import type { Locale } from "@/i18n/config";
-import { adventGiftName, fillAdvent, getAdventText } from "@/i18n/advent";
+import { adventGiftName, adventOrnamentName, fillAdvent, getAdventText } from "@/i18n/advent";
 import { Avatar } from "@/components/Avatar";
+import { AdventOrnament } from "./AdventOrnament";
 import { AdventQuizCard } from "@/components/AdventQuizCard";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import { adventPrize } from "@/lib/advent";
@@ -37,8 +38,7 @@ function wearBody(item: ShopItem): Record<string, string> | null {
 
 export type PrizeView = { day: number; amount: number | null; fresh: boolean; duplicate: boolean; practice?: boolean; unclaimed?: boolean };
 
-// Okno s dárkem: velký náhled věci, body a tlačítka „nasadit hned“. Otevře se po otevření okénka
-// i při klepnutí na už otevřené okénko.
+// Získaná ozdoba, předměty do profilu a otázka pro daný den.
 export function AdventPrizeDialog({ locale, view, year, avatarId, open, onClose }: { locale: Locale; view: PrizeView; year: number; avatarId: string; open: boolean; onClose: () => void }) {
   const t = getAdventText(locale);
   const {cue,emit}=useCompanionController();
@@ -121,7 +121,14 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, open, onClose 
           <h3 id="advent-dialog-title">{fillAdvent(view.practice ? t.door : t.giftTitle, { d: view.day })}</h3>
           {view.practice && <p className="advent-review">{t.practice}</p>}
 
-          {(view.fresh || items.length > 0) && (
+          {!view.unclaimed && (
+            <div className="advent-collection">
+              <AdventOrnament day={view.day} />
+              <strong>{adventOrnamentName(view.day, locale)}</strong>
+            </div>
+          )}
+
+          {items.length > 0 && (
             <div className="advent-stage" onPointerMove={tilt} onPointerLeave={untilt} style={stage ? ({ background: stage } as CSSProperties) : undefined} aria-hidden="true">
               <span className="advent-stage-art">
                 {avatar ? (
@@ -130,9 +137,7 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, open, onClose 
                   <Avatar id={avatarId} size={104} frame={frame.ref as FrameId} />
                 ) : title ? (
                   <span className="advent-stage-title">{title.names[locale]}</span>
-                ) : stage ? null : (
-                  <span className="advent-stage-points">+{points}</span>
-                )}
+                ) : null}
               </span>
               {(avatar || frame) && <i className="advent-stage-shadow" />}
             </div>
