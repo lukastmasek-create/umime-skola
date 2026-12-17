@@ -159,8 +159,12 @@ body:has(> main.world > .home-landscape) {
   gap: 1rem;
   padding-block: 1rem;
 }
-.home-landscape #home-lobby-intro > .home-dashboard-entry-depth { max-width: none; margin: 0; }
 .home-landscape #home-lobby-intro > section { width: 100%; min-width: 0; max-width: none; margin: 0; padding: 0; }
+/* Keep the dashboard and resume cards aligned without narrowing the rest of the lobby. */
+.home-landscape #home-lobby-intro > :is(.home-dashboard-entry-depth, .home-continue) {
+  max-width: 1060px;
+  margin: 0 auto;
+}
 /* Keep the dashboard and resume cards grouped when forced colors remove gradient frames. */
 @media (forced-colors: active) {
   .home-landscape.home-px #home-lobby-intro .home-dashboard-entry.home-main-frame {
