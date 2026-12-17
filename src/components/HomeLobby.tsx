@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Play, Gamepad2, Flame, Users } from "lucide-react";
 import { dailyQuizMsToReset } from "@/lib/daily-quiz";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
+import { mountHomeLobbyMotion } from "./home-lobby-motion";
 import "./home-lobby.css";
 
 type TabKey = "play" | "challenge" | "together";
@@ -29,6 +30,10 @@ const TAB_ITEMS: Record<TabKey, string[]> = {
   together: ["together", "boards", "shop", "escape"],
 };
 const TAB_ICONS = { play: Gamepad2, challenge: Flame, together: Users };
+const WORLD_STILLS: Record<string, string> = {
+  economy: "economy-market",
+  pets: "pets-farm",
+};
 
 // Only this clock rerenders each second, and only while its card is mounted.
 function DailyCountdown({ label }: { label: string }) {
@@ -61,6 +66,11 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const cardId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const playListRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (tab === "play" && playListRef.current) return mountHomeLobbyMotion(playListRef.current);
+  }, [tab]);
 
   useEffect(() => {
     const heading = headingRef.current;
@@ -113,6 +123,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
     const { path, tone } = DESTINATIONS[key];
     const { name, tag } = t.games[key];
     const compact = shortcutLabel !== undefined;
+    const motion = tab === "play" && !compact;
     const id = `${cardId}-${compact ? "quick" : tab}-${key}`;
     return (
       <li key={key}>
@@ -125,7 +136,8 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           aria-describedby={`${id}-description`}
         >
           <span className="play-scene-art" aria-hidden="true">
-            <Image src={`/home/lobby/${key}-panorama.webp`} alt="" unoptimized fill />
+            <Image src={`/home/lobby/${WORLD_STILLS[key] ?? key}-panorama.webp`} alt="" unoptimized fill />
+            {motion && <video className="play-scene-motion" data-motion-source={`/home/lobby/${key}-motion.mp4`} muted playsInline preload="none" />}
           </span>
           <span className="play-scene-copy">
             <span id={`${id}-title`} className="play-scene-name">{shortcutLabel ?? name}</span>
@@ -160,7 +172,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
       {TAB_KEYS.map((key) => (
         <div key={key} id={`home-panel-${key}`} role="tabpanel" aria-labelledby={`home-tab-${key}`} hidden={tab !== key}>
           {tab === key && (
-            <ul className="play-scene-grid">
+            <ul className="play-scene-grid" ref={key === "play" ? playListRef : undefined}>
               {TAB_ITEMS[key].map((game) => card(game))}
             </ul>
           )}

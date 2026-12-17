@@ -12,7 +12,11 @@ test("the initial document contains the lobby and its links before hydration", a
     await expect(panel.getByRole("link", { name: "Farma" })).toHaveAttribute("href", "/cs/stale-hry/farma");
     await expect(lobby.locator(".home-game-shortcuts a")).toHaveCount(4);
     await expect(lobby.locator('.play-scene-art[aria-hidden="true"]')).toHaveCount(8);
-    await expect(lobby.locator("img")).toHaveCount(0);
+    await expect(lobby.locator(".play-scene-art img")).toHaveCount(8);
+    await expect(panel.getByRole("link", { name: "Ekonomika" }).locator("img")).toHaveAttribute("src", "/home/lobby/economy-market-panorama.webp");
+    await expect(panel.getByRole("link", { name: "Mazlíčci" }).locator("img")).toHaveAttribute("src", "/home/lobby/pets-farm-panorama.webp");
+    await expect(panel.locator("video[data-motion-source]")).toHaveCount(4);
+    await expect(lobby.locator("video[src]")).toHaveCount(0);
   } finally {
     await page.close();
   }
@@ -30,6 +34,7 @@ test("lobby tabs switch the server-rendered default panel after hydration", asyn
   await challenge.click();
   await expect(challenge).toHaveAttribute("aria-selected", "true");
   await expect(lobby.getByRole("tabpanel").getByRole("link", { name: "Daily quiz" })).toHaveAttribute("href", "/en/denni-kviz");
+  await expect(lobby.locator("video")).toHaveCount(0);
 });
 
 test("the selected tab leads directly to all four keyboard-accessible cards", async ({ page }) => {

@@ -103,7 +103,7 @@ test("the header underline and card feedback respect both motion preferences", a
   const card = panel.getByRole("link").nth(1);
   await card.hover();
   await expect(card).toHaveCSS("translate", "none");
-  await expect(card.locator(".play-scene-art svg:last-child")).toHaveCSS("scale", "none");
+  await expect(card.locator(".play-scene-art img")).toHaveCSS("scale", "none");
   await expect(shade).toBeHidden();
   await expect(underline).toBeVisible();
 });
