@@ -25,11 +25,6 @@ export function LiveHome({ locale }: { locale: Locale }) {
 
   return (
     <div className={styles.home}>
-      <picture className={styles.courtyard} aria-hidden="true">
-        <source media="(width < 44rem)" srcSet="/arena/plaza-courtyard-phone.webp" width={600} height={819} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/arena/plaza-courtyard.webp" alt="" width={1440} height={960} decoding="async" fetchPriority="low" />
-      </picture>
       <div className={styles.hero}>
         <picture className={styles.backdrop} aria-hidden="true">
           <source media="(width < 44rem)" srcSet="/arena/plaza-960.webp" />
