@@ -4,6 +4,7 @@ import { isLocale } from "@/i18n/config";
 import { getReviewText, reviewPaths } from "@/i18n/review";
 import { ReviewRunner } from "@/components/ReviewRunner";
 import { ReviewOverview } from "@/components/ReviewOverview";
+import { LearningTabs } from "@/components/LearningTabs";
 import { PracticeShell } from "@/components/PracticeShell";
 import { staticPageMetadata } from "@/lib/seo";
 import "./review-paths.css";
@@ -23,6 +24,7 @@ export default async function ReviewPage({ params, searchParams }: { params: Pro
       title={courseId ? reviewPaths.courseTitle[locale] : t.reviewTitle}
       subtitle={courseId ? reviewPaths.courseIntro[locale] : t.reviewSubtitle}
     >
+      <LearningTabs locale={locale} current="opakovani" />
       {courseId ? (
         <div className="review-course-path">
           <Link className="course-action review-path-back" href={`/${locale}/opakovani`}>

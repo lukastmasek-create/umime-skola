@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { WeakSpots } from "@/components/WeakSpots";
 import { Icon } from "@/components/Icon";
 import { tr8, type Locale } from "@/i18n/config";
 import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
 import { fill } from "@/i18n/profile";
 import { getReviewText } from "@/i18n/review";
+import { prefersReducedMotion } from "@/lib/motion";
 import { courseStatus, MAX_TRACKED, type CourseProgress, type CourseStatus } from "@/lib/review";
 import { useExitPresence } from "@/lib/use-exit-presence";
 import styles from "./CourseMap.module.css";
@@ -25,12 +25,16 @@ const statusFilterLabel = tr8("Stav kurzu", "Course status", "Kursstatus", "Ст
 const resultCountLabel = tr8("Kurzy na mapě", "Courses on the map", "Kurse auf der Karte", "Курсы на карте", "Курси на мапі", "マップ上のコース", "Cursos en el mapa", "Cours sur la carte");
 const emptyProgress: Record<string, CourseProgress> = {};
 
-function Terrain({ finished, total }: { finished: number; total: number }) {
+function Terrain({ finished, total, subject }: { finished: number; total: number; subject?: string }) {
   const ratio = total > 0 ? finished / total : 0;
   const stage = ratio >= 1 ? 4 : ratio >= 0.5 ? 3 : ratio >= 0.25 ? 2 : finished > 0 ? 1 : 0;
 
   return (
     <span className={styles.terrain} data-stage={stage} aria-hidden="true">
+      {subject && (
+        // eslint-disable-next-line @next/next/no-img-element -- Pre-optimized, decorative subject panorama.
+        <img alt="" decoding="async" loading="lazy" fetchPriority="low" src={`/home/subjects/${subject}-bg-v1.webp`} />
+      )}
       <span className={styles.ridge} />
       <span className={styles.foothills} />
       <span className={styles.pine} />
@@ -69,8 +73,11 @@ function Campfire({ locale, data }: { locale: Locale; data: MapProgress | null }
 function CourseTrail({ headingId, open, children }: { headingId: string; open: boolean; children: () => ReactNode }) {
   const presence = useExitPresence(open ? true : null);
   return (
-    <div id={`${headingId}-courses`} role="region" aria-labelledby={headingId} hidden={!presence.value} className={styles.trail} {...presence.exitProps}>
-      {presence.value && children()}
+    <div id={`${headingId}-courses`} role="region" aria-labelledby={headingId}
+      data-open={open} className={styles.trail} inert={!open} aria-hidden={!open} {...presence.exitProps}>
+      <div className={styles.trailInner}>
+        {presence.value && <div className={styles.trailContent}>{children()}</div>}
+      </div>
     </div>
   );
 }
@@ -78,10 +85,26 @@ function CourseTrail({ headingId, open, children }: { headingId: string; open: b
 export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapSubject[] }) {
   const t = getReviewText(locale);
   const [data, setData] = useState<MapProgress | null>(null);
-  const [selection, setSelection] = useState<string | null>();
+  const [selection, setSelection] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<CourseStatus | "all">("all");
   const [gradeFilter, setGradeFilter] = useState<number | null>(null);
   const mapId = useId();
+  const pendingScroll = useRef<{ button: HTMLButtonElement; top: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const target = pendingScroll.current;
+    pendingScroll.current = null;
+    if (!selection || !target) return;
+    // Keep the chosen button under the pointer when the previous subject
+    // collapses above it. A long subject can be thousands of pixels tall.
+    const { button, top } = target;
+    const shift = button.getBoundingClientRect().top - top;
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" });
+    const frame = requestAnimationFrame(() => {
+      button.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "instant" : "smooth" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selection]);
 
   useEffect(() => {
     let request: AbortController | undefined;
@@ -102,7 +125,10 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
     }
 
     function restoreProgress(event: PageTransitionEvent) {
-      if (event.persisted) void loadProgress();
+      if (event.persisted) {
+        setSelection(null);
+        void loadProgress();
+      }
     }
 
     void loadProgress();
@@ -145,9 +171,6 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
     return [{ ...route, checkpoints, finished: checkpoints.filter(({ status }) => status === "done").length }];
   });
   const visibleRoutes = gradeRoutes.filter(({ checkpoints }) => statusFilter === "all" || checkpoints.some(({ status }) => status === statusFilter));
-  const active = selection === undefined
-    ? (visibleRoutes.find(({ subject }) => subject.value === next?.subject.value) ?? visibleRoutes[0])?.subject.value
-    : selection;
   const counts = { all: 0, new: 0, started: 0, done: 0 };
   for (const { checkpoints } of gradeRoutes) {
     for (const { status } of checkpoints) {
@@ -164,7 +187,7 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
       <div className={styles.overview}>
         <Terrain finished={done} total={total} />
         <div className={styles.journey}>
-          {data?.loggedIn && <p className={styles.total}>{fill(t.progress, done)}</p>}
+          {data?.loggedIn && <p className={styles.total}>{fill(t.progress, `${done} / ${total}`)}</p>}
           {data && next && (
             <>
               <p className={styles.eyebrow}>{started.length > 0 ? t.statusStarted : t.recommended}</p>
@@ -179,8 +202,6 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
         <Campfire locale={locale} data={data} />
       </div>
 
-      {data?.loggedIn && <WeakSpots locale={locale} viewer={true} />}
-
       {routes.length > 0 && (
         <div className={styles.filters}>
           {availableGrades.length > 0 && (
@@ -188,7 +209,7 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
               {gradeFilterLabel[locale]}
               <select value={gradeFilter ?? ""} onChange={(event) => {
                 setGradeFilter(event.target.value === "" ? null : Number(event.target.value));
-                setSelection(undefined);
+                setSelection(null);
               }}>
                 <option value="">{getAllGradesLabel(locale)}</option>
                 {availableGrades.map((grade) => (
@@ -202,7 +223,7 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
             <ul className={`${styles.legend} refresh-map-filters`}>
               {(["all", "new", "started", "done"] as const).map((status) => (
                 <li key={status}>
-                  <button type="button" aria-pressed={statusFilter === status} onClick={() => { setStatusFilter(status); setSelection(undefined); }}>
+                  <button type="button" aria-pressed={statusFilter === status} onClick={() => { setStatusFilter(status); setSelection(null); }}>
                     {status !== "all" && <span className={styles.marker} data-status={status} aria-hidden="true" />}
                     {status === "all" ? allLabel[locale] : label[status]}
                     <span className="refresh-filter-count">{counts[status]}</span>
@@ -221,7 +242,7 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
       </p>
       <div className={styles.regions}>
         {visibleRoutes.map(({ subject, checkpoints, finished }) => {
-          const open = active === subject.value;
+          const open = selection === subject.value;
           const headingId = `${mapId}-${subject.slug}`;
 
           return (
@@ -233,9 +254,12 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
                   className={styles.regionButton}
                   aria-expanded={open}
                   aria-controls={`${headingId}-courses`}
-                  onClick={() => setSelection(open ? null : subject.value)}
+                  onClick={({ currentTarget: button }) => {
+                    pendingScroll.current = open ? null : { button, top: button.getBoundingClientRect().top };
+                    setSelection(open ? null : subject.value);
+                  }}
                 >
-                  <Terrain finished={finished} total={checkpoints.length} />
+                  <Terrain finished={finished} total={checkpoints.length} subject={subject.slug} />
                   <span className={styles.subjectIcon}><Icon name={subject.slug} size={38} /></span>
                   <span className={styles.subject}>{subject.label}</span>
                   <span className={styles.count}>{finished}/{checkpoints.length}</span>
