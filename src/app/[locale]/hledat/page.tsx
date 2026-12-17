@@ -12,6 +12,7 @@ import { getIdleText } from "@/i18n/idle";
 import { getLiveText } from "@/i18n/live";
 import { courseQueryFilter, normalizeSearchText } from "@/lib/course-search";
 import { getMaterialSubjects, getTopics } from "@/lib/materials";
+import { CZECH_GRADE_FIVE_MATH_PATH } from "@/lib/math-grade-hub";
 import { MODES } from "@/lib/live/logic";
 import { prisma } from "@/lib/prisma";
 import { CATEGORIES } from "@/lib/taxonomy";
@@ -31,6 +32,12 @@ const pageSize = 20;
 type SearchKind = "kurzy" | "materialy" | "stale-hry";
 type SearchParams = Partial<Record<"q" | SearchKind, string | string[]>>;
 type SearchResult = { title: string; description: string | null; href: string };
+
+// Only suggest the Czech guide for an explicit subject + grade phrase.
+// Keep ordinary matching and pagination of courses/materials/games separate.
+const fifthGrade = "(?:5\\.?\\s*|pat(?:a|ou|e|y|eho|em)\\s+)(?:trid[aeuy]|rocnik(?:u)?)";
+const math = "matematik[auy]";
+const fifthGradeMath = new RegExp(`^(?:${math}\\s+(?:pro\\s+)?${fifthGrade}|${fifthGrade}\\s+${math})$`);
 
 function getSearchGames(locale: Locale, prefix: string): SearchResult[] {
   const live = getLiveText(locale);
@@ -54,6 +61,7 @@ export default async function SiteSearchPage({ params, searchParams }: {
   const { q } = requested;
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
   const needle = normalizeSearchText(query);
+  const showGradeFiveMath = locale === "cs" && fifthGradeMath.test(needle.replace(/[-–—,:]/g, " ").trim());
   const match = courseQueryFilter(query);
   const prefix = `/${locale}`;
 
@@ -130,7 +138,29 @@ export default async function SiteSearchPage({ params, searchParams }: {
         </Link>
       )}
       {foundCourses === null && <p className="site-search-notice home-main-frame" role="status">{t.unavailable[locale]}</p>}
-      {needle && !hasResults && foundCourses !== null && (
+      {showGradeFiveMath && (
+        <section className="site-search-section" aria-labelledby="search-grade-five-heading">
+          <h2 id="search-grade-five-heading">Průvodce k tématu</h2>
+          <ul className="site-search-grid">
+            <li className="col-span-full">
+              <Link
+                href={CZECH_GRADE_FIVE_MATH_PATH}
+                className="site-search-card home-main-frame"
+                prefetch={false}
+                aria-labelledby="search-grade-five-title"
+                aria-describedby="search-grade-five-summary"
+              >
+                <span>
+                  <strong id="search-grade-five-title">Matematika pro 5. třídu</strong>
+                  <span id="search-grade-five-summary" className="site-search-description">Řešené příklady a procvičování</span>
+                </span>
+                <span className="site-search-arrow" aria-hidden="true">→</span>
+              </Link>
+            </li>
+          </ul>
+        </section>
+      )}
+      {needle && !hasResults && !showGradeFiveMath && foundCourses !== null && (
         <p className="site-search-notice home-main-frame">{t.empty[locale]}</p>
       )}
       {!hasResults && (
