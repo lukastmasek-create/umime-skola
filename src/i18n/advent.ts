@@ -4,6 +4,28 @@ import type { ShopItem } from "@/lib/shop";
 // Texty adventního kalendáře. Šablony používají {d} (den) a {n} (počet bodů nebo ozdob).
 const TEXT = {
   title: tr8("Adventní stromek", "Advent tree", "Adventsbaum", "Адвент-ёлка", "Адвент-ялинка", "アドベントツリー", "Árbol de Adviento", "Sapin de l’Avent"),
+  preview: tr8(
+    "Takhle může vypadat tvůj stromek. Přihlas se a sbírej každý den jednu ozdobu.",
+    "This could be your tree. Sign in to collect one ornament each day.",
+    "So kann dein Baum aussehen. Melde dich an und sammle jeden Tag ein Schmuckstück.",
+    "Так может выглядеть твоя ёлка. Войди и собирай по одному украшению каждый день.",
+    "Так може виглядати твоя ялинка. Увійди й збирай по одній прикрасі щодня.",
+    "毎日ログインして飾りを1つずつ集めると、こんなツリーができるよ。",
+    "Así puede quedar tu árbol. Inicia sesión para recoger un adorno cada día.",
+    "Ton sapin pourrait ressembler à celui-ci. Connecte-toi pour gagner une décoration par jour.",
+  ),
+  signIn: tr8("Přihlásit se", "Sign in", "Anmelden", "Войти", "Увійти", "ログイン", "Iniciar sesión", "Se connecter"),
+  unavailable: tr8(
+    "Tvoje ozdoby se nepodařilo načíst. Zatím vidíš ukázku stromku.",
+    "Your ornaments could not load. This is a preview of the tree.",
+    "Deine Deko konnte nicht geladen werden. Du siehst eine Vorschau.",
+    "Не удалось загрузить твои украшения. Сейчас показан пример ёлки.",
+    "Не вдалося завантажити твої прикраси. Зараз показано приклад ялинки.",
+    "飾りを読み込めませんでした。ツリーの見本を表示しています。",
+    "No se pudieron cargar tus adornos. Este árbol es de muestra.",
+    "Impossible de charger tes décorations. Voici un aperçu du sapin.",
+  ),
+  retry: tr8("Načíst znovu", "Reload", "Erneut laden", "Загрузить снова", "Завантажити знову", "再読み込み", "Volver a cargar", "Réessayer"),
   lead: tr8(
     "Dnešní ozdobu si vyzvedni do půlnoci pražského času. Starší výzvy si můžeš do {d}. prosince zopakovat bez odměny.",
     "Collect one ornament each day before midnight in Prague. Replay past challenges without rewards through December {d}.",

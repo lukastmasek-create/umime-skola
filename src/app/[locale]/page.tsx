@@ -18,7 +18,7 @@ import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
 import { HomeGuide } from "@/components/HomeGuide";
 import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
-import { AdventCalendar } from "@/components/AdventCalendar";
+import { AdventTree } from "@/components/AdventTree";
 import { getTestText } from "@/i18n/test";
 import { WinterTown } from "@/components/WinterTown";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
@@ -163,7 +163,7 @@ export default async function Home({
             </aside>
           </div>
           <HomeContinue locale={locale as Locale} difficulties={getTestText(locale as Locale).difficulties} />
-          <AdventCalendar locale={locale as Locale} />
+          <AdventTree locale={locale as Locale} />
           <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
             <DailyQuizTeaser locale={locale} />
           </section>

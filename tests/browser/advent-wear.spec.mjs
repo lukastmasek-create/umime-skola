@@ -264,3 +264,36 @@ test("Advent ornaments fit the tree and the star crowns all 24 rewards", async (
     expect(boxes.slice(0, -1).every(box => box.top > boxes.at(-1).top)).toBe(true);
   }
 });
+
+test("guests see a decorated Advent tree with no claim controls", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-17T12:00:00Z"));
+  await page.route(/\/api\/profil(?:\?|$)/, route => route.fulfill({ json: { loggedIn: false } }));
+  await page.goto("/cs#advent");
+  const tree = page.locator("#advent");
+  await expect(tree).toBeInViewport();
+  await tree.locator(".advent-town-art").evaluate(image => image.decode());
+  await expect(tree.locator(".advent-ornament-art")).toHaveCount(24);
+  await expect(tree.locator("button, .advent-count")).toHaveCount(0);
+  await expect(tree.getByRole("link", { name: "Přihlásit se" })).toHaveAttribute("href", "/cs/prihlaseni?next=%2Fcs%2F%23advent");
+  await page.clock.setFixedTime(new Date("2026-12-26T23:00:00Z"));
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(tree).toHaveCount(0);
+});
+
+test("a failed ornament request offers retry without claiming anything", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-17T12:00:00Z"));
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.route(/\/api\/profil(?:\?|$)/, route => route.fulfill({ json: account }));
+  let offline = true;
+  await page.route("**/api/advent", route => {
+    expect(route.request().method()).toBe("GET");
+    return offline ? route.fulfill({ status: 503 }) : route.fulfill({ json: { active: true, today: 17, opened: [5] } });
+  });
+  await page.goto("/cs#advent");
+  const tree = page.locator("#advent");
+  await expect(tree.locator(".advent-preview")).toBeVisible();
+  offline = false;
+  await tree.getByRole("button", { name: "Načíst znovu" }).click();
+  await expect(tree.locator(".advent-door")).toHaveCount(24);
+  await expect(tree.locator(".advent-ornament-art")).toHaveCount(1);
+});

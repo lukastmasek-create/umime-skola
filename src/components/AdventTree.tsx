@@ -1,13 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { authEntryHref } from "@/lib/auth-next";
 import type { Locale } from "@/i18n/config";
 import { adventGiftName, adventOrnamentName, fillAdvent, getAdventText } from "@/i18n/advent";
 import { adventQuiz } from "@/i18n/advent-quiz";
 import { Gift, LockKeyhole, RotateCcw, TreePine } from "lucide-react";
 import { AdventOrnament } from "./AdventOrnament";
 import { AdventPrizeDialog, type PrizeView } from "@/components/AdventPrizeDialog";
-import { ADVENT_DOORS, ADVENT_LAST_VISIBLE_DAY, adventMsToMidnight, adventPrize, canClaimDoor, canOpenDoor } from "@/lib/advent";
+import { ADVENT_DOORS, ADVENT_LAST_VISIBLE_DAY, adventMsToMidnight, adventWindow, adventPrize, canClaimDoor, canOpenDoor } from "@/lib/advent";
 import { getShopItem, type ShopItem } from "@/lib/shop";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -60,12 +63,86 @@ const BURST = Array.from({ length: 14 }, (_, i) => {
   return { dx: Math.round(Math.cos(angle) * reach), dy: Math.round(Math.sin(angle) * reach), color: BULB_COLORS[i % 4] };
 });
 
-export function AdventCalendar({ locale }: { locale: Locale }) {
+function TreeImage() {
+  return <Image className="advent-town-art" src="/home/christmas/advent-square.webp" alt="" fill unoptimized />;
+}
+
+// The account and its ornaments arrive after the initial fragment navigation.
+function useAdventAnchor(visible: boolean) {
+  useEffect(() => {
+    if (visible && location.hash === "#advent") {
+      document.getElementById("advent")?.scrollIntoView({ block: "start" });
+    }
+  }, [visible]);
+}
+
+function TreePreview({ locale, retry }: { locale: Locale; retry?: () => void }) {
   const t = getAdventText(locale);
+  const [visible, setVisible] = useState(() => adventWindow(new Date()).active);
+  useAdventAnchor(visible);
+  useEffect(() => {
+    let timer: number;
+    function refresh() {
+      window.clearTimeout(timer);
+      const now = new Date();
+      setVisible(adventWindow(now).active);
+      timer = window.setTimeout(refresh, adventMsToMidnight(now));
+    }
+    timer = window.setTimeout(refresh, adventMsToMidnight(new Date()));
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  if (!visible) return null;
+
+  return (
+    <section className="home-advent" id="advent" aria-labelledby="advent-title">
+      <div className="home-advent-depth">
+        <div className="advent advent-preview home-main-frame">
+          <header className="advent-head">
+            <div className="advent-head-copy">
+              <h2 id="advent-title">{t.title}</h2>
+              <p className="advent-lead">{retry ? t.unavailable : t.preview}</p>
+            </div>
+            {retry ? (
+              <button type="button" className="advent-preview-action" onClick={retry}>{t.retry}</button>
+            ) : (
+              <Link className="advent-preview-action" href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/#advent` })}>
+                {t.signIn}
+              </Link>
+            )}
+          </header>
+          <div className="advent-town" aria-hidden="true">
+            <TreeImage />
+            <ol className="advent-crown">
+              {PLACES.map(({ x, y }, index) => (
+                <li key={index} style={{ left: `${x}%`, top: `${y}%` }}>
+                  <AdventOrnament day={index + 1} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function AdventTree({ locale }: { locale: Locale }) {
   const [account] = useAccount();
-  const loggedIn = account?.loggedIn === true;
+  if (!account) return null;
+  if (!account.loggedIn) return <TreePreview locale={locale} />;
+  return <PlayerTree key={account.userId} locale={locale} avatarId={account.avatar} />;
+}
+
+function PlayerTree({ locale, avatarId }: { locale: Locale; avatarId: string }) {
+  const t = getAdventText(locale);
+  const [unavailable, setUnavailable] = useState(false);
   const [state, setState] = useState<CalendarState | null>(null);
-  const calendarShown = loggedIn && state !== null;
+  const calendarShown = state !== null;
+  useAdventAnchor(calendarShown);
   const [busy, setBusy] = useState<number | null>(null);
   const [fresh, setFresh] = useState<number | null>(null);
   const [message, setMessage] = useState<{ today: number; text: string; error: boolean } | null>(null);
@@ -107,18 +184,18 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
-      const res = await fetch("/api/advent", { signal });
-      if (!res.ok) return;
+      const res = await fetch("/api/advent", { signal, cache: "no-store" });
+      if (!res.ok) throw new Error("Advent unavailable");
       const data = await res.json();
       if (signal?.aborted) return;
+      setUnavailable(data?.loggedIn === false);
       setState(data?.active === true ? { today: data.today, opened: data.opened, year: Number.isInteger(data.year) ? data.year : new Date().getFullYear() } : null);
     } catch {
-      /* Kalendář je bonus: když se nenačte, na stránce prostě není. */
+      if (!signal?.aborted) setUnavailable(true);
     }
   }, []);
 
   useEffect(() => {
-    if (!loggedIn) return;
     let timer: number;
     let controller: AbortController | undefined;
     function refresh() {
@@ -141,9 +218,9 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
       document.removeEventListener("visibilitychange", refreshWhenVisible);
       window.removeEventListener("online", refreshWhenVisible);
     };
-  }, [loggedIn, load]);
+  }, [load]);
 
-  if (!loggedIn || !state) return null;
+  if (!state) return unavailable ? <TreePreview locale={locale} retry={() => void load()} /> : null;
 
   const opened = new Set(state.opened);
   const ready = canClaimDoor(state.today, state.today) && !opened.has(state.today);
@@ -156,8 +233,6 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
     : message?.today === state.today
       ? message
       : { text: prompt, error: false };
-
-  const avatarId = account?.loggedIn ? account.avatar : "robot";
 
   function nudge(day: number, today: number, explanation: string) {
     setShake(day);
@@ -245,7 +320,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   const percent = Math.round((opened.size / ADVENT_DOORS) * 100);
 
   return (
-    <section className="home-advent mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="advent-title">
+    <section id="advent" className="home-advent mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="advent-title">
       <div ref={depthRef} className="home-advent-depth">
         <div className={`advent home-main-frame${fx.lights ? " is-lights" : ""}${fx.snow ? " is-blizzard" : ""}`}>
           <button type="button" className="advent-garland" aria-label={t.lights} onClick={lightShow}>
@@ -281,6 +356,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           </p>
 
           <div className="advent-town">
+            <TreeImage />
             <div className="advent-snow" aria-hidden="true">
               {[...FLAKES, ...NEAR_FLAKES, ...(fx.snow ? EXTRA_FLAKES : [])].map((flake, i) => (
                 <i key={i} style={{
