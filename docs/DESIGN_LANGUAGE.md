@@ -79,7 +79,7 @@ Czech Christmas quiz (2026-12-04): every door carries one multiple-choice questi
 
 ## Homepage game lobby
 
-Use two columns of full-bleed pixel scenes in the lobby and a smaller group of four quick links. Each link has a scenic backdrop and a destination-specific motif drawn by `LobbyScene.tsx`. Pair the main cards with artwork toward the center and copy at the outer edges. Flip the artwork and gradient in the right column, keeping text and play symbols upright. On narrow cards center the motif above the copy. Keep the four shortcuts in their original orientation.
+Use two columns of full-bleed pixel scenes in the lobby and a smaller group of four quick links. Each link uses a full-bleed WebP panorama from `public/home/lobby/*-panorama.webp`. Keep the main subject at 76% of the image width. The dashboard still uses `LobbyScene.tsx`. Pair the main cards with artwork toward the center and copy at the outer edges. Flip the artwork and gradient in the right column, keeping text and play symbols upright. On narrow cards center the motif above the copy. Keep the four shortcuts in their original orientation.
 
 `HomeLobby.tsx` and `home-lobby.css` own the layout. Preserve all ten localized routes, Hry/Výzvy/Spolu keyboard navigation, the `#hrat` heading, both UTC daily quiz countdowns and accessible links before hydration. Hover lifts a card and zooms its art briefly when motion is enabled.
 

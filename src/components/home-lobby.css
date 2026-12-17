@@ -53,10 +53,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  min-height: clamp(9rem, min(15vw, 22svh), 16rem);
+  min-height: max(9rem, 26cqi);
   clip-path: var(--lobby-cut);
   --copy-inset: clamp(1.2rem, 4cqi, 3rem);
-  padding: 1.15rem 37% 1.15rem var(--copy-inset);
+  padding: 1.15rem 46% 1.15rem var(--copy-inset);
   background: var(--tone);
   border-radius: 0;
   color: #fff9ec;
@@ -71,18 +71,18 @@
   overflow: hidden;
   pointer-events: none;
 }
-.play-scene-art { z-index: -2; }
-.play-scene-art svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.play-scene-art { z-index: -2; background: #10243d; }
+/* All ten panoramas place their subject three quarters across the painting. */
+.play-scene-art img {
+  object-fit: cover;
+  object-position: 76% center;
+  transform-origin: 76% center;
 }
 .play-scene-card::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(90deg, #07172ff5, #09172fcc 37%, #07172f80 58%, transparent 79%),
-    linear-gradient(0deg, #05132b66, transparent 70%);
+  background: linear-gradient(90deg, #061329e8, #071632b8 30%, #07163275 47%, transparent 66%),
+    linear-gradient(0deg, #05132b52, transparent 38%);
   box-shadow: inset 0 2px #ffffff36, inset 0 -4px #07142c70;
 }
 .play-scene-copy {
@@ -122,7 +122,7 @@
 }
 @container (width >= 21rem) {
   .play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-card {
-    padding-inline: 37% var(--copy-inset);
+    padding-inline: 46% var(--copy-inset);
     text-align: right;
   }
 }
@@ -144,7 +144,10 @@
 .play-scene-grid.home-game-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .home-game-shortcuts .play-scene-card {
   padding: .8rem 32% .8rem .85rem;
-  min-height: 5.5rem;
+  min-height: max(5.5rem, 25cqi);
+}
+.home-game-shortcuts .play-scene-card::after {
+  background: linear-gradient(90deg, #061329ed, #071632b8 43%, transparent 79%);
 }
 .home-game-shortcuts .play-scene-name { font: 800 1.05rem/1.2 var(--font-copy); }
 .home-game-shortcuts .play-scene-description { display: none; }
@@ -160,30 +163,27 @@
 }
 @container (width < 21rem) {
   .play-scene-card {
-    padding: 6rem .5rem 1rem;
+    padding: 6.75rem .5rem 1rem;
     align-items: start;
     text-align: center;
   }
-  .play-scene-art svg:last-child {
-    height: 7rem;
-    width: min(100%, 7rem);
-    margin-inline: auto;
-  }
-  .play-scene-card::after {
-    background: linear-gradient(0deg, #07152bf5, #081632d9 calc(100% - 6rem), transparent calc(100% - 3.75rem));
+  .play-scene-grid:not(.home-game-shortcuts) .play-scene-art { height: 7.5rem; }
+  .play-scene-grid:not(.home-game-shortcuts) .play-scene-art img { object-position: 86% center; }
+  .play-scene-grid:not(.home-game-shortcuts) .play-scene-card::after {
+    background: linear-gradient(0deg, #07152b calc(100% - 7.5rem), #07152bd9 calc(100% - 6.75rem), transparent calc(100% - 4.5rem));
   }
   .play-scene-name { font-size: clamp(1.15rem, 13cqi, 1.5rem); }
   .play-scene-play { top: .5rem; right: .5rem; width: 1.55rem; height: 1.55rem; }
   .play-scene-play svg { width: .8rem; }
   .pixel-lobby .play-scene-card .home-destination-clock { align-self: center; justify-content: center; padding-inline: .12em; }
   .home-game-shortcuts .play-scene-card { padding: .85rem 26% .85rem .75rem; text-align: left; align-items: center; }
-  .home-game-shortcuts .play-scene-art svg:last-child { height: 100%; width: 100%; }
   .home-game-shortcuts .play-scene-card::after { background: linear-gradient(90deg, #07152bf5, #081632bb 57%, transparent); }
 }
 @container (width < 13rem) {
   .home-game-shortcuts .play-scene-card { padding: 4.4rem .3rem .8rem; text-align: center; }
-  .home-game-shortcuts .play-scene-art svg:last-child { height: 5rem; width: 5rem; }
-  .home-game-shortcuts .play-scene-card::after { background: linear-gradient(0deg, #07152bf5, #081632da calc(100% - 4.4rem), transparent calc(100% - 2.7rem)); }
+  .home-game-shortcuts .play-scene-art { height: 5.25rem; }
+  .home-game-shortcuts .play-scene-art img { object-position: 86% center; }
+  .home-game-shortcuts .play-scene-card::after { background: linear-gradient(0deg, #07152b calc(100% - 5.25rem), #081632da calc(100% - 4.4rem), transparent calc(100% - 2.7rem)); }
 }
 @media (width < 19rem) {
   .play-scene-grid, .play-scene-grid.home-game-shortcuts { grid-template-columns: minmax(0, 1fr); }
@@ -194,8 +194,8 @@
   :root:not([data-motion="off"]) .play-scene-card { transition: translate 160ms ease; }
   @media (hover: hover) and (pointer: fine) {
     :root:not([data-motion="off"]) .play-scene-card:hover { translate: 0 -3px; }
-    :root:not([data-motion="off"]) .play-scene-card:hover .play-scene-art svg { scale: 1.06; }
-    :root:not([data-motion="off"]) .play-scene-art svg { transition: scale 260ms ease; }
+    :root:not([data-motion="off"]) .play-scene-card:hover .play-scene-art img { scale: 1.06; }
+    :root:not([data-motion="off"]) .play-scene-art img { transition: scale 260ms ease; }
   }
   :root:not([data-motion="off"]) .play-scene-card:active { translate: 0 2px; }
 }

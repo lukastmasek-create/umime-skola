@@ -72,7 +72,10 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
       for (const card of await cards.all()) {
         await expect(card).toBeVisible();
         await expect(card.locator(".play-scene-art")).toHaveAttribute("aria-hidden", "true");
-        await expect(card.locator(".play-scene-art svg:last-child path")).not.toHaveCount(0);
+        const art = card.locator(".play-scene-art img");
+        await expect(art).toHaveAttribute("src", /-panorama\.webp$/);
+        await art.scrollIntoViewIfNeeded();
+        await art.evaluate(image => image.decode());
         destinations.add(await card.getAttribute("href"));
       }
       const rows = await cards.evaluateAll(links => links.map(link => Math.round(link.getBoundingClientRect().top)));
@@ -129,8 +132,11 @@ test("the guest lobby fills the desktop width and pairs the game illustrations",
   }
   const pairs = await page.getByRole("tabpanel").getByRole("link").evaluateAll(cards => cards.map(card => {
     const copy = card.querySelector(".play-scene-copy").getBoundingClientRect();
-    const art = card.querySelector(".play-scene-art svg:last-child path").getBoundingClientRect();
-    return copy.left + copy.width / 2 < art.left + art.width / 2;
+    const art = card.querySelector(".play-scene-art");
+    const mirrored = getComputedStyle(art).transform !== "none";
+    const rect = art.getBoundingClientRect();
+    const focus = parseFloat(getComputedStyle(art.querySelector("img")).objectPosition) / 100;
+    return copy.left + copy.width / 2 < rect.left + rect.width * (mirrored ? 1 - focus : focus);
   }));
   expect(pairs).toEqual([true, false, true, false]);
 });

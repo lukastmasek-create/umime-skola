@@ -1,6 +1,6 @@
 "use client";
 
-import { LobbyScene } from "./LobbyScene";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Play, Gamepad2, Flame, Users } from "lucide-react";
@@ -124,7 +124,9 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           aria-labelledby={`${id}-title`}
           aria-describedby={`${id}-description`}
         >
-          <LobbyScene name={key} />
+          <span className="play-scene-art" aria-hidden="true">
+            <Image src={`/home/lobby/${key}-panorama.webp`} alt="" unoptimized fill />
+          </span>
           <span className="play-scene-copy">
             <span id={`${id}-title`} className="play-scene-name">{shortcutLabel ?? name}</span>
             <span id={`${id}-description`} className="play-scene-description">{tag}</span>
