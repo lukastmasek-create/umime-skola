@@ -259,6 +259,41 @@
 .sw-sec-head h2[id]:focus-visible { outline: 2px solid var(--sw-cream); outline-offset: 3px; }
 .sw-sec-head h2[id] { scroll-margin-block-start: 1rem; }
 
+.sw-study-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-block-end: 1.25rem;
+  padding: .8rem 1rem;
+  border: 1px solid #536e89;
+  border-inline-start: .2rem solid var(--sw-a);
+  background: #152840;
+  color: #fff3da;
+  font: 600 var(--type-ui)/1.45 var(--font-copy);
+  overflow-wrap: anywhere;
+}
+.sw-study-bridge-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  color: var(--sw-a);
+  background: #0e1e34;
+}
+.sw-study-bridge-copy { flex: 1 1 13rem; min-inline-size: 0; }
+.sw-study-bridge-copy h2 { margin: 0; font: inherit; font-weight: 850; }
+.sw-study-bridge-copy p { margin: 0; color: #cfdbef; }
+.sw-study-bridge .sw-study-bridge-link {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  white-space: normal;
+}
+@media (max-width: 39.99rem) {
+  .sw-study-bridge .sw-study-bridge-link { flex: 1 1 100%; }
+}
+
 /* ---------- Ukázková otázka ---------- */
 .sw-sample { margin-bottom: 1.75rem; }
 .sw-sample-body p { margin: 0.25rem 0 0; line-height: var(--lh-body); overflow-wrap: anywhere; }

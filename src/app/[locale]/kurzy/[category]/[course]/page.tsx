@@ -11,6 +11,7 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import { COURSE_RESULTS_ANCHOR, courseCatalogQuery, readCourseCatalogState, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { prisma } from "@/lib/prisma";
+import { FRACTIONS_COURSE, fractionsExplanationHref } from "@/lib/fractions-study-route";
 import { CATEGORIES, SUBJECTS, getCategoryBySlug, type CategorySlug } from "@/lib/taxonomy";
 import { courseJsonLd, courseMetaDescription, serializeJsonLd, type CourseSeoInput } from "@/lib/course-seo";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -134,6 +135,10 @@ export default async function CoursePage({
 
   const base = `/${locale}/kurzy/${category.slug}/${course.slug}`;
   const isAvailable = (n: number) => course.levels.some((l) => l.order === n);
+  const fractionsExplanation = locale === "cs" && category.slug === "zakladni"
+    && course.subject === "MATEMATIKA" && course.grade === 5 && course.slug === FRACTIONS_COURSE
+    ? fractionsExplanationHref(returnSuffix)
+    : undefined;
 
   const grid = (kind: "kurz" | "test") => (
     <ol className="sw-path">
@@ -210,6 +215,19 @@ export default async function CoursePage({
           <a className="course-action btn-bouncy" href="#kurzy-kurzu"><span>{t.coursesTitle}</span><span aria-hidden="true">↓</span></a>
           <a className="course-action btn-bouncy" href="#testy-kurzu"><span>{t.testsTitle}</span><span aria-hidden="true">↓</span></a>
         </nav>
+
+        {fractionsExplanation && (
+          <aside className="sw-study-bridge" aria-labelledby="course-study-bridge">
+            <span className="sw-study-bridge-icon" aria-hidden="true"><Icon name="matematika" size={28} /></span>
+            <div className="sw-study-bridge-copy">
+              <h2 id="course-study-bridge">Než začneš</h2>
+              <p>Připomeň si postup na řešených příkladech.</p>
+            </div>
+            <a href={fractionsExplanation} className="course-action btn-bouncy sw-study-bridge-link">
+              <span>Sčítání a odčítání zlomků</span><span aria-hidden="true">→</span>
+            </a>
+          </aside>
+        )}
 
         {sample && (
           <details className="sw-sample sw-up course-disclosure" style={{ "--i": 1 } as CSSProperties}>

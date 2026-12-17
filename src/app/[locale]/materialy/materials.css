@@ -385,3 +385,13 @@
     border: 2px solid Highlight;
   }
 }
+
+
+.materials-reading .materials-course-return {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  gap: .5em;
+}

@@ -10,6 +10,8 @@ import { CardsBlock, QuizBlock, TopicPractice, type InteractiveLabels } from "@/
 import { topicPractice } from "@/lib/materials/practice";
 import { relatedCourses } from "@/lib/materials/courses";
 import { pageMetadata } from "@/lib/seo";
+import type { CourseCatalogParams } from "@/lib/course-catalog-state";
+import { FRACTIONS_LESSON, FRACTIONS_SECTION, fractionsPracticeReturnHref } from "@/lib/fractions-study-route";
 import { materialGradeIndexHref, materialGradeSubjectHref, materialGradeTopicHref, readMaterialLevel } from "@/lib/material-grade-context";
 import "../../materials.css";
 
@@ -101,7 +103,7 @@ function BlockView({ block, labels, live, headingId }: { block: Block; headingId
 
 export default async function MaterialTopicPage({ params, searchParams }: {
   params: Promise<Params>;
-  searchParams: Promise<{ uroven?: string | string[] }>;
+  searchParams: Promise<CourseCatalogParams & { uroven?: string | string[]; zKurzu?: string | string[] }>;
 }) {
   const { locale, subject: slug, topic: topicSlug } = await params;
   if (!isLocale(locale)) notFound();
@@ -112,7 +114,11 @@ export default async function MaterialTopicPage({ params, searchParams }: {
   const t = getMaterialsText(locale);
   const label = materialSubjectLabel(subject, locale);
   // Preserve the explicitly selected grade, even if a pupil opens a lesson in another band.
-  const scopedLevel = readMaterialLevel((await searchParams).uroven, getTopics(slug).map((item) => item.level));
+  const requested = await searchParams;
+  const scopedLevel = readMaterialLevel(requested.uroven, getTopics(slug).map((item) => item.level));
+  const fractionsPracticeReturn = locale === "cs" && slug === "matematika" && topic.slug === FRACTIONS_LESSON
+    ? fractionsPracticeReturnHref(requested)
+    : undefined;
   const gradeLabel = scopedLevel === undefined ? undefined : t.levels[scopedLevel][scopedLevel === 4 ? "title" : "hint"];
   const practiceHref = `/${locale}/kurzy/${topic.level === 4 ? "prijimacky" : "zakladni"}?predmet=${slug}`;
   const practice = topicPractice(topic);
@@ -186,6 +192,11 @@ export default async function MaterialTopicPage({ params, searchParams }: {
               {section.blocks.map((block, j) => (
                 <BlockView key={j} block={block} labels={t} live={t.interactive} headingId={`sekce-${i + 1}`} />
               ))}
+              {fractionsPracticeReturn && i + 1 === FRACTIONS_SECTION && (
+                <a href={fractionsPracticeReturn} className="materials-back materials-course-return">
+                  <span aria-hidden="true">←</span> Zpět na procvičování zlomků
+                </a>
+              )}
             </div>
           </section>
         ))}
