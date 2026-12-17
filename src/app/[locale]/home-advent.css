@@ -265,7 +265,10 @@
   translate: -50% -50%;
 }
 .home-px .advent-crown > li:focus-within { z-index: 3; }
+/* The branch slot is the hit target. Only the artwork lifts on hover. */
 .home-px .advent-door {
+  --door-rim: #b6d2ee;
+  --door-glow: transparent;
   position: relative;
   display: grid;
   place-items: center;
@@ -283,59 +286,79 @@
   cursor: pointer;
   user-select: none;
   opacity: 1;
-  font: 800 clamp(1rem, 3.8cqw, 1.4rem)/1 var(--font-copy);
+  font: 800 clamp(1rem, 4cqw, 1.5rem)/1 var(--font-copy);
   font-variant-numeric: tabular-nums;
 }
-.home-px .advent-door:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 6px #143164; }
-.home-px .advent-door.is-locked { cursor: help; }
-.home-px .advent-door.is-ready { touch-action: pan-y; }
+.home-px .advent-door:focus-visible { outline: 3px solid white; outline-offset: 1px; box-shadow: 0 0 0 6px #081632; }
+.home-px .advent-door.is-locked { cursor: help; color: #e0ecff; }
 .home-px .advent-door.is-busy { cursor: progress; }
-.home-px .advent-glass {
+.home-px .advent-glass,
+.home-px .advent-door.is-earned::before {
   position: absolute;
-  inset: 9%;
+  inset: 5%;
   border-radius: 50%;
-  border: 2px solid #96bfd2;
-  background:
-    radial-gradient(ellipse at 29% 15%, #ffffff9e 2%, transparent 14%),
-    radial-gradient(circle at 50% 30%, #34516e, #112640 58%, #071627 75%);
-  box-shadow: inset 0 -3px #6296c14d, 0 0 0 2px #071429, 0 4px 4px #041428bf;
+  border: 2px solid var(--door-rim);
+  background: radial-gradient(circle at 42% 25%, #435f82, #192e4e 58%, #0c1932 83%);
+  box-shadow:
+    inset 0 2px #ffffff57, inset 0 -3px #040e284d,
+    0 0 0 2px #061124, 0 3px 0 1px #061124,
+    0 0 12px 3px var(--door-glow);
+  pointer-events: none;
 }
+.home-px .is-locked .advent-glass { inset: 9%; }
+.home-px .is-locked.is-finale .advent-glass { background: linear-gradient(#68466b, #342441); }
 .home-px .advent-glass svg {
   position: absolute;
-  width: 42%;
-  height: 42%;
-  top: -25%;
-  left: 29%;
+  width: 44%;
+  height: 44%;
+  top: -18%;
+  left: 28%;
   padding: 1px;
-  color: #d3edff;
-  background: #112640;
-  border-radius: 30%;
+  color: #e1f1ff;
+  background: #192e4e;
+  box-shadow: 0 0 0 2px #061124;
+  border-radius: 32%;
   stroke-width: 3;
 }
-.home-px .advent-num { position: relative; text-shadow: 0 2px 2px #031225; }
-.home-px .is-practice .advent-glass {
-  border-color: #9af4de;
-  border-style: dashed;
-  background: #104545ed;
+.home-px .advent-num {
+  position: relative;
+  white-space: nowrap;
+  text-shadow: 0 2px 1px #031225;
 }
-.home-px .is-practice .advent-glass svg { color: #afffe5; background: #104545; }
-.home-px .is-finale .advent-glass { border-color: #ffd76f; background: #552950; }
+.home-px .advent-glass + .advent-num { top: 5%; }
+
+/* Missed days offer practice. Collected days also replay, but keep their artwork. */
+.home-px .advent-door.is-practice:not(.is-earned) {
+  --door-rim: #dcfff6;
+  --door-glow: #39ffce99;
+  color: #062d3a;
+}
+.home-px .is-practice .advent-glass {
+  background: radial-gradient(circle at 38% 25%, #c3ffed, #50efc8 50%, #10b39f 85%);
+}
+.home-px .is-practice .advent-glass svg { color: #083842; background: #afffe5; }
+.home-px .is-practice .advent-glass + .advent-num { text-shadow: 0 1px #e1fff5; }
+.home-px .advent-door.is-ready {
+  --door-rim: #fff6ae;
+  --door-glow: #ffbc32;
+  touch-action: pan-y;
+}
 .home-px .is-ready .advent-glass {
-  inset: 4%;
-  border: 3px solid #fff4ad;
-  background: radial-gradient(circle at 35% 20%, #ff8e69, #ca2346 48%, #761638 81%);
-  box-shadow: 0 0 0 2px #c37416, 0 0 12px 4px #ffd867, 0 0 28px 8px #f38e2780;
+  inset: 3%;
+  border-width: 3px;
+  background: radial-gradient(circle at 36% 20%, #ff8861, #cc2043 46%, #821335 82%);
 }
 .home-px .is-ready .advent-glass svg { background: #ffdc72; color: #722037; }
-.home-px .is-ready .advent-glass::before {
+.home-px .is-ready:not([aria-disabled="true"]) .advent-glass::before {
   content: "";
   position: absolute;
-  inset: -18%;
+  inset: -14%;
   border: 2px solid #fff0a5;
   border-radius: 50%;
-  animation: advent-ring 2s ease-out infinite var(--advent-ambient);
+  box-shadow: 0 0 10px #ffae36;
+  animation: advent-ring 2.4s ease-out infinite var(--advent-ambient);
 }
-@keyframes advent-ring { from { scale: .85; } to { opacity: 0; scale: 1.28; } }
+@keyframes advent-ring { from { transform: scale(.9); } to { opacity: 0; transform: scale(1.23); } }
 
 .home-px .advent-ornament-art {
   display: block;
@@ -345,20 +368,39 @@
   background-size: 600% 400%;
   filter: drop-shadow(0 3px 1px #041221bf) drop-shadow(0 0 4px #ffe79399);
 }
+.home-px .advent-door.is-earned {
+  --door-rim: #ffda79;
+  --door-glow: #ffaa383d;
+}
+.home-px .advent-door.is-earned::before {
+  content: "";
+  background: radial-gradient(circle at 42% 30%, #33537a, #102343 64%, #091631);
+}
+.home-px .is-earned .advent-ornament-art {
+  position: relative;
+  width: 90%;
+  top: -5%;
+  left: -3%;
+  filter: drop-shadow(0 2px 1px #050f25);
+}
 .home-px .is-earned.is-finale .advent-ornament-art {
-  scale: 1.18;
-  filter: drop-shadow(0 0 7px #ffdc61) drop-shadow(0 0 12px #ffac4099);
+  scale: 1.12;
+  filter: drop-shadow(0 0 6px #ffdc61);
 }
 .home-px .is-earned .advent-num {
   position: absolute;
-  right: -1%;
-  bottom: -3%;
-  min-width: 1.25em;
-  padding: .07em .16em;
-  border: 1px solid #ffde8a;
+  right: -1px;
+  bottom: -1px;
+  min-width: 1.38em;
+  padding: .07em .15em;
+  border: 1px solid #fff4bc;
   border-radius: 6px;
-  background: #071934;
-  font-size: 1rem;
+  background: linear-gradient(#ffeb9c, #ffc34c);
+  color: #151e37;
+  box-shadow: 0 0 0 2px #061124, 0 2px 0 1px #061124;
+  font-size: clamp(1rem, 2.9cqw, 1.15rem);
+  text-align: center;
+  text-shadow: none;
 }
 .home-px .advent-collection {
   display: grid;
@@ -375,15 +417,64 @@
 .home-px .advent-collection:has(+ .advent-stage) .advent-ornament-art { width: 100%; }
 .home-px .advent-door.is-fresh .advent-ornament-art { animation: advent-pop .55s cubic-bezier(.34, 1.56, .64, 1) backwards; }
 @keyframes advent-pop { from { transform: scale(.2) rotate(-20deg); opacity: 0; } }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .home-px .advent-door { transition: transform .18s ease; }
-  :root:not([data-motion="off"]) .home-px .advent-door:not(.is-locked):hover { transform: translateY(-2px) scale(1.07); }
+
+/* A short glint travels across playable dates without moving the numbers. */
+.home-px .advent-door:not([aria-disabled="true"])::after {
+  content: "";
+  position: absolute;
+  top: 5%;
+  right: 6%;
+  width: 23%;
+  aspect-ratio: 1;
+  background: #fffce5;
+  clip-path: polygon(
+    40% 0, 60% 0, 60% 25%, 75% 25%, 75% 40%, 100% 40%, 100% 60%, 75% 60%, 75% 75%, 60% 75%,
+    60% 100%, 40% 100%, 40% 75%, 25% 75%, 25% 60%, 0 60%, 0 40%, 25% 40%, 25% 25%, 40% 25%
+  );
+  pointer-events: none;
+  animation: advent-glint 5.6s ease-in-out var(--glint-delay, 0s) infinite var(--advent-ambient);
+}
+.home-px .advent-crown > li:nth-child(7n + 2) { --glint-delay: -.8s; }
+.home-px .advent-crown > li:nth-child(7n + 3) { --glint-delay: -1.6s; }
+.home-px .advent-crown > li:nth-child(7n + 4) { --glint-delay: -2.4s; }
+.home-px .advent-crown > li:nth-child(7n + 5) { --glint-delay: -3.2s; }
+.home-px .advent-crown > li:nth-child(7n + 6) { --glint-delay: -4s; }
+.home-px .advent-crown > li:nth-child(7n) { --glint-delay: -4.8s; }
+@keyframes advent-glint {
+  0%, 19%, 100% { opacity: 0; transform: scale(.5); }
+  8% { opacity: 1; transform: scale(1.25); }
+}
+.home-px .advent-door:not([aria-disabled="true"]):focus-visible {
+  --door-rim: white;
+  --door-glow: #fff2aa;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-px .advent-door:not([aria-disabled="true"]):hover {
+    --door-rim: white;
+    --door-glow: #fff2aa;
+    --door-lift: -2px;
+  }
+}
+.home-px .advent-door:not([aria-disabled="true"]):active {
+  --door-rim: #fff;
+  --door-glow: #fff;
+  --door-lift: 2px;
+  --door-duration: var(--dur-press);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .home-px .advent-door::before,
+  :root:not([data-motion="off"]) .home-px .advent-door > :is(.advent-glass, .advent-ornament-art, .advent-num) {
+    translate: 0 var(--door-lift, 0px);
+    transition: translate var(--door-duration, var(--dur-fast)) var(--ease-spring);
+  }
 }
 @media (forced-colors: active) {
   .home-px .advent-door { border: 2px solid ButtonText; }
-  .home-px .advent-door:focus-visible { outline-color: Highlight; }
-  .home-px .advent-glass { border-color: ButtonText; }
+  .home-px .advent-door.is-locked { border-color: GrayText; }
+  .home-px .advent-glass, .home-px .is-earned .advent-num { border-color: ButtonText; }
   .home-px .advent-door.is-ready { outline: 3px double Highlight; }
+  .home-px .advent-door:focus-visible { outline: 3px solid Highlight; }
+  .home-px .advent-door::after, .home-px .is-ready .advent-glass::before { display: none; }
 }
 .home-px .advent-burst { position: absolute; left: 50%; top: 50%; z-index: 3; width: 0; height: 0; pointer-events: none; }
 .home-px .advent-burst i {
