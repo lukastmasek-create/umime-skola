@@ -41,6 +41,17 @@
   border-radius: 6px !important;
   overflow-wrap: anywhere;
 }
+.lr-room .lr-player-heading {
+  scroll-margin-block: .75rem;
+}
+.lr-room .lr-player-heading:focus-visible {
+  outline: 2px solid var(--lr-ring, currentColor);
+  outline-offset: 3px;
+  max-inline-size: 100%;
+}
+@media (forced-colors: active) {
+  .lr-room .lr-player-heading:focus-visible { outline-color: Highlight; }
+}
 .lr-host { max-inline-size: 64rem; margin-inline: auto; }
 .lr-host-bar h1, .lr-wait h1 { font-size: clamp(1.25rem, 3vw, 1.85rem); }
 .lr-tools { min-width: 0; }
