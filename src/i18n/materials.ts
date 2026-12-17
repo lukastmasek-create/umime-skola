@@ -20,6 +20,7 @@ type MaterialsText = {
   allSubjects: string;
   examples: string;
   tip: string;
+  tableScrollHint: string;
 };
 
 const texts: Record<Locale, MaterialsText> = {
@@ -48,6 +49,7 @@ const texts: Record<Locale, MaterialsText> = {
     allSubjects: "Všechny předměty",
     examples: "Příklady",
     tip: "Tip",
+    tableScrollHint: "Posuň tabulku do strany a uvidíš další sloupce.",
   },
   en: {
     nav: "Materials",
@@ -73,6 +75,7 @@ const texts: Record<Locale, MaterialsText> = {
     allSubjects: "All subjects",
     examples: "Examples",
     tip: "Tip",
+    tableScrollHint: "Scroll the table sideways to see more columns.",
   },
   de: {
     nav: "Lernmaterial",
@@ -98,6 +101,7 @@ const texts: Record<Locale, MaterialsText> = {
     allSubjects: "Alle Fächer",
     examples: "Beispiele",
     tip: "Tipp",
+    tableScrollHint: "Scrolle die Tabelle seitwärts, um weitere Spalten zu sehen.",
   },
   ru: {
     nav: "Материалы",
@@ -123,6 +127,7 @@ const texts: Record<Locale, MaterialsText> = {
     allSubjects: "Все предметы",
     examples: "Примеры",
     tip: "Совет",
+    tableScrollHint: "Прокрути таблицу вбок, чтобы увидеть другие столбцы.",
   },
   }),
   uk: {
@@ -149,6 +154,7 @@ const texts: Record<Locale, MaterialsText> = {
     allSubjects: "Усі предмети",
     examples: "Приклади",
     tip: "Порада",
+    tableScrollHint: "Прокрути таблицю вбік, щоб побачити інші стовпці.",
   },
   ja: {
     nav: "教材",
@@ -174,6 +180,7 @@ const texts: Record<Locale, MaterialsText> = {
     allSubjects: "すべての教科",
     examples: "例",
     tip: "ヒント",
+    tableScrollHint: "表を横にスクロールすると、ほかの列が見られます。",
   },
   es: {
     nav: "Materiales",
@@ -199,6 +206,7 @@ const texts: Record<Locale, MaterialsText> = {
     allSubjects: "Todas las asignaturas",
     examples: "Ejemplos",
     tip: "Consejo",
+    tableScrollHint: "Desplaza la tabla hacia los lados para ver más columnas.",
   },
   fr: {
     nav: "Supports",
@@ -224,6 +232,7 @@ const texts: Record<Locale, MaterialsText> = {
     allSubjects: "Toutes les matières",
     examples: "Exemples",
     tip: "Astuce",
+    tableScrollHint: "Fais défiler le tableau horizontalement pour voir les autres colonnes.",
   },
 };
 

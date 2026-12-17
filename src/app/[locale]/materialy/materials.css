@@ -395,3 +395,47 @@
   max-inline-size: 100%;
   gap: .5em;
 }
+
+/* Table and cue share the same width threshold so the cue works before hydration. */
+.materials-table {
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+.materials-table-scroll {
+  overflow-x: auto;
+  scroll-behavior: auto;
+}
+.materials-table-scroll :is(th, td) { overflow-wrap: anywhere; }
+.materials-table[data-table-width="medium"] { container-name: materials-table-medium; }
+.materials-table[data-table-width="wide"] { container-name: materials-table-wide; }
+.materials-table[data-table-width="medium"] table { min-inline-size: 22rem; }
+.materials-table[data-table-width="wide"] table { min-inline-size: 32rem; }
+.materials-table-hint {
+  display: none;
+  align-items: start;
+  gap: .55rem;
+  margin: 0;
+  padding: .5rem .65rem;
+  background: var(--surface-muted);
+  color: var(--foreground);
+  border-inline-start: 2px solid currentColor;
+  border-radius: .35rem;
+  font-size: var(--type-ui);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.materials-table-hint > span:first-child { font-weight: 800; }
+
+@media screen {
+  @container materials-table-medium (width < calc(22rem + 4px)) {
+    .materials-table-scroll table { table-layout: fixed; }
+    .materials-table-hint { display: flex; margin-block-end: .45rem; }
+  }
+  @container materials-table-wide (width < calc(32rem + 4px)) {
+    .materials-table-scroll table { table-layout: fixed; }
+    .materials-table-hint { display: flex; margin-block-end: .45rem; }
+  }
+}
+@media (forced-colors: active) {
+  .materials-table-hint { border-color: CanvasText; color: CanvasText; background: Canvas; }
+}
