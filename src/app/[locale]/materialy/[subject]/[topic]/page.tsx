@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return found ? pageMetadata(defaultLocale, `/materialy/${slug}/${topicSlug}`, found.topic.title, found.topic.intro, { hasTranslations: false }) : {};
 }
 
-function BlockView({ block, labels, live, headingId }: { block: Block; headingId: string; labels: { examples: string; tip: string }; live: InteractiveLabels }) {
+function BlockView({ block, labels, live, headingId }: { block: Block; headingId: string; labels: { examples: string; tip: string; tableScrollHint: string }; live: InteractiveLabels }) {
   switch (block.type) {
     case "quiz":
       return <QuizBlock question={block.question} options={block.options} answer={block.answer} why={block.why} labels={live} />;
@@ -48,38 +48,48 @@ function BlockView({ block, labels, live, headingId }: { block: Block; headingId
         </Tag>
       );
     }
-    case "table":
+    case "table": {
+      const width = block.head.length <= 2 ? undefined : block.head.length === 3 ? "medium" : "wide";
       return (
-        <div
-          role="group"
-          aria-labelledby={headingId}
-          tabIndex={0}
-          className="overflow-x-auto rounded-xl border-2 border-[var(--edge)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-        >
-          <table className="w-full min-w-[20rem] border-collapse text-left text-sm">
-            <thead className="bg-[var(--brand-50)] text-[var(--brand-700)]">
-              <tr>
-                {block.head.map((cell, c) => (
-                  <th key={c} className="px-3 py-2 font-bold">
-                    {cell}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row, r) => (
-                <tr key={r} className="border-t border-[var(--border-soft)]">
-                  {row.map((cell, i) => (
-                    <td key={i} className="px-3 py-2 align-top">
+        <div className="materials-table" data-table-width={width}>
+          {width && (
+            <p className="materials-table-hint">
+              <span aria-hidden="true">↔</span>
+              <span>{labels.tableScrollHint}</span>
+            </p>
+          )}
+          <div
+            role="group"
+            aria-labelledby={headingId}
+            tabIndex={0}
+            className="materials-table-scroll rounded-xl border-2 border-[var(--edge)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          >
+            <table className="w-full border-collapse text-left text-sm">
+              <thead className="bg-[var(--brand-50)] text-[var(--brand-700)]">
+                <tr>
+                  {block.head.map((cell, c) => (
+                    <th key={c} scope="col" className="px-3 py-2 font-bold">
                       {cell}
-                    </td>
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {block.rows.map((row, r) => (
+                  <tr key={r} className="border-t border-[var(--border-soft)]">
+                    {row.map((cell, i) => (
+                      <td key={i} className="px-3 py-2 align-top">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       );
+    }
     case "examples":
       return (
         <div className="rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-4">
