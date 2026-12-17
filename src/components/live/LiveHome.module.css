@@ -1,9 +1,18 @@
 .home {
+  --plaza-ink: #10152e;
+  --plaza-feather: clamp(7rem, 14vw, 14rem);
+  --plaza-surface:
+    linear-gradient(180deg, #10152e12, #10152e25 48%, var(--plaza-ink) 100%),
+    radial-gradient(ellipse 42% 24rem at 50% 40rem, #141a32b8, transparent),
+    radial-gradient(ellipse 40% 24rem at 0% 38rem, #b27b533d, transparent),
+    radial-gradient(ellipse 40% 30rem at 100% 42rem, #7664a955, transparent),
+    url("/arena/plaza-stone.svg") center top / 192px 96px repeat,
+    var(--plaza-ink);
   --live-cream: #fff3da;
   --live-muted: #d3ddf2;
   --button-cut: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
   --panel-cut: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
-  background: radial-gradient(ellipse 66% 38rem at 50% 62%, #1b2342, transparent), #10152e;
+  background: var(--plaza-surface);
   color: var(--live-cream);
 }
 
@@ -14,7 +23,6 @@
   align-items: end;
   min-height: clamp(31rem, 43vw, 39rem);
   padding-block: clamp(4rem, 7vw, 7.25rem) clamp(1.125rem, 2vw, 2rem);
-  background: #23234f;
 }
 
 .backdrop {
@@ -23,6 +31,12 @@
   inset: 0;
   background: #23234f url("data:image/webp;base64,UklGRsQEAABXRUJQVlA4ILgEAACQEgCdASpQAC0APok2k0glIyGhN3ucAKARCWxUwFNWUL9T5zzNrN1xIvtt70Q7cPnnvRzvFG8rf4S0gd52J3nBDxOH2bXhWnMOUFZ7cyZDJBpKbQA6zKo/8/i+lxQXMJXQ8WqqzDLOlWcyR7HwCv/ImR9j+z/EsqNc5g/SCx7m1ah2TD7f8GruNtqeO0a7iMmPQ9WgiMBSz5Z9X3AAAP72rPT7PKAb3ciXbBlkfU/g/kOjQXwkBv9mFNmdfb0Z/BM/NTkHUXTrYWsq0O/ObBHpsa5vlVR47e+JuvQv6Ot7gPgEyHHnYtKD1WKvlefGmfjfNJ/dgm6P+UBSeNI34/20+U4RRRFFv7toRt9cx+k4aabKeR/0aAebj5W/ZSn/26U//DAX9mr7tlT7hfXZGqp43opQe8QQFEUeXJsv/7xycMi9uWkFN7PtOgmxAm+YP6eyEPlRXD1qNY9Vz12ID/b8JSxLi1nwxzM+6qsK9iiI57zPAxvY+zX5r5M48yjrteLYv89hfBDlykSibtHXrp6cRaaQeZMtTjlMhEcUHC0mf6btAHrfrxLh5UkK8mngEqq02vmGw4XtnNfpc6RTpWSGYAgLYE6PX8SoPI5l7DY07VZhj7NyOw9F+FViPeajDi+Wek/ApXTjaDSaLSIXm1mTfoATLdgSfr1ZqHCHCjKtky9gbtsUEF3MrgMKTdB1rhbrImMzBsWUYV5sESOQOtSO3xDWWluCiT/zxZLS/OBMbnW/W/4MCKSKCgc/pljw+6QCRRTNY7dkv1YAJKcgP5yQqFvbaKsfN6uokDTCefeheTUB0x9x1DK0blr3ltAYHKT3sLxXts5FfBF4A/nKeyvxSRmZ4oMSVZ09UcDS6vmqjTA010T/noq3QabXB7miqtfziHN+ew5wKRJQRWyUBODewI/I6/y8p7MUGBqBfgKwwjCnbJuPTJkdRSDCgwFULEzVOV7MQAmZ5TOKH0QaGLjav19UQRiQ8ibAJ7+GeAHtoiwEfBbfUJRDNgw1FVeIMHRc00TvJopu1qDEt0b/nzLCL56k+1dsgVQhD3e5dK1PMyNIeAkAwP4Qv1+MgI5GglbAcoNQ3QBMARbSiFjO2yV27LRBSOPKVgyYRBdAzbpSNu6McbFiSTkJkKf1IrU3K7HbeVsfxbwughtIuv1pppocJqaISmHKuFFFCQ/gcXe1BUyAVhyrpdpNeNuR3SMOpwu2H9D5xJEG80zoeqjBrh+y2AZePKfxQuShdG6xNaedPOZAW8TgsS/Lvg+FnfNWMmkcMIhn+n3i3NV2sAGBVxQs8xDevQDVwYdar2FFVS87DffyeEnSvqfilEGv2P1tLMm3hZuZ8FD8e+CXFBsZ8eiIczgP4J//v7jwLMaGJ1niInQZZCfXRxgHMVSQW1B2jN4NF8Rvac7IkApObh5cTsn7s7WJNQfkEiXM9R9d53naRaeh4tGTBHwtCR9BQADgD47Ni+mG4QOvKraK0Sd785/HcWkMwz4Y8ZxYN6J3p2SP8fTOfL/EFKFjDOINPB4iyxXgTjcFcMOBtkfXvbcXdzRIAtiH2hMZaP12X4qA38n5jqENCyY4L1GbaqCNLyVXhk3zTPKMmCAAAA==") center / cover no-repeat;
   pointer-events: none;
+}
+/* Let the blue-plum stone show through the old plaza at its lower edge.
+   Accent light stays still, like a menu surface rather than a second scene. */
+.backdrop,
+.hero::after {
+  mask-image: linear-gradient(#000 calc(100% - var(--plaza-feather)), #0009 calc(100% - var(--plaza-feather) * .46), transparent);
 }
 .backdrop img {
   display: block;
@@ -38,7 +52,7 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #10152e00 14%, #10152e38 38%, #10152e91 76%, #10152e 100%);
+  background: linear-gradient(180deg, #10152e00 14%, #10152e38 38%, #10152e91 76%, #10152ead 100%);
 }
 
 .inner {
@@ -221,7 +235,9 @@
 
 .modes {
   padding-block: clamp(.75rem, 2vw, 1.25rem) clamp(3rem, 7vw, 5rem);
-  background: radial-gradient(ellipse 48% 17rem at 50% 0, #56468a33, transparent);
+}
+.modes :global(.mw-intro) {
+  text-shadow: 0 1px 3px #090e23, 0 2px 6px #090e23;
 }
 .modes::before {
   display: block;
@@ -390,10 +406,11 @@
   /* Keep the decorative heading glow within the narrowest inner gutter. */
   .header::before { inset-inline: -.875rem; }
 
+  .home { --plaza-feather: clamp(5rem, 20vw, 8rem); }
+
   .hero {
     min-height: 0;
     padding-block-start: clamp(4rem, 13vw, 5rem);
-    background: #10152e;
   }
 
   .backdrop, .hero::after {
@@ -402,8 +419,12 @@
   }
 
   .hero::after {
-    background: linear-gradient(180deg, #10152e14, #10152e70 48%, #10152e);
+    background: linear-gradient(180deg, #10152e14, #10152e70 48%, #10152ead);
   }
+}
+@media (forced-colors: active) {
+  .home { background: Canvas; color: CanvasText; }
+  .backdrop, .hero::after { display: none; }
 }
 @media (min-width: 360px) {
   .modeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

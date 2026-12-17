@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="96" viewBox="0 0 192 96" fill="none">
+  <!-- Four offset mortar courses. Edge stones wrap onto the opposite edge. -->
+  <defs>
+    <path id="a" d="M1 4l4-3h30l4 4v13l-4 3H4l-3-3Z"/>
+    <path id="b" d="M1 5l5-4h39l5 4v12l-4 4H5l-4-4Z"/>
+    <path id="c" d="M1 5l4-4h24l4 3v14l-4 3H5l-4-3Z"/>
+    <path id="d" d="M1 4l5-3h44l4 3v14l-5 3H5l-4-3Z"/>
+  </defs>
+  <g stroke="#0f1429" stroke-width="1" stroke-opacity=".62">
+    <g>
+      <use href="#b" x="-14" fill="#26263f"/><use href="#b" x="178" fill="#26263f"/>
+      <use href="#a" x="38" fill="#22253f"/>
+      <use href="#d" x="79" fill="#292740"/>
+      <use href="#a" x="136" fill="#24253f"/>
+    </g>
+    <g transform="translate(0 24)">
+      <use href="#a" fill="#292740"/><use href="#b" x="41" fill="#252641"/>
+      <use href="#c" x="94" fill="#29283f"/><use href="#c" x="129" fill="#21253e"/>
+      <use href="#c" x="164" fill="#28273e"/>
+    </g>
+    <g transform="translate(0 48)">
+      <use href="#a" x="-19" fill="#27263d"/><use href="#a" x="173" fill="#27263d"/>
+      <use href="#b" x="22" fill="#25273f"/><use href="#a" x="74" fill="#29263f"/>
+      <use href="#d" x="116" fill="#23253d"/>
+    </g>
+    <g transform="translate(0 72)">
+      <use href="#b" x="-5" fill="#24243c"/><use href="#b" x="187" fill="#24243c"/>
+      <use href="#c" x="47" fill="#252841"/><use href="#d" x="83" fill="#2b2740"/>
+      <use href="#b" x="139" fill="#25253e"/>
+    </g>
+  </g>
+  <g stroke="#897ca7" stroke-width=".75" stroke-opacity=".26">
+    <path d="M8 3h18m18 0h18m23 0h23m38 0h22M7 27h22m18 0h25m32 0h16m16 0h16m19 0h14M5 51h9m14 0h31m21 0h23m22 0h31m25 0h9M6 75h26m20 0h17m21 0h35m23 0h26"/>
+    <path d="M42 8v5m42-5v6m83-5v3M5 32v5m94-5v6m35-6v4M26 56v6m53-6v4m43-4v7m-72 17v4m38-5v4m57-4v6"/>
+  </g>
+  <path d="M26 5h4m44 25h5m29 23h3m48 24h7" stroke="#bd8a61" stroke-width="1" stroke-opacity=".145"/>
+  <path d="M55 15h3m42 45h4m71-23h5m-114 54h4" stroke="#8ca7c5" stroke-width="1" stroke-opacity=".16"/>
+</svg>
