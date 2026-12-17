@@ -1,3 +1,4 @@
+import { canvasFontFamily } from "./canvas-font";
 import { ANSWER_COLORS, ArcadeEngine, DIR_VEC, H, OPPOSITE, W, drawLabel, shuffleInPlace, type Dir } from "./arcade-base";
 import { sfx } from "./game-fx";
 import { Sprites } from "./sprites";
@@ -281,7 +282,7 @@ export class SnakeEngine extends ArcadeEngine {
     }
 
     ctx.fillStyle = "rgba(255,255,255,0.85)";
-    ctx.font = "800 13px system-ui, sans-serif";
+    ctx.font = `800 13px ${canvasFontFamily()}`;
     ctx.textAlign = "right";
     ctx.fillText(`🐍 ${this.snake.length}`, W - 8, OY + 16);
 

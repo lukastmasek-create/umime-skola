@@ -59,7 +59,7 @@ const CONTACT_EMAIL_BREAK = CONTACT_EMAIL.lastIndexOf("@") + 1;
 
 // Font loading. Every face swaps in over a metric-matched local fallback (adjustFontFallback,
 // on by default) so the late swap does not shift layout. Only Pixelify Sans and Onest are
-// preloaded: they carry the header, headings and body on every route. globals.css chains the
+// preloaded: Onest carries the site; Pixelify Sans is used on the playful homepage. globals.css chains the
 // variables so missing glyphs fall through to a face that has them:
 // Jersey 10 (Latin only) -> Pixelify Sans (Latin + Cyrillic) -> DotGothic16 (Japanese) -> Onest.
 const heading = Pixelify_Sans({

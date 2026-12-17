@@ -102,7 +102,7 @@ export function RocketGame() {
             onClick={() => setMissionId(m.id)}
             className={`${btn} ${m.id === missionId ? "!bg-[var(--brand-fill)] !text-white" : ""}`}
           >
-            <span className="font-mono text-xs opacity-80">{m.objective.kind === "free" ? "∞" : i + 1}</span>
+            <span className="tabular-nums text-xs opacity-80">{m.objective.kind === "free" ? "∞" : i + 1}</span>
             {m.name}
             {done.includes(m.id) && <span className="sr-only"> ({T.objectiveDone})</span>}
             {done.includes(m.id) && <span aria-hidden className="inline-block h-2 w-2 bg-[var(--accent-green)]" />}
@@ -366,7 +366,7 @@ function Builder({
                 <tbody>
                   {dvs.map((d) => (
                     <tr key={d.index} className="border-t border-[var(--border-soft)]">
-                      <td className="py-1 pr-2 font-mono">{d.index + 1}</td>
+                      <td className="py-1 pr-2 tabular-nums">{d.index + 1}</td>
                       <td className="pr-2">{fmtMass(d.m0)}</td>
                       <td className="pr-2">{fmtMass(d.m1)}</td>
                       <td className="pr-2">{info.stages[d.index].ispVac.toFixed(0)} s</td>
@@ -743,7 +743,7 @@ function Flight({ design, missionId, onBuild, onDone }: { design: RocketDesign; 
           <ol className="mt-2 space-y-1 text-xs">
             {events.map((e, i) => (
               <li key={i}>
-                <span className="font-mono text-[var(--faint)]">T+{fmtTime(e.t)}</span>{" "}
+                <span className="tabular-nums text-[var(--faint)]">T+{fmtTime(e.t)}</span>{" "}
                 {e.code === "stage" ? `${T.events.stage} ${e.arg}` : e.code === "flameout" ? `${T.events.flameout} ${(e.arg ?? 0) + 1}` : e.code === "landed" || e.code === "crashed" ? `${T.events[e.code]} ${(e.arg ?? 0).toFixed(1)} m/s` : T.events.ignite}
               </li>
             ))}

@@ -49,7 +49,7 @@ function assemble(starter: string, answers: string[]) {
 
 function Pill({ children, color }: { children: ReactNode; color: string }) {
   return (
-    <span className="rounded-md px-2 py-0.5 font-mono text-xs font-bold text-[#16132b]" style={{ background: color }}>
+    <span className="rounded-md px-2 py-0.5 text-xs font-bold text-[#16132b]" style={{ background: color }}>
       {children}
     </span>
   );
@@ -213,7 +213,7 @@ export function CodeExercises({ workspace }: { workspace: ReturnType<typeof useE
           <span className="h-2.5 w-2.5 rounded-full bg-[#ffc933]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#7ee0b0]" />
         </div>
-        <span className="font-mono text-xs text-[#9d96bf]">kod-na-hrani — cvičení</span>
+        <span className="text-xs text-[#9d96bf]">kod-na-hrani — cvičení</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(17rem,28%)_minmax(0,1fr)]">
@@ -276,7 +276,7 @@ export function CodeExercises({ workspace }: { workspace: ReturnType<typeof useE
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="block font-medium">{e.title}</span>
-                                <span className="block font-mono text-xs text-[#bbb5d8]">{fileName(e)}</span>
+                                <span className="block text-xs text-[#bbb5d8]">{fileName(e)}</span>
                               </span>
                               {done && (
                                 <span className="font-bold text-[#7ee0b0]" aria-label="Splněno">
@@ -304,7 +304,7 @@ export function CodeExercises({ workspace }: { workspace: ReturnType<typeof useE
             <div
               role="tab"
               aria-selected="true"
-              className="flex items-center gap-2 border-t-2 border-t-[#ffc933] bg-[#0f0d24] px-4 py-2 font-mono text-sm text-white"
+              className="flex items-center gap-2 border-t-2 border-t-[#ffc933] bg-[#0f0d24] px-4 py-2 text-sm text-white"
             >
               <span className="grid h-4 w-4 place-items-center rounded-sm" style={{ background: LANG_COLOR[ex.lang] }}>
                 <SketchIcon kind={LANG_ICON[ex.lang]} size={11} />
@@ -315,7 +315,7 @@ export function CodeExercises({ workspace }: { workspace: ReturnType<typeof useE
           </div>
 
           {/* Cesta */}
-          <div className="border-b border-[#35305f] px-4 py-1.5 font-mono text-xs text-[#bbb5d8]">
+          <div className="border-b border-[#35305f] px-4 py-1.5 text-xs text-[#bbb5d8]">
             cvičení › {GROUPS.find((g) => g.key === groupOf(ex))?.label} › {fileName(ex)}
           </div>
 

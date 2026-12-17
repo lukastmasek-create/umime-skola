@@ -15,7 +15,7 @@
   margin: 0 auto;
   padding: 1.25rem 1rem 2.5rem;
   color: var(--zp-cream);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-copy);
 }
 
 .zp-root button {
@@ -41,7 +41,7 @@
 .zp-kicker {
   margin: 0 0 0.35rem;
   color: var(--zp-yellow);
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -49,7 +49,7 @@
 
 .zp-title {
   margin: 0;
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(2rem, 5vw, 3.2rem);
   letter-spacing: 0.03em;
   line-height: 1.05;
@@ -91,7 +91,7 @@
   padding-inline: 0.35rem;
   max-width: 100%;
   overflow-wrap: anywhere;
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.2rem;
   letter-spacing: 0.04em;
   color: var(--zp-cream);
@@ -231,7 +231,8 @@
   background: var(--zp-navy);
   border: 2px solid var(--zp-edge);
   border-radius: 6px;
-  font-family: var(--font-arcade), var(--font-body), monospace;
+  font-family: var(--font-copy);
+  font-variant-numeric: tabular-nums;
   font-size: 1rem;
   line-height: 1.4;
   color: var(--zp-yellow);
@@ -250,7 +251,7 @@
   padding: 0.7rem 1.4rem;
   border: 3px solid #0c0a1c;
   border-radius: 12px;
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.35rem;
   letter-spacing: 0.04em;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
@@ -351,7 +352,7 @@
 
 .zp-pause h2 {
   margin: 0;
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: 2.4rem;
 }
 
@@ -401,14 +402,15 @@
 }
 
 .zp-place strong {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.9rem;
   line-height: 1;
   color: var(--zp-yellow);
 }
 
 .zp-time {
-  font-family: var(--font-arcade), var(--font-body), monospace;
+  font-family: var(--font-copy);
+  font-variant-numeric: tabular-nums;
   font-size: 1.5rem;
   min-width: 5.2ch;
   justify-content: center;
@@ -503,7 +505,7 @@
 .zp-question-head {
   margin: 0;
   color: var(--zp-yellow);
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: 1rem;
   letter-spacing: 0.05em;
 }
@@ -552,7 +554,7 @@
   background: var(--zp-navy);
   color: var(--zp-cream);
   border-radius: 6px;
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
 }
 .zp-answer > span { min-inline-size: 0; overflow-wrap: anywhere; }
 
@@ -576,7 +578,7 @@
 }
 
 .zp-count {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(5rem, 16vw, 10rem);
   color: var(--zp-yellow);
   -webkit-text-stroke: 4px #0c0a1c;
@@ -614,7 +616,7 @@
 }
 
 .zp-feedback strong {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.6rem;
 }
 
@@ -773,7 +775,8 @@
 }
 
 .zp-speed strong {
-  font-family: var(--font-arcade), var(--font-body), monospace;
+  font-family: var(--font-copy);
+  font-variant-numeric: tabular-nums;
   font-size: 2rem;
   color: var(--zp-cream);
 }
@@ -842,7 +845,7 @@
 .zp-standings li::before {
   content: counter(zp-place) ".";
   min-width: 1.6em;
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   color: var(--zp-yellow);
 }
 
@@ -852,7 +855,8 @@
 
 .zp-standing-time {
   margin-left: auto;
-  font-family: var(--font-arcade), var(--font-body), monospace;
+  font-family: var(--font-copy);
+  font-variant-numeric: tabular-nums;
   font-size: 1.25rem;
 }
 
@@ -982,6 +986,14 @@
 @media (max-width: 480px) {
   .zp-answers { grid-template-columns: minmax(0, 1fr); }
   .zp-answer { flex-direction: row; text-align: start; }
+  /* Keep the wider Onest timer and place on one line above the question. */
+  .zp-hud-top, .zp-hud-right { gap: 4px; }
+  .zp-chip { padding: 0.2rem; }
+  .zp-place strong { font-size: 1.25rem; }
+  .zp-time { font-size: 1rem; }
+  .zp-hud-bottom, .zp-forms { gap: 2px; }
+  .zp-steer, .zp-form { min-width: clamp(44px, 13vw, 54px); }
+  .zp-form { padding-inline: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

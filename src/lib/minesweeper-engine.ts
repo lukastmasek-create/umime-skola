@@ -1,3 +1,4 @@
+import { canvasFontFamily } from "./canvas-font";
 import { ANSWER_COLORS, ArcadeEngine, H, W, drawLabel, shuffleInPlace } from "./arcade-base";
 import type { EngineCallbacks } from "./space-engine";
 import { drawVoxelCube } from "./game-fx";
@@ -211,7 +212,7 @@ export class MinesweeperEngine extends ArcadeEngine {
         if (cell.mine) {
           drawVoxelBomb(ctx, r.x + r.w / 2, r.y + r.h / 2 + 2, Math.min(r.w, r.h) * 0.085, this.time);
         } else if (cell.n > 0) {
-          ctx.font = "800 30px system-ui, sans-serif";
+          ctx.font = `800 30px ${canvasFontFamily()}`;
           ctx.fillStyle = NUMBER_COLORS[cell.n];
           ctx.fillText(String(cell.n), r.x + r.w / 2, r.y + r.h / 2 + 2);
         }

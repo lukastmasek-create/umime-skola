@@ -1,3 +1,4 @@
+import { canvasFontFamily } from "./canvas-font";
 import { CONFETTI_COLORS, drawFloatTexts, drawVoxelCube, sfx, stepFloatTexts, type FloatText } from "./game-fx";
 import { observeGameCanvas } from "./game-canvas";
 import { Sprites } from "./sprites";
@@ -633,7 +634,7 @@ export class SpaceEngine {
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 19px system-ui, sans-serif";
+    ctx.font = `bold 19px ${canvasFontFamily()}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(a.label, cx, y + a.h - 13);
@@ -811,7 +812,7 @@ export class SpaceEngine {
       ctx.globalAlpha = a;
       ctx.translate(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 20);
       ctx.scale(grow, grow);
-      ctx.font = "900 64px system-ui, sans-serif";
+      ctx.font = `900 64px ${canvasFontFamily()}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.lineWidth = 8;

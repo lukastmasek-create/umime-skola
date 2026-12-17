@@ -86,7 +86,7 @@
 .case-desk label { font-size: 0.87rem; font-weight: 700; }
 .case-desk input {
   width: 44px;
-  font: 800 1.15rem/1.1 system-ui, sans-serif;
+  font: 800 1.15rem/1.1 var(--font-copy);
   text-align: center;
   background: #fffcf1;
   border-color: #786b49;

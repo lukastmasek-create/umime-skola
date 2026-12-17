@@ -272,7 +272,7 @@ export function ContactForm({
             />
             <div id={messageCountId} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
               <span>{messageMinimum[locale]}</span>
-              <span className="ml-auto font-mono">{message.length} / {MESSAGE_MAX}</span>
+              <span className="ml-auto tabular-nums">{message.length} / {MESSAGE_MAX}</span>
             </div>
           </div>
 

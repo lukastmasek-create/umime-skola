@@ -567,9 +567,9 @@ export default function NetworkSim() {
         >
           {NT.clear}
         </button>
-        <label className="flex items-center gap-1 text-sm font-bold">
+        <label className="flex min-w-0 max-w-full flex-wrap items-center gap-1 text-sm font-bold">
           {NT.examples}
-          <select className={field} value={exampleId} onChange={(e) => setExampleId(e.target.value)}>
+          <select className={`${field} min-w-0 max-w-full`} value={exampleId} onChange={(e) => setExampleId(e.target.value)}>
             {EXAMPLES.map((x) => (
               <option key={x.id} value={x.id}>
                 {x.title}
@@ -604,22 +604,22 @@ export default function NetworkSim() {
       {reduced && <p className="text-sm text-[var(--muted)]">{NT.motionOff}</p>}
       {!active && <p className="text-sm text-[var(--muted)]">{NT.paused}</p>}
 
-      <div className="grid gap-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <section className={card} aria-labelledby="np-h">
           <h2 id="np-h" className="text-lg font-bold">
             {NT.palette}
           </h2>
           <p className="mt-1 text-xs text-[var(--muted)]">{NT.paletteHelp}</p>
-          <ul className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1">
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
             {KINDS.map((k) => (
-              <li key={k} className="flex gap-1">
+              <li key={k} className="flex flex-wrap gap-1">
                 <button
                   type="button"
                   draggable
                   aria-pressed={armed === k}
                   onDragStart={(e) => e.dataTransfer.setData("text/plain", k)}
                   onClick={() => setArmed((a) => (a === k ? null : k))}
-                  className={`${btn} flex-1 justify-start ${armed === k ? "!bg-[var(--brand-100)]" : ""}`}
+                  className={`${btn} flex-auto justify-start ${armed === k ? "!bg-[var(--brand-100)]" : ""}`}
                 >
                   {NT.kinds[k]}
                 </button>
@@ -758,7 +758,7 @@ export default function NetworkSim() {
                       <ul className="mt-1 flex flex-col gap-1 text-sm">
                         {dev.routes.map((r, i) => (
                           <li key={`${r.dest}-${i}`} className="flex items-center justify-between gap-2">
-                            <span className="font-mono">
+                            <span className="tabular-nums">
                               {r.dest} {r.mask} → {r.via}
                             </span>
                             <button type="button" className={btn} onClick={() => patch(dev.id, (d) => ({ ...d, routes: d.routes.filter((_, k) => k !== i) }))} aria-label={`${NT.remove}: ${r.dest}`}>
@@ -781,7 +781,7 @@ export default function NetworkSim() {
                         <ul className="mt-1 flex flex-col gap-1 text-sm">
                           {dev.dnsRecords.map((r, i) => (
                             <li key={`${r.name}-${i}`} className="flex items-center justify-between gap-2">
-                              <span className="font-mono">
+                              <span className="tabular-nums">
                                 {r.name} {r.type} {r.value}
                               </span>
                               <button type="button" className={btn} onClick={() => patch(dev.id, (d) => ({ ...d, dnsRecords: d.dnsRecords.filter((_, k) => k !== i) }))} aria-label={`${NT.remove}: ${r.name}`}>
@@ -836,7 +836,7 @@ export default function NetworkSim() {
                             <th className="py-1">{NT.colType}</th>
                           </tr>
                         </thead>
-                        <tbody className="font-mono">
+                        <tbody className="tabular-nums">
                           {routingTable(dev).map((r, i) => (
                             <tr key={i} className="border-b border-[var(--border-soft)]">
                               <td className="py-1 pr-3">{routeText(r)}</td>
@@ -852,7 +852,7 @@ export default function NetworkSim() {
                     {Object.keys(net.arp[dev.id] ?? {}).length === 0 ? (
                       <p className="text-sm text-[var(--muted)]">{NT.noArp}</p>
                     ) : (
-                      <ul className="text-sm font-mono">
+                      <ul className="text-sm tabular-nums">
                         {Object.entries(net.arp[dev.id]).map(([ip, mac]) => (
                           <li key={ip}>
                             {ip} → {mac}
@@ -1011,7 +1011,7 @@ export default function NetworkSim() {
             {NT.clearLog}
           </button>
         </form>
-        <div className="mt-3 max-h-80 overflow-auto rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-3 font-mono text-sm" role="log" aria-live="polite" aria-label={NT.console} tabIndex={0}>
+        <div className="mt-3 max-h-80 overflow-auto rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-3 tabular-nums text-sm" role="log" aria-live="polite" aria-label={NT.console} tabIndex={0}>
           {entries.length === 0 && <p className="text-[var(--muted)]">{NT.logEmpty}</p>}
           {entries.map((en) => {
             const count = en === lastEntry ? Math.min(shown, en.events.length) : en.events.length;

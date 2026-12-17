@@ -1,4 +1,5 @@
 /** Kreslení plochy obvodu na canvas. Čistá funkce nad kontextem, žádný React. */
+import { canvasFontFamily } from "@/lib/canvas-font";
 import { type DigitalResult } from "./digital";
 import { type SolveResult } from "./engine";
 import { pathLength, pointAt, wirePath, type Pt } from "./geometry";
@@ -302,13 +303,13 @@ export function draw(ctx: CanvasRenderingContext2D, st: RenderState, th: Theme) 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     const fs = Math.max(16, Math.round(cell * 0.46));
-    ctx.font = `700 ${fs}px system-ui, sans-serif`;
+    ctx.font = `700 ${fs}px ${canvasFontFamily()}`;
     if (p.kind === "ammeter") ctx.fillText("A", ctr.x, ctr.y);
     if (p.kind === "voltmeter") ctx.fillText("V", ctr.x, ctr.y);
     if (p.kind === "input") ctx.fillText(p.value >= 0.5 ? "1" : "0", ctr.x, ctr.y);
     if (GATE_SYMBOL[p.kind]) ctx.fillText(GATE_SYMBOL[p.kind], ctr.x, ctr.y);
 
-    ctx.font = `600 ${Math.max(16, Math.round(cell * 0.4))}px system-ui, sans-serif`;
+    ctx.font = `600 ${Math.max(16, Math.round(cell * 0.4))}px ${canvasFontFamily()}`;
     ctx.fillStyle = th.muted;
     let sub = partLabelText(p);
     if (p.kind === "switch") sub = p.value >= 0.5 ? "sepnuto" : "rozepnuto";

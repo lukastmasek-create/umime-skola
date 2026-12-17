@@ -228,7 +228,7 @@ a.wd-tile-main:hover { text-decoration: none; }
 .wd-ce-hue::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #05030c; }
 .wd-ce-row { align-items: flex-end; }
 .wd-ce-hexbox { flex: 1 1 8rem; min-width: 0; }
-.wd-input { width: 100%; min-width: 0; min-height: 44px; padding: 0.4rem 0.7rem; background: rgba(5, 3, 12, 0.7); color: var(--sx-text); border: 2px solid var(--sx-violet-deep); font: inherit; font-size: 1rem; font-family: ui-monospace, monospace; }
+.wd-input { width: 100%; min-width: 0; min-height: 44px; padding: 0.4rem 0.7rem; background: rgba(5, 3, 12, 0.7); color: var(--sx-text); border: 2px solid var(--sx-violet-deep); font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; }
 .wd-input[aria-invalid="true"] { border-color: #ff9a8a; }
 .wd-ce-error { margin: 0; color: #ff9a8a; font-size: var(--type-ui); }
 .wd-ce-contrast { margin: 0; font-size: var(--type-ui); }

@@ -1,3 +1,4 @@
+import { canvasFontFamily } from "./canvas-font";
 import type { EngineCallbacks, EngineConfig } from "./space-engine";
 import { CONFETTI_COLORS, drawFloatTexts, drawVoxelCube, sfx, stepFloatTexts, type FloatText } from "./game-fx";
 import { observeGameCanvas } from "./game-canvas";
@@ -55,8 +56,9 @@ export function drawLabel(
   const textColor = opts.textColor ?? "#ffffff";
   let size = /^[A-D]$/.test(text) ? 20 : opts.size ?? 15;
   let lines = [text];
+  const family = canvasFontFamily();
   const measure = (s: string, px: number) => {
-    ctx.font = `700 ${px}px system-ui, sans-serif`;
+    ctx.font = `700 ${px}px ${family}`;
     return ctx.measureText(s).width;
   };
   while (size > 11 && measure(text, size) > maxW - 14) size -= 1;
@@ -98,7 +100,7 @@ export function drawLabel(
   ctx.fillStyle = textColor;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `700 ${size}px system-ui, sans-serif`;
+  ctx.font = `700 ${size}px ${family}`;
   if (lines.length === 1) ctx.fillText(lines[0], cx, cy + 1);
   else {
     ctx.fillText(lines[0], cx, cy - size * 0.55);
@@ -363,7 +365,7 @@ export abstract class ArcadeEngine {
       ctx.save();
       ctx.globalAlpha = Math.min(1, this.banner);
       ctx.fillStyle = "#ff5d73";
-      ctx.font = "900 34px system-ui, sans-serif";
+      ctx.font = `900 34px ${canvasFontFamily()}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.lineWidth = 6;

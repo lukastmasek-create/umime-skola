@@ -387,7 +387,7 @@ export function CodeSandbox() {
             }}
             aria-label={`Nové jméno pro ${n}`}
             autoFocus
-            className="w-full rounded-md border-2 border-[#ffc933] bg-[#0f0d24] px-2 py-1 font-mono text-sm text-white outline-none"
+            className="w-full rounded-md border-2 border-[#ffc933] bg-[#0f0d24] px-2 py-1 text-sm text-white outline-none"
           />
           {renameError && <p className="text-xs text-[#ff9a8a]">{renameError}</p>}
           <div className="flex gap-1.5">
@@ -410,7 +410,7 @@ export function CodeSandbox() {
           type="button"
           onClick={() => setActive(n)}
           aria-current={isActive ? "true" : undefined}
-          className="flex min-w-0 flex-1 items-center gap-2 py-1.5 pl-3 text-left font-mono text-sm text-white"
+          className="flex min-w-0 flex-1 items-center gap-2 py-1.5 pl-3 text-left text-sm text-white"
         >
           <span className="truncate">{n.includes("/") ? n.slice(n.lastIndexOf("/") + 1) : n}</span>
           <span className="ml-auto shrink-0 text-xs text-[#bbb5d8]">{files[n].split("\n").length} ř.</span>
@@ -450,7 +450,7 @@ export function CodeSandbox() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#ffc933]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#7ee0b0]" />
         </div>
-        <span className="min-w-0 font-mono text-xs text-[#9d96bf]">cisty-list — {active}</span>
+        <span className="min-w-0 text-xs text-[#9d96bf]">cisty-list — {active}</span>
         <span className="ml-auto flex items-center gap-1.5 text-xs font-bold text-[#7ee0b0]">
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#7ee0b0]" aria-hidden />
           Živý náhled · {!loggedIn ? "uloženo v tomhle prohlížeči" : saveState === "saved" ? "uloženo na účtu" : saveState === "saving" ? "ukládám…" : "nepodařilo se uložit"}
@@ -551,7 +551,7 @@ export function CodeSandbox() {
                   }}
                   placeholder="např. js/app.js"
                   aria-label="Jméno nového souboru"
-                  className="w-full rounded-md border-2 border-[#35305f] bg-[#0f0d24] px-2.5 py-1.5 font-mono text-sm text-white outline-none placeholder:text-[#bbb5d8] focus:border-[#ffc933]"
+                  className="w-full rounded-md border-2 border-[#35305f] bg-[#0f0d24] px-2.5 py-1.5 text-sm text-white outline-none placeholder:text-[#bbb5d8] focus:border-[#ffc933]"
                 />
                 {newError && <p className="text-xs text-[#ff9a8a]">{newError}</p>}
                 <button type="submit" className="self-start rounded-md bg-[#17a864] px-3 py-1 text-xs font-bold text-white">
@@ -573,7 +573,7 @@ export function CodeSandbox() {
             {groups.map((g) => (
               <div key={g.dir || "root"}>
                 {g.dir && (
-                  <div className="px-2 py-1 font-mono text-xs font-bold text-[#9d96bf]"><span className="inline-flex items-center gap-1.5"><SketchIcon kind="folder" size={14} />{g.dir}/</span></div>
+                  <div className="px-2 py-1 text-xs font-bold text-[#9d96bf]"><span className="inline-flex items-center gap-1.5"><SketchIcon kind="folder" size={14} />{g.dir}/</span></div>
                 )}
                 {g.items.map((n) => fileRow(n))}
               </div>
@@ -591,7 +591,7 @@ export function CodeSandbox() {
         {/* Editor a náhled */}
         <div className="flex min-w-0 flex-col">
           <div className="code-toolbar flex flex-wrap items-stretch border-b-2 border-[#35305f] bg-[#1b1838]">
-            <div className="flex items-center gap-2 border-t-2 border-t-[#ffc933] bg-[#0f0d24] px-4 py-2 font-mono text-sm text-white">
+            <div className="flex items-center gap-2 border-t-2 border-t-[#ffc933] bg-[#0f0d24] px-4 py-2 text-sm text-white">
               <SketchIcon kind="scroll" size={13} />
               {active}
             </div>

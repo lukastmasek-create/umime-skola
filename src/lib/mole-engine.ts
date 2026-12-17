@@ -1,3 +1,4 @@
+import { canvasFontFamily } from "./canvas-font";
 import { ANSWER_COLORS, ArcadeEngine, H, W, drawLabel, shuffleInPlace } from "./arcade-base";
 import { sfx } from "./game-fx";
 import { Sprites } from "./sprites";
@@ -332,7 +333,7 @@ export class MoleEngine extends ArcadeEngine {
       ctx.translate(s.x, s.y - tau * 14);
       ctx.rotate(-0.08);
       ctx.scale(pop, pop);
-      ctx.font = "900 30px system-ui, sans-serif";
+      ctx.font = `900 30px ${canvasFontFamily()}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.lineWidth = 7;

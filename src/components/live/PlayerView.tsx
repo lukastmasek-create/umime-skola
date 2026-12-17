@@ -177,7 +177,7 @@ export function PlayerView({
   const hud = (phase: StagePhase) => me && (
     <RoundStage locale={locale} t={t} mode={view.mode} phase={phase} name={me.name}>
         {me.streak >= 2 && <span className="pill accent-fill px-2 py-0.5">🔥 {fmt(t.play.streak, { n: me.streak })}</span>}
-        <span className="wrap-anywhere font-mono tabular-nums">
+        <span className="wrap-anywhere tabular-nums">
           {view.mode === "GOLD"
             ? `🪙 ${me.gold}`
             : view.mode === "RACE"
@@ -204,7 +204,7 @@ export function PlayerView({
       <div ref={lobbyCard} className="card lr-wait mx-auto flex max-w-md flex-col items-center gap-3 text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/arena/emblem-${view.mode.toLowerCase()}.webp`} alt="" width={120} height={120} decoding="async" className="arena-emblem" />
-        <p className="refresh-room-pin font-mono font-extrabold" aria-label={view.pin.split("").join(" ")}>{view.pin}</p>
+        <p className="refresh-room-pin font-extrabold" aria-label={view.pin.split("").join(" ")}>{view.pin}</p>
         <h1 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {view.title}
         </h1>
@@ -320,7 +320,7 @@ export function PlayerView({
             {reveal && (
               <div className="lr-feedback flex flex-col items-center gap-1 p-3 text-center" data-correct={gotRight}>
                 <p className="text-xl font-extrabold">{chosen === null ? t.play.timeUp : gotRight ? t.play.correct : t.play.wrong}</p>
-                {gotRight && me && <p className="font-mono font-bold">+{me.lastPoints}</p>}
+                {gotRight && me && <p className="tabular-nums font-bold">+{me.lastPoints}</p>}
                 {correctAnswer && (
                   <p className="type-ui min-w-0 max-w-full wrap-anywhere">
                     <strong>{t.play.correctAnswer}:</strong> {correctAnswer}

@@ -1,6 +1,7 @@
 // 3D část Závodu proměn: trať z kostiček, profiloví avataři a jejich proměny
 // (stejné tvary a stejný přechod jako v profilu: voxel-form + voxel-morph), brány s odpověďmi a kamera.
 // Načítá se jen přes dynamický import z RaceGame, takže three.js stahuje jen ten, kdo závodí.
+import { canvasFontFamily } from "@/lib/canvas-font";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { getAvatar } from "@/lib/avatars";
@@ -154,11 +155,6 @@ type Racer = {
   ai: { pending: { form: FormId; at: number } | null; decided: number; lead: number } | null;
 };
 
-function fontFamily(variable: string, fallback: string) {
-  const value = typeof document === "undefined" ? "" : getComputedStyle(document.body).getPropertyValue(variable).trim();
-  return value ? `${value}, ${fallback}` : fallback;
-}
-
 function wrapLines(ctx: CanvasRenderingContext2D, text: string, width: number): string[] {
   const words = text.split(/\s+/).filter(Boolean);
   const lines: string[] = [];
@@ -190,8 +186,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   const rng: Rng = makeRng(config.seed ^ 0x5eed);
   const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const motionOff = () => prefersReducedMotion(systemMotion);
-  const bodyFont = fontFamily("--font-body", "system-ui, sans-serif");
-  const displayFont = fontFamily("--font-display", "system-ui, sans-serif");
+  const family = canvasFontFamily();
   if (typeof document !== "undefined" && document.fonts?.ready) await document.fonts.ready;
   config.signal?.throwIfAborted();
 
@@ -296,7 +291,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     ctx.fillStyle = bg;
     roundRect(ctx, 10, 10, w - 20, h - 20, 18);
     ctx.fill();
-    ctx.font = `700 48px ${bodyFont}`;
+    ctx.font = `700 48px ${family}`;
     const maxWidth = w - 174;
     const lines = wrapLines(ctx, text, maxWidth);
     const lineHeight = 58;
@@ -307,14 +302,14 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     roundRect(ctx, badgeX - badgeSize / 2, (h - badgeSize) / 2, badgeSize, badgeSize, 16);
     ctx.fill();
     ctx.fillStyle = "#f6f1e4";
-    ctx.font = `700 ${fits ? 72 : 106}px ${displayFont}`;
+    ctx.font = `700 ${fits ? 72 : 106}px ${family}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(state === "right" ? "✓" : T.letters[letter], badgeX, h / 2 + 4);
     // The full answer is already visible next to the lane letter in the HUD.
     if (!fits) return;
     ctx.fillStyle = state === "dim" ? "#f6f1e4" : "#16132b";
-    ctx.font = `700 48px ${bodyFont}`;
+    ctx.font = `700 48px ${family}`;
     ctx.textAlign = "left";
     const top = h / 2 - ((lines.length - 1) * lineHeight) / 2;
     lines.forEach((line, i) => ctx.fillText(line, 148, top + i * lineHeight));
@@ -342,9 +337,9 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       ctx.fillStyle = "#16132b";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `700 86px ${displayFont}`;
+      ctx.font = `700 86px ${family}`;
       ctx.fillText(title, 256, 112);
-      ctx.font = `700 54px ${bodyFont}`;
+      ctx.font = `700 54px ${family}`;
       ctx.fillText(subtitle, 256, 224);
     }
     return textTexture(el);
@@ -360,7 +355,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       roundRect(ctx, 0, 0, 256, 64, 18);
       ctx.fill();
       ctx.fillStyle = "#f6f1e4";
-      ctx.font = `700 38px ${bodyFont}`;
+      ctx.font = `700 38px ${family}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(name, 128, 34);
@@ -611,7 +606,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       ctx.fillStyle = "#ff5a5a";
       ctx.fillRect(0, 0, 1024, 128);
       ctx.fillStyle = "#ffffff";
-      ctx.font = `700 92px ${displayFont}`;
+      ctx.font = `700 92px ${family}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(label, 512, 68);

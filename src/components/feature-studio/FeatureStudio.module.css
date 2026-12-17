@@ -216,7 +216,7 @@
 .sideButtonActive { color: #ffdda0; border-color: rgba(216,164,91,.25); background: rgba(216,164,91,.11); }
 .notePaper { min-height: 550px; background: #fff; color: #262b28; border-radius: 5px; padding: clamp(1rem,3vw,2.5rem); box-shadow: 0 10px 25px rgba(0,0,0,.15); }
 .notePaper input, .notePaper textarea { color: #222 !important; background: transparent !important; border-color: transparent !important; }
-.noteBody { width: 100%; min-height: 300px; resize: vertical; border: 0 !important; outline: 0 !important; background: repeating-linear-gradient(#fff 0 31px,#d8d0bd 32px 33px) !important; color: #232b2c !important; line-height: 33px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; font-size: 1rem !important; }
+.noteBody { width: 100%; min-height: 300px; resize: vertical; border: 0 !important; outline: 0 !important; background: repeating-linear-gradient(#fff 0 31px,#d8d0bd 32px 33px) !important; color: #232b2c !important; line-height: 33px; font-family: var(--font-copy) !important; font-size: 1rem !important; }
 .sketchCanvas { display: block; width: 100%; max-width: 560px; height: 145px; border: 1px solid #9f9a89; border-radius: 4px; touch-action: none; background-color: #fbf6e9; background-image: linear-gradient(#e4ddcc 1px,transparent 1px),linear-gradient(90deg,#e4ddcc 1px,transparent 1px); background-size: 18px 18px; }
 .featureFooter { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: 1rem 0 0; color: #97a398; font-size: 1rem; }
 .sceneStrip { display: flex; gap: .48rem; overflow-x: auto; padding: .2rem 0 .5rem; }
@@ -733,6 +733,8 @@
 .boardColorActive { outline:2px solid #f3d18f; outline-offset:2px; }
 .boardFrame { width:100%; overflow:hidden; border:1px solid rgba(240,223,192,.3); border-radius:8px; background:#f6f0df; }
 .boardSvg { display:block; width:100%; height:auto; min-height:330px; aspect-ratio:10/7; touch-action:none; cursor:crosshair; }
+/* Keep the SVG attribute as a portable fallback in standalone exports. */
+.boardSvg text { font-family: var(--font-copy); }
 .boardPages { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin-top:.55rem; }
 .boardPageButton { padding:.4rem .6rem; border:1px solid rgba(240,223,192,.14); border-radius:5px; color:#cad5ca; background:rgba(12,25,32,.35); cursor:pointer; font-size:1rem; }
 .boardPageActive { border-color:#d8a45b; color:#f2d393; }

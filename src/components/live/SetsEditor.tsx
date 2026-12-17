@@ -512,7 +512,7 @@ export function SetsEditor({ locale }: { locale: Locale }) {
           <div id={bulkPanelId} className="sd-panel flex flex-col gap-3" {...bulkPresence.exitProps}>
             <h2 className="type-h4 font-bold">{x.importTitle}</h2>
             <p className="text-sm text-[var(--muted)]">{x.importHint}</p>
-            <textarea aria-label={x.importTitle} value={bulkPresence.closing ? bulkPresence.value : bulk} onChange={(e) => setBulk(e.target.value)} rows={6} className={`${field} font-mono text-sm`} placeholder="Hlavní město Francie; Paříž; Řím; Madrid; Berlín" />
+            <textarea aria-label={x.importTitle} value={bulkPresence.closing ? bulkPresence.value : bulk} onChange={(e) => setBulk(e.target.value)} rows={6} className={`${field} text-sm`} placeholder="Hlavní město Francie; Paříž; Řím; Madrid; Berlín" />
             <button type="button" onClick={applyBulk} className="sd-action is-primary self-start">
               {x.importApply}
             </button>

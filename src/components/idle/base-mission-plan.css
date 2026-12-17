@@ -65,7 +65,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid #789ab6;
-  font: 800 0.8rem/1 system-ui, sans-serif;
+  font: 800 0.8rem/1 var(--font-copy);
 }
 .base-flight-plan li[data-done="true"] { color: #9af4d3; }
 .base-flight-plan li[aria-current] { color: #fff3d4; font-weight: 800; }

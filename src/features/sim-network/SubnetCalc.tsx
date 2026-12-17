@@ -54,7 +54,7 @@ export function SubnetCalc() {
           {rows.map(([k, v]) => (
             <div key={k} className="contents">
               <dt className="font-bold">{k}</dt>
-              <dd className="font-mono">{v}</dd>
+              <dd className="tabular-nums">{v}</dd>
             </div>
           ))}
         </dl>
@@ -73,7 +73,7 @@ export function SubnetCalc() {
                 <th className="py-1">{NT.rBroadcast}</th>
               </tr>
             </thead>
-            <tbody className="font-mono">
+            <tbody className="tabular-nums">
               {subs.map((s) => (
                 <tr key={s.network} className="border-b border-[var(--border-soft)]">
                   <td className="py-1 pr-3">

@@ -13,7 +13,7 @@
   max-width: 82rem;
   margin-inline: auto;
   padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 2rem) 3rem;
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-copy);
   isolation: isolate;
 }
 
@@ -82,7 +82,7 @@
 .sectionTitle,
 .dialog h2 {
   color: var(--va-text);
-  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-family: var(--font-heading);
   letter-spacing: var(--display-spacing, 0.03em);
   text-shadow: 0 2px #0e0b20;
 }
@@ -456,7 +456,7 @@ button.target:is(:hover, :focus-visible) {
   color: #201733;
   border: 2px solid #fff9dd92;
   border-radius: 3px;
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
 }
 
@@ -620,7 +620,6 @@ button.target:is(:hover, :focus-visible) {
 .review p { margin: 0.13rem 0 0; color: var(--va-muted); }
 
 :global(html[data-font="classic"]) :is(.title h1, .sectionTitle, .dialog h2, .badge, .previewTargets span) {
-  font-family: var(--font-body), system-ui, sans-serif;
   letter-spacing: normal;
   text-shadow: none;
 }

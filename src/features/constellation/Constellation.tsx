@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasFontFamily } from "@/lib/canvas-font";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 import { buildAdjacency, dependentsOf, learningPath, prerequisitesOf, searchNodes } from "./graph";
@@ -458,7 +459,7 @@ export default function Constellation({ data }: { data: ConstellationData }) {
 
       // Názvy předmětů při malém přiblížení.
       if (c.k < 1.1 && v.subjectFilter === "all") {
-        g.font = "700 17px system-ui, sans-serif";
+        g.font = `700 17px ${canvasFontFamily()}`;
         g.textAlign = "center";
         for (const s of subjects) {
           const members = nodes.filter((n) => n.subject === s.slug);
@@ -481,7 +482,7 @@ export default function Constellation({ data }: { data: ConstellationData }) {
       // Popisky (nakonec, aby je nepřekrývaly hvězdy).
       g.textAlign = "center";
       for (const l of labels) {
-        g.font = `${l.strong ? 700 : 500} 16px system-ui, sans-serif`;
+        g.font = `${l.strong ? 700 : 500} 16px ${canvasFontFamily()}`;
         g.lineWidth = 3;
         g.strokeStyle = "rgba(10,12,30,0.85)";
         g.strokeText(l.text, l.x, l.y);

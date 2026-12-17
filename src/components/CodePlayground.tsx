@@ -61,7 +61,7 @@ export function CodePlayground({ workspace }: { workspace: ReturnType<typeof use
           <span className="h-2.5 w-2.5 rounded-full bg-[#ffc933]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#7ee0b0]" />
         </div>
-        <span className="min-w-0 font-mono text-xs text-[#9d96bf]">volny-editor — index.html</span>
+        <span className="min-w-0 text-xs text-[#9d96bf]">volny-editor — index.html</span>
         <span className="ml-auto flex items-center gap-1.5 text-xs font-bold text-[#7ee0b0]">
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#7ee0b0]" aria-hidden />
           Živý náhled
@@ -105,7 +105,7 @@ export function CodePlayground({ workspace }: { workspace: ReturnType<typeof use
         {/* Editor a náhled */}
         <div className="flex min-w-0 flex-col">
           <div className="code-toolbar flex flex-wrap items-stretch border-b-2 border-[#35305f] bg-[#1b1838]">
-            <div className="flex items-center gap-2 border-t-2 border-t-[#ffc933] bg-[#0f0d24] px-4 py-2 font-mono text-sm text-white">
+            <div className="flex items-center gap-2 border-t-2 border-t-[#ffc933] bg-[#0f0d24] px-4 py-2 text-sm text-white">
               <SketchIcon kind="scroll" size={13} />
               index.html
             </div>

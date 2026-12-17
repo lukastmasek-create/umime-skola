@@ -68,7 +68,7 @@ export function Countdown({ startedAt, seconds, now, label }: { startedAt: numbe
       <div className="lr-track flex-[1_1_6rem]" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={seconds} aria-valuenow={Math.ceil(left / 1000)}>
         <div className="lr-fill" style={{ transform: `scaleX(${pct / 100})`, background: pct > 30 ? "var(--accent-green)" : "var(--accent-500)" }} />
       </div>
-      <span className="ms-auto min-w-0 text-end font-mono text-lg font-extrabold tabular-nums wrap-anywhere">
+      <span className="ms-auto min-w-0 text-end text-lg font-extrabold tabular-nums wrap-anywhere">
         {label ? `${label} ` : ""}
         {Math.ceil(left / 1000)}
       </span>
@@ -115,7 +115,7 @@ export function TeamScores({ teams, names, meTeam }: { teams: { score: number; p
             <span>
               <span aria-hidden style={{ color: TEAM_STYLES[i].color }}>{TEAM_STYLES[i].shape}</span> {names[i]} <span className="text-xs font-semibold text-[var(--muted)]">({team.players})</span>
             </span>
-            <span className="font-mono text-lg font-extrabold tabular-nums">{team.score}</span>
+            <span className="text-lg font-extrabold tabular-nums">{team.score}</span>
           </span>
         </div>
       ))}

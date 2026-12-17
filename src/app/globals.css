@@ -111,8 +111,20 @@ html:lang(ja) {
   font-size: 125%;
 }
 
-/* Classic: Onest throughout, no outline or lettering shadow, normal spacing. */
-html[data-font="classic"] {
+/* Only the homepage has .home-landscape; About also uses .home-px. Scope
+   the raw font variables at the root so header, dialogs and canvas readers
+   follow the page on both initial render and client navigation. */
+html:not(:has(> body > main.world > .home-landscape)) {
+  --font-display: var(--font-copy);
+  --font-arcade: var(--font-copy);
+  --font-handwritten: var(--font-copy);
+
+  /* Keyboard hints are UI labels, not source code. */
+  & kbd { font-family: var(--font-copy); }
+}
+
+/* Use the classic Onest treatment everywhere except the playful homepage. */
+html:is([data-font="classic"], :not(:has(> body > main.world > .home-landscape))) {
   --font-heading: var(--font-copy);
   --font-pixel: var(--font-heading);
   --font-hero: var(--font-heading);
@@ -6092,7 +6104,7 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
 
 .cs-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cs-files li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
-.cs-files code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 1rem; color: var(--foreground); }
+.cs-files code { font-family: var(--font-copy); font-size: 1rem; color: var(--foreground); }
 .cs-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #16132b; }
 .cs-chip {
   display: grid; place-items: center; width: 62px; height: 46px; border-radius: 12px 9px 13px 9px;
@@ -6248,7 +6260,7 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
 .arena-panel { border-radius: 24px; padding: 24px; background: rgba(18, 16, 42, 0.62); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8); }
 .arena-eyebrow { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 14px; font-size: 1rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14); }
 .arena-pin { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-.arena-pin-cell { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; border-radius: 14px; font-family: ui-monospace, monospace; font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 900; background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.18); transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+.arena-pin-cell { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; border-radius: 14px; font-family: var(--font-copy); font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 900; background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.18); transition: border-color 0.15s, background 0.15s, transform 0.15s; }
 .arena-pin-cell[data-on="1"] { border-color: #ffc933; background: rgba(255, 201, 51, 0.16); transform: translateY(-2px); }
 .arena-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 14px 24px; font-weight: 900; font-size: 1.05rem; color: #16132b; background: linear-gradient(135deg, #ffc933, #ff8a6b); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 12px 28px -10px rgba(255, 138, 107, 0.7); transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s; }
 .arena-btn:hover:not(:disabled) { transform: translateY(-2px); }

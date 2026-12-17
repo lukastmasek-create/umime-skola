@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createFantasyArena, type ArenaWeather } from "@/components/leaderboard-arena-world";
+import { canvasFontFamily } from "@/lib/canvas-font";
 import { arenaSceneKey } from "@/lib/leaderboard-snapshot";
 import { isLegacyCharacter } from "@/lib/voxel-legacy-characters";
 import { SLOT_MATERIAL, TOGGLE_NODE, type AvatarCustom } from "@/lib/avatar-custom";
@@ -46,14 +47,27 @@ function box(w: number, h: number, d: number, m: THREE.Material, r = 0.03) {
   return mesh;
 }
 
-function canvasTexture(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) {
+function canvasTexture(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, onFontReady?: () => void) {
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
-  draw(c.getContext("2d")!);
+  const context = c.getContext("2d")!;
+  draw(context);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  // Unlike DOM text, a canvas keeps its fallback pixels after a font swap.
+  if (onFontReady && document.fonts?.status === "loading") {
+    let disposed = false;
+    tex.addEventListener("dispose", () => { disposed = true; });
+    void document.fonts.ready.then(() => {
+      if (disposed) return;
+      context.clearRect(0, 0, w, h);
+      draw(context);
+      tex.needsUpdate = true;
+      onFontReady();
+    });
+  }
   return tex;
 }
 
@@ -67,10 +81,10 @@ function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number,
   g.closePath();
 }
 
-const FONT = '"Baloo 2", "Nunito", system-ui, sans-serif';
+type LabelStyle = { font: string; invalidate: () => void };
 
 // Cedulka se jménem a hodnotou (body nebo čas) na stolech a před stupni.
-function namePlate(name: string, value: string, highlight: boolean) {
+function namePlate(name: string, value: string, highlight: boolean, { font, invalidate }: LabelStyle) {
   return canvasTexture(512, 128, (g) => {
     g.fillStyle = highlight ? "#3d57ff" : "#fff6dc";
     roundRect(g, 6, 6, 500, 116, 28);
@@ -80,38 +94,38 @@ function namePlate(name: string, value: string, highlight: boolean) {
     g.stroke();
     g.fillStyle = highlight ? "#ffffff" : "#16132b";
     g.textBaseline = "middle";
-    g.font = `800 40px ${FONT}`;
+    g.font = `800 40px ${font}`;
     const valueW = g.measureText(value).width;
     let size = 48;
     const maxW = 512 - 64 - valueW - 24;
-    g.font = `800 ${size}px ${FONT}`;
+    g.font = `800 ${size}px ${font}`;
     while (g.measureText(name).width > maxW && size > 24) {
       size -= 2;
-      g.font = `800 ${size}px ${FONT}`;
+      g.font = `800 ${size}px ${font}`;
     }
     let text = name;
     while (g.measureText(text).width > maxW && text.length > 2) text = text.slice(0, -1);
     if (text !== name) text += "…";
     g.textAlign = "left";
     g.fillText(text, 32, 66);
-    g.font = `800 40px ${FONT}`;
+    g.font = `800 40px ${font}`;
     g.textAlign = "right";
     g.fillStyle = highlight ? "#ffe27a" : "#5a43d6";
     g.fillText(value, 480, 66);
-  });
+  }, invalidate);
 }
 
-function rankNumeral(n: number, color: string) {
+function rankNumeral(n: number, color: string, { font, invalidate }: LabelStyle) {
   return canvasTexture(256, 256, (g) => {
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.font = `900 200px ${FONT}`;
+    g.font = `900 200px ${font}`;
     g.lineWidth = 18;
     g.strokeStyle = "rgba(22,19,43,0.55)";
     g.strokeText(String(n), 128, 140);
     g.fillStyle = color;
     g.fillText(String(n), 128, 140);
-  });
+  }, invalidate);
 }
 
 function addPlate(parent: THREE.Object3D, tex: THREE.Texture, w: number, pos: THREE.Vector3Like, tilt = 0) {
@@ -552,6 +566,16 @@ export default function LeaderboardStage3D({
       stage.add(cone);
     }
 
+    // Coalesce all late label paints into one frame, including in reduced motion.
+    let labelFrame = 0;
+    const labelStyle = {
+      font: canvasFontFamily(),
+      invalidate() {
+        if (disposed || labelFrame) return;
+        labelFrame = requestAnimationFrame(() => { labelFrame = 0; draw(); });
+      },
+    };
+
     // --- stupně ---
     const podiumGroups: THREE.Group[] = [];
     const trophies: THREE.Group[] = [];
@@ -566,7 +590,7 @@ export default function LeaderboardStage3D({
       const cap = box(1.14, 0.07, 1.04, std(PODIUM_COLOR[i], .67, .30), 0);
       cap.position.set(PODIUM_X[i], h + 0.01, 0);
       podium.add(cap);
-      const num = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: rankNumeral(i + 1, PODIUM_COLOR[i]), transparent: true, toneMapped: false }));
+      const num = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: rankNumeral(i + 1, PODIUM_COLOR[i], labelStyle), transparent: true, toneMapped: false }));
       num.position.set(PODIUM_X[i], h * 0.58, 0.502);
       podium.add(num);
     }
@@ -968,7 +992,7 @@ export default function LeaderboardStage3D({
         characters.set(slot.entry.id, { root, model, avatar: avatar.id, emblem: slot.entry.kind === "emblem", figure, pose: null, form: null, formIndex: -1 });
 
         const current = latestEntries.current.find(e => e.id === slot.entry.id) ?? slot.entry;
-        const tex = namePlate(current.name, current.value, current.id === highlightId);
+        const tex = namePlate(current.name, current.value, current.id === highlightId, labelStyle);
         const plate = slot.kind === "podium"
           ? addPlate(slot.parent, tex, 1.1, { x: slot.x, y: 0.2, z: 0.75 }, -0.95)
           : addPlate(slot.parent, tex, 0.84, { x: slot.x, y: 0.33, z: 0.965 });
@@ -994,7 +1018,7 @@ export default function LeaderboardStage3D({
           const plate = plates.get(entry.id);
           if (!plate || (plate.name === entry.name && plate.value === entry.value)) continue;
           const previous = plate.mesh.material.map;
-          plate.mesh.material.map = namePlate(entry.name, entry.value, entry.id === highlightId);
+          plate.mesh.material.map = namePlate(entry.name, entry.value, entry.id === highlightId, labelStyle);
           plate.mesh.material.needsUpdate = true;
           previous?.dispose(); plate.name = entry.name; plate.value = entry.value; changed = true;
         }
@@ -1028,6 +1052,7 @@ export default function LeaderboardStage3D({
       actionsRef.current = null;
       updateEntries.current = null;
       cancelAnimationFrame(ambientFrame);
+      cancelAnimationFrame(labelFrame);
       activity.stop();
       motionObserver.disconnect();
       motionPreference.removeEventListener("change", motionChanged);

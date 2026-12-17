@@ -178,7 +178,7 @@ function JoinSettings({ t, locale, team, post }: { t: TeamsAll; locale: Locale; 
       {manualUrl && (
         <input type="text" readOnly spellCheck={false} aria-label={t.inviteLink} value={manualUrl}
           onFocus={(event) => event.currentTarget.select()}
-          className={`${field} min-h-11 w-full min-w-0 max-w-full font-mono`} />
+          className={`${field} min-h-11 w-full min-w-0 max-w-full`} />
       )}
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.joinSettings}>
         {modes.map(([k, label]) => (
