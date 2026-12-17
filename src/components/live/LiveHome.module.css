@@ -1,10 +1,56 @@
 .home {
+  --plaza-blend: clamp(8rem, 15vw, 15rem);
+  --plaza-ink: #10152e;
   --live-cream: #fff3da;
   --live-muted: #d3ddf2;
   --button-cut: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
   --panel-cut: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
-  background: radial-gradient(ellipse 66% 38rem at 50% 62%, #1b2342, transparent), #10152e;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr);
+  overflow: clip;
+  background: var(--plaza-ink);
   color: var(--live-cream);
+}
+
+/* Always yield to the page edge, even if a short workshop ends inside the art. */
+.home::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  block-size: clamp(6rem, 16vw, 13rem);
+  background: linear-gradient(transparent, var(--plaza-ink));
+  pointer-events: none;
+  content: "";
+}
+
+/* Pin the new scene to the art handoff, not to the changing workshop height. */
+.courtyard {
+  position: absolute;
+  z-index: -1;
+  grid-area: 2 / 1 / 3 / 2;
+  inset: calc(-1 * var(--plaza-blend)) 0 auto;
+  block-size: clamp(42rem, 66vw, 74rem);
+  pointer-events: none;
+  mask-image: linear-gradient(#0000, #000 calc(var(--plaza-blend) * .55), #000 78%, #0000);
+}
+
+.courtyard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.courtyard::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(180deg, #10152e30, #10152e20 44%, #10152e54 78%, #10152e),
+    radial-gradient(ellipse at 50% 33%, #10152e55, transparent 70%);
 }
 
 .hero {
@@ -14,7 +60,6 @@
   align-items: end;
   min-height: clamp(31rem, 43vw, 39rem);
   padding-block: clamp(4rem, 7vw, 7.25rem) clamp(1.125rem, 2vw, 2rem);
-  background: #23234f;
 }
 
 .backdrop {
@@ -24,6 +69,12 @@
   background: #23234f url("data:image/webp;base64,UklGRsQEAABXRUJQVlA4ILgEAACQEgCdASpQAC0APok2k0glIyGhN3ucAKARCWxUwFNWUL9T5zzNrN1xIvtt70Q7cPnnvRzvFG8rf4S0gd52J3nBDxOH2bXhWnMOUFZ7cyZDJBpKbQA6zKo/8/i+lxQXMJXQ8WqqzDLOlWcyR7HwCv/ImR9j+z/EsqNc5g/SCx7m1ah2TD7f8GruNtqeO0a7iMmPQ9WgiMBSz5Z9X3AAAP72rPT7PKAb3ciXbBlkfU/g/kOjQXwkBv9mFNmdfb0Z/BM/NTkHUXTrYWsq0O/ObBHpsa5vlVR47e+JuvQv6Ot7gPgEyHHnYtKD1WKvlefGmfjfNJ/dgm6P+UBSeNI34/20+U4RRRFFv7toRt9cx+k4aabKeR/0aAebj5W/ZSn/26U//DAX9mr7tlT7hfXZGqp43opQe8QQFEUeXJsv/7xycMi9uWkFN7PtOgmxAm+YP6eyEPlRXD1qNY9Vz12ID/b8JSxLi1nwxzM+6qsK9iiI57zPAxvY+zX5r5M48yjrteLYv89hfBDlykSibtHXrp6cRaaQeZMtTjlMhEcUHC0mf6btAHrfrxLh5UkK8mngEqq02vmGw4XtnNfpc6RTpWSGYAgLYE6PX8SoPI5l7DY07VZhj7NyOw9F+FViPeajDi+Wek/ApXTjaDSaLSIXm1mTfoATLdgSfr1ZqHCHCjKtky9gbtsUEF3MrgMKTdB1rhbrImMzBsWUYV5sESOQOtSO3xDWWluCiT/zxZLS/OBMbnW/W/4MCKSKCgc/pljw+6QCRRTNY7dkv1YAJKcgP5yQqFvbaKsfN6uokDTCefeheTUB0x9x1DK0blr3ltAYHKT3sLxXts5FfBF4A/nKeyvxSRmZ4oMSVZ09UcDS6vmqjTA010T/noq3QabXB7miqtfziHN+ew5wKRJQRWyUBODewI/I6/y8p7MUGBqBfgKwwjCnbJuPTJkdRSDCgwFULEzVOV7MQAmZ5TOKH0QaGLjav19UQRiQ8ibAJ7+GeAHtoiwEfBbfUJRDNgw1FVeIMHRc00TvJopu1qDEt0b/nzLCL56k+1dsgVQhD3e5dK1PMyNIeAkAwP4Qv1+MgI5GglbAcoNQ3QBMARbSiFjO2yV27LRBSOPKVgyYRBdAzbpSNu6McbFiSTkJkKf1IrU3K7HbeVsfxbwughtIuv1pppocJqaISmHKuFFFCQ/gcXe1BUyAVhyrpdpNeNuR3SMOpwu2H9D5xJEG80zoeqjBrh+y2AZePKfxQuShdG6xNaedPOZAW8TgsS/Lvg+FnfNWMmkcMIhn+n3i3NV2sAGBVxQs8xDevQDVwYdar2FFVS87DffyeEnSvqfilEGv2P1tLMm3hZuZ8FD8e+CXFBsZ8eiIczgP4J//v7jwLMaGJ1niInQZZCfXRxgHMVSQW1B2jN4NF8Rvac7IkApObh5cTsn7s7WJNQfkEiXM9R9d53naRaeh4tGTBHwtCR9BQADgD47Ni+mG4QOvKraK0Sd785/HcWkMwz4Y8ZxYN6J3p2SP8fTOfL/EFKFjDOINPB4iyxXgTjcFcMOBtkfXvbcXdzRIAtiH2hMZaP12X4qA38n5jqENCyY4L1GbaqCNLyVXhk3zTPKMmCAAAA==") center / cover no-repeat;
   pointer-events: none;
 }
+/* Fade the preview, full plaza and shade together, leaving controls unaffected. */
+.backdrop,
+.hero::after {
+  mask-image: linear-gradient(#000 calc(100% - var(--plaza-blend)), #000a calc(100% - var(--plaza-blend) * .5), #0000);
+}
+
 .backdrop img {
   display: block;
   width: 100%;
@@ -38,7 +89,7 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #10152e00 14%, #10152e38 38%, #10152e91 76%, #10152e 100%);
+  background: linear-gradient(180deg, #10152e00 14%, #10152e38 38%, #10152e91 76%, #10152eb3 100%);
 }
 
 .inner {
@@ -221,7 +272,11 @@
 
 .modes {
   padding-block: clamp(.75rem, 2vw, 1.25rem) clamp(3rem, 7vw, 5rem);
-  background: radial-gradient(ellipse 48% 17rem at 50% 0, #56468a33, transparent);
+}
+.modes :global(.mw-intro) {
+  padding: .5rem .875rem;
+  background: #10152edb;
+  border-radius: .375rem;
 }
 .modes::before {
   display: block;
@@ -390,20 +445,34 @@
   /* Keep the decorative heading glow within the narrowest inner gutter. */
   .header::before { inset-inline: -.875rem; }
 
+  .home {
+    --plaza-blend: clamp(6rem, 24vw, 10rem);
+    --plaza-art-height: clamp(16rem, 76vw, 29rem);
+  }
+
   .hero {
     min-height: 0;
     padding-block-start: clamp(4rem, 13vw, 5rem);
-    background: #10152e;
   }
 
   .backdrop, .hero::after {
     bottom: auto;
-    height: clamp(16rem, 76vw, 29rem);
+    height: var(--plaza-art-height);
   }
 
   .hero::after {
-    background: linear-gradient(180deg, #10152e14, #10152e70 48%, #10152e);
+    background: linear-gradient(180deg, #10152e14, #10152e70 48%, #10152eb3);
   }
+
+  /* Stacked forms outlast the short phone hero art: meet the image, not the forms. */
+  .courtyard {
+    grid-area: 1 / 1 / 3 / 2;
+    inset-block-start: calc(var(--plaza-art-height) - var(--plaza-blend));
+    block-size: clamp(54rem, 190vw, 65rem);
+  }
+}
+@media (forced-colors: active), print {
+  .courtyard { display: none; }
 }
 @media (min-width: 360px) {
   .modeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
