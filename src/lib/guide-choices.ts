@@ -21,8 +21,17 @@ const paths = {
   family: "/rodina", school: "/skola", pro: "/pro",
   contact: "/kontakt", about: "/o-nas", terms: "/podminky", privacy: "/ochrana-soukromi", cookies: "/zasady-cookies",
 };
-type Destination = keyof typeof paths;
+export type Destination = keyof typeof paths;
 type Label = Exclude<keyof typeof guide, "resume">;
+
+export function guideDestination(locale: Locale, key: Destination): GuideChoice {
+  if (key in guide) {
+    const [name, description] = guide[key as Label];
+    return { path: paths[key], name: name[locale], description: description[locale] };
+  }
+  const { name, tag } = getHomeLobbyText(locale).games[key];
+  return { path: paths[key], name, description: tag };
+}
 
 export function getGuideChoices(locale: Locale, route: string, last: LastCourse | null, loggedIn: boolean): GuideChoice[] {
   const [pathname, query] = route.split("#", 1)[0].split(/\?(.+)/);
@@ -38,11 +47,7 @@ export function getGuideChoices(locale: Locale, route: string, last: LastCourse 
     return { path, name: name[locale], description: description[locale] };
   }
   function links(...keys: Destination[]): GuideChoice[] {
-    return keys.filter(key => paths[key] !== current).map(key => {
-      if (key in guide) return choice(key as Label, paths[key]);
-      const { name, tag } = lobby[key];
-      return { path: paths[key], name, description: tag };
-    });
+    return keys.filter(key => paths[key] !== current).map(key => guideDestination(locale, key));
   }
   function account(action: "login" | "register", next?: string): GuideChoice {
     const target = action === "login" ? "prihlaseni" : "registrace";

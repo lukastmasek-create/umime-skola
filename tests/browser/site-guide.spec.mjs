@@ -101,3 +101,44 @@ test("the multiplayer guide jumps to the actual room-code input", async ({ page 
     document.querySelector(".site-header").getBoundingClientRect().bottom
   )).toBeGreaterThanOrEqual(0);
 });
+
+test("the lakeside NPC opens the same conversation, answers locally and restores footer focus", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/cs");
+  const invite = page.locator("footer .npc-invite");
+  await expect(invite).toContainText("Co chceš dnes dělat?");
+  await expect(invite).toHaveAttribute("aria-controls", await page.locator(".home-guide-trigger").getAttribute("aria-controls"));
+  await invite.click();
+  const panel = page.getByRole("dialog");
+  await expect(panel.locator(".npc-word").last()).toHaveCSS("opacity", "1");
+  const input = panel.getByRole("textbox");
+  await expect(input).toBeInViewport();
+  await input.fill("Chci matiku pro 5. třídu");
+  await input.press("Enter");
+  await expect(panel.getByRole("link").first()).toHaveAttribute("href", "/cs/kurzy/zakladni?predmet=matematika&trida=5#vyber-kurzu");
+  await panel.getByRole("button", { name: "Zpět" }).click();
+  await panel.getByRole("button", { name: "Kdo jsi?" }).click();
+  await input.fill("ano");
+  await panel.getByRole("button", { name: "Odeslat otázku" }).click();
+  await expect(panel.locator('a[href="/cs/unikovky/observatory"]')).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(invite).toBeFocused();
+  await page.locator(".home-guide-trigger").click();
+  await expect(panel.locator(".npc-question")).toHaveCount(0);
+  await expect(panel.getByRole("link")).toHaveCount(3);
+});
+
+test("an equipped character can explain the player's real XP progress", async ({ page }) => {
+  await page.route("**/api/profil?summary=1", route => route.fulfill({ json: {
+    loggedIn: true, name: "Test", avatar: "robot", frame: "gold", title: null,
+    points: 90, school: null, unlocks: [], level: 2, xp: 80, percent: 30,
+    neededForNext: 100, intoLevel: 30,
+  } }));
+  await page.goto("/cs");
+  await expect(page.locator("footer .npc-invite")).toContainText("Robot");
+  await page.locator(".home-guide-trigger").click();
+  const panel = page.getByRole("dialog");
+  await panel.getByRole("button", { name: "Jak získám XP?" }).click();
+  await expect(panel.getByRole("status")).toContainText("Do další úrovně zbývá 70 XP");
+  await expect(panel.getByRole("progressbar")).toHaveAttribute("value", "30");
+});

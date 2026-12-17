@@ -183,6 +183,7 @@ export default async function LocaleLayout({
           <FooterScene />
           <span className="sf-stripe-shade" aria-hidden="true" />
           <div className="sf-shell">
+            <div id="home-guide-camp" />
             <div className="sf-panel">
               <div className="sf-info">
                 <div className="sf-brand">

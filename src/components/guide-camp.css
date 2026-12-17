@@ -1,0 +1,349 @@
+/* The small talk key and the full encounter share the lake's gold and teal. */
+.home-guide-trigger.npc-key {
+  --guide-accent: #ffd26b;
+  --guide-depth: 4px;
+  position: relative;
+  padding: .3rem .85rem .3rem .38rem;
+  gap: .7rem;
+  border: 2px solid #ffd26b;
+  background: linear-gradient(110deg, #193e58, #12223e 72%);
+  font-weight: 800;
+}
+.npc-chat-icon { flex: none; filter: drop-shadow(0 3px #070d21); }
+#home-guide-camp:empty { display: none; }
+#home-guide-camp:not(:empty) {
+  display: grid;
+  place-items: center;
+  margin-block: .2rem .8rem;
+}
+.npc-invite, .npc-scene {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .65rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.npc-invite {
+  max-inline-size: 100%;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  padding: .35rem;
+  cursor: pointer;
+  font: 700 var(--type-body)/1.32 var(--font-copy);
+}
+.npc-invite-copy, .npc-speech {
+  --paper: #fff3d4;
+  position: relative;
+  display: grid;
+  gap: .25rem;
+  min-inline-size: 0;
+  padding: .8rem 1rem;
+  background: var(--paper);
+  color: #16223e;
+  border-radius: 9px;
+  corner-shape: notch;
+  box-shadow: inset 0 3px #fffced, inset 0 -4px #edc17a;
+  filter: drop-shadow(0 4px #070f25) drop-shadow(0 0 2px #070f25);
+  text-shadow: none;
+}
+:is(.npc-invite-copy, .npc-speech)::before {
+  content: "";
+  position: absolute;
+  right: calc(100% - 1px);
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  background: var(--paper);
+  clip-path: polygon(0 33%, 33% 33%, 33% 0, 100% 0, 100% 100%, 66% 100%, 66% 66%, 0 66%);
+}
+:is(.npc-invite-copy, .npc-speech) > strong {
+  color: #85411a;
+  font: 850 var(--type-ui)/1.25 var(--font-copy);
+}
+.npc-invite-action {
+  display: inline-flex;
+  align-items: center;
+  color: #185956;
+  font-size: var(--type-ui);
+  font-weight: 800;
+}
+.npc-invite:is(:hover, :focus-visible) .npc-invite-action { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The avatar's feet, stones and fire all use the same local coordinates. */
+.npc-camp {
+  position: relative;
+  display: block;
+  width: 204px;
+  aspect-ratio: 1.21;
+  isolation: isolate;
+  pointer-events: none;
+}
+.npc-soil { position: absolute; width: 100%; bottom: 0; left: 0; }
+.npc-actor {
+  position: absolute;
+  bottom: 10%;
+  left: 8%;
+  width: 58%;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 3px 1px #050b1c88) drop-shadow(2px 0 6px #ffbd7959);
+}
+.npc-actor .native-character-still { width: 100% !important; height: 100% !important; }
+.npc-actor .native-character-still > :first-child { max-width: 100%; max-height: 100%; }
+.npc-emote {
+  position: absolute;
+  left: 38%;
+  top: 0;
+  translate: -50% 0;
+  color: #ffda61;
+  font: 900 29px/1 var(--font-copy);
+  text-shadow: 0 3px #8a4023, 0 5px #071126, 0 0 14px #ffb325;
+  -webkit-text-stroke: 3px #281428;
+  paint-order: stroke fill;
+}
+.npc-fire {
+  position: absolute;
+  bottom: 8%;
+  width: 31%;
+  right: 12%;
+}
+.npc-fire::before {
+  content: "";
+  position: absolute;
+  inset: -85%;
+  background: radial-gradient(ellipse, #ff9237a1, #ff661c36 36%, transparent 68%);
+  mix-blend-mode: screen;
+}
+.npc-fire svg { position: relative; width: 100%; }
+.npc-flame { transform-origin: 50% 80%; }
+.npc-fire i {
+  position: absolute;
+  background: #ffe385;
+  width: 4px;
+  height: 4px;
+  left: 30%;
+  top: 5%;
+  box-shadow: 0 0 7px #ffae36;
+}
+.npc-fire i:nth-of-type(2) { left: 64%; top: -18%; }
+.npc-fire i:nth-of-type(3) { left: 80%; top: 10%; }
+
+/* Native dialog with independent header and composer around a scrolling encounter. */
+.home-guide-dialog.npc-dialog {
+  inline-size: min(calc(100% - 2 * var(--guide-gutter)), 39rem);
+  font: 500 var(--type-ui)/1.4 var(--font-copy);
+  text-shadow: none;
+  color-scheme: dark;
+}
+.npc-dialog::backdrop { background: #040c20cf; backdrop-filter: blur(5px); }
+.npc-dialog .home-guide-card {
+  padding: 3px;
+  background: linear-gradient(118deg, #fff2aa, #ed9e48 29%, #90edea 78%, #4f87b8);
+  min-block-size: min(25rem, var(--guide-height));
+}
+.npc-dialog .home-guide-card::before { background: #0c1930; }
+.npc-dialog .home-guide-head { padding: .55rem .85rem .45rem 1rem; }
+.npc-dialog .home-guide-head h2 { font-size: var(--type-h4); }
+.npc-scroll {
+  min-block-size: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 10px;
+  scrollbar-color: #80aaca #0c1930;
+  scrollbar-width: thin;
+  background: linear-gradient(transparent 8rem, #0c1930 14rem),
+    url("/brand/footer-lake.webp") center top / auto 14rem no-repeat, #0c1930;
+  border-block-start: 1px solid #436083;
+  overflow-wrap: anywhere;
+}
+.npc-scene { padding: .6rem 1rem .5rem .5rem; }
+.npc-question {
+  width: fit-content;
+  max-width: 86%;
+  margin: .8rem 1rem 0 auto;
+  padding: .4rem .8rem;
+  background: #19415a;
+  border: 1px solid #5895af;
+  color: #e2fbff;
+  border-radius: 12px 12px 2px 12px;
+}
+.npc-speech { font: 650 var(--type-body)/1.38 var(--font-copy); }
+.npc-speech p { margin: 0; color: inherit; }
+.npc-speech:focus { outline: none; }
+.npc-dialog .npc-trails {
+  gap: .55rem;
+  padding: .55rem 1rem .75rem;
+  overflow: visible;
+}
+.npc-trails .home-guide-choice {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: .5rem .75rem;
+  column-gap: .8rem;
+}
+.npc-trails .home-guide-description { margin-top: .08rem; line-height: 1.3; }
+.npc-prompts, .npc-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .4rem 1rem .7rem;
+}
+:is(.npc-prompts, .npc-history, .npc-ask) button, .npc-ask input {
+  min-inline-size: 0;
+  min-block-size: 44px;
+  font: 700 var(--type-ui)/1.3 var(--font-copy);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 7px;
+  corner-shape: notch;
+}
+.npc-prompts button, .npc-history button {
+  padding: .4rem .65rem;
+  color: #e4faff;
+  border: 1px solid #466883;
+  background: #152f4a;
+  box-shadow: inset 0 2px #ffffff12, 0 3px #070e20;
+}
+.npc-prompts button span { color: #ffda72; font-weight: 900; }
+.npc-history { padding-block: 0 .45rem; }
+.npc-history button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: #bfd9ef;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.npc-history svg { flex: none; }
+.npc-ask {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  gap: .5rem;
+  padding: .75rem 1rem 1rem;
+  background: #132846;
+  border-block-start: 1px solid #3d5675;
+}
+.npc-dialog .npc-ask input {
+  width: 100%;
+  padding: .65rem .8rem;
+  background: #07162b;
+  color: #fff6d8;
+  border: 1px solid #6187a8;
+  box-shadow: inset 0 3px #020b19;
+  font-weight: 500;
+}
+.npc-ask input::placeholder { color: #b6cbe2; opacity: 1; }
+.npc-ask button {
+  display: grid;
+  place-items: center;
+  background: #ffda65;
+  color: #182038;
+  box-shadow: inset 0 2px #fff2b0, 0 3px #b5682e;
+}
+.npc-ask button:disabled { filter: saturate(.35); cursor: default; }
+:is(.npc-prompts, .npc-history, .npc-ask) button:enabled { cursor: pointer; }
+:is(.npc-prompts, .npc-history) button:is(:hover, :focus-visible) { background: #234465; border-color: #95d7ff; }
+.npc-dialog :is(button, input, a):focus-visible, .npc-invite:focus-visible {
+  outline: 3px solid #ffe083;
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .npc-scene, .npc-invite { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .25rem; }
+  .npc-camp { width: 154px; }
+  .npc-emote { font-size: 23px; }
+  .npc-scene { padding: .5rem .75rem; }
+  .npc-speech, .npc-invite-copy { padding: .7rem .8rem; }
+  .npc-speech { width: 100%; font-size: var(--type-ui); }
+  .npc-invite-copy { text-align: center; justify-items: center; }
+  :is(.npc-invite-copy, .npc-speech)::before { left: 50%; top: -13px; rotate: 90deg; }
+  .npc-dialog .npc-trails, .npc-prompts, .npc-ask, .npc-history { padding-inline: .75rem; }
+  .npc-trails .home-guide-choice { padding-inline: .5rem; gap: .5rem; }
+  .npc-trails .home-guide-choice > svg:first-child { width: 24px; }
+  .npc-prompts button { flex-grow: 1; }
+  .npc-scroll { background-image: linear-gradient(transparent 6rem, #0c1930 12rem), url("/brand/footer-lake-mobile.webp"); background-size: auto, 100% auto; background-position: center, center 35%; }
+}
+@media (max-height: 480px) {
+  .npc-dialog .home-guide-head { padding: 5px 10px 7px; }
+  .npc-dialog .home-guide-head h2 { font-size: var(--type-ui); line-height: 1.15; }
+  .npc-ask { padding: 7px 10px 10px; }
+  .npc-dialog .npc-ask input { padding-block: .25rem; }
+  .npc-scene { grid-template-columns: auto minmax(0, 1fr); gap: .55rem; }
+  .npc-scene .npc-camp { width: 106px; }
+  .npc-scene .npc-emote { font-size: 18px; }
+  .npc-scene .npc-speech { font-size: var(--type-ui); }
+  .npc-scene .npc-speech::before { top: 50%; left: auto; rotate: none; }
+}
+@media (max-height: 220px) {
+  .npc-dialog .home-guide-card { max-block-size: none; }
+  .npc-dialog .home-guide-head { position: sticky; top: 0; z-index: 1; background: #0c1930; }
+  .npc-scroll { overflow: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) {
+    .npc-flame { animation: npc-flicker .68s steps(3) infinite alternate; }
+    .npc-fire i { animation: npc-spark 1.8s steps(9) infinite; }
+    .npc-fire i:nth-of-type(2) { animation-delay: -.6s; }
+    .npc-fire i:nth-of-type(3) { animation-delay: -1.2s; }
+    .npc-emote { animation: npc-pop .42s var(--ease-spring); }
+    .npc-actor[data-turn="0"] { animation: npc-hop .44s var(--ease-out); }
+    .npc-actor[data-turn="1"] { animation: npc-nod .44s var(--ease-out); }
+    .npc-word { animation: npc-word .13s ease-out var(--beat) backwards; }
+    .npc-chat-icon, .npc-invite-copy, :is(.npc-prompts, .npc-ask) button {
+      transition: translate var(--dur-fast) var(--ease-spring);
+    }
+    .npc-invite:is(:hover, :focus-visible) .npc-invite-copy,
+    .npc-key:is(:hover, :focus-visible) .npc-chat-icon,
+    :is(.npc-prompts, .npc-ask) button:enabled:hover { translate: 0 -3px; }
+    .npc-invite:active .npc-invite-copy, :is(.npc-prompts, .npc-ask) button:enabled:active { translate: 0 2px; }
+    @supports (animation-timeline: view()) {
+      .npc-invite .npc-camp {
+        animation: npc-enter linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+      }
+    }
+  }
+}
+@keyframes npc-enter { from { opacity: .35; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes npc-flicker { 40% { transform: scaleY(.8); } 75% { transform: scale(.9, 1.12); } }
+@keyframes npc-spark { from { opacity: 0; } 30% { opacity: 1; } to { translate: 8px -29px; opacity: 0; } }
+@keyframes npc-pop { from { opacity: 0; scale: .4; } 65% { scale: 1.18; } }
+@keyframes npc-hop { 40% { transform: translateY(-9px) rotate(4deg); } 75% { transform: translateY(1px); } }
+@keyframes npc-nod { 35% { transform: translateY(4px) rotate(-5deg); } 70% { transform: translateY(-3px); } }
+@keyframes npc-word { from { opacity: 0; } }
+@media (forced-colors: active) {
+  .npc-fire, .npc-soil, .npc-emote, .npc-chat-icon { display: none; }
+  .npc-invite-copy, .npc-speech { filter: none; border: 1px solid CanvasText; }
+  .npc-dialog :is(button, input, a):focus-visible, .npc-invite:focus-visible { outline-color: Highlight; }
+}
+
+.npc-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .8rem;
+  padding-top: .55rem;
+  margin-top: .4rem;
+  border-top: 1px solid #dcb987;
+  font-size: var(--type-ui);
+}
+.npc-progress progress { width: 100%; height: .75rem; accent-color: #14695a; }
+.npc-actor .frame-fx {
+  width: 120% !important;
+  height: 120% !important;
+  inset: -10% !important;
+}
+/* OffscreenPause can suspend the hero while the footer opens its dialog. */
+.anim-idle .npc-dialog:modal * { animation-play-state: running !important; }
+.npc-prompts .npc-voice {
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.npc-prompts .npc-voice[aria-pressed="true"] { border-color: #9af9d1; color: #9af9d1; }
