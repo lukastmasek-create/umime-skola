@@ -265,6 +265,47 @@ test("Advent ornaments fit the tree and the star crowns all 24 rewards", async (
   }
 });
 
+test("Advent shows the scene while the profile and then the ornaments are pending", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.clock.setFixedTime(new Date("2026-12-17T12:00:00Z"));
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  let releaseProfile, releaseCalendar;
+  const profile = new Promise(resolve => { releaseProfile = resolve; });
+  const calendar = new Promise(resolve => { releaseCalendar = resolve; });
+  await page.route(/\/api\/profil(?:\?|$)/, async route => {
+    await profile;
+    await route.fulfill({ json: { ...account, userId: "advent-player" } });
+  });
+  await page.route("**/api/advent", async route => {
+    expect(route.request().method()).toBe("GET");
+    await calendar;
+    await route.fulfill({ json: { active: true, today: 17, opened: [5] } });
+  });
+
+  await page.goto("/cs#advent", { waitUntil: "domcontentloaded" });
+  const tree = page.locator("#advent");
+  const scene = tree.locator(".advent-town");
+  await expect(tree).toHaveAttribute("aria-busy", "true");
+  await expect(tree.getByText("Načítám tvoje ozdoby…")).toBeVisible();
+  await expect(tree.locator(".advent-ornament-art")).toHaveCount(24);
+  await expect(tree.locator("button, a")).toHaveCount(0);
+  await expect(scene).toBeVisible();
+  const height = await scene.evaluate(el => el.offsetHeight);
+
+  const request = page.waitForRequest("**/api/advent");
+  releaseProfile();
+  await request;
+  await expect(tree).toHaveAttribute("aria-busy", "true");
+  await expect(tree.locator("button, a")).toHaveCount(0);
+  const art = await scene.locator("img").elementHandle();
+  releaseCalendar();
+  await expect(tree).toHaveAttribute("aria-busy", "false");
+  await expect(tree.locator(".advent-door")).toHaveCount(24);
+  await expect(tree.locator(".advent-ornament-art")).toHaveCount(1);
+  expect(await scene.evaluate(el => el.offsetHeight)).toBe(height);
+  expect(await art.evaluate(el => el.isConnected)).toBe(true);
+});
+
 test("guests see a decorated Advent tree with no claim controls", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-17T12:00:00Z"));
   await page.route(/\/api\/profil(?:\?|$)/, route => route.fulfill({ json: { loggedIn: false } }));

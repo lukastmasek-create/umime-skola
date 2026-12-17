@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { authEntryHref } from "@/lib/auth-next";
@@ -15,7 +15,7 @@ import { getShopItem, type ShopItem } from "@/lib/shop";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useExitPresence } from "@/lib/use-exit-presence";
-import { useAccount } from "@/lib/use-account";
+import { useAccount, type Account } from "@/lib/use-account";
 
 type CalendarState = { today: number; opened: number[]; year: number };
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
@@ -64,7 +64,7 @@ const BURST = Array.from({ length: 14 }, (_, i) => {
 });
 
 function TreeImage() {
-  return <Image className="advent-town-art" src="/home/christmas/advent-square.webp" alt="" fill unoptimized />;
+  return <Image className="advent-town-art" src="/home/christmas/advent-square.webp" alt="" fill loading="eager" unoptimized />;
 }
 
 // The account and its ornaments arrive after the initial fragment navigation.
@@ -76,27 +76,39 @@ function useAdventAnchor(visible: boolean) {
   }, [visible]);
 }
 
+// The static homepage has no trustworthy build-time date. Check Prague time
+// on hydration, independently of both network requests.
+function subscribeToSeason(notify: () => void) {
+  let timer: number;
+  function refresh() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(refresh, adventMsToMidnight(new Date()));
+    notify();
+  }
+  timer = window.setTimeout(refresh, adventMsToMidnight(new Date()));
+  document.addEventListener("visibilitychange", refresh);
+  return () => {
+    window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", refresh);
+  };
+}
+
+const inAdvent = () => adventWindow(new Date()).active;
+const serverSeason = () => false;
+
+function PreviewOrnaments() {
+  return PLACES.map(({ x, y }, index) => (
+    <li key={index} style={{
+      left: `${x}%`, top: `${y}%`,
+      "--branch-delay": `${(BRANCHES[0].y - y) * 18}ms`,
+    } as Vars}>
+      <AdventOrnament day={index + 1} />
+    </li>
+  ));
+}
+
 function TreePreview({ locale, retry }: { locale: Locale; retry?: () => void }) {
   const t = getAdventText(locale);
-  const [visible, setVisible] = useState(() => adventWindow(new Date()).active);
-  useAdventAnchor(visible);
-  useEffect(() => {
-    let timer: number;
-    function refresh() {
-      window.clearTimeout(timer);
-      const now = new Date();
-      setVisible(adventWindow(now).active);
-      timer = window.setTimeout(refresh, adventMsToMidnight(now));
-    }
-    timer = window.setTimeout(refresh, adventMsToMidnight(new Date()));
-    document.addEventListener("visibilitychange", refresh);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", refresh);
-    };
-  }, []);
-  if (!visible) return null;
-
   return (
     <section className="home-advent" id="advent" aria-labelledby="advent-title">
       <div className="home-advent-depth">
@@ -116,13 +128,7 @@ function TreePreview({ locale, retry }: { locale: Locale; retry?: () => void }) 
           </header>
           <div className="advent-town" aria-hidden="true">
             <TreeImage />
-            <ol className="advent-crown">
-              {PLACES.map(({ x, y }, index) => (
-                <li key={index} style={{ left: `${x}%`, top: `${y}%` }}>
-                  <AdventOrnament day={index + 1} />
-                </li>
-              ))}
-            </ol>
+            <ol className="advent-crown"><PreviewOrnaments /></ol>
           </div>
         </div>
       </div>
@@ -132,17 +138,25 @@ function TreePreview({ locale, retry }: { locale: Locale; retry?: () => void }) 
 
 export function AdventTree({ locale }: { locale: Locale }) {
   const [account] = useAccount();
-  if (!account) return null;
-  if (!account.loggedIn) return <TreePreview locale={locale} />;
-  return <PlayerTree key={account.userId} locale={locale} avatarId={account.avatar} />;
+  const inSeason = useSyncExternalStore(subscribeToSeason, inAdvent, serverSeason);
+  useAdventAnchor(inSeason);
+  if (account && !account.loggedIn) return inSeason ? <TreePreview locale={locale} /> : null;
+  return <PlayerTree key={account?.userId} locale={locale} inSeason={inSeason} account={account} />;
 }
 
-function PlayerTree({ locale, avatarId }: { locale: Locale; avatarId: string }) {
+function PlayerTree({ locale, inSeason, account }: {
+  locale: Locale;
+  inSeason: boolean;
+  account: Extract<Account, { loggedIn: true }> | null;
+}) {
   const t = getAdventText(locale);
   const [unavailable, setUnavailable] = useState(false);
-  const [state, setState] = useState<CalendarState | null>(null);
-  const calendarShown = state !== null;
-  useAdventAnchor(calendarShown);
+  // undefined = waiting for profile/calendar, null = server says out of season.
+  const [state, setState] = useState<CalendarState | null>();
+  const signedIn = account !== null;
+  const pending = state === undefined && !unavailable && inSeason;
+  const calendarShown = pending || !!state;
+  useAdventAnchor(!!state && !inSeason);
   const [busy, setBusy] = useState<number | null>(null);
   const [fresh, setFresh] = useState<number | null>(null);
   const [message, setMessage] = useState<{ today: number; text: string; error: boolean } | null>(null);
@@ -196,6 +210,7 @@ function PlayerTree({ locale, avatarId }: { locale: Locale; avatarId: string }) 
   }, []);
 
   useEffect(() => {
+    if (!signedIn) return;
     let timer: number;
     let controller: AbortController | undefined;
     function refresh() {
@@ -218,19 +233,21 @@ function PlayerTree({ locale, avatarId }: { locale: Locale; avatarId: string }) 
       document.removeEventListener("visibilitychange", refreshWhenVisible);
       window.removeEventListener("online", refreshWhenVisible);
     };
-  }, [load]);
+  }, [load, signedIn]);
 
-  if (!state) return unavailable ? <TreePreview locale={locale} retry={() => void load()} /> : null;
+  if (!calendarShown) return unavailable && inSeason ? <TreePreview locale={locale} retry={() => void load()} /> : null;
 
-  const opened = new Set(state.opened);
-  const ready = canClaimDoor(state.today, state.today) && !opened.has(state.today);
-  const subject = adventQuiz(state.today)?.subject[locale];
-  const prompt = ready
-    ? fillAdvent(t.today, { d: state.today })
+  const Control = pending ? "span" : "button";
+  const controlProps = pending ? { "aria-hidden": true } : { type: "button" as const };
+  const opened = new Set(state?.opened);
+  const ready = !!state && canClaimDoor(state.today, state.today) && !opened.has(state.today);
+  const subject = state && adventQuiz(state.today)?.subject[locale];
+  const prompt = !state ? t.preparing
+    : ready ? fillAdvent(t.today, { d: state.today })
     : state.today >= ADVENT_DOORS ? t.finished : t.caughtUp;
   const status = busy !== null && !opened.has(busy)
     ? { text: fillAdvent(t.opening, { d: busy }), error: false }
-    : message?.today === state.today
+    : message && message.today === state?.today
       ? message
       : { text: prompt, error: false };
 
@@ -320,10 +337,10 @@ function PlayerTree({ locale, avatarId }: { locale: Locale; avatarId: string }) 
   const percent = Math.round((opened.size / ADVENT_DOORS) * 100);
 
   return (
-    <section id="advent" className="home-advent mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="advent-title">
+    <section id="advent" className="home-advent mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="advent-title" aria-busy={pending}>
       <div ref={depthRef} className="home-advent-depth">
         <div className={`advent home-main-frame${fx.lights ? " is-lights" : ""}${fx.snow ? " is-blizzard" : ""}`}>
-          <button type="button" className="advent-garland" aria-label={t.lights} onClick={lightShow}>
+          <Control {...controlProps} className="advent-garland" aria-label={t.lights} onClick={pending ? undefined : lightShow}>
             <svg viewBox="0 0 100 28" preserveAspectRatio="none">
               <path d={`M0 6${" q6.25 18 12.5 0".repeat(BULBS)}`} fill="none" vectorEffect="non-scaling-stroke" />
             </svg>
@@ -333,17 +350,17 @@ function PlayerTree({ locale, avatarId }: { locale: Locale; avatarId: string }) 
             {ORNAMENTS.map((color, i) => (
               <span className="advent-ornament" aria-hidden="true" key={i} style={{ "--i": i + 1, "--bauble": color } as Vars} />
             ))}
-          </button>
+          </Control>
           <header className="advent-head">
-            <button type="button" className="advent-tree" aria-label={t.snow} onClick={shakeSnow}>
+            <Control {...controlProps} className="advent-tree" aria-label={t.snow} onClick={pending ? undefined : shakeSnow}>
               <TreePine className="advent-head-tree" fill="#1e896f" color="#abffe1" aria-hidden="true" />
-            </button>
+            </Control>
             <div className="advent-head-copy">
               <h2 id="advent-title">{t.title}</h2>
               <p className="advent-lead">{fillAdvent(t.lead, { d: ADVENT_LAST_VISIBLE_DAY })}</p>
             </div>
-            <div className="advent-count">
-              <span>{fillAdvent(t.progress, { n: opened.size })}</span>
+            <div className="advent-count" aria-hidden={pending}>
+              <span>{pending ? t.progress.replace("{n}", "–") : fillAdvent(t.progress, { n: opened.size })}</span>
               <span className="advent-bar" aria-hidden="true">
                 <i style={{ width: `${percent}%` }} />
               </span>
@@ -366,8 +383,8 @@ function PlayerTree({ locale, avatarId }: { locale: Locale; avatarId: string }) 
                 } as Vars} />
               ))}
             </div>
-            <ol className="advent-crown">
-              {PLACES.map(({ x, y }, index) => {
+            <ol className="advent-crown" aria-hidden={pending}>
+              {!state ? <PreviewOrnaments /> : PLACES.map(({ x, y }, index) => {
                 const day = index + 1;
                 const past = day < state.today;
                 const earned = opened.has(day);
@@ -447,14 +464,14 @@ function PlayerTree({ locale, avatarId }: { locale: Locale; avatarId: string }) 
           </div>
         </div>
       </div>
-      {retainedPrize && (
+      {retainedPrize && state && account && (
         <AdventPrizeDialog
           key={retainedPrize.day}
           locale={locale}
           view={retainedPrize}
           open={Boolean(prizeView)}
           year={state.year}
-          avatarId={avatarId}
+          avatarId={account.avatar}
           onClose={() => {
             setPrizeView(null);
             setMessage(null);

@@ -4,6 +4,11 @@ import type { ShopItem } from "@/lib/shop";
 // Texty adventního kalendáře. Šablony používají {d} (den) a {n} (počet bodů nebo ozdob).
 const TEXT = {
   title: tr8("Adventní stromek", "Advent tree", "Adventsbaum", "Адвент-ёлка", "Адвент-ялинка", "アドベントツリー", "Árbol de Adviento", "Sapin de l’Avent"),
+  preparing: tr8(
+    "Načítám tvoje ozdoby…", "Loading your ornaments…", "Dein Baumschmuck wird geladen…",
+    "Загружаем твои украшения…", "Завантажуємо твої прикраси…", "オーナメントを読み込んでいます…",
+    "Cargando tus adornos…", "Chargement de tes décorations…",
+  ),
   preview: tr8(
     "Takhle může vypadat tvůj stromek. Přihlas se a sbírej každý den jednu ozdobu.",
     "This could be your tree. Sign in to collect one ornament each day.",

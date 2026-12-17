@@ -44,9 +44,6 @@
 .home-px .home-advent:has(.advent-dialog[open]) .home-advent-depth {
   --advent-ambient: paused;
 }
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .home-px .home-advent-depth { animation: home-hero-arrive 570ms var(--motion-ease) backwards; }
-}
 
 .home-px .advent {
   --frame-edge: linear-gradient(116deg, #ff6484, #ffca64 26%, #ffefb5 49%, #52ffd3 78%, #8cfaff);
@@ -230,6 +227,59 @@
   .home-px .advent-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; }
   .home-px .advent-head-copy { grid-area: 1 / 1 / 2 / -1; }
   .home-px .advent-count { min-width: 0; }
+  .home-px .advent-status { min-height: calc(2lh + 20px); }
+}
+
+/* Keep the same frame and illustration while profile and ornaments load. */
+.home-px .home-advent[aria-busy="true"] :is(.advent-tree, .advent-garland) {
+  cursor: default;
+  pointer-events: none;
+}
+.home-px .home-advent[aria-busy="true"] .advent-bar {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(135deg, #16314c 0 7px, #204563 7px 14px);
+}
+.home-px .home-advent[aria-busy="true"] .advent-bar::before {
+  content: "";
+  position: absolute;
+  inset: 3px 33%;
+  background: linear-gradient(90deg, #ffae47, #fff5b4 44% 56%, #ffae47);
+  box-shadow: 0 0 10px #ffcd67;
+  animation: advent-loading-strip 1.8s ease-in-out infinite alternate var(--advent-ambient);
+}
+@keyframes advent-loading-strip {
+  from { transform: translateX(-88%); }
+  to { transform: translateX(88%); }
+}
+.home-px .home-advent[aria-busy="true"] .advent-status {
+  color: #ffe295;
+  font-weight: 700;
+}
+.home-px .home-advent[aria-busy="true"] .advent-crown > li {
+  pointer-events: none;
+  background: radial-gradient(circle, #ffdd8566, transparent 70%);
+  animation: advent-light-branch 2.6s ease-in-out var(--branch-delay) infinite both var(--advent-ambient);
+}
+.home-px .home-advent[aria-busy="true"] .advent-crown > li::before {
+  content: "";
+  position: absolute;
+  bottom: 94%;
+  left: 50%;
+  width: 2px;
+  height: 15%;
+  background: #ffe6a4;
+  box-shadow: 0 0 4px #ffbd52;
+}
+@keyframes advent-light-branch {
+  0%, 42%, 100% { opacity: .56; transform: scale(.84); }
+  18% { opacity: 1; transform: scale(1); }
+}
+@media (forced-colors: active) {
+  .home-px .home-advent[aria-busy="true"] .advent-bar::before {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
 }
 
 /* The town is cropped horizontally on phones. The fir stays centered. */
