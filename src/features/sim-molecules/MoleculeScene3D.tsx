@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasFontFamily } from "@/lib/canvas-font";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { createSceneHost, disposeTree, type SceneHost } from "../sim-shared/sceneHost";
@@ -27,7 +28,7 @@ function labelTexture(symbol: string, dark: boolean) {
   const g = c.getContext("2d")!;
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.font = "700 52px system-ui, sans-serif";
+  g.font = `700 52px ${canvasFontFamily()}`;
   g.lineWidth = 8;
   g.strokeStyle = dark ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.65)";
   g.strokeText(symbol, 48, 52);

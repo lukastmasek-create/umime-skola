@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasFontFamily } from "@/lib/canvas-font";
 import { useEffect, useRef } from "react";
 import type { Sample } from "./model";
 import { T } from "./text";
@@ -57,7 +58,7 @@ export function PopulationChart({ history, scale }: Props) {
     const span = Math.max(1, d1 - d0);
     // roky na ose x
     ctx.fillStyle = text;
-    ctx.font = "16px system-ui, sans-serif";
+    ctx.font = `16px ${canvasFontFamily()}`;
     ctx.textBaseline = "top";
     const yearStep = Math.max(1, Math.ceil(span / 360 / Math.max(1, Math.floor(gw / 84)))) * 360;
     for (let d = Math.ceil(d0 / yearStep) * yearStep; d <= d1; d += yearStep) {

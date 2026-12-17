@@ -629,9 +629,9 @@ export default function CircuitSim() {
         >
           {T.clear}
         </button>
-        <label className="flex items-center gap-1 text-sm font-bold">
+        <label className="flex min-w-0 max-w-full flex-wrap items-center gap-1 text-sm font-bold">
           {T.examples}
-          <select className={field} value={exampleId} onChange={(e) => setExampleId(e.target.value)}>
+          <select className={`${field} min-w-0 max-w-full`} value={exampleId} onChange={(e) => setExampleId(e.target.value)}>
             {EXAMPLES.map((x) => (
               <option key={x.id} value={x.id}>
                 {x.title}
@@ -666,23 +666,23 @@ export default function CircuitSim() {
       {reduced && <p className="text-sm text-[var(--muted)]">{T.motionOff}</p>}
       {!active && <p className="text-sm text-[var(--muted)]">{T.paused}</p>}
 
-      <div className="grid gap-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
         {/* Paleta */}
         <section className={card} aria-labelledby="pal-h">
           <h2 id="pal-h" className="text-lg font-bold">
             {T.palette}
           </h2>
           <p className="mt-1 text-xs text-[var(--muted)]">{T.paletteHelp}</p>
-          <ul className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1">
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
             {kindsFor(mode).map((k) => (
-              <li key={k} className="flex gap-1">
+              <li key={k} className="flex flex-wrap gap-1">
                 <button
                   type="button"
                   draggable
                   aria-pressed={armed === k}
                   onDragStart={(e) => e.dataTransfer.setData("text/plain", k)}
                   onClick={() => setArmed((a) => (a === k ? null : k))}
-                  className={`${btn} flex-1 justify-start ${armed === k ? "!bg-[var(--brand-100)]" : ""}`}
+                  className={`${btn} flex-auto justify-start ${armed === k ? "!bg-[var(--brand-100)]" : ""}`}
                 >
                   {PART_NAMES[k]}
                 </button>

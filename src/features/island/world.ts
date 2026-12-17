@@ -1,3 +1,4 @@
+import { canvasFontFamily } from "@/lib/canvas-font";
 import type { IslandState, LocationId } from "./types";
 
 export const TILE = 20;
@@ -536,7 +537,7 @@ export function createWorldPainter(): (ctx: CanvasRenderingContext2D, frame: Wor
       rect(ctx, "#102637", point.x - 9, point.y - rise + bob, 19, 18);
       rect(ctx, isNear || isTarget ? "#ffe5ac" : location.color, point.x - 7, point.y - rise + 2 + bob, 15, 14);
       ctx.fillStyle = "#192c3b";
-      ctx.font = "bold 11px monospace";
+      ctx.font = `bold 11px ${canvasFontFamily()}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(String(index + 1), point.x + 0.5, point.y - rise + 10 + bob);

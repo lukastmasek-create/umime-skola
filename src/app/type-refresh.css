@@ -2,8 +2,8 @@
    Tokens and the font chains live in globals.css (html block and @theme); this file
    applies them. Base rules sit in cascade layers so Tailwind utilities and component
    CSS keep the last word; the unlayered block at the end fixes specific components.
-   Rules: Onest for body and controls, playful faces for headings and navigation,
-   classic = Onest throughout, smallest UI tier 1rem, labels wrap. */
+   Onest across the site, playful display faces on the homepage only.
+   The smallest UI tier is 1rem; labels wrap. */
 
 /* Outline and drop shadow that follow the text colour: alpha rises with the lettering's
    lightness, so light lettering on dark surfaces gets the ink outline and drop while dark
@@ -13,7 +13,7 @@ html {
   --display-outline-auto: 1px oklch(from currentColor 0 0 0 / calc((l - .6) * 4));
   --display-shadow-auto: 0 max(1px, .06em) 0 oklch(from currentColor .14 .03 285 / calc((l - .6) * 2));
 }
-html[data-font="classic"] {
+html:is([data-font="classic"], :not(:has(> body > main.world > .home-landscape))) {
   --display-outline-auto: 0 transparent;
   --display-shadow-auto: none;
 }
@@ -81,8 +81,7 @@ html[data-font="classic"] {
 }
 
 @layer components {
-  /* Shared tiers for new markup. Font family follows the tier: headings get the
-     playful face (Onest in classic), lead and body stay Onest. */
+  /* Heading tiers follow the route's display tokens, lead and body stay Onest. */
   .type-hero, .type-display, .type-h1, .type-h2, .type-h3, .type-h4 {
     font-family: var(--font-heading);
     letter-spacing: var(--display-spacing);

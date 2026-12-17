@@ -87,7 +87,7 @@ export function BridgeGame() {
             onClick={() => setLevelId(l.id)}
             className={`${btn} ${l.id === levelId ? "!bg-[var(--brand-fill)] !text-white" : ""}`}
           >
-            <span className="font-mono text-xs opacity-80">{l.sandbox ? "∞" : i + 1}</span>
+            <span className="tabular-nums text-xs opacity-80">{l.sandbox ? "∞" : i + 1}</span>
             {l.name}
             {done.includes(l.id) && <span className="sr-only"> ({T.completed})</span>}
             {done.includes(l.id) && <span aria-hidden className="inline-block h-2 w-2 bg-[var(--accent-green)]" />}
@@ -567,7 +567,7 @@ function Workbench({ level, onDone, onNext }: { level: Level; onDone: (id: strin
                     const u = activeAnalysis?.util[i];
                     return (
                       <tr key={m.id} className="border-t border-[var(--border-soft)]">
-                        <td className="py-1 pr-2 font-mono">{m.id}</td>
+                        <td className="py-1 pr-2 tabular-nums">{m.id}</td>
                         <td className="pr-2">{T.materials[m.mat].name}</td>
                         <td className="pr-2">{memberLength(design, m).toFixed(1)} m</td>
                         <td className="pr-2">
@@ -639,7 +639,7 @@ function Workbench({ level, onDone, onNext }: { level: Level; onDone: (id: strin
                   <span aria-hidden className="inline-block h-3 w-3 shrink-0 border border-black" style={{ background: m.color }} />
                   <span className="min-w-0">
                     <span className="block leading-tight">
-                      <span className="font-mono text-xs opacity-70">{i + 1} </span>
+                      <span className="tabular-nums text-xs opacity-70">{i + 1} </span>
                       {T.materials[id].name}
                     </span>
                     <span className="block text-xs font-normal opacity-80">

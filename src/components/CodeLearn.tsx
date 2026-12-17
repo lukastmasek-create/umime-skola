@@ -85,7 +85,7 @@ export function CodeLearn() {
         <span className="h-3 w-3 rounded-full bg-[#ff5a3c]" aria-hidden />
         <span className="h-3 w-3 rounded-full bg-[#ffc933]" aria-hidden />
         <span className="h-3 w-3 rounded-full bg-[#17a864]" aria-hidden />
-        <span className="ml-3 font-mono text-xs text-[#9d96bf]">umime-skola / {file.name}</span>
+        <span className="ml-3 text-xs text-[#9d96bf]">umime-skola / {file.name}</span>
       </div>
 
       <div className="flex flex-col lg:flex-row">
@@ -99,7 +99,7 @@ export function CodeLearn() {
                 type="button"
                 onClick={() => pickFile(i)}
                 aria-pressed={active}
-                className={`flex min-w-0 items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm transition-colors ${
+                className={`flex min-w-0 items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
                   active ? "bg-[#353b86] text-white" : "text-[#cfc8e4] hover:bg-[#2c2a52]"
                 }`}
               >

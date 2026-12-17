@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasFontFamily } from "@/lib/canvas-font";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { niceStep, readTheme } from "../draw";
@@ -58,7 +59,7 @@ export function GraphPanel({ def, runner, version }: { def: GraphDef<BaseState>;
     const [x0, x1] = data.xr, [y0, y1] = data.yr;
     const X = (x: number) => M.l + ((x - x0) / (x1 - x0)) * pw;
     const Y = (y: number) => M.t + ph - ((y - y0) / (y1 - y0)) * ph;
-    ctx.font = "16px ui-sans-serif, system-ui, sans-serif";
+    ctx.font = `16px ${canvasFontFamily()}`;
     // mřížka a popisky os
     const sx = niceStep(x1 - x0, Math.max(2, Math.floor(pw / 98))), sy = niceStep(y1 - y0, Math.max(2, Math.floor(ph / 40)));
     ctx.strokeStyle = th.grid;

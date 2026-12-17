@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasFontFamily } from "@/lib/canvas-font";
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
 import { VOXEL_GRID_ATTRIBUTE, applyVoxelLook, disposeVoxelCache, voxelizeObject, type VoxelCache } from "@/lib/voxel-geometry";
@@ -77,7 +78,7 @@ function labelTexture(text: string, bg: string, fg: string, w: number, h: number
     ctx.fillStyle = fg;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `800 ${160 * k}px system-ui, sans-serif`;
+    ctx.font = `800 ${160 * k}px ${canvasFontFamily()}`;
     ctx.fillText(text, w / 2, h / 2);
   }
   const tex = new THREE.CanvasTexture(c);
@@ -939,7 +940,7 @@ function drawCount(ctx: CanvasRenderingContext2D | null, n: number) {
   roundRectPath(ctx, 40, 14, 176, 100, 40);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
-  ctx.font = "800 72px system-ui, sans-serif";
+  ctx.font = `800 72px ${canvasFontFamily()}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(String(n), 128, 66);

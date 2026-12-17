@@ -169,7 +169,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
             >
               <span aria-hidden>{def.icon}</span>
               <span>{def.names[locale]}</span>
-              <span className={`font-mono ${ok ? "text-[var(--success-text)]" : "text-[var(--danger)]"}`}>
+              <span className={`tabular-nums ${ok ? "text-[var(--success-text)]" : "text-[var(--danger)]"}`}>
                 {have(id)}/{c}
               </span>
             </li>
@@ -397,7 +397,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                               <span className="block truncate text-sm font-bold">{def.names[locale]}</span>
                               <span className="block text-xs text-[var(--muted)]">{t.rarities[rar]}</span>
                             </span>
-                            <span className="ml-auto font-mono text-sm font-bold">{count}</span>
+                            <span className="ml-auto tabular-nums text-sm font-bold">{count}</span>
                           </div>
                           <div className="flex flex-wrap gap-1">
                             {up && (

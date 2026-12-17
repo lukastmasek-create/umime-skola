@@ -100,7 +100,7 @@ export function HostView({
         </p>
       </div>
       <div className="lr-tools flex flex-wrap items-center gap-2">
-        <span className="pill bg-[var(--surface)] px-3 py-1 font-mono text-sm">{view.pin}</span>
+        <span className="pill bg-[var(--surface)] px-3 py-1 tabular-nums text-sm">{view.pin}</span>
         <button type="button" aria-pressed={view.settings.companionGesturesEnabled!==false} disabled={busy} onClick={()=>void control(view.settings.companionGesturesEnabled===false?"companion-on":"companion-off")} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">{view.settings.companionGesturesEnabled===false?(locale==="cs"?"Povolit gesta postav":"Enable character gestures"):(locale==="cs"?"Vypnout gesta postav":"Disable character gestures")}</button>
         {view.status !== "ENDED" && view.status !== "LOBBY" && (
           <button type="button" onClick={() => control("end")} disabled={busy} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
@@ -125,7 +125,7 @@ export function HostView({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/arena/emblem-${view.mode.toLowerCase()}.webp`} alt="" width={120} height={120} decoding="async" className="arena-emblem" />
           <p className="text-sm font-semibold text-[var(--muted)]">{fmt(t.lobby.share, { site: typeof window !== "undefined" ? window.location.host : "" })}</p>
-          <p className="refresh-room-pin font-mono font-extrabold" aria-label={view.pin.split("").join(" ")}>
+          <p className="refresh-room-pin font-extrabold" aria-label={view.pin.split("").join(" ")}>
             {view.pin}
           </p>
           {joinUrl && (
@@ -152,7 +152,7 @@ export function HostView({
                 spellCheck={false}
                 value={joinUrl}
                 onFocus={(event) => event.currentTarget.select()}
-                className="min-h-11 w-full min-w-0 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] p-3 font-mono text-base focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="min-h-11 w-full min-w-0 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] p-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2"
               />
             </label>
           )}

@@ -1,4 +1,5 @@
 /** Kreslení plochy sítě na canvas. Souřadnice zařízení jsou v „světových“ pixelech (GRID_W × GRID_H). */
+import { canvasFontFamily } from "@/lib/canvas-font";
 import { ifaceAddr } from "./engine";
 import { GRID_H, GRID_W, type Device, type Topology } from "./model";
 import { formatIPv4 } from "./ip";
@@ -150,7 +151,7 @@ export function drawNet(ctx: CanvasRenderingContext2D, st: NetRender, th: Theme)
   for (let x = 20; x < GRID_W; x += 40) for (let y = 20; y < GRID_H; y += 40) ctx.fillRect(x - 1, y - 1, 2, 2);
 
   const byId = new Map(topo.devices.map((d) => [d.id, d]));
-  ctx.font = "600 16px system-ui, sans-serif";
+  ctx.font = `600 16px ${canvasFontFamily()}`;
   ctx.textBaseline = "middle";
   for (const c of topo.cables) {
     const a = byId.get(c.a.dev);
@@ -208,11 +209,11 @@ export function drawNet(ctx: CanvasRenderingContext2D, st: NetRender, th: Theme)
     ctx.restore();
     ctx.textAlign = "center";
     ctx.fillStyle = th.fg;
-    ctx.font = "700 17px system-ui, sans-serif";
+    ctx.font = `700 17px ${canvasFontFamily()}`;
     ctx.fillText(d.name, d.x, d.y + 28);
     const firstIp = d.ifaces.map((_, i) => ifaceAddr(d, i)).find((a) => a !== null);
     if (firstIp && d.kind !== "switch") {
-      ctx.font = "600 16px system-ui, sans-serif";
+      ctx.font = `600 16px ${canvasFontFamily()}`;
       ctx.fillStyle = th.muted;
       ctx.fillText(`${formatIPv4(firstIp.ip)}/${firstIp.prefix}`, d.x, d.y + 47);
     }

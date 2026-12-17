@@ -1,3 +1,4 @@
+import { canvasFontFamily } from "./canvas-font";
 import type {CinematicEvent} from "./character-cinematic";
 // Zvuky her jsou syntetizované přes Web Audio, takže nepotřebují žádné soubory.
 // AudioContext vzniká až při první interakci (prohlížeče ho předtím blokují).
@@ -212,7 +213,7 @@ export function stepFloatTexts(list: FloatText[], dt: number): FloatText[] {
 
 export function drawFloatTexts(ctx: CanvasRenderingContext2D, list: FloatText[]) {
   ctx.save();
-  ctx.font = "800 20px system-ui, sans-serif";
+  ctx.font = `800 20px ${canvasFontFamily()}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineWidth = 4;

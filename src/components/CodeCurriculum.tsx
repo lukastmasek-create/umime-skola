@@ -39,7 +39,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
                   {b.rows.map((r, j) => (
                     <tr key={j} className="border-t border-[#35305f] text-[#cfc8e4]">
                       {r.map((cell, k) => (
-                        <td key={k} className="px-3 py-2 align-top font-mono text-xs text-[#f6f1e4]">{cell}</td>
+                        <td key={k} className="px-3 py-2 align-top text-xs text-[#f6f1e4]">{cell}</td>
                       ))}
                     </tr>
                   ))}
@@ -155,7 +155,7 @@ export function CodeCurriculum() {
                 aria-expanded={isOpen}
                 className="flex w-full items-center gap-3 p-4 text-left hover:bg-[#221e44]"
               >
-                <span className="rounded-md px-2 py-0.5 font-mono text-xs font-bold text-[#16132b]" style={{ background: s.lang === "html" ? "#ff8a6b" : s.lang === "css" ? "#8fd0ff" : "#ffc933" }}>
+                <span className="rounded-md px-2 py-0.5 text-xs font-bold text-[#16132b]" style={{ background: s.lang === "html" ? "#ff8a6b" : s.lang === "css" ? "#8fd0ff" : "#ffc933" }}>
                   {LANG_LABEL[s.lang]}
                 </span>
                 <span className="min-w-0 flex-1">

@@ -130,7 +130,7 @@ function RoomLookupRecovery({ locale, pin, retrying, status, onRetry, retryButto
       <h1 ref={heading} id={titleId} tabIndex={-1} className="live-lookup-focus">
         {roomLookupCopy.unavailable[locale]}
       </h1>
-      <p className="live-lookup-code"><span>{t.join.pin}</span><strong className="font-mono">{pin}</strong></p>
+      <p className="live-lookup-code"><span>{t.join.pin}</span><strong>{pin}</strong></p>
       <p id={hintId}>{roomLookupCopy.hint[locale]}</p>
       <div className="live-lookup-actions">
         <button ref={retryButton} type="button" className="btn-primary live-lookup-focus" aria-disabled={retrying} aria-describedby={hintId} onClick={onRetry}>
@@ -244,7 +244,7 @@ function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
       <div className="live-code-summary">
         <p className="live-code-current">
           <span>{t.join.pin}</span>
-          <strong className="guest-pin font-mono">{pin}</strong>
+          <strong className="guest-pin">{pin}</strong>
         </p>
         <button ref={editButton} type="button" disabled={busy} className="live-code-action" onClick={() => setEditingPin(true)}>
           {roomCodeCopy.change[locale]}
