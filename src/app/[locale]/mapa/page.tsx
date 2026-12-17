@@ -5,6 +5,8 @@ import { getSubjectText } from "@/i18n/subjects";
 import { getReviewText } from "@/i18n/review";
 import { isLocale, tr8, type Locale } from "@/i18n/config";
 import { CourseMap, type MapSubject } from "@/components/CourseMap";
+import { LearningTabs } from "@/components/LearningTabs";
+import styles from "@/components/CourseMap.module.css";
 import { staticPageMetadata } from "@/lib/seo";
 import { SpaceShell } from "@/components/SpaceShell";
 
@@ -48,7 +50,8 @@ export default async function MapPage({ params }: { params: Promise<{ locale: st
   }
 
   return (
-    <SpaceShell scene="learning-trail" title={t.mapTitle} subtitle={t.mapSubtitle}>
+    <SpaceShell className={styles.mapShell} scene="learning-trail" title={t.mapTitle} subtitle={t.mapSubtitle}>
+      <LearningTabs locale={locale} current="mapa" />
       {failed ? (
         <div className="card grid justify-items-start gap-3 p-6">
           <p role="alert">{t.noCourses}</p>
