@@ -256,24 +256,31 @@
   color: #ffe295;
   font-weight: 700;
 }
+/* Keep the glass and sprites still. Only the two rim highlights rotate. */
 .home-px .home-advent[aria-busy="true"] .advent-crown > li {
+  --door-rim: #54749a;
+  --door-glow: transparent;
   pointer-events: none;
-  background: radial-gradient(circle, #ffdd8566, transparent 70%);
-  animation: advent-light-branch 2.6s ease-in-out var(--branch-delay) infinite both var(--advent-ambient);
 }
-.home-px .home-advent[aria-busy="true"] .advent-crown > li::before {
+.home-px .home-advent[aria-busy="true"] .advent-crown > li > .advent-ornament-art {
+  position: relative;
+  top: 11%;
+  width: 78%;
+  margin-inline: auto;
+  filter: none;
+}
+.home-px .home-advent[aria-busy="true"] .advent-crown > li::after {
   content: "";
   position: absolute;
-  bottom: 94%;
-  left: 50%;
-  width: 2px;
-  height: 15%;
-  background: #ffe6a4;
-  box-shadow: 0 0 4px #ffbd52;
+  inset: 5%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #ffe487;
+  border-bottom-color: #79ffdf;
+  animation: advent-rim-turn 2.4s linear calc(var(--branch-delay) - 1.4s) infinite var(--advent-ambient);
 }
-@keyframes advent-light-branch {
-  0%, 42%, 100% { opacity: .56; transform: scale(.84); }
-  18% { opacity: 1; transform: scale(1); }
+@keyframes advent-rim-turn {
+  to { transform: rotate(1turn); }
 }
 @media (forced-colors: active) {
   .home-px .home-advent[aria-busy="true"] .advent-bar::before {
@@ -343,6 +350,7 @@
 .home-px .advent-door.is-locked { cursor: help; color: #e0ecff; }
 .home-px .advent-door.is-busy { cursor: progress; }
 .home-px .advent-glass,
+.home-px .home-advent[aria-busy="true"] .advent-crown > li::before,
 .home-px .advent-door.is-earned::before {
   position: absolute;
   inset: 5%;
@@ -422,6 +430,7 @@
   --door-rim: #ffda79;
   --door-glow: #ffaa383d;
 }
+.home-px .home-advent[aria-busy="true"] .advent-crown > li::before,
 .home-px .advent-door.is-earned::before {
   content: "";
   background: radial-gradient(circle at 42% 30%, #33537a, #102343 64%, #091631);
