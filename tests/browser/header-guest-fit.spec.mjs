@@ -46,3 +46,41 @@ for (const locale of ["cs", "fr", "es", "ru", "uk"]) {
     await expect(firstGroup).toBeFocused();
   });
 }
+
+for (const [locale, width, height] of [["cs", 320, 76], ["fr", 832, 76], ["en", 1440, 108]]) {
+  test(`the celestial header fits at ${width}px and stays on the homepage`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 760 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
+    await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+    await page.goto(`/${locale}`);
+    const header = page.locator("header.site-header");
+    await expect(header.locator('a[href$="/prihlaseni"]')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(header).toHaveCSS("background-image", /heaven\.webp/);
+    await expect(header.locator(".site-header-in")).toHaveCSS("min-height", `${height}px`);
+    await expect(page.locator(".winter-viewport")).toHaveCSS("top", `${height}px`);
+    expect(await header.evaluate(el => getComputedStyle(el, "::before").animationName)).toBe("none");
+    const keys = header.locator(".site-logo:visible, .chrome-header-action:visible");
+    const rects = await keys.evaluateAll(els => els.map(el => el.getBoundingClientRect().toJSON()));
+    for (const [i, rect] of rects.entries()) {
+      expect(rect.left).toBeGreaterThanOrEqual((rects[i - 1]?.right ?? 0) - .5);
+      expect(rect.right).toBeLessThanOrEqual(width + .5);
+      expect(rect.height).toBeGreaterThanOrEqual(44);
+    }
+
+    const trigger = header.locator('[aria-controls="mobile-menu"]');
+    await trigger.press("Enter");
+    const menu = header.locator("#mobile-menu");
+    await expect(menu).toHaveCSS("background-image", /heaven\.webp/);
+    await page.keyboard.press("Tab");
+    await expect(menu.locator(".menu-card-trigger:visible").first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+
+    await page.locator(".sf-about").click();
+    await expect(header).toHaveCSS("background-image", /header-mountains/);
+    await header.locator(".site-logo").click();
+    await expect(header).toHaveCSS("background-image", /heaven\.webp/);
+  });
+}

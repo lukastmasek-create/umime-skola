@@ -1,0 +1,201 @@
+/* The locale layout persists between routes. Use the same homepage marker as
+   the type system so the sticky offset, artwork and controls switch together. */
+@media screen and (forced-colors: none) {
+  html:has(> body > main.world > .home-landscape) {
+    --site-header-height: 76px;
+    --halo-height: 21px;
+    scroll-padding-top: max(6rem, calc(var(--site-header-height) + 10px));
+
+    @media (min-width: 64rem) {
+      --site-header-height: 108px;
+      --halo-height: 32px;
+    }
+
+    .site-header.chrome-px {
+      --header-art: url("/home/heaven.webp");
+      --chrome-menu-height: max(0px, calc(100dvh - var(--site-header-height) - 16px));
+      --chrome-menu-edge: #90b8eb;
+      --chrome-menu-hover: #254d92;
+      --celestial-ink: #172f69;
+      --celestial-trim: url("/home/heaven-trim.webp") 8 / 10px round;
+      background-color: #609ae5 !important;
+      background-image: var(--header-art) !important;
+      background-size: max(100%, 869px) 100% !important;
+      background-position: center top !important;
+      box-shadow: 0 3px #253571, 0 7px 12px #0f235477 !important;
+    }
+    .site-header.chrome-px[data-scrolled] {
+      box-shadow: 0 3px #172453, 0 7px 16px #071334a6 !important;
+    }
+    .site-header::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      top: 1px;
+      left: 50%;
+      translate: -50% 0;
+      height: var(--halo-height);
+      aspect-ratio: 123 / 28;
+      background: url("/home/heaven-halo.webp") center / contain no-repeat;
+      filter: drop-shadow(0 2px #314780) drop-shadow(0 0 5px #fff3a1);
+    }
+    .site-header .chrome-sky { opacity: .8; }
+    .site-header-in { padding-block: 20px 10px; }
+
+    /* Inset the wordmark in pearl. Keep its original colors in both themes. */
+    .site-header .site-logo {
+      overflow: visible;
+      background: linear-gradient(#fffdf1, #e1f4ff);
+      box-shadow: 0 0 0 2px #fff6ae, 0 0 0 4px #a86332, 0 4px 0 4px #243a77,
+        inset 0 2px white, inset 0 -3px #92b4ee;
+      corner-shape: notch;
+    }
+    .site-header .site-logo .logo-light { display: block !important; }
+    .site-header .site-logo .logo-dark { display: none !important; }
+    .site-header-in > .site-logo > span { width: 92%; }
+    .site-header-in > .site-logo > img { height: 38px; }
+
+    /* Keep the shared raised-key mechanics. Dark blue type has a pale
+       engraved highlight, including on the two gold actions. */
+    .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger) {
+      --header-top: #fffef1;
+      --header-face: #c6e8ff;
+      --header-rim: #fff9db;
+      --header-wall: #6288c9;
+      --header-highlight: #ffffffeb;
+      color: var(--celestial-ink);
+      font-weight: 800;
+      text-shadow: 0 1px #fff9;
+    }
+    .site-header .chrome-header-action { min-block-size: 46px; }
+    .site-header .chrome-header-action::before { inset: 3px 1px 5px; }
+    .site-header.chrome-px .chrome-header-action::before,
+    .site-header.chrome-px .menu-card-trigger {
+      corner-shape: notch;
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, #fff, #fff0 55%) 5px 3px / 50% 2px no-repeat,
+        linear-gradient(120deg, transparent 40%, var(--key-reflection, #ffffff59) 40% 50%, transparent 50% 55%, var(--key-reflection, #ffffff38) 55% 60%, transparent 60%),
+        linear-gradient(var(--header-top), var(--header-face));
+      box-shadow:
+        inset 0 2px var(--header-highlight), inset 0 -2px #27458926,
+        0 var(--header-depth) var(--header-wall), 0 0 0 2px #283e81,
+        0 calc(var(--header-depth) + 1px) 0 1px #182e64;
+    }
+    .site-header.chrome-px :is(.header-shop, .header-register) {
+      --header-top: #fff7ab;
+      --header-face: #ffbf3e;
+      --header-wall: #bf6325;
+      color: #492741;
+    }
+    .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):is(:hover, :focus-visible) {
+      --header-top: #ffffff;
+      --header-face: #fff0a5;
+      --header-wall: #da8535;
+      --header-border: #fff6af;
+    }
+    .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):is([aria-expanded="true"], [data-active], :active) {
+      --header-top: #344cb0;
+      --header-face: #203376;
+      --header-rim: #ffdc79;
+      --header-wall: #0c2252;
+      --header-depth: 1px;
+      --header-highlight: #98cfff88;
+      --key-reflection: #ffffff19;
+      color: #ffefb3;
+      text-shadow: 0 2px #101e58;
+    }
+    .site-header.chrome-px :is(.chrome-header-action, .site-logo):focus-visible {
+      /* A dark outer edge keeps the shared gold focus ring visible against white clouds. */
+      box-shadow: 0 0 0 8px #122861;
+    }
+    .site-header.chrome-px :is(.nav-group, .header-shop, .menu-card-label, .chrome-nav-heading) {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: var(--display-spacing);
+      -webkit-text-stroke: 0;
+    }
+    .site-header.chrome-px :is(.menu-card-label, .chrome-nav-heading) {
+      font-size: var(--type-h5);
+    }
+    .site-header.chrome-px :is(.site-search-link, [aria-controls="mobile-menu"]) svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Spare the space needed by long translations before enlarging type.
+       Leave the rails unpositioned so the menu still spans the whole header. */
+    @media (width < 64rem) {
+      .site-header .chrome-header-action { padding-inline: 5px; }
+      .site-header-in > .site-logo { margin-inline-end: 2px; }
+    }
+    @media (min-width: 64rem) {
+      .site-header-in {
+        --header-wordmark-width: clamp(10rem, 23vw, 346px);
+        padding-block: 30px 18px;
+      }
+      .site-header-in > .site-logo { min-block-size: 52px; }
+      .site-header .chrome-header-action { min-block-size: 50px; }
+      .site-header-in > :is(.header-navigation, .header-actions) {
+        background: linear-gradient(#4266ae, #1d376e 64%, #293b81);
+        border-image: var(--celestial-trim);
+        box-shadow: inset 0 0 0 4px #21336d, 0 3px #182458, 0 6px 0 #31447588;
+      }
+    }
+    @media (64rem <= width < 76rem) {
+      .site-header-in { gap: 12px; padding-inline: 12px; }
+      .site-header .chrome-header-action { padding-inline: 6px; }
+    }
+    @media (min-width: 76rem) {
+      .site-header .chrome-header-action { font-size: var(--type-body); }
+      .site-header.chrome-px :is(.nav-group, .header-shop) { font-size: var(--type-h6); }
+    }
+
+    /* Open panels continue the same sky down to a bank of illuminated clouds.
+       Keep the player's equipped banner, stats and avatar intact. */
+    .site-header.chrome-px :is(.chrome-dropdown, .site-menu, .acct-pop) {
+      border-color: #ffdc83;
+      background:
+        linear-gradient(#122957 0%, #163b72e8 calc(100% - 86px), #18356766),
+        var(--header-art) center bottom / auto 94px repeat-x, #17366e;
+      box-shadow: inset 0 2px #fff1b1, inset 0 -3px #7497d7, 0 4px #17275d, 0 14px 28px #081c4c66;
+    }
+    .site-header.chrome-px .chrome-nav-heading {
+      color: #fff2bd;
+      background: linear-gradient(100deg, #2b4a8f, #152e68);
+      box-shadow: inset 0 -2px #db9853;
+    }
+    .site-header.chrome-px .menu-card-icon {
+      background: #294681;
+      color: #fff2bd;
+      box-shadow: inset 0 2px #142b61, 0 2px white;
+    }
+    .site-header.chrome-px :is(.menu-items, .menu-languages) {
+      background: #152e61;
+      border-color: #9dc9ff;
+    }
+    .site-header.chrome-px :is(.chrome-menu-link, .acct-link) {
+      background-color: #142e60;
+      border-color: #88b9f45e;
+      color: #fff9e7;
+    }
+    .site-header.chrome-px :is(.chrome-menu-link, .acct-link):is(:hover, :focus-visible, [aria-current], [aria-expanded="true"], [data-primary]) {
+      background-color: #284985;
+      border-color: #ffda7c;
+      color: #fff2b0;
+    }
+    .site-header.chrome-px .acct-logout { color: #ffbeb0; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not([data-motion="off"]):has(> body > main.world > .home-landscape) {
+    .site-header .chrome-sky .hps-tw-1 { animation: hps-twinkle 4.8s ease-in-out infinite; }
+    .site-header .chrome-sky .hps-tw-2 { animation: hps-twinkle 3.1s ease-in-out -1s infinite; }
+    .site-header::before { animation: heaven-arrival .68s var(--ease-out) both; }
+  }
+}
+@keyframes heaven-arrival {
+  from { transform: translateY(-9px); opacity: .25; }
+  to { transform: translateY(0); opacity: 1; }
+}
