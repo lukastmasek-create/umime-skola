@@ -6,17 +6,20 @@ import type { CheckoutPlan } from "@/lib/pro-checkout";
 type World = Exclude<CheckoutPlan, "custom">;
 const palettes = {
   individual: {
-    sky: ["#181854", "#7149c2", "#fc97c4"], moon: "#fff2cf", light: "#ffb8ed",
+    sky: ["#090e39", "#5134a2", "#fc97c4"], moon: "#fff2cf", light: "#ffb8ed",
+    stars: [[14, 14], [56, 22], [125, 12], [34, 6], [70, 10], [141, 27]],
     hills: ["#8950a4", "#543589", "#382766"], pine: "#1d1b4c", leaf: "#8961cf",
     water: "#171337", roof: "#6241b6", wall: "#9570bd", shadow: "#453577",
   },
   family: {
-    sky: ["#073565", "#128caa", "#ffdf9a"], moon: "#fff9c1", light: "#95ffe0",
+    sky: ["#041637", "#086281", "#ffdf9a"], moon: "#fff9c1", light: "#95ffe0",
+    stars: [[21, 21], [66, 12], [136, 25], [35, 8], [91, 19], [115, 6]],
     hills: ["#448c99", "#256c83", "#155061"], pine: "#072d41", leaf: "#38bb92",
     water: "#081f31", roof: "#bc4933", wall: "#da8853", shadow: "#803e3d",
   },
   school: {
-    sky: ["#512980", "#e36a71", "#ffda74"], moon: "#fff5ac", light: "#ffdc74",
+    sky: ["#180f42", "#8b416f", "#ffda74"], moon: "#fff5ac", light: "#ffdc74",
+    stars: [[16, 16], [65, 24], [125, 10], [49, 7], [96, 13], [137, 24]],
     hills: ["#c16369", "#904969", "#613967"], pine: "#331e42", leaf: "#ee8651",
     water: "#21152b", roof: "#2b4384", wall: "#f7b467", shadow: "#a95447",
   },
@@ -24,7 +27,7 @@ const palettes = {
 
 // One low-resolution painting per card. All coordinates are in art pixels.
 // Keep the middle of the lake dark for live, resizable HTML labels.
-function paint(ctx: CanvasRenderingContext2D, tier: World) {
+function paint(ctx: CanvasRenderingContext2D, sky: CanvasRenderingContext2D, tier: World) {
   const p = palettes[tier];
   let seed = tier === "individual" ? 9 : tier === "family" ? 31 : 71;
   function roll(n: number) {
@@ -43,22 +46,24 @@ function paint(ctx: CanvasRenderingContext2D, tier: World) {
   }
   const ink = "#10142f";
   const gold = "#ffc458";
-  const sky = ctx.createLinearGradient(0, 0, 0, 54);
-  p.sky.forEach((color, i) => sky.addColorStop(i / 2, color));
-  ctx.fillStyle = sky;
+  const dusk = ctx.createLinearGradient(0, 0, 0, 51);
+  p.sky.forEach((color, i) => dusk.addColorStop(i / 2, color));
+  ctx.fillStyle = dusk;
   ctx.fillRect(0, 0, 160, 76);
   for (let i = 0; i < 95; i++) {
     const x = roll(160), y = roll(42);
     block(x, y, 1, 1, i % 2 ? "#ffffffb0" : "#ffffff54");
-    if (i % 16 === 0) {
-      block(x - 1, y, 3, 1, p.moon);
-      block(x, y - 2, 1, 5, p.moon);
-    }
   }
-  const sunX = tier === "family" ? 112 : 39;
-  for (const r of [22, 16, 13]) disk(sunX, 24, r, "#ffebad18");
-  disk(sunX, 24, 10, p.moon);
-  if (tier === "individual") disk(sunX + 4, 20, 9, "#7952bd");
+  const moonX = tier === "family" ? 112 : 39;
+  const glow = ctx.createRadialGradient(moonX, 24, 8, moonX, 24, 32);
+  glow.addColorStop(0, p.moon + "80");
+  glow.addColorStop(.42, p.light + "36");
+  glow.addColorStop(1, p.light + "00");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 160, 56);
+  for (const r of [16, 13]) disk(moonX, 24, r, "#ffebad18");
+  disk(moonX, 24, 10, p.moon);
+  if (tier === "individual") disk(moonX + 4, 20, 9, "#563699");
   for (let i = 0; i < 14; i++) {
     const x = roll(180) - 16, y = 16 + roll(27);
     for (let j = 0; j < 5; j++) block(x + roll(16), y - roll(4), 6 + roll(15), 2, "#fff0de32");
@@ -85,6 +90,10 @@ function paint(ctx: CanvasRenderingContext2D, tier: World) {
     }
   });
 
+  // Keep the stars behind the rooflines, with a separate exposure for the village.
+  sky.drawImage(ctx.canvas, 0, 0);
+  ctx.clearRect(0, 0, 160, 232);
+
   function windowAt(x: number, y: number) {
     block(x - 1, y - 1, 6, 8, ink);
     block(x, y, 4, 6, gold);
@@ -92,7 +101,8 @@ function paint(ctx: CanvasRenderingContext2D, tier: World) {
     block(x + 2, y, 1, 6, p.shadow);
     block(x, y + 2, 4, 1, p.shadow);
     block(x - 1, y + 6, 6, 1, p.light);
-    disk(x + 2, y + 3, 6, "#ffba381e");
+    disk(x + 2, y + 3, 7, "#ff95351a");
+    disk(x + 2, y + 3, 4, "#ffcf5933");
   }
   function house(x: number, base: number, radius: number, h: number, peak: number) {
     const y = base - h;
@@ -175,8 +185,12 @@ function paint(ctx: CanvasRenderingContext2D, tier: World) {
   for (let i = 0; i < 570; i++) {
     const y = roll(157);
     block(roll(160), 75 + y, 1 + roll(11), 1, p.leaf + (y < 8 ? "75" : "15"));
-    if (i < 38) block(67 + roll(22), 75 + roll(8), 1 + roll(9), 1, "#ffd9749e");
+    if (i < 38) block(67 + roll(22), 75 + roll(7), 1 + roll(9), 1, "#ffd9749e");
   }
+  // Broken bands of moonlight, aligned with the moon in each landscape.
+  [18, 8, 14, 5, 10, 4, 2].forEach((w, i) => {
+    block(moonX - w / 2 + (i % 2 ? 2 : -1), 75 + i, w, 1, p.moon + (i % 2 ? "52" : "ab"));
+  });
   for (const side of [-1, 1]) {
     const edge = (d: number) => side < 0 ? d : 159 - d;
     for (const d of [33, 24, 18, 10, 0]) fir(edge(d), 79 + roll(5), 65 - d + roll(11), p.pine, p.leaf);
@@ -195,6 +209,8 @@ function paint(ctx: CanvasRenderingContext2D, tier: World) {
 
 export function PlanLandscape({ tier }: { tier: World }) {
   const sky = useRef<HTMLCanvasElement>(null);
+  const night = useRef<HTMLCanvasElement>(null);
+  const village = useRef<HTMLCanvasElement>(null);
   const lake = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     // Split at the shoreline so a long translated label stretches only the lake.
@@ -202,14 +218,40 @@ export function PlanLandscape({ tier }: { tier: World }) {
     painting.width = 160;
     painting.height = 232;
     const ctx = painting.getContext("2d");
-    if (!ctx) return;
-    paint(ctx, tier);
-    sky.current?.getContext("2d")?.drawImage(painting, 0, 0);
+    const horizon = sky.current?.getContext("2d");
+    const shade = night.current?.getContext("2d");
+    const light = village.current?.getContext("2d");
+    if (!ctx || !horizon || !shade || !light) return;
+    paint(ctx, horizon, tier);
+    // Tint only opaque pixels. The sky can brighten first without shining
+    // through the buildings, even partway through a reversed transition.
+    shade.clearRect(0, 0, 160, 82);
+    shade.drawImage(painting, 0, 0);
+    shade.save();
+    shade.globalCompositeOperation = "source-atop";
+    const ink = shade.createRadialGradient(80, 46, 12, 80, 46, 59);
+    ink.addColorStop(0, "#060e29b5");
+    ink.addColorStop(1, "#04091bef");
+    shade.fillStyle = ink;
+    shade.fillRect(0, 0, 160, 82);
+    shade.restore();
+    light.clearRect(0, 0, 160, 82);
+    light.drawImage(painting, 0, 0);
     lake.current?.getContext("2d")?.drawImage(painting, 0, -82);
   }, [tier]);
   return <div className="ps-world" aria-hidden="true">
-    <canvas ref={sky} width="160" height="82" />
+    <div className="ps-scene">
+      <canvas ref={sky} className="ps-dusk" width="160" height="82" />
+      <svg className="ps-stars" viewBox="0 0 160 82" preserveAspectRatio="none" shapeRendering="crispEdges">
+        {palettes[tier].stars.map(([x, y], i) => (
+          <path key={x} transform={`translate(${x} ${y})`}
+            d={i % 2 ? "M0 -2h1v2h2v1h-2v2H0V1h-2V0h2Z" : "M0 -4h1v3h1v1h2v1H2v1H1v3H0V2h-1V1h-2V0h2v-1h1Z"} />
+        ))}
+        <path className="ps-meteor" d="M0 0h3v1H0zm3 -1h3v1H3zm3 -1h3v1H6zm3 -1h3v1H9zm3 -1h3v1h-3z" />
+      </svg>
+      <canvas ref={night} width="160" height="82" />
+      <canvas ref={village} className="ps-village" width="160" height="82" />
+    </div>
     <canvas ref={lake} className="ps-water" width="160" height="150" />
-    <span className="ps-fireflies" />
   </div>;
 }

@@ -16,6 +16,8 @@ Take the brief response of Osmisměrka as the reference: a quiet lift on a fine 
 
 Keep the three plans as full-bleed pixel landscapes. `PlanLandscape.tsx` paints the observatory, lodge and school in code. The scene splits at the waterline so the lake can grow with the HTML copy without stretching the buildings. Prices and names stay readable in both themes. Each plan has one native button covering the card. First select a plan, then activate the selected card to try the payment demo. Keep the demo notice visible and preserve the annual-only school plan.
 
+Keep all three landscapes dark at rest, including the selected plan. Leave the buildings faintly visible and the price glow steady. On fine-pointer hover or keyboard focus, reveal the stars, then the buildings and their reflection. Give touch presses a quick response. Both reduced-motion preferences switch between still scenes immediately.
+
 Use one compact Free and PRO table and one linked tool directory. The flashcard sample uses the same self-assessment round as the mistake notebook and notes importer. Sample content must stay separate from account data. Keep the study calendar download local to the browser.
 
 ## PRO tariff comparison (2026-12-01)

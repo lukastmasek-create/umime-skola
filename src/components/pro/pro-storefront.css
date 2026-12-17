@@ -99,40 +99,46 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(to bottom, var(--rim), var(--night) var(--horizon));
+  background: #060c20;
 }
 .ps-world canvas {
   display: block;
   width: 100%;
-  height: var(--horizon);
   image-rendering: pixelated;
 }
-.ps-world .ps-water { height: calc(100% - var(--horizon)); }
-.ps-world::after {
-  content: "";
-  position: absolute;
-  inset: var(--horizon) 0 0;
-  background: linear-gradient(transparent, var(--night) 6rem), linear-gradient(90deg, transparent, var(--night) 25% 75%, transparent);
-  opacity: .37;
+.ps-world .ps-water {
+  height: calc(100% - var(--horizon));
+  opacity: .56;
+  mask-image: linear-gradient(90deg, black, #0006 23% 77%, black);
 }
-.ps-fireflies {
+.ps-scene {
+  position: relative;
+  height: var(--horizon);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--rim) 24%, #080f28), #04091b 75%);
+}
+.ps-scene > *, .ps-scene::after {
   position: absolute;
   inset: 0;
-  height: var(--horizon);
-  color: #ffffc2;
-  opacity: .75;
+  width: 100%;
+  height: 100%;
 }
-.ps-fireflies::before, .ps-fireflies::after {
+.ps-scene :is(.ps-dusk, .ps-stars, .ps-village), .ps-scene::after {
+  opacity: var(--lit, 0);
+}
+.ps-stars {
+  fill: #fffce9;
+  filter: drop-shadow(0 0 2px white) drop-shadow(0 0 6px var(--halo));
+}
+.ps-meteor { opacity: 0; }
+.ps-scene::after {
   content: "";
-  position: absolute;
-  top: 65%;
-  left: 16%;
-  height: 4px;
-  width: 4px;
-  background: currentColor;
-  box-shadow: -2em 1em, 1em 1.8em, .7em -2em, 2em .5em, 0 0 9px 3px var(--halo);
+  background:
+    radial-gradient(ellipse 20% 6% at 50% 95%, #ffbc498c, transparent),
+    radial-gradient(ellipse 23% 22% at 50% 73%, #ffae4859, transparent),
+    radial-gradient(ellipse 50% 9% at 50% 89%, color-mix(in srgb, var(--halo) 30%, transparent), transparent);
+  mix-blend-mode: screen;
 }
-.ps-fireflies::after { left: 83%; top: 59%; transform: rotate(90deg); }
 .ps-selected {
   position: absolute;
   top: 10px;
@@ -149,7 +155,16 @@
 .ps-tier-subtitle { text-align: center; color: #dfebff; font-size: 1rem; margin: 4px 0 13px; }
 .ps-tier-price { text-align: center; padding: 12px 0; border-block: 1px solid color-mix(in srgb, var(--halo) 30%, transparent); }
 .ps-tier-price p { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15rem .35rem; margin: 0; }
-.ps-tier-price strong { color: var(--halo); font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ps-tier-price strong {
+  color: var(--halo);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 1px #050921,
+    0 0 .28em color-mix(in srgb, var(--halo) 48%, transparent),
+    0 0 .85em color-mix(in srgb, var(--halo) 32%, transparent);
+}
 .ps-tier-price p > span { color: #eaf3ff; font-size: 1rem; }
 .ps-tier-price small { display: block; color: #d1dff3; font-size: 1rem; margin-top: 4px; }
 .ps-perks {
@@ -187,18 +202,59 @@
 .ps-tier-hit { appearance: none; z-index: 1; position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; cursor: pointer; background: transparent; border: 0; }
 .pro-storefront .ps-tier .ps-tier-hit:focus-visible { outline: 4px solid white; outline-offset: -8px; }
 .ps-tier:has(.ps-tier-hit:active) .ps-tier-action { box-shadow: inset 0 4px #10072c55; }
+/* Light follows the interaction, independently of the selected plan. */
+.ps-tier:has(.ps-tier-hit:is(:focus-visible, :active)) .ps-scene {
+  --lit: 1;
+  --sparkle: running;
+  --meteor: ps-meteor;
+}
 @media (hover: hover) and (pointer: fine) {
   .ps-tier:hover .ps-tier-action { filter: brightness(1.12); }
-  .ps-tier:hover .ps-world canvas { filter: saturate(1.17) brightness(1.09); }
+  .ps-tier:hover .ps-scene {
+    --lit: 1;
+    --sparkle: running;
+    --meteor: ps-meteor;
+  }
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  :root:not([data-motion="off"]) .ps-tier { transition: translate .2s ease-out; }
-  :root:not([data-motion="off"]) .ps-tier:hover { translate: 0 -5px; }
-  :root:not([data-motion="off"]) .ps-tier:active { translate: 0 1px; }
-  :root:not([data-motion="off"]) .ps-tier:is(:hover, :focus-within) .ps-fireflies { animation: ps-rise 1.8s steps(9) infinite alternate; }
-  :root:not([data-motion="off"]) .ps-world canvas { transition: filter .2s; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Delay only the entrance so a quick sweep across the plans fades out immediately. */
+  :root:not([data-motion="off"]) .ps-scene :is(.ps-dusk, .ps-stars, .ps-village),
+  :root:not([data-motion="off"]) .ps-scene::after {
+    transition: opacity calc(420ms + var(--lit, 0) * var(--rise, 0ms)) cubic-bezier(.22,.68,.26,1)
+      calc(var(--lit, 0) * var(--lag, 0ms));
+  }
+  .ps-dusk { --rise: 480ms; }
+  .ps-village { --rise: 460ms; --lag: 140ms; }
+  .ps-scene::after { --rise: 520ms; --lag: 380ms; }
+  /* Hold the current brightness during fade-out instead of resetting every star to white. */
+  :root:not([data-motion="off"]) .ps-stars path:not(.ps-meteor) {
+    animation: ps-sparkle var(--twinkle, 2.8s) ease-in-out var(--stagger, 0s) infinite backwards;
+    animation-play-state: var(--sparkle, paused);
+  }
+  .ps-stars path:nth-child(2n) { --stagger: .32s; --twinkle: 3.7s; }
+  .ps-stars path:nth-child(3n) { --stagger: .16s; --twinkle: 2.3s; }
+  .ps-stars path:nth-child(5) { --stagger: .48s; }
+  :root:not([data-motion="off"]) .ps-meteor {
+    animation: var(--meteor, none) 840ms ease-out 520ms;
+  }
+  @media (hover: none) {
+    :root:not([data-motion="off"]) .ps-tier:active .ps-scene > *,
+    :root:not([data-motion="off"]) .ps-tier:active .ps-scene::after {
+      transition-duration: 100ms;
+      transition-delay: 0ms;
+    }
+  }
 }
-@keyframes ps-rise { to { translate: 0 -12px; opacity: .25; } }
+@keyframes ps-sparkle {
+  0%, 100% { opacity: .22; }
+  14%, 72% { opacity: 1; }
+  46% { opacity: .56; }
+}
+@keyframes ps-meteor {
+  0% { opacity: 0; transform: translate(102px, 1px); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: translate(43px, 21px); }
+}
 .ps-button { min-height:44px; padding:10px 13px; width:100%; font-size:1rem; font-weight:750; text-align:center; position:relative; cursor:pointer; transition:transform 160ms,filter 160ms,background-color 160ms; border-radius:0; }
 .ps-button span { margin-left:5px; }
 .ps-button-gold { color:#201805; background:linear-gradient(#ffeb9a,#ffcf51); border:2px solid #fff1ba; box-shadow:0 0 0 2px #c99736,inset 0 -3px 0 #d4a337; clip-path:var(--ps-cut); }
