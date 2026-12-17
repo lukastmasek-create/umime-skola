@@ -95,3 +95,50 @@ test("course test counts filled answers without requiring completion before eval
   await expect.poll(() => resultRequests.length).toBe(1);
   expect(resultRequests[0].results.map((r) => r.correct)).toEqual([false, false]);
 });
+
+test("completed tests can show only missed questions without changing the grade", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
+    document.documentElement.dataset.motion = "off";
+  });
+  const resultRequests = [];
+  await page.route("**/api/opakovani", (route) => {
+    resultRequests.push(route.request().postDataJSON());
+    return route.fulfill({ json: {} });
+  });
+  await page.route("**/api/xp", (route) => route.fulfill({ json: {} }));
+  await page.goto(`/cs/kurzy/zakladni/${slug}/test/1`);
+
+  const check = page.getByRole("button", { name: "Vyhodnotit test" });
+  const all = page.getByRole("radio", { name: "Všechny otázky" });
+  const missed = page.getByRole("radio", { name: "Chybné a vynechané" });
+  const questions = page.locator(".course-test-question");
+  await expect(all).toHaveCount(0);
+  await page.getByRole("button", { name: "Gamma", exact: true }).click();
+  await check.press("Enter");
+  await expect(all).toBeChecked();
+  await expect(questions).toHaveCount(2);
+  const originalMissed = await page.locator("#course-test-first-missed").textContent();
+
+  await all.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(missed).toBeFocused();
+  await expect(missed).toBeChecked();
+  await expect(questions).toHaveCount(1);
+  await expect(questions.getByRole("heading")).toHaveText(originalMissed);
+  await expect(questions).toContainText("Fixture gap explanation");
+  await expect(page.getByText("Zobrazeno: 1 z 2")).toBeVisible();
+  await expect(page.locator("#course-test-score")).toHaveText("1 / 2");
+
+  await page.getByRole("link", { name: "Projít první nezvládnutou otázku" }).press("Enter");
+  await expect(page.locator("#course-test-first-missed")).toBeFocused();
+  await all.click();
+  await expect(questions).toHaveCount(2);
+  await expect(all).toBeChecked();
+  await expect(page.getByText("Zobrazeno: 2 z 2")).toBeVisible();
+  expect(resultRequests).toHaveLength(1);
+  expect(resultRequests[0].results.map((r) => r.correct).sort()).toEqual([false, true]);
+  await page.getByRole("button", { name: /Nový test/ }).click();
+  await expect(check).toBeVisible();
+  await expect(missed).toHaveCount(0);
+});

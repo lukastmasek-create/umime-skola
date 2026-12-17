@@ -115,6 +115,62 @@
   white-space: normal;
 }
 
+/* Review filters only change which completed cards are shown, never the grade. */
+.course-test-review-scope {
+  min-inline-size: 0;
+  margin-block-start: 1rem;
+  padding: .3rem .6rem .5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  background: #0c2036;
+  color: #fff3e5;
+}
+.course-test-review-scope legend {
+  max-inline-size: 100%;
+  padding-inline: .35rem;
+  color: var(--foreground);
+  font-weight: 750;
+}
+.course-test-review-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+.course-test-review-option {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: .4rem .65rem;
+  border: 1px solid #7182a6;
+  border-radius: 5px;
+  corner-shape: notch;
+  background: #1b2b47;
+  color: #fff3e5;
+  cursor: pointer;
+}
+.course-test-review-option input {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  accent-color: var(--game-gold);
+}
+.course-test-review-option:has(input:checked) {
+  border-color: var(--game-gold);
+  background: #32314d;
+}
+.course-test-review-option:has(input:focus-visible) {
+  outline: 3px solid var(--game-gold);
+  outline-offset: 2px;
+}
+.course-test-review-count {
+  margin-block-start: .45rem;
+  color: #d3ddf2;
+  font-variant-numeric: tabular-nums;
+}
+@media (forced-colors: active) {
+  .course-test-review-option:has(input:checked) { border-color: Highlight; }
+  .course-test-review-option:has(input:focus-visible) { outline-color: Highlight; }
+}
+
 .course-test-answer-progress {
   flex: 1 1 100%;
   display: flex;

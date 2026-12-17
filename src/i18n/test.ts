@@ -19,6 +19,10 @@ export type TestText = {
   why: string;
   result: string;
   reviewFirstMissed: string;
+  reviewScope: string;
+  reviewAll: string;
+  reviewMissed: string;
+  reviewVisible: string;
   answeredQuestions: string;
   firstIncomplete: string;
   correctCount: string;
@@ -48,6 +52,10 @@ const cs: TestText = {
   why: "Proč",
   result: "Výsledek",
   reviewFirstMissed: "Projít první nezvládnutou otázku",
+  reviewScope: "Prohlížení odpovědí",
+  reviewAll: "Všechny otázky",
+  reviewMissed: "Chybné a vynechané",
+  reviewVisible: "Zobrazeno: {shown} z {total}",
   answeredQuestions: "Zodpovězené otázky",
   firstIncomplete: "Přejít na první nedokončenou otázku",
   correctCount: "Správně",
@@ -77,6 +85,10 @@ const en: TestText = {
   why: "Why",
   result: "Result",
   reviewFirstMissed: "Review the first missed question",
+  reviewScope: "Review answers",
+  reviewAll: "All questions",
+  reviewMissed: "Incorrect and unanswered",
+  reviewVisible: "Showing {shown} of {total}",
   answeredQuestions: "Questions answered",
   firstIncomplete: "Go to the first incomplete question",
   correctCount: "Correct",
@@ -106,6 +118,10 @@ const de: TestText = {
   why: "Warum",
   result: "Ergebnis",
   reviewFirstMissed: "Erste nicht gelöste Frage ansehen",
+  reviewScope: "Antworten ansehen",
+  reviewAll: "Alle Fragen",
+  reviewMissed: "Falsche und unbeantwortete",
+  reviewVisible: "Angezeigt: {shown} von {total}",
   answeredQuestions: "Beantwortete Fragen",
   firstIncomplete: "Zur ersten unvollständigen Frage",
   correctCount: "Richtig",
@@ -135,6 +151,10 @@ const ru: TestText = {
   why: "Почему",
   result: "Результат",
   reviewFirstMissed: "Разобрать первый вопрос с ошибкой или пропуском",
+  reviewScope: "Просмотр ответов",
+  reviewAll: "Все вопросы",
+  reviewMissed: "Неверные и пропущенные",
+  reviewVisible: "Показано: {shown} из {total}",
   answeredQuestions: "Вопросов с ответом",
   firstIncomplete: "Перейти к первому незавершённому вопросу",
   correctCount: "Верно",
@@ -164,6 +184,10 @@ const uk: TestText = {
   why: "Чому",
   result: "Результат",
   reviewFirstMissed: "Переглянути перше невиконане завдання",
+  reviewScope: "Перегляд відповідей",
+  reviewAll: "Усі запитання",
+  reviewMissed: "Неправильні й пропущені",
+  reviewVisible: "Показано: {shown} з {total}",
   answeredQuestions: "Запитання з відповідями",
   firstIncomplete: "Перейти до першого незавершеного запитання",
   correctCount: "Правильно",
@@ -193,6 +217,10 @@ const ja: TestText = {
   why: "理由",
   result: "結果",
   reviewFirstMissed: "最初に正解できなかった問題を確認",
+  reviewScope: "解答を見直す",
+  reviewAll: "すべての問題",
+  reviewMissed: "不正解・未回答のみ",
+  reviewVisible: "{total}問中{shown}問を表示",
   answeredQuestions: "回答済みの問題",
   firstIncomplete: "最初の未完了の問題へ",
   correctCount: "正解",
@@ -222,6 +250,10 @@ const es: TestText = {
   why: "Por qué",
   result: "Resultado",
   reviewFirstMissed: "Revisar la primera pregunta no acertada",
+  reviewScope: "Revisar respuestas",
+  reviewAll: "Todas las preguntas",
+  reviewMissed: "Incorrectas y sin responder",
+  reviewVisible: "Se muestran {shown} de {total}",
   answeredQuestions: "Preguntas respondidas",
   firstIncomplete: "Ir a la primera pregunta sin completar",
   correctCount: "Correctas",
@@ -251,6 +283,10 @@ const fr: TestText = {
   why: "Pourquoi",
   result: "Résultat",
   reviewFirstMissed: "Revoir la première question non réussie",
+  reviewScope: "Revoir les réponses",
+  reviewAll: "Toutes les questions",
+  reviewMissed: "Incorrectes et sans réponse",
+  reviewVisible: "{shown} sur {total} affichées",
   answeredQuestions: "Questions auxquelles tu as répondu",
   firstIncomplete: "Aller à la première question incomplète",
   correctCount: "Correct",
