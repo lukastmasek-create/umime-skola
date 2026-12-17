@@ -2,7 +2,7 @@ import { GameLibraryNav } from "@/components/GameLibraryNav";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PxHeader, PxStage } from "@/components/pixel/PixelKit";
+import { PxHeader, PxIcon, PxStage } from "@/components/pixel/PixelKit";
 import { PxScene } from "@/components/pixel/PixelScene";
 import { IdleHub } from "@/components/idle/IdleHub";
 import { HUB_TEXT } from "@/i18n/hub";
@@ -95,6 +95,12 @@ export default async function IdleGamesPage({
                 <span>{HUB_TEXT.title[locale]}</span>
               </a>
             </div>
+            <p className="game-library-note atlas-account-note">
+              <PxIcon name="lock" scale={2} />
+              <span>
+                <strong>{t.accountRequired}</strong> {t.savedProgress}
+              </span>
+            </p>
             <div className="game-library-grid">
               {WORLDS.map(({ path, accent }, i) => {
                 const game = t.games[i];
@@ -133,8 +139,6 @@ export default async function IdleGamesPage({
               })}
             </div>
           </section>
-
-          <p className="game-library-note">{t.note}</p>
 
           <div className="game-library-community" id="quests" tabIndex={-1}>
             <IdleHub locale={locale} />

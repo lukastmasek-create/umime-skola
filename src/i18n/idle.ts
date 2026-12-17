@@ -9,7 +9,8 @@ export type IdleText = {
   subtitle: string;
   soon: string;
   play: string;
-  note: string;
+  accountRequired: string;
+  savedProgress: string;
   games: [IdleGame, IdleGame, IdleGame, IdleGame, IdleGame];
 };
 
@@ -19,7 +20,8 @@ const cs: IdleText = {
   subtitle: "Hry, které nikdy nekončí. Body za učení v nich pracují: stavíš, vylepšuješ a staráš se o své věci.",
   soon: "Brzy",
   play: "Hrát",
-  note: "Všech pět her už je hratelných.",
+  accountRequired: "K hraní potřebuješ účet.",
+  savedProgress: "Postup se ukládá, takže můžeš příště pokračovat.",
   games: [
     { name: "Základna", description: "Postav si vlastní základnu a postupně ji vylepšuj za body, které získáš učením." },
     { name: "Mazlíčci", description: "Vychovávej mazlíčky, krm je, hraj si s nimi a sleduj, jak rostou." },
@@ -35,7 +37,8 @@ const en: IdleText = {
   subtitle: "Games that never end. Points from learning keep them going: you build, upgrade and take care of your stuff.",
   soon: "Soon",
   play: "Play",
-  note: "All five games are playable now.",
+  accountRequired: "You need an account to play.",
+  savedProgress: "Your progress is saved so you can pick up where you left off.",
   games: [
     { name: "Base", description: "Build your own base and keep upgrading it with the points you earn by learning." },
     { name: "Pets", description: "Raise pets, feed them, play with them and watch them grow." },
@@ -51,7 +54,8 @@ const de: IdleText = {
   subtitle: "Spiele, die nie enden. Punkte vom Lernen treiben sie an: Du baust, verbesserst und kümmerst dich um deine Sachen.",
   soon: "Bald",
   play: "Spielen",
-  note: "Alle fünf Spiele sind jetzt spielbar.",
+  accountRequired: "Zum Spielen brauchst du ein Konto.",
+  savedProgress: "Dein Fortschritt wird gespeichert, damit du später weiterspielen kannst.",
   games: [
     { name: "Basis", description: "Baue deine eigene Basis und verbessere sie nach und nach mit den Punkten vom Lernen." },
     { name: "Haustiere", description: "Zieh Haustiere groß, füttere sie, spiel mit ihnen und sieh zu, wie sie wachsen." },
@@ -67,7 +71,8 @@ const ru: IdleText = {
   subtitle: "Игры, которые никогда не заканчиваются. Баллы за учёбу двигают их вперёд: ты строишь, улучшаешь и заботишься о своём.",
   soon: "Скоро",
   play: "Играть",
-  note: "Все пять игр уже доступны.",
+  accountRequired: "Для игры нужна учётная запись.",
+  savedProgress: "Прогресс сохраняется, и ты можешь продолжить позже.",
   games: [
     { name: "База", description: "Построй свою базу и постепенно улучшай её за баллы, которые получаешь за учёбу." },
     { name: "Питомцы", description: "Выращивай питомцев, кормите их, играй с ними и смотри, как они растут." },
@@ -83,7 +88,8 @@ const uk: IdleText = {
   subtitle: "Ігри, які ніколи не закінчуються. Бали за навчання їх рухають: ти будуєш, покращуєш і дбаєш про своє.",
   soon: "Незабаром",
   play: "Грати",
-  note: "Усі п'ять ігор уже доступні.",
+  accountRequired: "Для гри потрібен обліковий запис.",
+  savedProgress: "Прогрес зберігається, тож ти можеш продовжити пізніше.",
   games: [
     { name: "База", description: "Побудуй власну базу і поступово покращуй її за бали, які отримуєш за навчання." },
     { name: "Улюбленці", description: "Виховуй улюбленців, годуй їх, грайся з ними і спостерігай, як вони ростуть." },
@@ -99,7 +105,8 @@ const ja: IdleText = {
   subtitle: "終わらないゲームです。学習で得たポイントがゲームを動かします。建てたり、強化したり、自分のものを大切に育てたりしましょう。",
   soon: "近日公開",
   play: "遊ぶ",
-  note: "5つのゲームすべてで遊べるようになりました。",
+  accountRequired: "プレイにはアカウントが必要です。",
+  savedProgress: "進み具合は保存されるので、次回も続きから遊べます。",
   games: [
     { name: "基地", description: "自分だけの基地を建てて、学習で得たポイントで少しずつ強化しましょう。" },
     { name: "ペット", description: "ペットを育て、えさをあげ、一緒に遊び、成長を見守りましょう。" },
@@ -115,7 +122,8 @@ const es: IdleText = {
   subtitle: "Juegos que nunca terminan. Los puntos de aprendizaje los mantienen en marcha: construyes, mejoras y cuidas tus cosas.",
   soon: "Pronto",
   play: "Jugar",
-  note: "Los cinco juegos ya se pueden jugar.",
+  accountRequired: "Necesitas una cuenta para jugar.",
+  savedProgress: "Tu progreso se guarda para que puedas continuar más tarde.",
   games: [
     { name: "Base", description: "Construye tu propia base y mejórala poco a poco con los puntos que consigues aprendiendo." },
     { name: "Mascotas", description: "Cría mascotas, dales de comer, juega con ellas y mira cómo crecen." },
@@ -131,7 +139,8 @@ const fr: IdleText = {
   subtitle: "Des jeux qui ne finissent jamais. Les points d'apprentissage les font avancer : tu construis, améliores et prends soin de tes affaires.",
   soon: "Bientôt",
   play: "Jouer",
-  note: "Les cinq jeux sont maintenant jouables.",
+  accountRequired: "Il te faut un compte pour jouer.",
+  savedProgress: "Ta progression est enregistrée pour que tu puisses reprendre plus tard.",
   games: [
     { name: "Base", description: "Construis ta propre base et améliore-la petit à petit avec les points gagnés en apprenant." },
     { name: "Animaux de compagnie", description: "Élève tes animaux de compagnie, nourris-les, joue avec eux et regarde-les grandir." },
