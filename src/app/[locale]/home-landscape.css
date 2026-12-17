@@ -1,9 +1,11 @@
-/* Keep the street visible below the hero controls. */
+/* Each backdrop follows its content, including seasonal and signed-in panels. */
 body:has(> main.world > .home-landscape) {
   --journey-width: 76rem;
   --journey-gutter: clamp(1rem, 4vw, 3rem);
 }
-.space-page.home-landscape {
+:root .space-page.home-landscape {
+  /* Clip stray pixels without becoming the valley’s scroll container. */
+  overflow: clip;
   --home-header-height: var(--site-header-height);
   --home-viewport: max(0px, 100dvh - var(--home-header-height));
   padding-block: 0;
@@ -12,18 +14,17 @@ body:has(> main.world > .home-landscape) {
   background: #101f40;
 }
 .home-landscape .winter-world {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  height: clamp(11rem, 17vw, 16rem);
+  background: #12334c;
   pointer-events: none;
-  z-index: -1;
 }
 .winter-viewport {
-  position: sticky;
-  top: var(--home-header-height);
-  height: var(--home-viewport);
+  height: 100%;
+  mask-image: linear-gradient(transparent, black 23%);
   background: linear-gradient(#11254e, #546999 55%, #cbdced 80%, #31416b);
 }
-.winter-viewport canvas {
+.winter-viewport canvas, .descent-scene canvas {
   width: 100%;
   height: 100%;
   display: block;
@@ -32,9 +33,10 @@ body:has(> main.world > .home-landscape) {
 .space-page.home-landscape .home-panorama {
   display: grid;
   place-items: center;
-  min-block-size: var(--home-viewport);
-  padding-block-end: clamp(5.5rem, 15svh, 9rem);
-  background: transparent;
+  overflow: clip;
+  min-block-size: min(var(--home-viewport), 52rem);
+  padding-block-end: clamp(3rem, 9svh, 6rem);
+  background: #3868d3;
 }
 .home-landscape .home-panorama::before {
   content: "";
@@ -42,25 +44,153 @@ body:has(> main.world > .home-landscape) {
   pointer-events: none;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(ellipse 52% 54% at 50% 42%, #061631ed 0%, #091b37bb 46%, transparent 100%);
-}
-/* The registration note occupies the same space while the account loads. */
-.space-page.home-landscape .home-panorama:has(.home-hero-note) {
-  min-block-size: min(70svh, 42rem);
-  padding-block-end: 0;
+  background: radial-gradient(ellipse 52% 62% at 50% 46%, #061631ed 0%, #091b37d6 45%, transparent 100%);
 }
 .space-page.home-landscape .home-lobby-zone {
-  --journey-gutter: clamp(1rem, 2.5vw, 3rem);
-  padding: 0 var(--journey-gutter) 1rem;
+  --journey-gutter: clamp(1rem, 4vw, 3rem);
+  padding: 0;
+  overflow: clip;
   background: transparent !important;
+}
+.descent-earth, .descent-depths {
+  position: relative;
+  isolation: isolate;
+  padding-inline: var(--journey-gutter);
+}
+.descent-earth {
+  background: #12334c;
+  --valley-height: clamp(36rem, 49vw, 54rem);
+  min-height: var(--valley-height);
+  padding-block: clamp(6.5rem, 11vw, 11rem) 2rem;
+}
+.descent-depths {
+  background: #35102a;
+  --rail-height: clamp(8rem, 12.5vw, 13rem);
+  padding-block: var(--rail-height) clamp(8.5rem, 11vw, 13rem);
+}
+.home-landscape :is(#home-lobby-intro, .home-games.pixel-lobby) {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+@media (width >= 60rem) {
+  .space-page.home-landscape .home-lobby-zone { --journey-gutter: 10vw; }
+}
+.descent-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  z-index: -2;
+}
+.descent-layer {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  background-size: 100% 100%;
+}
+.descent-sky .descent-layer { background-image: url("/home/descent/firmament.webp"); }
+/* Let the compass keep its own aspect ratio on narrow tablets. */
+.descent-sky .descent-layer::before {
+  content: "";
+  position: absolute;
+  height: 72%;
+  aspect-ratio: 1;
+  top: 32%;
+  left: 50%;
+  translate: -50% -50%;
+  transform: rotate(var(--dial-turn, 0deg));
+  background: url("/home/descent/dial.webp") center / contain no-repeat;
+}
+.descent-sky .descent-near {
+  translate: 0 var(--island-drift, 0);
+  position: absolute;
+  inset: 0;
+  background: url("/home/descent/palaces.webp") center / 100% 100%;
+}
+.descent-earth .descent-layer {
+  height: var(--valley-height);
+  background-image: url("/home/descent/valley.webp");
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .descent-earth .descent-layer {
+    position: sticky;
+    top: var(--home-header-height);
+  }
+  html:not([data-motion="off"]):not([data-cookie-notice-open]) .home-panorama:not(.anim-idle) .descent-sky .descent-layer::before {
+    animation: sky-compass 140s linear infinite;
+  }
+}
+@keyframes sky-compass { to { rotate: 1turn; } }
+.descent-depths .descent-layer { background-image: url("/home/descent/depths.webp"); }
+.descent-depths .descent-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--rail-height) minmax(0, 1fr);
+}
+.descent-depths .descent-layer:first-child { background-image: url("/home/descent/rail.webp"); }
+@media (width > 2100px) {
+  .descent-sky { background: linear-gradient(#517beb, #3868d3 32%, #69d5ff 63%, #ffcbbd 81%, #84c9f0); }
+  .descent-sky .descent-layer {
+    max-width: 2100px;
+    margin-inline: auto;
+    mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
+  }
+}
+@media (width < 60rem) {
+  .descent-earth { padding-block-start: 11rem; }
+  .descent-sky .descent-layer::before { height: 52%; }
+  .descent-sky .descent-layer { background-image: url("/home/descent/firmament-tall.webp"); }
+  .descent-sky .descent-near { background-image: url("/home/descent/palaces-tall.webp"); }
+  .descent-earth .descent-layer { background-image: url("/home/descent/valley-tall.webp"); }
+  .descent-depths .descent-layer { background-image: url("/home/descent/depths-tall.webp"); }
+  .descent-depths .descent-layer:first-child { background-image: url("/home/descent/rail-tall.webp"); }
+  .descent-depths { --rail-height: 9rem; }
 }
 @media (width < 54rem), (height < 43rem) {
   .home-landscape .home-panorama::before {
-    background: linear-gradient(#08173270, #081732bb 30%, #081732ad 78%, transparent);
+    background: linear-gradient(#08173270, #081732c9 30%, #081732c9 76%, transparent);
+  }
+}
+@media screen and (forced-colors: none) {
+  .home-landscape .descent-earth :is(.home-dashboard-entry, .home-daily-card).home-main-frame {
+    --frame-edge: linear-gradient(110deg, #ffdb7b, #5fd6a9 45%, #489e94 75%, #ffc862);
+    --frame-fill: linear-gradient(150deg, #134750, #10293f 75%);
+  }
+  .home-landscape .descent-earth .home-subject-strip {
+    background: linear-gradient(115deg, #124442, #0d293a);
+    box-shadow: inset 0 3px #93e8b3, inset 0 -4px #071426;
+  }
+  .home-landscape .descent-depths .home-game-tabs button {
+    background: linear-gradient(#482851, #23112f);
+    border-color: #df988d;
+    color: #fff3e0;
+    box-shadow: inset 0 2px #ffc18852, 0 4px #100b21;
+  }
+  .home-landscape .descent-depths .home-game-tabs button[aria-selected="true"] {
+    background: linear-gradient(#fff5b6, #ffb13c 74%, #ff8e27);
+    border-color: #fff4ab;
+    color: #321029;
+    box-shadow: inset 0 2px white, 0 4px #8d291a, 0 0 22px #ff60297a;
+  }
+  .home-landscape .descent-depths .home-game-tabs button:is(:hover, :focus-visible) { border-color: white; }
+  .home-landscape .descent-depths :is(.home-games-heading, .home-game-shortcut-heading) {
+    color: #fff0c0;
+    text-shadow: 0 3px #1a0b22, 0 0 8px #1a0b22, 0 0 16px #c63915;
+  }
+  body > footer.site-footer.chrome-px:has(.sf-inferno) { box-shadow: none; }
+  body > footer.site-footer.chrome-px:has(.sf-inferno)::before, .sf-inferno ~ .sf-stripe-shade { display: none; }
+  .sf-inferno::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2rem;
+    z-index: 1;
+    background: linear-gradient(#35102a, transparent);
   }
 }
 @media (forced-colors: active), print {
-  .winter-world, .home-landscape .home-panorama::before { display: none; }
+  .winter-world, .descent-scene, .home-landscape .home-panorama::before { display: none; }
+  .home-landscape :is(.descent-earth, .descent-depths) { min-height: 0; padding-block: 1rem; }
 }
 .home-landscape.home-px .home-hero-layout {
   width: min(100%, var(--journey-width));
@@ -124,8 +254,19 @@ body:has(> main.world > .home-landscape) {
   width: min(100%, 34rem);
 }
 .home-landscape .home-hero-support .home-hero-note {
+  position: relative;
+  isolation: isolate;
   overflow-wrap: anywhere;
   text-shadow: 0 1px 3px #071426, 0 2px 8px #071426;
+}
+.home-landscape .home-hero-note::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.5rem -1.75rem;
+  pointer-events: none;
+  background: #061631ae;
+  filter: blur(13px);
 }
 
 @media (prefers-reduced-motion: no-preference) {

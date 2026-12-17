@@ -199,3 +199,51 @@
   from { transform: translateY(-9px); opacity: .25; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* The shared header stays the same size as the view passes each horizon. */
+@media screen and (forced-colors: none) {
+  html:has(> body > main.world > .home-landscape) .site-header.chrome-px {
+    .chrome-sky { opacity: 1; }
+    .hps-stars { opacity: calc(.8 - var(--earth-progress, 0)); }
+    .chrome-sky::before, .chrome-sky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      image-rendering: pixelated;
+    }
+    .chrome-sky::before {
+      background: url("/home/descent/valley.webp") center 48% / max(100%, 840px) auto;
+      opacity: var(--earth-progress, 0);
+    }
+    .chrome-sky::after {
+      background: url("/home/descent/depths.webp") center 81% / max(100%, 840px) auto;
+      opacity: var(--depths-progress, 0);
+    }
+    &[data-realm="earth"] {
+      --celestial-ink: #103f40;
+      --realm-face: #b6f0dc;
+      --realm-wall: #329586;
+      --realm-panel: linear-gradient(#307e77, #0d3d4c);
+    }
+    &[data-realm="earth"]::before { filter: hue-rotate(-48deg) drop-shadow(0 2px #0e4438) drop-shadow(0 0 6px #fff3a1); }
+    &[data-realm="depths"] {
+      --celestial-ink: #52213a;
+      --realm-face: #ffcd95;
+      --realm-wall: #ba4932;
+      --realm-panel: linear-gradient(#9b393e, #35142e);
+    }
+    &[data-realm="depths"]::before {
+      background-image: url("/home/inferno-crest.webp");
+      filter: drop-shadow(0 2px #310e22) drop-shadow(0 0 6px #ff8e30);
+    }
+    &[data-realm] :where(.chrome-header-action, .menu-card-trigger):where(:not(.header-shop, .header-register, :hover, :focus-visible, :active, [aria-expanded="true"], [data-active])) {
+      --header-face: var(--realm-face, #c6e8ff);
+      --header-wall: var(--realm-wall, #6288c9);
+    }
+    @media (min-width: 64rem) {
+      &[data-realm]:not([data-realm="heaven"]) .site-header-in > :is(.header-navigation, .header-actions) {
+        background: var(--realm-panel);
+      }
+    }
+  }
+}

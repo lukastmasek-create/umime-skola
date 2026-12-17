@@ -20,6 +20,7 @@ import { HomeGuide } from "@/components/HomeGuide";
 import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
 import { AdventTree } from "@/components/AdventTree";
 import { getTestText } from "@/i18n/test";
+import { DescentEffects } from "@/components/DescentEffects";
 import { WinterTown } from "@/components/WinterTown";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { HeroTitle } from "@/components/HeroTitle";
@@ -106,13 +107,13 @@ export default async function Home({
 
   return (
     <div className="space-page home-px home-landscape">
-      <WinterTown />
       <ReturnNudgeSlot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <section className="gradient-hero home-panorama relative isolate" aria-labelledby="home-title">
+        <DescentEffects realm="heaven" />
         <div className="home-hero-layout">
           <div className="home-hero-copy">
             <div className="home-hero-badge">
@@ -145,33 +146,38 @@ export default async function Home({
       </section>
 
       <div className="zone hp-z1 home-lobby-zone">
-        <div id="home-lobby-intro">
-          <div className="home-dashboard-entry-depth">
-            <aside className="home-dashboard-entry home-main-frame" aria-labelledby="home-dashboard-title">
-              <span className="home-dashboard-entry-icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 3h7v7H3zM14 3h7v11h-7zM3 14h7v7H3zM14 18h7v3h-7z" />
-                </svg>
-              </span>
-              <div className="home-dashboard-entry-copy">
-                <h2 id="home-dashboard-title">{dashboard.menuLink}</h2>
-                <p>{dashboard.description}</p>
-              </div>
-              <Link href={`/${locale}/prehled`} className="home-dashboard-entry-link">
-                <span>{OPEN_DASHBOARD[locale]}</span>
-              </Link>
-            </aside>
+        <div className="descent-earth">
+          <DescentEffects realm="earth" />
+          <div id="home-lobby-intro">
+            <div className="home-dashboard-entry-depth">
+              <aside className="home-dashboard-entry home-main-frame" aria-labelledby="home-dashboard-title">
+                <span className="home-dashboard-entry-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M3 3h7v7H3zM14 3h7v11h-7zM3 14h7v7H3zM14 18h7v3h-7z" />
+                  </svg>
+                </span>
+                <div className="home-dashboard-entry-copy">
+                  <h2 id="home-dashboard-title">{dashboard.menuLink}</h2>
+                  <p>{dashboard.description}</p>
+                </div>
+                <Link href={`/${locale}/prehled`} className="home-dashboard-entry-link">
+                  <span>{OPEN_DASHBOARD[locale]}</span>
+                </Link>
+              </aside>
+            </div>
+            <HomeContinue locale={locale as Locale} difficulties={getTestText(locale as Locale).difficulties} />
+            <AdventTree locale={locale as Locale} />
+            <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
+              <DailyQuizTeaser locale={locale} />
+            </section>
+            <HomeSubjects locale={locale} />
           </div>
-          <HomeContinue locale={locale as Locale} difficulties={getTestText(locale as Locale).difficulties} />
-          <AdventTree locale={locale as Locale} />
-          <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
-            <DailyQuizTeaser locale={locale} />
-          </section>
-          <HomeSubjects locale={locale} />
         </div>
-
-        {/* 1b) Lobby: co dnes zahrajeme */}
-        <HomeLobby locale={locale} t={lobby} />
+        <WinterTown />
+        <div className="descent-depths">
+          <DescentEffects realm="depths" />
+          <HomeLobby locale={locale} t={lobby} />
+        </div>
       </div>
     </div>
   );

@@ -50,7 +50,7 @@ export function WinterTown() {
     };
     const dispose = runCanvasLoop({
       canvas,
-      pixelScale: 1 / 3,
+      pixelScale: .6,
       resize() {
         scenery.width = canvas.width;
         scenery.height = canvas.height;

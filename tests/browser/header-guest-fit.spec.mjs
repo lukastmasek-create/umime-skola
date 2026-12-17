@@ -59,7 +59,7 @@ for (const [locale, width, height] of [["cs", 320, 76], ["fr", 832, 76], ["en", 
     await page.evaluate(() => document.fonts.ready);
     await expect(header).toHaveCSS("background-image", /heaven\.webp/);
     await expect(header.locator(".site-header-in")).toHaveCSS("min-height", `${height}px`);
-    await expect(page.locator(".winter-viewport")).toHaveCSS("top", `${height}px`);
+    await expect(page.locator(".home-landscape")).toHaveCSS("--home-header-height", `${height}px`);
     expect(await header.evaluate(el => getComputedStyle(el, "::before").animationName)).toBe("none");
     const keys = header.locator(".site-logo:visible, .chrome-header-action:visible");
     const rects = await keys.evaluateAll(els => els.map(el => el.getBoundingClientRect().toJSON()));
