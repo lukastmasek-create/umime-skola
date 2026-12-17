@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useId, useReducer, useRef, useState } from "react";
 import { fmt, type LiveText } from "@/i18n/live";
 import type { Locale } from "@/i18n/config";
 import type { AnswerResult, ChestOutcome, ChestResult, LiveView } from "@/lib/live/types";
@@ -65,6 +65,49 @@ export function PlayerView({
   const unit = view.mode === "GOLD" ? t.end.gold : view.mode === "RACE" ? t.end.progress : view.mode === "SURVIVAL" ? t.end.lives : t.end.score;
   const question = view.question;
   const quiz = isSyncMode(view.mode);
+  const stageHeading = useRef<HTMLHeadingElement>(null);
+  const lobbyCard = useRef<HTMLDivElement>(null);
+  const questionCard = useRef<HTMLDivElement>(null);
+  const interactionOutside = useRef(false);
+  const questionProgressId = useId();
+  useEffect(() => {
+    if (!quiz) return;
+    function rememberOrigin(target: EventTarget | null) {
+      if (!(target instanceof Node)) return;
+      interactionOutside.current = !lobbyCard.current?.contains(target) && !questionCard.current?.contains(target);
+    }
+    const onInteraction = (event: Event) => rememberOrigin(event.target);
+    if (document.activeElement !== document.body) rememberOrigin(document.activeElement);
+    document.addEventListener("focusin", onInteraction, true);
+    document.addEventListener("pointerdown", onInteraction, true);
+    return () => {
+      document.removeEventListener("focusin", onInteraction, true);
+      document.removeEventListener("pointerdown", onInteraction, true);
+    };
+  }, [quiz]);
+  // Reveal and subsequent polls belong to the same question. They must not
+  // interrupt the live feedback or move a pupil back from other controls.
+  const stage = view.status === "ENDED" ? "results"
+    : view.status === "LOBBY" ? "lobby"
+    : quiz && question ? `question:${question.index}`
+    : null;
+  const previousStage = useRef(stage);
+  useEffect(() => {
+    if (!quiz || !stage) return;
+    const previous = previousStage.current;
+    previousStage.current = stage;
+    if (stage === previous || stage === "lobby") return;
+    if (stage !== "results" && view.status !== "QUESTION") return;
+    // Do not move focus when first opening an already-started room.
+    if (!previous) return;
+
+    // A disappearing sibling (such as the gesture picker) can leave focus
+    // on body too. Check interaction origin as well as the current element.
+    if (!document.hasFocus() || interactionOutside.current) return;
+    const active = document.activeElement;
+    if (active !== document.body && !questionCard.current?.contains(active)) return;
+    stageHeading.current?.focus();
+  }, [quiz, stage, view.status]);
   // Acknowledgement can arrive before the polling view advances. Keep this
   // question locked in that gap, never guessing the outcome of a synced turn.
   const accepted = question && receipt?.index === question.index ? receipt : null;
@@ -158,7 +201,7 @@ export function PlayerView({
   // --- Čekárna ---
   if (view.status === "LOBBY") {
     return (
-      <div className="card lr-wait mx-auto flex max-w-md flex-col items-center gap-3 text-center">
+      <div ref={lobbyCard} className="card lr-wait mx-auto flex max-w-md flex-col items-center gap-3 text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/arena/emblem-${view.mode.toLowerCase()}.webp`} alt="" width={120} height={120} decoding="async" className="arena-emblem" />
         <p className="refresh-room-pin font-mono font-extrabold" aria-label={view.pin.split("").join(" ")}>{view.pin}</p>
@@ -182,7 +225,12 @@ export function PlayerView({
     return (
       <div className="game-result">
         <header className="game-result-hero flex flex-col items-center gap-3 text-center">
-          <h1 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          <h1
+            ref={quiz ? stageHeading : undefined}
+            tabIndex={quiz ? -1 : undefined}
+            className={quiz ? "lr-player-heading font-bold" : "font-bold"}
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
             {t.end.title}
           </h1>
           {top && (
@@ -242,9 +290,15 @@ export function PlayerView({
             <p className="text-sm text-[var(--muted)]">{t.play.spectating}</p>
           </div>
         )}
-        <div className="card refresh-game-question flex flex-col gap-4 p-4 sm:p-5">
-          <span className="text-sm font-semibold text-[var(--muted)]">{fmt(t.play.questionOf, { n: question.index + 1, total: view.total })}</span>
-          <h1 className="refresh-game-prompt text-xl font-bold sm:text-2xl">
+        <div ref={questionCard} className="card refresh-game-question flex flex-col gap-4 p-4 sm:p-5">
+          <span id={questionProgressId} className="text-sm font-semibold text-[var(--muted)]">{fmt(t.play.questionOf, { n: question.index + 1, total: view.total })}</span>
+          <h1
+            key={question.index}
+            ref={stageHeading}
+            tabIndex={-1}
+            aria-describedby={questionProgressId}
+            className="lr-player-heading refresh-game-prompt text-xl font-bold sm:text-2xl"
+          >
             {question.prompt}
           </h1>
           {!reveal && question.startedAt !== null && question.seconds !== null && <Countdown startedAt={question.startedAt} seconds={question.seconds} now={serverNow} label={t.play.timeLeft} />}
