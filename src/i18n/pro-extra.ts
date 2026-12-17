@@ -30,9 +30,9 @@ const cs = build({
   availability: "Předplatné se připravuje a zatím ho nelze koupit. Ceny jsou orientační a upřesníme je, až bude možné platit.",
   rows: [
     { what: "Kurzy, body, kolo štěstí, rodičovský panel", free: "zdarma", pro: "zdarma" },
-    { what: "AI doučovač a osobní plán učení", free: "ne", pro: "ano" },
-    { what: "Příprava na přijímačky, ústní zkoušení, sešit chyb", free: "ne", pro: "ano" },
-    { what: "Fotka úlohy, import z poznámek, výslovnost, offline", free: "ne", pro: "ano" },
+    { what: "AI doučovač a plán učení s exportem do kalendáře", free: "ne", pro: "ano" },
+    { what: "Přijímačky nanečisto a opakování vlastních chyb", free: "ne", pro: "ano" },
+    { what: "Úlohy z fotky, kartičky z poznámek, výslovnost a offline režim", free: "ne", pro: "ano" },
   ],
   benefitsTitle: "Co je v UčímePRO nového",
   benefits: [
@@ -60,8 +60,8 @@ const en = build({
   availability: "The subscription is being prepared and cannot be purchased yet. Prices are indicative and will be confirmed once payments are possible.",
   rows: [
     { what: "Courses, points, wheel of fortune, parent panel", free: "free", pro: "free" },
-    { what: "AI tutor and personal study plan", free: "no", pro: "yes" },
-    { what: "Exam prep, oral examination, mistake notebook", free: "no", pro: "yes" },
+    { what: "AI tutor and study plan with calendar export", free: "no", pro: "yes" },
+    { what: "Mock exams, oral practice and mistake review", free: "no", pro: "yes" },
     { what: "Task photo, import from notes, pronunciation, offline", free: "no", pro: "yes" },
   ],
   benefitsTitle: "What is new in UčímePRO",
@@ -91,7 +91,7 @@ const de = build({
   rows: [
     { what: "Kurse, Punkte, Glücksrad, Elternbereich", free: "kostenlos", pro: "kostenlos" },
     { what: "KI-Tutor und persönlicher Lernplan", free: "nein", pro: "ja" },
-    { what: "Aufnahmeprüfung, mündliche Prüfung, Fehlerheft", free: "nein", pro: "ja" },
+    { what: "Aufnahmeprüfung und Fehlerheft", free: "nein", pro: "ja" },
     { what: "Aufgabenfoto, Import aus Notizen, Aussprache, offline", free: "nein", pro: "ja" },
   ],
   benefitsTitle: "Das ist neu in UčímePRO",
@@ -121,7 +121,7 @@ const ru = build({
   rows: [
     { what: "Курсы, баллы, колесо удачи, панель для родителей", free: "бесплатно", pro: "бесплатно" },
     { what: "ИИ-репетитор и личный план учёбы", free: "нет", pro: "да" },
-    { what: "Подготовка к экзаменам, устный опрос, тетрадь ошибок", free: "нет", pro: "да" },
+    { what: "Подготовка к экзаменам и тетрадь ошибок", free: "нет", pro: "да" },
     { what: "Фото задачи, импорт из заметок, произношение, офлайн", free: "нет", pro: "да" },
   ],
   benefitsTitle: "Что нового в UčímePRO",
@@ -151,7 +151,7 @@ const uk = build({
   rows: [
     { what: "Курси, бали, колесо фортуни, панель для батьків", free: "безкоштовно", pro: "безкоштовно" },
     { what: "ШІ-репетитор і особистий план навчання", free: "ні", pro: "так" },
-    { what: "Підготовка до іспитів, усне опитування, зошит помилок", free: "ні", pro: "так" },
+    { what: "Підготовка до іспитів і зошит помилок", free: "ні", pro: "так" },
     { what: "Фото завдання, імпорт із нотаток, вимова, офлайн", free: "ні", pro: "так" },
   ],
   benefitsTitle: "Що нового в UčímePRO",
@@ -181,7 +181,7 @@ const ja = build({
   rows: [
     { what: "コース、ポイント、ラッキーホイール、保護者パネル", free: "無料", pro: "無料" },
     { what: "AIチューターと個人学習プラン", free: "なし", pro: "あり" },
-    { what: "受験対策、口頭試問、ミスノート", free: "なし", pro: "あり" },
+    { what: "受験対策、ミスノート", free: "なし", pro: "あり" },
     { what: "問題の写真、ノートの取り込み、発音、オフライン", free: "なし", pro: "あり" },
   ],
   benefitsTitle: "UčímePROの新機能",
@@ -211,7 +211,7 @@ const es = build({
   rows: [
     { what: "Cursos, puntos, rueda de la fortuna, panel para padres", free: "gratis", pro: "gratis" },
     { what: "Tutor con IA y plan de estudio personal", free: "no", pro: "sí" },
-    { what: "Preparación de exámenes, examen oral, cuaderno de errores", free: "no", pro: "sí" },
+    { what: "Preparación de exámenes y cuaderno de errores", free: "no", pro: "sí" },
     { what: "Foto del ejercicio, importar apuntes, pronunciación, sin conexión", free: "no", pro: "sí" },
   ],
   benefitsTitle: "Qué hay de nuevo en UčímePRO",
@@ -241,7 +241,7 @@ const fr = build({
   rows: [
     { what: "Cours, points, roue de la fortune, espace parents", free: "gratuit", pro: "gratuit" },
     { what: "Tuteur IA et plan d'étude personnel", free: "non", pro: "oui" },
-    { what: "Préparation aux examens, oral, cahier d'erreurs", free: "non", pro: "oui" },
+    { what: "Préparation aux examens et cahier d'erreurs", free: "non", pro: "oui" },
     { what: "Photo d'exercice, import de notes, prononciation, hors ligne", free: "non", pro: "oui" },
   ],
   benefitsTitle: "Les nouveautés d'UčímePRO",

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getProToolsText } from "@/i18n/pro-tools";
+import { ReviewRound } from "./ReviewRound";
 import { SaveAsSet } from "./SaveAsSet";
 import { ProPixelIcon } from "./ProPixelIcon";
 import { errorText, imageToDataUrl, proFetch } from "./api";
@@ -20,6 +21,7 @@ export function NotesCards({ locale }: { locale: Locale }) {
   const [error, setError] = useState("");
   const [title, setTitle] = useState("");
   const [cards, setCards] = useState<Card[]>([]);
+  const [generation, setGeneration] = useState(0);
   const [flipped, setFlipped] = useState<Record<number, boolean>>({});
 
   async function make() {
@@ -32,6 +34,7 @@ export function NotesCards({ locale }: { locale: Locale }) {
     if (!r.ok) return setError(errorText(t, r.error));
     if (r.data.cards.length === 0) return setError(t.notesNone);
     setTitle(r.data.title);
+    setGeneration(previous => previous + 1);
     setCards(r.data.cards);
   }
 
@@ -80,6 +83,7 @@ export function NotesCards({ locale }: { locale: Locale }) {
               {title}
             </h2>
           )}
+          <div className="mb-5"><ReviewRound key={generation} cards={cards} locale={locale} /></div>
           <div className="lab-deck">
             {cards.map((c, i) => (
               <button

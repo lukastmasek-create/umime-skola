@@ -1,0 +1,50 @@
+.review-round {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 22px);
+  border: 2px solid #5784ac;
+  border-radius: 8px;
+  box-shadow: inset 0 3px #264465, 0 5px #060e22;
+  background: linear-gradient(130deg, #193451, #101c36);
+  color: #fff3d0;
+  overflow-wrap: anywhere;
+}
+.review-round h3 {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+.review-round h3 span { color: #8ef3e3; font-variant-numeric: tabular-nums; }
+.review-round progress { display: block; width: 100%; height: 10px; margin: 12px 0; accent-color: #6ff5db; }
+.review-round .review-prompt { color: #fff3d0; font-size: 1.18rem; font-weight: 650; margin: 12px 0; }
+.review-answer { border-left: 3px solid #76f1d0; padding: 6px 12px; margin-bottom: 12px; color: #92ffd5; }
+.review-answer p { color: #d6e5fa; }
+.review-round :is(form, .review-actions) { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.review-round input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 9px;
+  background: #0c1933;
+  color: #fff;
+  border: 1px solid #7295b9;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.review-round input::placeholder { color: #bccce0; }
+.review-round button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #284769;
+  color: #fff;
+  border-radius: 5px;
+  box-shadow: inset 0 -3px #04132755;
+  font-weight: 750;
+  cursor: pointer;
+}
+.review-round button:last-child { background: #85f1d5; color: #0b2139; }
+.review-round button:hover { filter: brightness(1.13); }
+.review-round :is(input, button):focus-visible { outline: 3px solid #ffdc65; outline-offset: 3px; }

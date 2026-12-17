@@ -6,7 +6,7 @@ import { auth } from "@/lib/auth";
 import { hasPro } from "@/lib/pro-server";
 import { ProPixelIcon } from "@/components/pro/ProPixelIcon";
 import { getProText } from "@/i18n/pro";
-import { getProExtra } from "@/i18n/pro-extra";
+import { ReviewRound } from "@/components/pro/ReviewRound";
 import { getProToolsText } from "@/i18n/pro-tools";
 import { featureAvailableIn, featuresForTab } from "@/lib/pro-tools/features";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -38,13 +38,64 @@ export default async function ProPage({ params }: { params: Promise<{ locale: st
     status = "guest";
   }
 
-  const extra = getProExtra(locale as Locale);
+  const cs = locale === "cs";
+  const sample = cs ? [
+    { front: "Kolik je 15 % z 200?", back: "30", explanation: "Deset procent je 20 a dalších pět procent je 10." },
+    { front: "Jak se nazývá přeměna vody v led?", back: "Tuhnutí neboli mrznutí." },
+    { front: "Které město je hlavním městem Polska?", back: "Varšava" },
+  ] : [
+    { front: "What is 15% of 200?", back: "30", explanation: "Ten percent is 20 and another five percent is 10." },
+    { front: "What is the change from liquid water to ice called?", back: "Freezing" },
+    { front: "What is the capital of Poland?", back: "Warsaw" },
+  ];
   const tools = getProToolsText(locale as Locale);
 
   return (
     <div className="space-page pro-pixel-page">
       <ProStorefront locale={locale as Locale} />
       <div className="pro-details mx-auto max-w-6xl px-4 sm:px-6">
+        <section className="pro-comparison" aria-labelledby="pro-compare-title">
+          <h2 id="pro-compare-title">{t.compareTitle}</h2>
+          <div className="ps-frame pro-frame">
+            <table aria-labelledby="pro-compare-title">
+              <thead>
+                <tr>
+                  <td />
+                  <th scope="col">{t.compareFree}</th>
+                  <th scope="col">{t.comparePro}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {t.rows.map((row, index) => (
+                  <tr key={row.what}>
+                    <th scope="row">
+                      <div><ProPixelIcon name={comparisonIcons[index] ?? "kurzy"} />{row.what}</div>
+                    </th>
+                    <td>
+                      <span aria-hidden="true">{row.free === row.pro ? "✓" : "—"}</span>
+                      <span className="sr-only">{row.free}</span>
+                    </td>
+                    <td><span aria-hidden="true">✓</span><span className="sr-only">{row.pro}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {(cs || locale === "en") && (
+          <section className="pro-preview" aria-labelledby="pro-preview-title">
+            <div>
+              <ProPixelIcon name="poznamky" />
+              <h2 id="pro-preview-title">{cs ? "Zkus si tři kartičky" : "Try three flashcards"}</h2>
+              <p>{cs
+                ? "Odpověz, odkryj řešení a vyber, co si chceš zopakovat. V PRO takhle procvičíš vlastní poznámky i otázky ze sešitu chyb."
+                : "Answer, reveal the solution and choose what to retry. In PRO you can practise with your own notes and mistake notebook."}</p>
+            </div>
+            <ReviewRound cards={sample} locale={locale} />
+          </section>
+        )}
+
         <ProTabs locale={locale as Locale} active="pro" />
 
         <div className="ps-frame pro-frame">
@@ -77,51 +128,13 @@ export default async function ProPage({ params }: { params: Promise<{ locale: st
           </div>
         </section>
 
-        <section aria-labelledby="pro-benefits-title">
-          <h2 id="pro-benefits-title">{extra.benefitsTitle}</h2>
-          <div className="pro-card-grid">
-            {extra.benefits.map((benefit) => (
-              <article key={benefit.title} className="ps-frame pro-frame">
-                <div className="pro-frame-inner">
-                  <ProPixelIcon name={benefit.icon} />
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="pro-compare-title">
-          <h2 id="pro-compare-title">{t.compareTitle}</h2>
-          <div className="pro-card-grid pro-compare-grid">
-            {t.rows.map((row, index) => (
-              <article key={row.what} className="ps-frame pro-frame">
-                <div className="pro-frame-inner">
-                  <ProPixelIcon name={comparisonIcons[index] ?? "kurzy"} />
-                  <h3>{row.what}</h3>
-                  <dl className="pro-compare-options">
-                    <div>
-                      <dt>{t.compareFree}</dt>
-                      <dd>{row.free}</dd>
-                    </div>
-                    <div>
-                      <dt>{t.comparePro}</dt>
-                      <dd>{row.pro}</dd>
-                    </div>
-                  </dl>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <div className="ps-frame pro-frame">
           <div className="pro-frame-inner pro-frame-line">
             <p>{t.ctaText}</p>
             <Link href={`/${locale}/kontakt`} className="btn-bouncy btn-secondary btn-lg">
               {t.cta}
             </Link>
+            <a className="btn-bouncy btn-primary btn-lg" href="#tarify">{t.tiersTitle} ↑</a>
           </div>
         </div>
       </div>

@@ -30,13 +30,13 @@ const cs = {
   toolsHint: "Vyber, s čím chceš pracovat.",
 
   features: {
-    doucovatel: { title: "AI prostor", text: "Chaty s doučovačem, vysvětlováním, zkoušením, opravou textů, výpisky a plánem učení. Na jednom místě." },
-    plan: { title: "Osobní plán učení", text: "Týdenní plán po 15 minutách podle toho, co ti nejde." },
+    doucovatel: { title: "AI prostor", text: "Nech si vysvětlit těžký krok, opravit text nebo připravit otázky ke zkoušení." },
+    plan: { title: "Osobní plán učení", text: "Rozvrhni si týden po 15 minutách denně a přidej si lekce do kalendáře." },
     zkouska: { title: "Příprava na přijímačky", text: "Zkoušky nanečisto s časovým limitem a odhadem bodů." },
     fotka: { title: "Fotka úlohy", text: "Vyfoť úlohu a dostaneš pět podobných příkladů." },
     ustni: { title: "Ústní zkoušení", text: "Zkoušející se ptá nahlas a na konci tě ohodnotí." },
-    "sesit-chyb": { title: "Sešit chyb", text: "Tvoje chyby s vysvětlením, k opakování i k tisku." },
-    poznamky: { title: "Import z poznámek", text: "Z poznámek nebo fotky udělá kartičky na učení." },
+    "sesit-chyb": { title: "Sešit chyb", text: "Procvič si až deset chyb a v dalším kole se vrať jen k těm, které si označíš." },
+    poznamky: { title: "Import z poznámek", text: "Z fotky nebo textu vytvoř kartičky. Napiš svou odpověď a porovnej ji s řešením." },
     vyslovnost: { title: "Výslovnost", text: "Řekni větu nahlas a uvidíš, jak jsi na tom." },
     offline: { title: "Offline režim", text: "Stáhni si kurzy a procvičuj i bez internetu." },
     rodina: { title: "Rodina", text: "Členové, pozvánky, dětský bezpečný režim a tip, jak dítěti pomoct." },
@@ -300,12 +300,12 @@ const en: ProToolsText = {
 
   features: {
     doucovatel: { title: "AI space", text: "Chats with a tutor, explanations, quizzes, text checks, study notes and plans. All in one place." },
-    plan: { title: "Personal study plan", text: "A weekly plan of 15 minutes a day based on what you find hard." },
+    plan: { title: "Personal study plan", text: "Plan a week in 15-minute sessions and add lessons to your calendar." },
     zkouska: { title: "Entrance exam prep", text: "Mock exams with a time limit and an estimate of your score." },
     fotka: { title: "Photo of a task", text: "Take a photo of a task and get five similar examples." },
     ustni: { title: "Oral examination", text: "The examiner asks out loud and rates you at the end." },
-    "sesit-chyb": { title: "Mistake notebook", text: "Your mistakes with explanations, for review and printing." },
-    poznamky: { title: "Import from notes", text: "Turns notes or a photo into flashcards." },
+    "sesit-chyb": { title: "Mistake notebook", text: "Practise up to ten mistakes and retry only the ones you mark." },
+    poznamky: { title: "Import from notes", text: "Turn notes or a photo into flashcards and compare your answers with the solutions." },
     vyslovnost: { title: "Pronunciation", text: "Say a sentence out loud and see how you did." },
     offline: { title: "Offline mode", text: "Download courses and practise without internet." },
     rodina: { title: "Family", text: "Members, invitations, child safe mode and a tip on how to help your child." },

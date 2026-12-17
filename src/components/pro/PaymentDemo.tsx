@@ -6,6 +6,7 @@ import { checkoutPrice, type CheckoutPlan } from "@/lib/pro-checkout";
 import { useExitPresence } from "@/lib/use-exit-presence";
 import { PRO_ITEMS } from "@/lib/pro-prices";
 import { ProPixelIcon } from "@/components/pro/ProPixelIcon";
+import { PlanLandscape } from "./PlanLandscape";
 
 type Initial = { plan: CheckoutPlan; yearly: boolean; selected: string[] };
 const TIERS = ["individual", "family", "school"] as const;
@@ -57,13 +58,13 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
   const names = cs ? { individual: "Jednotlivec", family: "Rodina", school: "Škola", custom: "Vlastní výbava" } : { individual: "Individual", family: "Family", school: "School", custom: "Custom toolkit" };
   const subtitles = cs ? ["Pro jeden účet", "Až pro 5 členů rodiny", "Pro žáky vybrané školy"] : ["For one account", "For up to 5 family members", "For pupils of your school"];
   const perks = cs ? [
-    ["AI doučovač", "Osobní plán učení", "Všechny PRO funkce"],
-    ["Vše z individuálního PRO", "Správa členů rodiny", "Jeden společný tarif"],
-    ["PRO pro žáky školy", "Přiřazení školy v účtu", "Školní tarif"],
+    ["AI doučování krok za krokem", "Plán až na 15 minut denně", "Testy nanečisto a sešit chyb"],
+    ["Vše z tarifu Jednotlivec", "Rodinné souboje", "Plán na prázdniny"],
+    ["PRO pro žáky školy", "Mapa mezer celé třídy", "Různé verze testů pro žáky"],
   ] : [
-    ["AI tutor", "Personal study plan", "All PRO features"],
-    ["Everything in individual PRO", "Manage family members", "One shared plan"],
-    ["PRO for school pupils", "School linked to your account", "School plan"],
+    ["Step-by-step AI tutoring", "Up to 15 minutes a day", "Mock exams and mistake review"],
+    ["All Individual tools", "Family challenges", "Holiday study plan"],
+    ["PRO for school pupils", "Class learning gap map", "Multiple versions of a test"],
   ];
   const billingPeriod = (tier: typeof TIERS[number]) => tier === "school" || yearly ? t.yearly : t.monthly;
   const comparison = [
@@ -85,49 +86,74 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
   };
   return <div className="ps-content">
     <header className="ps-intro">
-      <div><p className="ps-eyebrow">UČÍMEPRO</p><h1 id={titleId}>{cs ? "Vyber si svůj další level." : "Choose your next level."}</h1>
-        <p className="ps-subtitle">{cs ? "Kurzy zůstávají zdarma. PRO přidá nové superschopnosti." : "Courses stay free. PRO adds new superpowers."}</p></div>
-      <div className="ps-disclaimer"><span className="ps-demo">{cs ? "DEMO · PŘIPRAVUJEME" : "DEMO · COMING SOON"}</span><p>{cs ? "Ceny jsou orientační. Zatím nelze nic koupit." : "Indicative prices. Purchases are not available yet."}</p></div>
+      <h1 id={titleId}>
+        <svg aria-hidden="true" viewBox="0 0 24 20" fill="currentColor" shapeRendering="crispEdges">
+          <path d="M1 4h3v2h2v2h2V5h2V2h1V0h2v2h1v3h2v3h2V6h2V4h3v5h-1v4h-1v2H3v-2H2V9H1zM3 16h18v3H3z" />
+          <path fill="#fff5bf" d="M1 4h3v3H1zM11 0h2v3h-2zM20 4h3v3h-3zM3 16h18v1H3z" />
+          <path fill="#ec703c" d="M11 8h2v1h1v3h-1v1h-2v-1h-1V9h1zM3 18h18v1H3z" />
+        </svg>
+        <span>Učíme<strong>PRO</strong></span>
+      </h1>
+      <p className="ps-subtitle">{cs ? "Od první nápovědy po zkoušku nanečisto. Vyber si tarif pro sebe, rodinu nebo školu." : "From the first hint to a mock exam. Pick a plan for yourself, your family or your school."}</p>
+      <p className="ps-notice">{cs ? "Ukázka tarifů · Prodej zatím není spuštěný" : "Plan preview · Purchases are not available yet"}</p>
     </header>
 
-    <div className="ps-layout">
-      <div className="ps-plans">
-        <div className="ps-period" role="group" aria-label={cs ? "Období tarifu" : "Plan period"}>
-          {[false, true].map(value => <button key={String(value)} type="button" aria-pressed={yearly === value} onClick={() => setYearly(value)}>{value ? t.yearly : t.monthly}{value && <span> · {cs ? "2 měsíce zdarma" : "2 months free"}</span>}</button>)}
-        </div>
-        <div className="ps-cards" aria-labelledby={titleId}>
-          {TIERS.map((tier, index) => {
-            const active = tier === plan;
-            const showAnnual = tier === "school" || yearly;
-            return <article className={`ps-frame ps-tier ps-tier-${tier} ${active ? "is-selected" : ""}`} key={tier}>
-              <div className="ps-tier-inner">
-                {active && <span className="ps-selected">{cs ? "VYBRÁNO" : "SELECTED"}</span>}
-                <div aria-hidden="true" className={`ps-world ps-world-${tier}`} />
-                <h2>{names[tier]}</h2><p className="ps-tier-subtitle">{subtitles[index]}</p>
-                <div className="ps-tier-price"><p><strong>{money(checkoutPrice(tier, [], showAnnual))}</strong><span> / {showAnnual ? (cs ? "rok" : "year") : (cs ? "měsíc" : "month")}</span></p>
-                  <small>{tier === "school" ? (cs ? "Pouze roční tarif" : "Annual plan only") : showAnnual ? `${cs ? "Ušetříš" : "Save"} ${money(checkoutPrice(tier, [], false) * 2)} / ${cs ? "rok" : "year"}` : `${money(checkoutPrice(tier, [], true))} / ${cs ? "rok" : "year"}`}</small>
-                </div>
-                <ul className="ps-perks">{perks[index].map(perk => <li key={perk}>{perk}</li>)}</ul>
-                <button type="button" className={`ps-button ${active ? "ps-button-gold" : "ps-button-outline"}`} aria-pressed={active} onClick={() => active ? openCheckout(tier) : setPlan(tier)}>{active ? (cs ? "Zkusit demo" : "Try demo") : (cs ? "Vybrat tarif" : "Choose plan")}<span aria-hidden="true">{active ? " →" : ""}</span></button>
-              </div>
-            </article>;
-          })}
-        </div>
-      </div>
-      <aside className="ps-frame ps-summary" aria-label={cs ? "Tvůj výběr" : "Your selection"}>
-        <div className="ps-summary-inner">
-          <h2>{cs ? "Tvůj výběr" : "Your selection"}</h2><p className="ps-summary-label">{cs ? "UKÁZKA TARIFU" : "PLAN PREVIEW"}</p>
-          <dl><div><dt>{cs ? "Tarif" : "Plan"}</dt><dd>{names[plan]}</dd></div>{plan === "family" && <div><dt>{cs ? "Členové" : "Members"}</dt><dd>{cs ? "až 5" : "up to 5"}</dd></div>}
-            {plan === "custom" && <div><dt>{cs ? "Funkce" : "Features"}</dt><dd>{selected.length}</dd></div>}
-            <div><dt>{cs ? "Období" : "Period"}</dt><dd>{annual ? t.yearly : t.monthly}</dd></div></dl>
-          <div className="ps-total" aria-live="polite" aria-atomic="true"><p>{cs ? "Orientační cena" : "Indicative price"}</p><p><strong key={price} className="refresh-price">{money(price)}</strong><span> / {annual ? (cs ? "rok" : "year") : (cs ? "měsíc" : "month")}</span></p></div>
-          {plan === "custom" && !selected.length && <p className="ps-empty">{t.pick}</p>}
-          <button type="button" disabled={!canContinue} className="ps-button ps-button-gold" onClick={() => openCheckout(plan)}>{cs ? "Vyzkoušet platbu" : "Try a demo payment"}<span aria-hidden="true"> →</span></button>
-          <p className="ps-demo-note">{cs ? "Simulace s testovací kartou." : "Simulation with a test card."}</p>
-          <p className="ps-summary-help">{cs ? "Vše si můžeš vyzkoušet nanečisto." : "Explore every option with no commitment."}</p>
-        </div>
-      </aside>
+    <div className="ps-period" role="group" aria-label={cs ? "Období tarifu" : "Plan period"}>
+      {[false, true].map(value => (
+        <button key={String(value)} type="button" aria-pressed={yearly === value} onClick={() => setYearly(value)}>
+          {value ? t.yearly : t.monthly}
+          {value && <span>{cs ? "2 měsíce zdarma" : "2 months free"}</span>}
+        </button>
+      ))}
     </div>
+
+    <div className="ps-cards" role="group" aria-labelledby={titleId}>
+      {TIERS.map((tier, index) => {
+        const active = tier === plan;
+        const showAnnual = tier === "school" || yearly;
+        const action = active ? (cs ? "Zkusit demo" : "Try demo") : (cs ? "Vybrat tarif" : "Choose plan");
+        const amount = money(checkoutPrice(tier, [], showAnnual));
+        const period = showAnnual ? (cs ? "rok" : "year") : (cs ? "měsíc" : "month");
+        return (
+          <article className={`ps-frame ps-tier ps-tier-${tier} ${active ? "is-selected" : ""}`} key={tier}>
+            <div className="ps-tier-inner">
+              <PlanLandscape tier={tier} />
+              {active && <span className="ps-selected">✓ {cs ? "Vybráno" : "Selected"}</span>}
+              <h2>{names[tier]}</h2>
+              <p className="ps-tier-subtitle">{subtitles[index]}</p>
+              <div className="ps-tier-price">
+                <p><strong>{amount}</strong><span> / {period}</span></p>
+                <small>{tier === "school" ? (cs ? "Pouze roční tarif" : "Annual plan only") : showAnnual
+                  ? `${cs ? "Ušetříš" : "Save"} ${money(checkoutPrice(tier, [], false) * 2)} / ${period}`
+                  : `${money(checkoutPrice(tier, [], true))} / ${cs ? "rok" : "year"}`}</small>
+              </div>
+              <ul className="ps-perks">{perks[index].map(perk => <li key={perk}>{perk}</li>)}</ul>
+              <span className="ps-tier-action" aria-hidden="true">{action} →</span>
+            </div>
+            <button type="button" className="ps-tier-hit" aria-pressed={active}
+              aria-label={`${action} · ${names[tier]} · ${amount} / ${period}`}
+              aria-haspopup={active ? "dialog" : undefined}
+              onClick={() => active ? openCheckout(tier) : setPlan(tier)} />
+          </article>
+        );
+      })}
+    </div>
+
+    <aside className="ps-frame ps-summary" aria-label={cs ? "Tvůj výběr" : "Your selection"}>
+      <div className="ps-summary-inner">
+        <div>
+          <span className="ps-demo">{cs ? "Platební demo" : "Payment demo"}</span>
+          <p>{cs ? "Ceny jsou orientační. Zatím nelze nic koupit." : "Indicative prices. Purchases are not available yet."}</p>
+        </div>
+        <div className="ps-total" aria-live="polite" aria-atomic="true">
+          <p>{names[plan]} · {annual ? t.yearly : t.monthly}{plan === "custom" && ` (${selected.length})`}</p>
+          <strong>{canContinue ? money(price) : t.pick}</strong>
+        </div>
+        <button type="button" disabled={!canContinue} className="ps-button ps-button-gold" onClick={() => openCheckout(plan)}>
+          {cs ? "Vyzkoušet platbu" : "Try a demo payment"} →
+        </button>
+      </div>
+    </aside>
 
     <details className="ps-comparison ps-frame">
       <summary>{cs ? "Porovnat tarify" : "Compare plans"} <span aria-hidden>+</span></summary>
@@ -152,7 +178,7 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
       <header><h2 id={`${titleId}-builder`}>{cs ? "Poskládej si vlastní PRO" : "Build your own PRO"}</h2><p>{cs ? "Vyber jen funkce, které využiješ." : "Choose only the features you need."}</p></header>
       <div className="ps-features">{PRO_ITEMS.map(item => <label className={`ps-feature ${selected.includes(item.id) ? "is-on" : ""}`} key={item.id}>
         <input type="checkbox" checked={selected.includes(item.id)} onChange={() => toggleFeature(item.id)} />
-        <span><ProPixelIcon name={item.icon} /><span className="ps-feature-title">{t.items[item.id].title}</span><span className="ps-feature-price">{money(item.price * (yearly ? 10 : 1))}<small> / {yearly ? (cs ? "rok" : "year") : (cs ? "měsíc" : "month")}</small></span></span>
+        <span><ProPixelIcon name={item.icon} /><span className="ps-feature-title">{t.items[item.id].title}</span><span className="ps-feature-hint">{t.items[item.id].text}</span><span className="ps-feature-price">{money(item.price * (yearly ? 10 : 1))}<small> / {yearly ? (cs ? "rok" : "year") : (cs ? "měsíc" : "month")}</small></span></span>
       </label>)}</div>
       <div className="ps-builder-total"><p aria-live="polite" aria-atomic="true">{cs ? "Tvůj výběr:" : "Your toolkit:"} <strong>{money(customPrice)}</strong><span> / {yearly ? (cs ? "rok" : "year") : (cs ? "měsíc" : "month")}</span></p><small>{cs ? "Celé PRO nejvýše 200 Kč měsíčně. Ročně za cenu 10 měsíců." : "Full PRO capped at 200 Kč monthly. Annual price equals 10 months."}</small>
         <button type="button" className="ps-button ps-button-outline" disabled={!selected.length} onClick={() => openCheckout("custom")}>{cs ? "Vyzkoušet platbu" : "Try a demo payment"}<span aria-hidden="true"> →</span></button></div>

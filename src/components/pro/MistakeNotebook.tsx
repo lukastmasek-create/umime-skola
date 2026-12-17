@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { getProToolsText } from "@/i18n/pro-tools";
+import { ReviewRound } from "./ReviewRound";
 import { errorText, proFetch } from "./api";
 
 type Entry = { id: string; prompt: string; answer: string; explanation: string; box: number; due: boolean; courseId: string; courseTitle: string; courseHref: string };
@@ -31,6 +32,10 @@ export function MistakeNotebook({ locale }: { locale: Locale }) {
   if (error) return <p className="card p-4 text-sm font-semibold">{error}</p>;
   if (!entries) return <p className="text-sm text-[var(--muted)]">{t.loading}</p>;
 
+  const practice = entries.filter(entry => entry.answer.trim());
+  const due = practice.filter(entry => entry.due);
+  const round = (due.length ? due : practice).slice(0, 10);
+
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -42,6 +47,12 @@ export function MistakeNotebook({ locale }: { locale: Locale }) {
         )}
       </div>
       {entries.length === 0 && <p className="card p-5 text-sm font-semibold text-[var(--muted)]">{t.notebookEmpty}</p>}
+      {round.length > 0 && (
+        <div className="mb-6">
+          <ReviewRound locale={locale} cards={round.map(({ prompt, answer, explanation }) =>
+            ({ front: prompt, back: answer, explanation }))} />
+        </div>
+      )}
       <div className="grid gap-6">
         {groups.map((g) => (
           <section key={g.id} className="card p-5">

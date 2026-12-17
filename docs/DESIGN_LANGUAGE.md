@@ -12,6 +12,12 @@ Apply the site theme from the user's saved choice. Default/Auto must not fall th
 
 Take the brief response of Osmisměrka as the reference: a quiet lift on a fine pointer, a short press, an immediate static correctness/selection cue, and one optional settle after a real state change. Keep the text readable at rest, don't animate layout or let feedback move an answer, and stop room-local motion when either reduced-motion preference is on. Lost, waiting, disabled, or blocked states should look like themselves rather than like wins.
 
+## UčímePRO storefront
+
+Keep the three plans as full-bleed pixel landscapes. `PlanLandscape.tsx` paints the observatory, lodge and school in code. The scene splits at the waterline so the lake can grow with the HTML copy without stretching the buildings. Prices and names stay readable in both themes. Each plan has one native button covering the card. First select a plan, then activate the selected card to try the payment demo. Keep the demo notice visible and preserve the annual-only school plan.
+
+Use one compact Free and PRO table and one linked tool directory. The flashcard sample uses the same self-assessment round as the mistake notebook and notes importer. Sample content must stay separate from account data. Keep the study calendar download local to the browser.
+
 ## PRO tariff comparison (2026-12-01)
 
 The expandable “Porovnat tarify” in `PaymentDemo.tsx` uses scoped `.ps-comparison` styles in `pro-storefront.css`: opaque navy surfaces in both themes, readable light Onest text, stepped cyan neon edging and distinct vertical dividers between Individual, Family and School. Keep selected-column tint restrained, with a localized selected badge. Benefits use separate list items, and the table scrolls within its keyboard-focusable region on narrow screens. Preserve pricing, billing switches and selection behavior.
