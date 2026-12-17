@@ -9,6 +9,7 @@ import "../site-chrome.css";
 import "../learning-motion.css";
 import "../pixel-scene.css";
 import "../chrome-pixel.css";
+import "../footer-inferno.css";
 import "../design-refresh.css";
 import "../smooth-motion.css";
 import "../type-refresh.css";
@@ -49,6 +50,7 @@ const OPENS_IN_NEW_TAB = tr8("otevře se na nové kartě", "opens in a new tab",
 const BACK_TO_TOP = tr8("Zpět nahoru", "Back to top", "Nach oben", "Наверх", "Нагору", "ページ上部へ", "Volver arriba", "Retour en haut");
 
 const PARTNERS_LABEL = tr8("Partneři", "Partners", "Partner", "Партнёры", "Партнери", "パートナー", "Socios", "Partenaires");
+const PARTNER_LABEL = tr8("Partner", "Partner", "Partner", "Партнёр", "Партнер", "パートナー", "Socio", "Partenaire");
 // Official wordmarks from each partner's homepage, served locally with the footer.
 const PARTNERS = [
   { name: "INFIS", href: "https://infis.cz/", logo: "/brand/partners/infis.png", width: 367, height: 100, theme: "infis" },
@@ -185,6 +187,7 @@ export default async function LocaleLayout({
           <div className="sf-shell">
             <div id="home-guide-camp" />
             <div className="sf-panel">
+              <span className="sf-forge" aria-hidden="true" />
               <div className="sf-info">
                 <div className="sf-brand">
                   <Link href={`/${locale}`} aria-label={SITE_NAME} className="sf-logo"><SiteLogo /></Link>
@@ -213,9 +216,10 @@ export default async function LocaleLayout({
                 <section className="sf-partners" aria-label={PARTNERS_LABEL[locale]}>
                   {PARTNERS.map(({ name, href, logo, width, height, theme }) => (
                     <a key={name} href={href} target="_blank" rel="noopener noreferrer"
-                      className={`sf-partner sf-partner--${theme}`}
-                      aria-label={`${name} (${OPENS_IN_NEW_TAB[locale]})`}>
+                      className={`sf-partner sf-partner--${theme}`}>
+                      <span className="sf-partner-label">{PARTNER_LABEL[locale]}</span>
                       <Image src={logo} alt={name} width={width} height={height} unoptimized className="sf-partner-logo" />
+                      <span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span>
                     </a>
                   ))}
                 </section>

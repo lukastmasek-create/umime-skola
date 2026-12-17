@@ -575,61 +575,6 @@ body > footer.site-footer.chrome-px {
   background: linear-gradient(#07142a22, #07142a0d 52%, #07142ac9);
 }
 
-/* Keep the gate and the live effects on one grid. The guide stands just
-   below the portal at row 170, regardless of the height of the link panel. */
-.site-footer {
-  --inferno-width: clamp(840px, 100cqw, 2100px);
-}
-.sf-inferno { background: #100b20; }
-.sf-inferno::after {
-  inset-block-start: calc(var(--inferno-width) * .23);
-  background: url("/home/inferno-rock.webp") center top / 360px 360px repeat;
-  mask-image: linear-gradient(transparent, black 96px);
-}
-.sf-inferno-world {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% 0;
-  width: var(--inferno-width);
-  aspect-ratio: 1000 / 270;
-  image-rendering: pixelated;
-}
-.sf-inferno-world canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-@media (width > 2100px) {
-  .sf-inferno-world { mask-image: linear-gradient(90deg, transparent, black 6% 94%, transparent); }
-}
-@media screen and (forced-colors: none) {
-  .sf-inferno ~ .sf-shell {
-    padding-block-start: calc(var(--inferno-width) * .17);
-    padding-block-end: max(1.5rem, env(safe-area-inset-bottom));
-  }
-  /* Reserve the camp while the homepage guide attaches to its portal. */
-  .sf-inferno ~ .sf-shell #home-guide-camp:empty {
-    display: block;
-    min-block-size: 198px;
-  }
-  @media (max-width: 620px) {
-    .sf-inferno ~ .sf-shell #home-guide-camp:empty { min-block-size: 270px; }
-  }
-  .sf-inferno ~ .sf-shell .sf-panel {
-    filter: drop-shadow(0 6px #080718) drop-shadow(0 0 16px #f43e1838);
-  }
-  .sf-inferno ~ .sf-shell .sf-panel::before {
-    background: linear-gradient(115deg, #ffdb82, #e45232 20%, #913052 38%, #ffae49 60%, #c53849 81%, #ffcf72);
-  }
-  .sf-inferno ~ .sf-shell .sf-panel::after {
-    background: radial-gradient(ellipse at 50% 0%, #432039, transparent 70%),
-      linear-gradient(#241932, #10152b);
-    box-shadow: inset 0 3px #ff935335, inset 0 -5px #090b1e;
-  }
-}
-
 body > footer.site-footer.chrome-px::before {
   height: 3px;
   background: linear-gradient(90deg, #7361ef 0 15%, #66c5ff 15% 30%, #58eab3 30% 45%,

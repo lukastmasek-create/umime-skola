@@ -1,7 +1,7 @@
 """Draw the homepage underworld from scratch: python umime-art/scripts/footer_inferno.py
 
-Requires Pillow and NumPy. Keep the 1000 × 270 grid in sync with FooterInferno.
-The central 400 columns form the phone composition. Y=170 starts the campsite.
+Requires Pillow and NumPy. Keep the 1000 × 270 grid in sync with InfernoEffects.
+The central 400 columns form the phone composition. Y=152 starts the campsite.
 """
 from math import cos, sin, pi, hypot
 from pathlib import Path

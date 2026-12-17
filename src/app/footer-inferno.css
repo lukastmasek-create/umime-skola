@@ -1,0 +1,227 @@
+/* Keep the gate and the live effects on one grid. The guide stands just
+   below the portal at row 152, regardless of the height of the link panel. */
+.site-footer {
+  --inferno-width: clamp(840px, 100cqw, 2100px);
+}
+.sf-inferno { background: #100b20; }
+.sf-inferno::after {
+  inset-block-start: calc(var(--inferno-width) * .23);
+  background: url("/home/inferno-rock.webp") center top / 360px 360px repeat;
+  mask-image: linear-gradient(transparent, black 96px);
+}
+.sf-inferno-world {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: var(--inferno-width);
+  aspect-ratio: 1000 / 270;
+  image-rendering: pixelated;
+}
+.sf-inferno-world canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (width > 2100px) {
+  .sf-inferno-world { mask-image: linear-gradient(90deg, transparent, black 6% 94%, transparent); }
+}
+
+/* These slots live in the shared locale layout. Only the homepage has the forge. */
+.sf-forge, .sf-partner-label { display: none; }
+.sf-inferno ~ .sf-shell .sf-partner {
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+}
+.sf-inferno ~ .sf-shell .sf-partner-label {
+  display: block;
+  max-inline-size: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 800 var(--type-ui)/1.1 var(--font-copy);
+  letter-spacing: var(--caps-spacing);
+  text-transform: uppercase;
+}
+
+@media screen and (forced-colors: none) {
+  .sf-inferno ~ .sf-shell {
+    --crest-height: clamp(26px, 3.8cqw, 44px);
+    --bowl-size: clamp(38px, 6cqw, 76px);
+    --camp-size: clamp(94px, 29cqw, 148px);
+    --crest-gap: calc(var(--crest-height) * .65 + 9px);
+    padding-block: calc(var(--inferno-width) * .152) max(1rem, env(safe-area-inset-bottom));
+
+    /* Keep the same portal and dialogue. Only the invitation sits in the firelight. */
+    #home-guide-camp {
+      margin: 0;
+      padding-bottom: var(--crest-gap);
+    }
+    #home-guide-camp:empty {
+      display: block;
+      min-height: calc(max(108px, var(--camp-size) / 1.21) + var(--crest-gap));
+    }
+    .npc-invite {
+      grid-template-columns: var(--camp-size) minmax(0, 1fr);
+      gap: .55rem;
+      padding: 0;
+      text-align: start;
+    }
+    .npc-camp { width: 100%; }
+    .npc-emote { font-size: clamp(18px, 4cqw, 24px); }
+    .npc-soil { filter: sepia(1) saturate(3) hue-rotate(320deg); }
+    .npc-invite-copy {
+      --paper: #321320;
+      padding: .55rem clamp(.58rem, 2cqw, 1rem);
+      justify-items: start;
+      text-align: start;
+      background: linear-gradient(120deg, #481724, var(--paper) 60%, #210f20);
+      color: #fff3d4;
+      box-shadow: inset 0 0 0 2px #f59041, inset 0 4px #a03829, inset 0 -5px #711928;
+      filter: drop-shadow(0 3px #100816) drop-shadow(0 0 7px #ff4b2480);
+    }
+    .npc-invite-copy::before {
+      left: auto;
+      top: 50%;
+      rotate: none;
+      translate: 0 -50%;
+      background: #f59041;
+    }
+    .npc-invite-copy > strong { color: #ffaf65; }
+    .npc-invite-action { min-width: 0; color: #ffda73; }
+
+    /* The stone fill and the nine-slice rail stay behind every focus outline. */
+    .sf-panel {
+      padding: calc(var(--crest-height) * .4 + 5px) clamp(16px, 2.2cqw, 32px) 1.1rem;
+      gap: .42rem;
+      filter: drop-shadow(0 5px #0e0613) drop-shadow(0 0 14px #f43e185e);
+    }
+    .sf-panel::before {
+      inset: 2px;
+      background:
+        radial-gradient(ellipse at 50% 0, #c238133b, transparent 48%),
+        linear-gradient(#2c1021eb, #170d1bf5 64%, #25101df0),
+        url("/home/inferno-rock.webp") center / 360px 360px;
+      box-shadow: inset 0 0 0 9px #0c0812, inset 0 0 0 11px #7f2721, inset 0 0 33px #df361537;
+    }
+    .sf-panel::after {
+      inset: 0;
+      clip-path: none;
+      background: none;
+      box-shadow: none;
+      border: 1px solid transparent;
+      border-image: url("/home/inferno-frame.webp") 16 / clamp(18px, 2.3cqw, 27px) round;
+    }
+    .sf-forge {
+      position: absolute;
+      display: block;
+      inset: calc(var(--crest-height) * -.6) 0 auto;
+      height: var(--crest-height);
+      pointer-events: none;
+      background: url("/home/inferno-crest.webp") center / auto 100% no-repeat;
+      filter: drop-shadow(0 2px #0b0611) drop-shadow(0 0 6px #ff551e99);
+    }
+    .sf-forge::before, .sf-forge::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: var(--bowl-size);
+      aspect-ratio: 1;
+      background: url("/home/inferno-brazier.webp") center / contain no-repeat;
+    }
+    .sf-forge::before { left: -9px; }
+    .sf-forge::after { right: -9px; scale: -1 1; }
+
+    /* Warm light on the brand, two engraved dividers and bare partner marks. */
+    .sf-brand { border-color: #b14232; }
+    .sf-copy { color: #f1cbb8; }
+    .sf-email, .sf-handle, .sf-instagram svg { color: #ffbb84; }
+    .sf-dock {
+      padding-block-start: .55rem;
+      border: 0;
+      background:
+        linear-gradient(90deg, transparent, #963c2b 9%, #ffad52 50%, #963c2b 91%, transparent)
+        center top / 100% 1px no-repeat;
+    }
+    .sf-bar { flex-basis: 30rem; }
+    .sf-partners {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(.5rem, 1.7cqw, 1.4rem);
+      max-width: 100%;
+    }
+    .sf-partner-label {
+      color: #ffbf74;
+      text-shadow: 0 2px #190818;
+    }
+    .sf-partner-logo { block-size: 1.68rem; }
+    .sf-partner:is(:hover, :focus-visible) .sf-partner-label {
+      color: #fff4bf;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Stepped keys retain the shared press, rim sweep and keyboard ring. */
+    .sf-links { gap: .42rem; }
+    .footer-link:not(.sf-email) {
+      --header-top: #70252b;
+      --header-face: #37121f;
+      --header-rim: #e66834;
+      --header-wall: #772020;
+      --key-light: #ffae57;
+      padding: 8px clamp(6px, .7cqw, 12px) 10px;
+      color: #fff1d2;
+      text-shadow: 0 2px #230919;
+    }
+    .footer-link:not(.sf-email)::after {
+      background:
+        linear-gradient(90deg, var(--key-light) 0 5px, transparent 5px calc(100% - 5px), var(--key-light) 0)
+          center 3px / calc(100% - 19px) 2px no-repeat,
+        radial-gradient(ellipse at 50% 120%, #ff532650, transparent 65%),
+        linear-gradient(var(--header-top), var(--header-face) 62%);
+      box-shadow: inset 0 2px #ffb66845, inset 0 -2px #a13a2573;
+    }
+    .sf-links .footer-link > svg { color: #ffc474; }
+    .sf-instagram.footer-link {
+      --header-top: #602137;
+      --header-face: #331121;
+      --header-rim: #c34a50;
+    }
+    .sf-top.footer-link {
+      --header-top: #b13917;
+      --header-face: #782013;
+      --header-rim: #ff942e;
+      --key-light: #ffdb70;
+    }
+    .sf-top > span { color: #ffdb70; }
+    .footer-link:not(.sf-email):is(:hover, :focus-visible) {
+      --header-top: #a4301b;
+      --header-face: #56121b;
+      --header-rim: #fb5a1b;
+      --key-light: #fff5a8;
+    }
+  }
+}
+
+/* A single flare on entry, anchored at the iron bowls. */
+@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) {
+    .sf-forge::before, .sf-forge::after { transform-origin: 50% 80%; }
+    .sf-panel:has(:focus-visible) .sf-forge::before,
+    .sf-panel:has(:focus-visible) .sf-forge::after {
+      animation: sf-flare .58s steps(6);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .sf-panel:hover .sf-forge::before, .sf-panel:hover .sf-forge::after {
+        animation: sf-flare .58s steps(6);
+      }
+    }
+  }
+}
+@keyframes sf-flare {
+  32% { transform: scaleY(1.22); filter: brightness(1.45); }
+  65% { transform: scaleY(.95); }
+  82% { transform: scaleY(1.06); }
+}
