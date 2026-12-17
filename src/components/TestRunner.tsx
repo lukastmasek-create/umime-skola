@@ -5,7 +5,7 @@ import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import { ANSWER_LETTERS } from "@/components/arena/GameAnswerList";
 import type { Locale } from "@/i18n/config";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { TestText } from "@/i18n/test";
 import { QUESTIONS_PER_TEST, rotationOrder, type SeenRounds } from "@/lib/game-rotation";
@@ -78,6 +78,8 @@ export function TestRunner({
   const [typed, setTyped] = useState<Record<string, string[]>>({});
   const [choices, setChoices] = useState<Record<string, number | null>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [reviewMissedOnly, setReviewMissedOnly] = useState(false);
+  const reviewName = useId();
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const [xpGained, setXpGained] = useState(0);
   const [savingRotation, setSavingRotation] = useState(false);
@@ -122,6 +124,8 @@ export function TestRunner({
   const correctCount = submitted
     ? activeQuestions.filter((q) => isCorrect(q, typed[q.id], choices[q.id])).length
     : 0;
+  const showReviewScope = submitted && firstMissedIndex >= 0 && correctCount > 0;
+  const shownCount = showReviewScope && reviewMissedOnly ? activeQuestions.length - correctCount : activeQuestions.length;
   const percent = activeQuestions.length ? Math.round((correctCount / activeQuestions.length) * 100) : 0;
   const gradeIndex = percent >= 90 ? 0 : percent >= 75 ? 1 : percent >= 50 ? 2 : percent >= 30 ? 3 : 4;
 
@@ -238,6 +242,24 @@ export function TestRunner({
           <p id="course-test-grade" className="text-[var(--foreground)]">
             {t.grade}: <span className="font-bold">{gradeIndex + 1}</span> · {t.gradeNames[gradeIndex]} ({percent} %)
           </p>
+          {showReviewScope && (
+            <fieldset className="course-test-review-scope">
+              <legend>{t.reviewScope}</legend>
+              <div className="course-test-review-options">
+                <label className="course-test-review-option">
+                  <input type="radio" name={reviewName} checked={!reviewMissedOnly} onChange={() => setReviewMissedOnly(false)} />
+                  <span>{t.reviewAll}</span>
+                </label>
+                <label className="course-test-review-option">
+                  <input type="radio" name={reviewName} checked={reviewMissedOnly} onChange={() => setReviewMissedOnly(true)} />
+                  <span>{t.reviewMissed}</span>
+                </label>
+              </div>
+              <p className="course-test-review-count" role="status">
+                {t.reviewVisible.replace("{shown}", String(shownCount)).replace("{total}", String(activeQuestions.length))}
+              </p>
+            </fieldset>
+          )}
           {firstMissedIndex >= 0 && (
             <a href="#course-test-first-missed" className="course-action course-test-review-link">
               {t.reviewFirstMissed}
@@ -250,6 +272,8 @@ export function TestRunner({
 
       {activeQuestions.map((q, qi) => {
         const ok = submitted && isCorrect(q, typed[q.id], choices[q.id]);
+        // Keep the original question index and existing first-mistake anchor.
+        if (showReviewScope && reviewMissedOnly && ok) return null;
         const parts = gapParts(q.prompt);
         const typedQuestion = q.answers.length > 0;
         const answerId = `course-test-answer-${q.id}`;
