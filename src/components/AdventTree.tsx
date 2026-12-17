@@ -7,7 +7,8 @@ import { authEntryHref } from "@/lib/auth-next";
 import type { Locale } from "@/i18n/config";
 import { adventGiftName, adventOrnamentName, fillAdvent, getAdventText } from "@/i18n/advent";
 import { adventQuiz } from "@/i18n/advent-quiz";
-import { Gift, LockKeyhole, RotateCcw, TreePine } from "lucide-react";
+import { Gift, LockKeyhole, LogIn, RotateCcw, TreePine } from "lucide-react";
+import { animateAdventTown } from "./advent-town";
 import { AdventOrnament } from "./AdventOrnament";
 import { AdventPrizeDialog, type PrizeView } from "@/components/AdventPrizeDialog";
 import { ADVENT_DOORS, ADVENT_LAST_VISIBLE_DAY, adventMsToMidnight, adventWindow, adventPrize, canClaimDoor, canOpenDoor } from "@/lib/advent";
@@ -35,28 +36,6 @@ const PLACES = BRANCHES.flatMap(({ y, xs }) => xs.map((x) => ({ x, y })));
 const BULB_COLORS = ["#ff7162", "#ffcb5b", "#4fe6bb", "#ffce7a"] as const;
 const ORNAMENTS = ["#ce344e", "#459da6", "#f7b347", "#df4053", "#f7b347", "#459da6", "#ce344e"] as const;
 const BULBS = 8;
-const FLAKES = Array.from({ length: 12 }, (_, i) => ({
-  left: (i * 37 + 11) % 100,
-  size: 3 + (i % 3),
-  duration: 9 + ((i * 5) % 8),
-  delay: -((i * 7) % 13),
-  drift: ((i % 5) - 2) * 10,
-}));
-const NEAR_FLAKES = Array.from({ length: 6 }, (_, i) => ({
-  left: (i * 41 + 17) % 100,
-  size: 7 + (i % 3) * 2,
-  duration: 6 + ((i * 3) % 5),
-  delay: -((i * 5) % 9),
-  drift: ((i % 5) - 2) * 18,
-}));
-// Přidá se při „zatřesení“ sněhem: víc a rychlejších vloček.
-const EXTRA_FLAKES = Array.from({ length: 12 }, (_, i) => ({
-  left: (i * 23 + 5) % 100,
-  size: 3 + (i % 4),
-  duration: 2.6 + ((i * 3) % 6) / 2,
-  delay: -((i * 5) % 7) / 2,
-  drift: ((i % 7) - 3) * 16,
-}));
 const BURST = Array.from({ length: 14 }, (_, i) => {
   const angle = (i / 14) * Math.PI * 2 + 0.2;
   const reach = 34 + (i % 3) * 14;
@@ -64,7 +43,18 @@ const BURST = Array.from({ length: 14 }, (_, i) => {
 });
 
 function TreeImage() {
-  return <Image className="advent-town-art" src="/home/christmas/advent-square.webp" alt="" fill loading="eager" unoptimized />;
+  const effects = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (ready && effects.current) return animateAdventTown(effects.current);
+  }, [ready]);
+
+  return (
+    <>
+      <Image className="advent-town-art" src="/home/christmas/advent-square.webp" alt="" fill loading="eager" unoptimized onLoad={() => setReady(true)} />
+      <canvas className="advent-town-fx" ref={effects} aria-hidden="true" />
+    </>
+  );
 }
 
 // The account and its ornaments arrive after the initial fragment navigation.
@@ -119,10 +109,14 @@ function TreePreview({ locale, retry }: { locale: Locale; retry?: () => void }) 
               <p className="advent-lead">{retry ? t.unavailable : t.preview}</p>
             </div>
             {retry ? (
-              <button type="button" className="advent-preview-action" onClick={retry}>{t.retry}</button>
+              <button type="button" className="advent-preview-action" onClick={retry}>
+                <RotateCcw aria-hidden="true" size={21} />
+                <span>{t.retry}</span>
+              </button>
             ) : (
               <Link className="advent-preview-action" href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/#advent` })}>
-                {t.signIn}
+                <LogIn aria-hidden="true" size={21} />
+                <span>{t.signIn}</span>
               </Link>
             )}
           </header>
@@ -374,15 +368,6 @@ function PlayerTree({ locale, inSeason, account }: {
 
           <div className="advent-town">
             <TreeImage />
-            <div className="advent-snow" aria-hidden="true">
-              {[...FLAKES, ...NEAR_FLAKES, ...(fx.snow ? EXTRA_FLAKES : [])].map((flake, i) => (
-                <i key={i} style={{
-                  "--x": `${flake.left}%`, "--s": `${flake.size}px`,
-                  "--t": `${flake.duration}s`, "--w": `${flake.delay}s`,
-                  "--drift": `${flake.drift}px`,
-                } as Vars} />
-              ))}
-            </div>
             <ol className="advent-crown" aria-hidden={pending}>
               {!state ? <PreviewOrnaments /> : PLACES.map(({ x, y }, index) => {
                 const day = index + 1;

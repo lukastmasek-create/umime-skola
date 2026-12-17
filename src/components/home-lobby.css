@@ -22,6 +22,23 @@
   -webkit-text-stroke: 3px #061426;
   text-shadow: 0 3px #061426, 0 0 12px #061426;
 }
+.play-scene-toggle {
+  display: none;
+  flex: 0 0 44px;
+  min-height: 44px;
+  place-items: center;
+  border-radius: 8px;
+  corner-shape: notch;
+  border: 2px solid #ffc783;
+  background: linear-gradient(#562755, #2e163b);
+  color: #ffe6aa;
+  box-shadow: inset 0 2px #ffffff42, inset 0 -4px #150c29, 0 3px #100920;
+  cursor: pointer;
+}
+.pixel-lobby:has(.play-scene-grid[data-animated]) .play-scene-toggle { display: grid; }
+.play-scene-toggle:is(:focus-visible, :hover) { color: white; border-color: white; }
+.play-scene-toggle:focus-visible { outline: 3px solid #ffdc65; outline-offset: 3px; }
+.play-scene-toggle:active { box-shadow: inset 0 3px #100920; }
 .home-px .play-scene-header .home-game-tabs { flex: 1 1 26rem; margin: 0; max-width: 35rem; }
 .play-scene-header .home-game-tabs button[aria-selected="true"] span {
   text-decoration: underline 2px;
@@ -40,7 +57,8 @@
   display: grid;
   container-type: inline-size;
   grid-template-columns: minmax(0, 1fr);
-  filter: drop-shadow(0 5px #071326);
+  filter: drop-shadow(0 5px #090e23) drop-shadow(0 7px 8px #0e051c80);
+  min-width: 0;
 }
 .play-scene-card[data-tone="mint"] { --tone: #7ff4bf; }
 .play-scene-card[data-tone="sky"] { --tone: #8ddfff; }
@@ -53,11 +71,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  min-height: max(9rem, 26cqi);
+  min-height: max(10.75rem, 32cqi);
   clip-path: var(--lobby-cut);
   --copy-inset: clamp(1.2rem, 4cqi, 3rem);
   padding: 1.15rem 46% 1.15rem var(--copy-inset);
-  background: var(--tone);
+  background: linear-gradient(155deg, white, var(--tone) 24% 76%, color-mix(in srgb, var(--tone) 60%, #251735));
   border-radius: 0;
   color: #fff9ec;
   text-decoration: none;
@@ -73,16 +91,20 @@
 }
 .play-scene-art { z-index: -2; background: #10243d; }
 /* All ten panoramas place their subject three quarters across the painting. */
-.play-scene-art :is(img, video) {
+.play-scene-art :is(img, video, canvas) {
   object-fit: cover;
   object-position: 76% center;
   transform-origin: 76% center;
 }
-.play-scene-art .play-scene-motion {
+.play-scene-art :is(video, canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.play-scene-art canvas { image-rendering: pixelated; }
+.play-scene-grid:not([data-animated]) canvas { visibility: hidden; }
+.play-scene-art .play-scene-motion {
   opacity: 0;
   transition: opacity 160ms ease;
 }
@@ -94,7 +116,7 @@
 .play-scene-card::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(90deg, #061329e8, #071632b8 30%, #07163275 47%, transparent 66%),
+  background: linear-gradient(90deg, #05132bf7, #091436d9 32%, #0816369e 49%, transparent 69%),
     linear-gradient(0deg, #05132b52, transparent 38%);
   box-shadow: inset 0 2px #ffffff36, inset 0 -4px #07142c70;
 }
@@ -102,38 +124,50 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: .3rem;
+  gap: .36rem;
   text-shadow: 0 2px #070d26, 0 1px 5px #070d26;
 }
 .play-scene-name {
   font: 800 clamp(1.45rem, 6cqi, 2rem)/1.12 var(--font-heading);
-  letter-spacing: .015em;
+  color: #fff9e9;
+  letter-spacing: .025em;
   text-wrap: balance;
 }
 .play-scene-description { font: 550 1rem/1.35 var(--font-copy); text-wrap: pretty; }
+/* The whole link is the target. Its raised key stays in the text flow. */
 .play-scene-play {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  right: .65rem;
-  bottom: .65rem;
-  height: 2rem;
-  width: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: .45rem;
+  max-width: 100%;
+  margin-top: .35rem;
+  padding: .5rem 1rem .7rem;
+  min-height: 44px;
+  font: 850 1rem/1.16 var(--font-copy);
+  text-shadow: 0 1px #ffffff70;
+  color: #091833;
   clip-path: var(--pixel-corner-cut);
-  color: #0b1c34;
-  background: var(--tone);
-  box-shadow: inset 0 2px #fff6db, inset 0 -3px #06112d66;
+  background: linear-gradient(115deg, #fff5 16%, transparent 16% 22%, #fff2 22% 25%, transparent 25%),
+    linear-gradient(color-mix(in srgb, var(--tone), white 30%), var(--tone) 60%);
+  box-shadow: inset 0 3px #fff9dc, inset 0 -5px #09154060, inset 0 -7px #09154022;
+}
+.play-scene-card:is(:hover, :focus-visible) .play-scene-play { filter: brightness(1.12); }
+.play-scene-card:active .play-scene-play { box-shadow: inset 0 3px #09154060; }
+.home-game-shortcuts .play-scene-play {
+  min-height: 1.65rem;
+  margin-top: .12rem;
+  padding: .14rem .65rem .26rem;
+  box-shadow: inset 0 2px #fff9dc, inset 0 -3px #09154060;
 }
 /* Pair the illustrations at the middle seam. Keep the labels and play glyph upright. */
 .play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-art,
 .play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-card::after {
   transform: scaleX(-1);
 }
-.play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-play {
-  left: .65rem;
-  right: auto;
-}
 @container (width >= 21rem) {
+  .play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-play { align-self: flex-end; }
   .play-scene-grid:not(.home-game-shortcuts) > li:nth-child(even) .play-scene-card {
     padding-inline: 46% var(--copy-inset);
     text-align: right;
@@ -181,13 +215,19 @@
     text-align: center;
   }
   .play-scene-grid:not(.home-game-shortcuts) .play-scene-art { height: 7.5rem; }
-  .play-scene-grid:not(.home-game-shortcuts) .play-scene-art :is(img, video) { object-position: 86% center; }
+  .play-scene-grid:not(.home-game-shortcuts) .play-scene-art :is(img, video, canvas) { object-position: 86% center; }
   .play-scene-grid:not(.home-game-shortcuts) .play-scene-card::after {
     background: linear-gradient(0deg, #07152b calc(100% - 7.5rem), #07152bd9 calc(100% - 6.75rem), transparent calc(100% - 4.5rem));
   }
   .play-scene-name { font-size: clamp(1.15rem, 13cqi, 1.5rem); }
-  .play-scene-play { top: .5rem; right: .5rem; width: 1.55rem; height: 1.55rem; }
-  .play-scene-play svg { width: .8rem; }
+  .play-scene-grid:not(.home-game-shortcuts) .play-scene-copy { height: 100%; }
+  .play-scene-grid:not(.home-game-shortcuts) .play-scene-play {
+    align-self: center;
+    margin-top: auto;
+    padding-inline: .65rem;
+    min-width: min(100%, 5rem);
+  }
+  .play-scene-description { padding-bottom: .35rem; }
   .pixel-lobby .play-scene-card .home-destination-clock { align-self: center; justify-content: center; padding-inline: .12em; }
   .home-game-shortcuts .play-scene-card { padding: .85rem 26% .85rem .75rem; text-align: left; align-items: center; }
   .home-game-shortcuts .play-scene-card::after { background: linear-gradient(90deg, #07152bf5, #081632bb 57%, transparent); }
@@ -195,8 +235,14 @@
 @container (width < 13rem) {
   .home-game-shortcuts .play-scene-card { padding: 4.4rem .3rem .8rem; text-align: center; }
   .home-game-shortcuts .play-scene-art { height: 5.25rem; }
-  .home-game-shortcuts .play-scene-art img { object-position: 86% center; }
+  .home-game-shortcuts .play-scene-play { align-self: center; }
+  .home-game-shortcuts .play-scene-art :is(img, canvas) { object-position: 86% center; }
   .home-game-shortcuts .play-scene-card::after { background: linear-gradient(0deg, #07152b calc(100% - 5.25rem), #081632da calc(100% - 4.4rem), transparent calc(100% - 2.7rem)); }
+}
+/* Let the localized verb keep the whole key on the smallest two-column layout. */
+@container (width < 10rem) {
+  #home-panel-play .play-scene-grid .play-scene-play { padding-inline: .35rem; }
+  #home-panel-play .play-scene-play svg { display: none; }
 }
 @media (width < 19rem) {
   .play-scene-grid, .play-scene-grid.home-game-shortcuts { grid-template-columns: minmax(0, 1fr); }
@@ -205,15 +251,20 @@
 .play-scene-card:is(:hover, :focus-visible) { background: #fff6d8; }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .play-scene-card { transition: translate 160ms ease; }
+  :root:not([data-motion="off"]) .play-scene-play svg { transition: translate var(--dur-fast) var(--ease-spring); }
+  :root:not([data-motion="off"]) .play-scene-card:is(:hover, :focus-visible) .play-scene-play svg { translate: 2px 0; }
+  :root:not([data-motion="off"]) .play-scene-card:active .play-scene-play { translate: 0 2px; }
   @media (hover: hover) and (pointer: fine) {
     :root:not([data-motion="off"]) .play-scene-card:hover { translate: 0 -3px; }
-    :root:not([data-motion="off"]) .play-scene-card:hover .play-scene-art :is(img, video) { scale: 1.06; }
-    :root:not([data-motion="off"]) .play-scene-art :is(img, video) { transition: scale 260ms ease, opacity 160ms ease; }
+    :root:not([data-motion="off"]) .play-scene-card:hover .play-scene-art :is(img, video, canvas) { scale: 1.06; }
+    :root:not([data-motion="off"]) .play-scene-art :is(img, video, canvas) { transition: scale 260ms ease, opacity 160ms ease; }
   }
   :root:not([data-motion="off"]) .play-scene-card:active { translate: 0 2px; }
 }
 @media (forced-colors: active) {
   .play-scene-card, .play-scene-play { clip-path: none; border: 1px solid LinkText; }
   .play-scene-art, .play-scene-card::after { display: none; }
+  .pixel-lobby .play-scene-grid .play-scene-card { padding-block: 1rem; }
+  .play-scene-grid > li { filter: none; }
   .play-scene-grid > li:has(.play-scene-card:focus-visible), .play-scene-header .home-game-tabs button:focus-visible { outline-color: Highlight; }
 }

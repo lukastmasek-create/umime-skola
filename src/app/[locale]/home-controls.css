@@ -1,0 +1,249 @@
+/* Only the homepage gets these keys. Search and sign-in share the base hero classes. */
+.home-landscape.home-px .home-hero-actions {
+  width: min(100%, 39rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.4rem);
+}
+@media (width < 40rem) {
+  .home-landscape.home-px .home-hero-actions {
+    width: min(100%, 24rem);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.home-landscape .home-hero-action-depth {
+  display: grid;
+  min-width: 0;
+}
+.home-landscape.home-px .home-hero-action {
+  min-block-size: 4.25rem;
+  padding: .68rem 1rem 1.08rem;
+  gap: .75rem;
+  font: 850 clamp(1.125rem, 1rem + .35vw, 1.3rem)/1.22 var(--font-copy);
+}
+.home-landscape .home-hero-action > svg {
+  flex: none;
+  box-sizing: content-box;
+  width: 1.16em;
+  height: 1.16em;
+  padding: .38em;
+  stroke-width: 2.6;
+}
+.home-landscape.home-px .home-hero-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: .55rem;
+  min-block-size: 44px;
+  padding: .45rem .8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.home-landscape .home-daily-card > .flex-1 { flex-basis: 12rem; }
+.home-landscape .home-daily-card .btn-bouncy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+}
+.home-landscape .home-daily-card .btn-bouncy > span { min-width: 0; }
+
+@media screen and (forced-colors: none) {
+  .home-landscape :is(.home-hero-action--gold, .home-daily-card .btn-bouncy, .subject-heading button:has(.lucide-pause, .lucide-play)) {
+    --key-cap: #fff1a4;
+    --key-face: #ffcd3c;
+    --key-heel: #c56113;
+    --key-ink: #351c23;
+  }
+  .home-landscape :is(.home-hero-action--sky, .home-dashboard-entry-link) {
+    --key-cap: #c9f8ff;
+    --key-face: #61cdff;
+    --key-heel: #2164ba;
+    --key-ink: #081e42;
+  }
+  .home-landscape :is(.home-continue .home-dashboard-entry-link, .subject-heading button) {
+    --key-cap: #c6ffe7;
+    --key-face: #5debb8;
+    --key-heel: #117e78;
+    --key-ink: #052d38;
+  }
+
+  /* Keep the colored lip and the inset rim inside the stepped silhouette. */
+  .home-landscape.home-px :is(.home-hero-action, .home-dashboard-entry-link, .home-daily-card .btn-bouncy, .subject-heading button) {
+    position: relative;
+    isolation: isolate;
+    --key-depth: 5px;
+    --key-edge: color-mix(in srgb, var(--key-cap), white 48%);
+    background:
+      linear-gradient(115deg, #fff4 0 12%, transparent 12% 16%, #fff2 16% 19%, transparent 19%),
+      linear-gradient(var(--key-cap), var(--key-face) 66%);
+    border: 0;
+    border-radius: 0;
+    clip-path: var(--pixel-corner-cut);
+    box-shadow:
+      inset 0 calc(-1 * var(--key-depth)) var(--key-heel),
+      inset 0 3px var(--key-edge),
+      inset 3px 0 #ffffff73,
+      inset -3px 0 #06132f2b,
+      inset 0 calc(-3px - var(--key-depth)) #06132f20;
+    color: var(--key-ink);
+    text-shadow: 0 1px #ffffff80;
+    text-decoration: none;
+  }
+  .home-landscape.home-px :is(.home-dashboard-entry-link, .home-daily-card .btn-bouncy) {
+    min-block-size: 3.25rem;
+    padding-block: .7rem .95rem;
+    font-weight: 800;
+  }
+  .home-landscape.home-px :is(.home-dashboard-entry-link, .home-daily-card .btn-bouncy, .home-hero-register)::after {
+    content: "";
+    width: .56em;
+    height: .86em;
+    flex: none;
+    border: 0;
+    transform: none;
+    background: currentColor;
+    clip-path: polygon(0 0, 33% 0, 33% 16%, 66% 16%, 66% 33%, 100% 33%, 100% 67%, 66% 67%, 66% 84%, 33% 84%, 33% 100%, 0 100%, 0 67%, 33% 67%, 33% 33%, 0 33%);
+  }
+
+  /* The dark pedestal stays in place while the bright face moves. */
+  .home-landscape .home-hero-action-depth {
+    position: relative;
+    isolation: isolate;
+    --key-bloom: #ffb52861;
+    filter: drop-shadow(0 7px 8px #030c24a6) drop-shadow(0 0 14px var(--key-bloom));
+  }
+  .home-landscape .home-hero-action-depth:has(.home-hero-action--sky) { --key-bloom: #37caff69; }
+  .home-landscape .home-hero-action-depth::before {
+    content: "";
+    position: absolute;
+    inset: 3px -3px -6px;
+    z-index: -1;
+    background: #05142c;
+    clip-path: var(--pixel-corner-cut);
+    pointer-events: none;
+  }
+  .home-landscape.home-px .home-hero-actions .home-hero-action {
+    --key-depth: 8px;
+    overflow: clip;
+  }
+  .home-landscape.home-px .home-hero-action > svg {
+    background: linear-gradient(#07152c, #1d3760);
+    color: var(--key-cap);
+    clip-path: var(--pixel-corner-cut);
+    box-shadow: inset 0 3px #030d21, inset 0 -2px #ffffffcc;
+  }
+  .home-landscape .home-hero-action--gold > svg { fill: currentColor; }
+  .home-landscape .home-hero-action::after {
+    content: "";
+    position: absolute;
+    inset: 6px 1.25rem auto auto;
+    width: 4px;
+    aspect-ratio: 1;
+    background: white;
+    box-shadow: -4px 0 white, 4px 0 white, 0 -4px white, 0 4px white, -12px 4px #fffd;
+    pointer-events: none;
+  }
+  .home-landscape .home-hero-support .npc-key {
+    --guide-accent: #ffd473;
+    border-color: var(--guide-accent);
+    background: linear-gradient(115deg, #23547b, #142a50 72%);
+    box-shadow: inset 0 3px #c7f7ff47, inset 0 -3px #07183380,
+      0 var(--guide-depth) #08142b, 0 5px 16px #071426a3;
+  }
+  .home-landscape .home-hero-support .npc-key:active { --guide-depth: 1px; }
+  .home-landscape .home-hero-support .home-hero-register {
+    color: #a4ffdf;
+    background: #0a283f;
+    border: 2px solid #61deb3;
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow: inset 0 2px #bdffeb30, 0 3px #051327;
+    text-decoration: none;
+  }
+  .home-landscape .home-hero-support :is(.npc-key, .home-hero-register):is(:hover, :focus-visible) {
+    border-color: white;
+    color: white;
+  }
+
+  .home-landscape .home-hero-support .home-hero-register:active {
+    background: #103955;
+    box-shadow: inset 0 3px #051327;
+  }
+
+  .home-landscape .subject-heading button { padding: 0 0 4px; }
+  .home-landscape .subject-heading button svg { stroke-width: 3; }
+  .home-landscape .subject-heading button :is(.lucide-pause, .lucide-play) { fill: currentColor; }
+  .home-landscape .home-subject-strip .subject-slide a {
+    --subject-rim: color-mix(in srgb, var(--subject), white 28%);
+    border-radius: 7px;
+    corner-shape: notch;
+    border-color: var(--subject-rim);
+    padding-block: .8rem;
+    background:
+      radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--subject) 42%, transparent), transparent 70%),
+      linear-gradient(#183956, #0d2038 74%);
+    box-shadow: inset 0 3px #fff3, inset 0 -3px #0614268c, 0 3px color-mix(in srgb, var(--subject) 50%, #08172d), 0 6px #051426;
+  }
+  .home-landscape .home-subject-strip .subject-slide a:is(:hover, :focus-visible) {
+    border-color: white;
+    box-shadow: inset 0 3px #fff5, inset 0 -3px #06142699, 0 4px var(--subject-rim), 0 7px #051426, 0 0 16px var(--subject);
+  }
+  .home-landscape .home-subject-strip .subject-slide a:active { box-shadow: inset 0 4px #06142680, 0 2px #051426; }
+  .home-landscape .home-subject-strip .subject-slide a:focus-visible { outline-offset: -6px; }
+
+  .home-landscape.home-px :is(.home-hero-action, .home-dashboard-entry-link, .home-daily-card .btn-bouncy, .subject-heading button):focus-visible {
+    outline: 3px solid var(--key-ink);
+    outline-offset: -6px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .home-landscape.home-px :is(.home-hero-action, .home-dashboard-entry-link, .home-daily-card .btn-bouncy, .subject-heading button):hover {
+      filter: brightness(1.09);
+    }
+  }
+  .home-landscape.home-px :is(.home-hero-action, .home-dashboard-entry-link, .home-daily-card .btn-bouncy, .subject-heading button):active {
+    box-shadow: inset 0 4px #07162f40, inset 0 -2px var(--key-heel);
+    filter: brightness(.96);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not([data-motion="off"]) .home-landscape.home-px .home-hero-action:active > span { translate: none; }
+  :root:not([data-motion="off"]) .home-landscape :is(.subject-heading button, .subject-slide a, .home-hero-action) {
+    transition: translate var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .home-landscape .home-hero-action > svg {
+    transition: scale var(--dur-base) var(--ease-spring), rotate var(--dur-base) var(--ease-spring);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .home-landscape :is(.subject-heading button, .subject-slide a):hover { translate: 0 -2px; }
+    :root:not([data-motion="off"]) .home-landscape .home-hero-action:hover > svg { scale: 1.09; rotate: -6deg; }
+    :root:not([data-motion="off"]) .home-landscape .home-hero-action:hover::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 var(--key-depth);
+      z-index: -1;
+      background: linear-gradient(115deg, transparent 38%, #fff8 38% 46%, transparent 46% 49%, #fff6 49% 51%, transparent 51%);
+      opacity: 0;
+      animation: home-key-glint 590ms var(--ease-out);
+      pointer-events: none;
+    }
+  }
+  :root:not([data-motion="off"]) .home-landscape :is(.subject-heading button, .subject-slide a, .home-hero-action):active {
+    translate: 0 3px;
+    transition-duration: var(--dur-press);
+  }
+}
+@keyframes home-key-glint {
+  from { opacity: 1; transform: translateX(-75%); }
+  to { opacity: 1; transform: translateX(75%); }
+}
+@media (forced-colors: active) {
+  .home-landscape .home-hero-action, .home-landscape .subject-heading button {
+    clip-path: none;
+    border: 2px solid ButtonText;
+    color: ButtonText;
+  }
+  .home-landscape .subject-heading button:focus-visible { outline-color: Highlight; }
+}

@@ -161,18 +161,29 @@ body:has(> main.world > .home-landscape) {
     box-shadow: inset 0 3px #93e8b3, inset 0 -4px #071426;
   }
   .home-landscape .descent-depths .home-game-tabs button {
-    background: linear-gradient(#482851, #23112f);
-    border-color: #df988d;
+    min-height: 3.25rem;
+    background: linear-gradient(#62345f, #32173e 80%);
+    border: 2px solid #f1a794;
+    border-radius: 8px;
+    corner-shape: notch;
     color: #fff3e0;
-    box-shadow: inset 0 2px #ffc18852, 0 4px #100b21;
+    font-weight: 800;
+    box-shadow: inset 0 3px #ffc18852, inset 0 -4px #1d102a, 0 4px #110923;
   }
   .home-landscape .descent-depths .home-game-tabs button[aria-selected="true"] {
     background: linear-gradient(#fff5b6, #ffb13c 74%, #ff8e27);
     border-color: #fff4ab;
     color: #321029;
-    box-shadow: inset 0 2px white, 0 4px #8d291a, 0 0 22px #ff60297a;
+    box-shadow: inset 0 3px white, inset 0 -4px #e97523, 0 4px #8d291a, 0 0 22px #ff60297a;
   }
   .home-landscape .descent-depths .home-game-tabs button:is(:hover, :focus-visible) { border-color: white; }
+  .home-landscape .descent-depths .home-game-tabs button:active {
+    box-shadow: inset 0 4px #240e284d, 0 1px #110923;
+  }
+  .home-landscape .descent-depths .home-game-tabs button:focus-visible {
+    outline: 3px solid #fff9c9;
+    outline-offset: 2px;
+  }
   .home-landscape .descent-depths :is(.home-games-heading, .home-game-shortcut-heading) {
     color: #fff0c0;
     text-shadow: 0 3px #1a0b22, 0 0 8px #1a0b22, 0 0 16px #c63915;
@@ -215,35 +226,6 @@ body:has(> main.world > .home-landscape) {
   font-size: var(--type-body);
   line-height: var(--lh-body);
   text-wrap: balance;
-}
-.home-landscape.home-px .home-hero-actions {
-  width: min(100%, 34rem);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.85rem, 2vw, 1.25rem);
-}
-.home-hero-action-depth {
-  display: grid;
-  min-width: 0;
-  /* Keep the shadow outside the stepped face while the link lifts and presses. */
-  filter: drop-shadow(0 5px 0 #071426) drop-shadow(0 10px 10px #050e20b3);
-}
-.home-landscape.home-px .home-hero-action {
-  clip-path: var(--pixel-corner-cut);
-  border-radius: 0;
-  min-block-size: 3.75rem;
-  padding: .8rem 1rem;
-  gap: .65rem;
-}
-.home-landscape .home-hero-action--sky {
-  --action-top: #b7eeff;
-  --action-base: #72c6f4;
-  --action-edge: #d6f5ff;
-  --action-text: #122541;
-}
-.home-landscape .home-hero-action > [aria-hidden] { flex: none; }
-.home-landscape .home-hero-action:focus-visible {
-  outline: 3px solid var(--action-text);
-  outline-offset: -7px;
 }
 /* Keep the guide centered below Play and Join even when the guest note arrives. */
 .home-landscape .home-hero-support {
@@ -288,8 +270,6 @@ body:has(> main.world > .home-landscape) {
   }
 }
 @media (forced-colors: active) {
-  .home-hero-action-depth { filter: none; }
-  .home-landscape.home-px .home-hero-action { clip-path: none; }
   .home-landscape .home-hero-action:focus-visible { outline-color: Highlight; }
 }
 
@@ -352,72 +332,6 @@ body:has(> main.world > .home-landscape) {
 @media (width < 40rem) {
   .home-landscape.home-px .home-hero-layout { padding-block: 1.15rem; }
   .home-landscape .home-hero-copy .home-hero-lead { font-size: var(--type-ui); }
-  .home-landscape.home-px .home-hero-actions {
-    width: min(100%, 24rem);
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Raised hero actions. */
-.home-landscape.home-px .home-hero-action-depth {
-  filter: drop-shadow(0 4px #071426) drop-shadow(0 7px 3px #050e2080);
-}
-.home-landscape.home-px .home-hero-action {
-  --key-shadow: #a16a2a;
-  --key-face: #f8cd76;
-  --key-cap: #ffe5a0;
-  --key-well: #6a402b25;
-  background: linear-gradient(var(--key-cap) 0 3px, var(--key-face) 3px);
-  border-color: var(--key-cap);
-  box-shadow: inset 0 -6px var(--key-shadow);
-  padding-block-end: 1rem;
-}
-:root:not([data-motion="off"]) .home-landscape.home-px .home-hero-action:active > span {
-  translate: none;
-}
-.home-landscape.home-px .home-hero-action--sky {
-  --key-shadow: #3878a5;
-  --key-face: #92ceed;
-  --key-cap: #caeffb;
-  --key-well: #154e7728;
-}
-.home-landscape.home-px .home-hero-action > svg {
-  box-sizing: content-box;
-  width: 1.15em;
-  height: 1.15em;
-  padding: .32em;
-  clip-path: var(--pixel-corner-cut);
-  background: var(--key-well);
-  box-shadow: inset 0 2px var(--key-well), inset 0 -1px #ffffff90;
-  stroke-width: 2.45;
-}
-.home-landscape.home-px .home-hero-action:focus-visible {
-  outline: 3px solid var(--action-text);
-  outline-offset: -8px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .home-landscape.home-px .home-hero-action:hover:not(:active) {
-    background: linear-gradient(var(--key-cap) 0 3px, color-mix(in srgb, var(--key-face), white 14%) 3px);
-    box-shadow: inset 0 -7px var(--key-shadow);
-  }
-}
-.home-landscape.home-px .home-hero-action:active {
-  background: var(--key-face);
-  box-shadow: inset 0 3px var(--key-well), inset 0 -2px var(--key-shadow);
-}
-
-.home-landscape.home-px #home-lobby-intro .home-dashboard-entry-link {
-  border-radius: 0;
-  clip-path: var(--pixel-corner-cut);
-  background: #92ceed;
-  box-shadow: inset 0 2px #caeffb, inset 0 -4px #3878a5;
-}
-.home-landscape.home-px #home-lobby-intro .home-dashboard-entry-link:focus-visible {
-  outline-color: #122541;
-  outline-offset: -6px;
-}
-.home-landscape.home-px #home-lobby-intro .home-dashboard-entry-link:active {
-  box-shadow: inset 0 3px #154e7740, inset 0 -1px #3878a5;
 }
 
 @media (forced-colors: active) {

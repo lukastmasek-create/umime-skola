@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { Play, Gamepad2, Flame, Users } from "lucide-react";
+import { ArrowRight, Pause, Play, Gamepad2, Flame, Users } from "lucide-react";
 import { dailyQuizMsToReset } from "@/lib/daily-quiz";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 import { mountHomeLobbyMotion } from "./home-lobby-motion";
@@ -66,11 +66,8 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const cardId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const playListRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    if (tab === "play" && playListRef.current) return mountHomeLobbyMotion(playListRef.current);
-  }, [tab]);
+  const [paused, setPaused] = useState(false);
+  const motionLabel = paused ? t.scene.resume : t.scene.pause;
 
   useEffect(() => {
     const heading = headingRef.current;
@@ -123,7 +120,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
     const { path, tone } = DESTINATIONS[key];
     const { name, tag } = t.games[key];
     const compact = shortcutLabel !== undefined;
-    const motion = tab === "play" && !compact;
+    const game = tab === "play" && !compact;
     const id = `${cardId}-${compact ? "quick" : tab}-${key}`;
     return (
       <li key={key}>
@@ -137,14 +134,17 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
         >
           <span className="play-scene-art" aria-hidden="true">
             <Image src={`/home/lobby/${WORLD_STILLS[key] ?? key}-panorama.webp`} alt="" unoptimized fill />
-            {motion && <video className="play-scene-motion" data-motion-source={`/home/lobby/${key}-motion.mp4`} muted playsInline preload="none" />}
+            {game && <video className="play-scene-motion" data-motion-source={`/home/lobby/${key}-motion.mp4`} muted playsInline preload="none" />}
+            <canvas width={1020} height={250} data-scene={key} />
           </span>
           <span className="play-scene-copy">
             <span id={`${id}-title`} className="play-scene-name">{shortcutLabel ?? name}</span>
             <span id={`${id}-description`} className="play-scene-description">{tag}</span>
             {key === "daily" && <DailyCountdown label={t.endsIn} />}
+            <span className="play-scene-play" aria-hidden="true">
+              {game ? <><Play size={17} fill="currentColor" />{t.playBtn}</> : <ArrowRight size={20} strokeWidth={3} />}
+            </span>
           </span>
-          {!compact && <span className="play-scene-play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>}
         </Link>
       </li>
     );
@@ -156,6 +156,10 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
         <div className="home-games-heading">
           <Gamepad2 aria-hidden="true" size={28} />
           <h2 id="hrat" ref={headingRef} className="home-anchor" tabIndex={-1}>{t.title}</h2>
+          <button type="button" className="play-scene-toggle" aria-label={motionLabel} title={motionLabel}
+            onClick={() => setPaused(value => !value)}>
+            {paused ? <Play aria-hidden size={18} fill="currentColor" /> : <Pause aria-hidden size={18} fill="currentColor" />}
+          </button>
         </div>
         <div role="tablist" aria-label={t.title} className="home-game-tabs" data-tab={tab}>
           {TAB_KEYS.map((key, index) => {
@@ -172,7 +176,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
       {TAB_KEYS.map((key) => (
         <div key={key} id={`home-panel-${key}`} role="tabpanel" aria-labelledby={`home-tab-${key}`} hidden={tab !== key}>
           {tab === key && (
-            <ul className="play-scene-grid" ref={key === "play" ? playListRef : undefined}>
+            <ul className="play-scene-grid" ref={mountHomeLobbyMotion} data-paused={paused || undefined}>
               {TAB_ITEMS[key].map((game) => card(game))}
             </ul>
           )}
@@ -180,7 +184,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
       ))}
       <div className="home-game-shortcut-group">
         <h3 id={`${cardId}-shortcuts`} className="home-game-shortcut-heading">{t.quickTitle}</h3>
-        <ul className="play-scene-grid home-game-shortcuts" aria-labelledby={`${cardId}-shortcuts`}>
+        <ul className="play-scene-grid home-game-shortcuts" ref={mountHomeLobbyMotion} data-paused={paused || undefined} aria-labelledby={`${cardId}-shortcuts`}>
           {t.quick.map(({ key, label }) => card(key, label))}
         </ul>
       </div>
