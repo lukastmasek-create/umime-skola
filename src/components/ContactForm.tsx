@@ -149,11 +149,12 @@ export function ContactForm({
   const invalid = (key: string) => status.kind === "error" && status.field === key;
   const errorId = `${formId}-error`;
   const fieldId = (key: string) => `${formId}-${key}`;
+  const messageHintId = fieldId("message-hint");
   const messageCountId = fieldId("message-count");
   const fieldAttributes = (key: string) => ({
     id: fieldId(key),
     "aria-invalid": invalid(key),
-    "aria-describedby": [invalid(key) ? errorId : null, key === "message-short" ? messageCountId : null]
+    "aria-describedby": [invalid(key) ? errorId : null, key === "message-short" ? `${messageHintId} ${messageCountId}` : null]
       .filter(Boolean).join(" ") || undefined,
   });
   const errorField = status.kind === "error" && status.field &&
@@ -260,6 +261,9 @@ export function ContactForm({
 
           <div className="flex flex-col gap-1 text-sm font-medium">
             <label htmlFor={fieldId("message-short")}>{t.message}</label>
+            <p id={messageHintId} className="text-base font-normal text-[var(--muted)]">
+              {t.topics[def.id].placeholder}
+            </p>
             <textarea
               className={`${fieldClass("message-short")} min-h-36 resize-y`}
               value={message}
@@ -267,7 +271,6 @@ export function ContactForm({
               maxLength={MESSAGE_MAX}
               minLength={MESSAGE_MIN}
               required
-              placeholder={t.topics[def.id].placeholder}
               {...fieldAttributes("message-short")}
             />
             <div id={messageCountId} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
