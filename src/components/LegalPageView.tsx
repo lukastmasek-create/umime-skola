@@ -81,7 +81,8 @@ export function LegalPageView({ kind, locale }: { kind: "privacy" | "terms" | "c
                   <tbody>
                     {s.table.rows.map((row) => (
                       <tr key={row[0]}>
-                        {row.map((cell, j) => (
+                        <th scope="row">{row[0]}</th>
+                        {row.slice(1).map((cell, j) => (
                           <td key={`${row[0]}-${j}`}>{cell}</td>
                         ))}
                       </tr>
