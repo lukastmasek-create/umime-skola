@@ -104,10 +104,10 @@ test("obnovení kalendáře je načasované na půlnoc v Praze", () => {
   assert.equal(adventMsToMidnight(new Date("2026-12-08T23:00:00Z")), 86_400_000);
 });
 
-test("odměna náleží jen aktuálnímu pražskému dni, i když jde procvičovat dál", () => {
+test("odměnu za již zpřístupněné okénko lze vyzvednout až do 26. prosince včetně", () => {
   for (let today = 0; today <= 27; today++) {
     for (let day = 0; day <= 27; day++) {
-      assert.equal(canClaimDoor(day, today), today >= 1 && today <= 24 && day === today);
+      assert.equal(canClaimDoor(day, today), day >= 1 && day <= 24 && day <= today && today <= 26);
     }
   }
   for (const invalid of ["15", 15.1, null, false, {}, [15]]) assert.equal(canClaimDoor(invalid, 15), false);

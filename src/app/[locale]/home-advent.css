@@ -418,35 +418,35 @@
 }
 .home-px .advent-glass + .advent-num { top: 5%; }
 
-/* Missed days offer practice. Collected days also replay, but keep their artwork. */
-.home-px .advent-door.is-practice:not(.is-earned) {
+/* Other available gifts stay mint and still; only the suggested gift gets a pulse. */
+.home-px .advent-door.is-ready:not(.is-suggested) {
   --door-rim: #dcfff6;
   --door-glow: #39ffce99;
   color: #062d3a;
 }
-.home-px .is-practice .advent-glass {
+.home-px .is-ready:not(.is-suggested) .advent-glass {
   background: radial-gradient(circle at 38% 25%, #c3ffed, #50efc8 50%, #10b39f 85%);
 }
-.home-px .is-practice .advent-glass svg { color: #083842; background: #afffe5; }
-.home-px .is-practice .advent-glass + .advent-num { text-shadow: 0 1px #e1fff5; }
+.home-px .is-ready:not(.is-suggested) .advent-glass svg { color: #083842; background: #afffe5; }
+.home-px .is-ready:not(.is-suggested) .advent-glass + .advent-num { text-shadow: 0 1px #e1fff5; }
 .home-px .advent-door.is-ready {
   --door-rim: #fff6ae;
   --door-glow: #ffab20;
   touch-action: pan-y;
 }
-.home-px .is-ready .advent-glass {
+.home-px .is-suggested .advent-glass {
   inset: 3%;
   border-width: 3px;
   background: radial-gradient(ellipse at 32% 14%, #ffb29c, #cb173e 35%, #941335 73%);
   box-shadow: inset 0 3px #ffefce77, inset 0 -5px #5a1039aa, 0 0 0 2px #631229, 0 3px 0 2px #45162f, 0 0 18px 4px var(--door-glow);
 }
-.home-px .is-ready .advent-glass svg {
+.home-px .is-suggested .advent-glass svg {
   background: #ffe584;
   color: #72142f;
   box-shadow: 0 0 0 2px #5d1325, inset 0 2px #fff4bf;
 }
-.home-px .is-ready .advent-num { text-shadow: 0 2px #580b25, 0 0 4px #590a21; }
-.home-px .is-ready:not([aria-disabled="true"]) .advent-glass::before {
+.home-px .is-suggested .advent-num { text-shadow: 0 2px #580b25, 0 0 4px #590a21; }
+.home-px .is-suggested:not([aria-disabled="true"]) .advent-glass::before {
   content: "";
   position: absolute;
   inset: -14%;

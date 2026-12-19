@@ -25,7 +25,7 @@ export async function adventState(db: PrismaClient, userId: string, now = new Da
 }
 
 const locked = { ok: false, status: 400, error: "locked" } as const;
-class AdventDayChanged extends Error {}
+class AdventClaimExpired extends Error {}
 
 // Otevření okénka sdílí zámek uživatele s kolem štěstí, takže dvojklik ani dvě karty nepřipíšou body dvakrát.
 export async function openAdventDoor(db: PrismaClient, userId: string, day: unknown, now: Date | (() => Date) = () => new Date()): Promise<AdventOpenResult> {
@@ -33,9 +33,9 @@ export async function openAdventDoor(db: PrismaClient, userId: string, day: unkn
   const window = readWindow();
   if (!window.active) return { ok: false, status: 409, error: "inactive" };
   if (!canClaimDoor(day, window.today)) return locked;
-  const stillToday = () => {
+  const eligibleToday = () => {
     const current = readWindow();
-    return current.active && current.year === window.year && current.today === window.today;
+    return current.active && current.year === window.year && canClaimDoor(day, current.today) ? current.today : null;
   };
   const prize = adventPrize(day);
   const items = (prize?.items ?? []).map((id) => getShopItem(id));
@@ -44,7 +44,7 @@ export async function openAdventDoor(db: PrismaClient, userId: string, day: unkn
 
   return db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
-    if (!stillToday()) return locked;
+    if (eligibleToday() === null) return locked;
     const user = await tx.user.findUnique({ where: { id: userId }, select: { points: true } });
     if (!user) return { ok: false, status: 404, error: "unknown-user" } as const;
 
@@ -76,8 +76,9 @@ export async function openAdventDoor(db: PrismaClient, userId: string, day: unkn
     await tx.xpEvent.create({ data: { userId, amount: prize.points, source } });
 
     const opened = await readOpened(tx, userId, window.year);
-    // Pokud během zápisů odbila půlnoc, vrať celou transakci včetně odemčení.
-    if (!stillToday()) throw new AdventDayChanged();
+    // Pokud během zápisů sezóna skončila, vrať celou transakci včetně odemčení.
+    const today = eligibleToday();
+    if (today === null) throw new AdventClaimExpired();
     return {
       ok: true,
       day,
@@ -85,10 +86,10 @@ export async function openAdventDoor(db: PrismaClient, userId: string, day: unkn
       items: granted,
       points: updated.points,
       opened,
-      today: window.today,
+      today,
     } as const;
   }, { maxWait: 10_000, timeout: 20_000 }).catch((error: unknown) => {
-    if (error instanceof AdventDayChanged) return locked;
+    if (error instanceof AdventClaimExpired) return locked;
     throw error;
   });
 }

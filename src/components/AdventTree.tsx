@@ -234,10 +234,19 @@ function PlayerTree({ locale, inSeason, account }: {
   const Control = pending ? "span" : "button";
   const controlProps = pending ? { "aria-hidden": true } : { type: "button" as const };
   const opened = new Set(state?.opened);
-  const ready = !!state && canClaimDoor(state.today, state.today) && !opened.has(state.today);
-  const subject = state && adventQuiz(state.today)?.subject[locale];
+  // Prefer the newest available gift; after Christmas Eve this can still be a missed door.
+  let suggestedDay = 0;
+  if (state) {
+    for (let day = Math.min(state.today, ADVENT_DOORS); day > 0; day--) {
+      if (!opened.has(day) && canClaimDoor(day, state.today)) {
+        suggestedDay = day;
+        break;
+      }
+    }
+  }
+  const subject = suggestedDay ? adventQuiz(suggestedDay)?.subject[locale] : null;
   const prompt = !state ? t.preparing
-    : ready ? fillAdvent(t.today, { d: state.today })
+    : suggestedDay ? fillAdvent(t.today, { d: suggestedDay })
     : state.today >= ADVENT_DOORS ? t.finished : t.caughtUp;
   const status = busy !== null && !opened.has(busy)
     ? { text: fillAdvent(t.opening, { d: busy }), error: false }
@@ -277,9 +286,9 @@ function PlayerTree({ locale, inSeason, account }: {
     if (busy !== null || !state) return;
     const { today } = state;
     if (!canOpenDoor(day, today)) return;
-    if (day < today || opened.has(day)) {
+    if (opened.has(day)) {
       // Zpětné procvičení je čistě místní. Získané věci si lze dál nasadit.
-      setPrizeView({ day, amount: null, fresh: false, duplicate: false, practice: day < today, unclaimed: !opened.has(day) });
+      setPrizeView({ day, amount: null, fresh: false, duplicate: false, practice: day < today });
       return;
     }
     if (!canClaimDoor(day, today)) return;
@@ -294,8 +303,10 @@ function PlayerTree({ locale, inSeason, account }: {
       const data = await res.json().catch(() => null);
       if (res.ok && data?.ok === true) {
         const claimed: number[] = data.opened;
+        const claimedToday = typeof data.today === "number" ? data.today : today;
         setState((previous) => previous && {
           ...previous,
+          today: Math.max(previous.today, claimedToday),
           opened: [...new Set([...previous.opened, ...claimed])],
         });
         setFresh(day);
@@ -306,7 +317,7 @@ function PlayerTree({ locale, inSeason, account }: {
           .join(", ");
         const dupe = ((data.items ?? []) as { duplicate: boolean }[]).some((entry) => entry.duplicate);
         const base = names ? fillAdvent(t.wonItems, { d: day, n: data.amount, i: names }) : fillAdvent(t.won, { d: day, n: data.amount });
-        setMessage({ today, text: dupe ? `${base} ${t.dupe}` : base, error: false });
+        setMessage({ today: claimedToday, text: dupe ? `${base} ${t.dupe}` : base, error: false });
         notifyAccountChanged();
         const reward = { day, amount: data.amount, fresh: true, duplicate: dupe };
         // Let the ornament settle on the branch before the dialog takes focus.
@@ -362,7 +373,7 @@ function PlayerTree({ locale, inSeason, account }: {
           </header>
 
           <p className={`advent-status${status.error ? " is-error" : ""}`} role="status" aria-live="polite">
-            {ready && status.text === prompt && subject && <strong className="advent-subject">{subject}</strong>}
+            {status.text === prompt && subject && <strong className="advent-subject">{subject}</strong>}
             <span>{status.text}</span>
           </p>
 
@@ -374,8 +385,8 @@ function PlayerTree({ locale, inSeason, account }: {
                 const past = day < state.today;
                 const earned = opened.has(day);
                 const locked = !canOpenDoor(day, state.today);
-                const isOpen = !locked && (past || earned);
-                const isReady = !locked && !isOpen;
+                const isOpen = !locked && earned;
+                const isReady = !earned && canClaimDoor(day, state.today);
                 const topic = adventQuiz(day)?.subject[locale];
                 const opening = busy === day && !isOpen;
                 const lockText = fillAdvent(t.locked, { d: day });
@@ -385,8 +396,8 @@ function PlayerTree({ locale, inSeason, account }: {
                 const hasGift = gifts.length > 0;
                 const giftNames = gifts.map((item) => adventGiftName(item, locale)).join(", ");
                 const special = hasGift ? ` ${t.special}.` : "";
-                const label = past
-                  ? [fillAdvent(t.door, { d: day }), topic, t.practice, earned ? t.collected : "", earned ? giftNames : ""].filter(Boolean).join(". ")
+                const label = isOpen && past
+                  ? [fillAdvent(t.door, { d: day }), topic, t.practice, t.collected, giftNames].filter(Boolean).join(". ")
                   : isOpen
                   ? `${fillAdvent(t.door, { d: day })}. ${giftNames ? `${giftNames}. ` : ""}${fillAdvent(t.opened, { n: amount })}`
                   : locked
@@ -395,12 +406,13 @@ function PlayerTree({ locale, inSeason, account }: {
                 const classes = [
                   "advent-door",
                   isOpen ? "is-open" : locked ? "is-locked" : "is-ready",
-                  past ? "is-practice" : "",
+                  isReady && day === suggestedDay ? "is-suggested" : "",
+                  isOpen && past ? "is-practice" : "",
                   earned ? "is-earned" : "",
                   day === ADVENT_DOORS ? "is-finale" : "",
                   busy === day ? "is-busy" : "",
                   shake === day ? "is-shake" : "",
-                  fresh === day && !past ? "is-fresh" : "",
+                  fresh === day ? "is-fresh" : "",
                 ]
                   .filter(Boolean)
                   .join(" ");
@@ -430,11 +442,11 @@ function PlayerTree({ locale, inSeason, account }: {
                         <AdventOrnament day={day} />
                       ) : (
                         <span className="advent-glass" aria-hidden="true">
-                          {locked ? <LockKeyhole /> : past ? <RotateCcw /> : <Gift />}
+                          {locked ? <LockKeyhole /> : <Gift />}
                         </span>
                       )}
                       <span className="advent-num" aria-hidden="true">{day}</span>
-                      {fresh === day && isOpen && !past && (
+                      {fresh === day && isOpen && (
                         <span className="advent-burst" aria-hidden="true">
                           {BURST.map((piece, i) => (
                             <i key={i} style={{ "--dx": `${piece.dx}px`, "--dy": `${piece.dy}px`, "--c": piece.color } as Vars} />

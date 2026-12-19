@@ -179,9 +179,10 @@ test("Advent Close stays reachable on a short phone while the gift scrolls", asy
   }
 });
 
-test("Advent: past doors replay without posting, only today gets a gift", async ({ page }) => {
+test("Advent claims a missed gift once, replays collected doors locally, and keeps future days locked", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.setFixedTime(new Date("2026-12-15T12:00:00Z"));
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.route(/\/api\/profil(?:\?|$)/, (route) => route.fulfill({ json: account }));
   const posted = [];
@@ -191,6 +192,8 @@ test("Advent: past doors replay without posting, only today gets a gift", async 
     if (route.request().method() === "POST") {
       const day = route.request().postDataJSON().day;
       posted.push(day);
+      expect(opened).not.toContain(day);
+      expect(day).toBeLessThanOrEqual(today);
       opened.push(day);
       return route.fulfill({ json: { ok: true, day, amount: 25, items: [], opened, today } });
     }
@@ -200,41 +203,55 @@ test("Advent: past doors replay without posting, only today gets a gift", async 
   const calendar = page.locator(".home-advent");
   const door = (day) => calendar.locator(".advent-door").nth(day - 1);
   const dialog = calendar.getByRole("dialog");
-  await expect(calendar.locator(".is-practice")).toHaveCount(14);
-  await expect(calendar.locator(".advent-crown .advent-ornament-art")).toHaveCount(1);
-  await expect(door(6)).toHaveAccessibleName(/Cukrová hůl/);
+  await expect(calendar.locator(".is-ready")).toHaveCount(14);
   await expect(calendar.locator(".advent-count")).toContainText("Ozdoby 1 z 24");
+  await expect(door(15)).toHaveClass(/is-suggested/);
   await expect(door(16)).toBeDisabled();
+  await door(16).focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toHaveCount(0);
+  await door(6).click();
+  await expect(dialog.locator(".advent-wear")).toBeFocused();
+  await expect(dialog.locator(".advent-review")).toContainText("bez odměny");
+  await page.keyboard.press("Escape");
+  expect(posted).toEqual([]);
+
   await door(12).focus();
   await page.keyboard.press("Enter");
-  await expect(dialog.locator(".advent-review")).toContainText("bez odměny");
-  await expect(dialog.locator(".advent-collection, .advent-stage, .advent-points, .advent-wear")).toHaveCount(0);
-  await page.keyboard.press("Enter");
+  await expect(dialog.locator(".advent-points")).toContainText("+25");
+  await expect(dialog.locator(".advent-wear")).toBeFocused();
+  await dialog.locator(".advent-quiz-option").first().click();
   await expect(dialog.locator(".advent-quiz-why")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(door(12)).toBeFocused();
+  await expect(door(12).locator(".advent-ornament-art")).toHaveCount(1);
   await door(12).click();
+  await expect(dialog.locator(".advent-review")).toContainText("bez odměny");
+  await expect(dialog.locator(".advent-points")).toHaveCount(0);
   await expect(dialog.locator(".advent-quiz-option").first()).toBeEnabled();
   await page.keyboard.press("Escape");
-  await door(6).click();
-  await expect(dialog.locator(".advent-wear")).toBeFocused();
-  await page.keyboard.press("Escape");
-  expect(posted).toEqual([]);
+
   await door(15).click();
-  await expect(dialog.locator(".advent-points")).toContainText("+25");
   await expect(dialog.locator(".advent-collection")).toContainText("Dárek s mašlí");
-  await expect(door(15).locator(".advent-ornament-art")).toHaveCount(1);
-  await expect(calendar.locator(".advent-count")).toContainText("Ozdoby 2 z 24");
+  await expect(calendar.locator(".advent-count")).toContainText("Ozdoby 3 z 24");
   await page.keyboard.press("Escape");
+  await expect(door(14)).toHaveClass(/is-suggested/);
   await door(15).click();
   await expect(dialog.locator(".advent-note")).toContainText("Dárek už máš");
   await page.keyboard.press("Escape");
-  today = 16;
+
+  today = 26;
+  await page.clock.setFixedTime(new Date("2026-12-26T21:59:00Z"));
   await page.evaluate(() => window.dispatchEvent(new Event("online")));
-  await expect(door(16)).toHaveAttribute("aria-current", "date");
-  await expect(door(15)).toHaveAccessibleName(/bez odměny/);
-  await expect(door(15)).toHaveAccessibleName(/Dárek s mašlí/);
-  expect(posted).toEqual([15]);
+  await expect(door(24)).toHaveClass(/is-suggested/);
+  await expect(calendar.locator(".advent-status")).toContainText("číslo 24");
+  await door(24).click();
+  await expect(dialog.locator(".advent-collection")).toContainText("Zlatá hvězda");
+  await page.keyboard.press("Escape");
+  await expect(door(23)).toHaveClass(/is-suggested/);
+  await door(24).click();
+  await expect(dialog.locator(".advent-points")).toHaveCount(0);
+  expect(posted).toEqual([12, 15, 24]);
 });
 
 test("Advent ornaments fit the tree and the star crowns all 24 rewards", async ({ page }) => {

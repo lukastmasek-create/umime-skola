@@ -1,5 +1,5 @@
 // Adventní kalendář: čistá logika bez databáze, ať se dá ověřit bez serveru.
-// Okénko se zpřístupní o pražské půlnoci daného dne a zůstane dostupné k procvičování.
+// Okénko se zpřístupní o pražské půlnoci daného dne a zůstane dostupné až do konce akce.
 
 export const ADVENT_DOORS = 24;
 // Kalendář se na úvodní stránce ukazuje od 1. do 26. prosince.
@@ -66,7 +66,7 @@ export function adventClock(now: Date): AdventClock {
 
 export type AdventWindow = { active: false } | { active: true; year: number; today: number };
 
-// `today` je skutečné datum i 25.–26. prosince, kdy už lze jen procvičovat.
+// `today` je skutečné datum i 25.–26. prosince, kdy lze dohnat chybějící odměny.
 export function adventWindow(now: Date): AdventWindow {
   const { year, month, day } = adventClock(now);
   if (!Number.isFinite(year) || month !== 12 || day < 1 || day > ADVENT_LAST_VISIBLE_DAY) return { active: false };
@@ -106,7 +106,5 @@ export function canOpenDoor(day: unknown, today: number): day is number {
     && Number.isInteger(today) && day <= today && today <= ADVENT_LAST_VISIBLE_DAY;
 }
 
-// Na rozdíl od procvičování se odměna nedá vyzvednout zpětně.
-export function canClaimDoor(day: unknown, today: number): day is number {
-  return canOpenDoor(day, today) && day === today;
-}
+// Zpřístupněné okénko má nárok na jednu odměnu do konce akce; vyzvednutí hlídá server.
+export const canClaimDoor = canOpenDoor;
