@@ -225,3 +225,14 @@
   65% { transform: scaleY(.95); }
   82% { transform: scaleY(1.06); }
 }
+
+  body > footer.site-footer.chrome-px:has(.sf-inferno) { box-shadow: none; }
+  body > footer.site-footer.chrome-px:has(.sf-inferno)::before, .sf-inferno ~ .sf-stripe-shade { display: none; }
+  .sf-inferno::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2rem;
+    z-index: 1;
+    background: linear-gradient(#35102a, transparent);
+  }

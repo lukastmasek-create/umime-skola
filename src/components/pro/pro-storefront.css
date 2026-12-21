@@ -5,18 +5,19 @@
 .pro-storefront {
   --ps-bg: #080f2b; --ps-panel: #0e1b37; --ps-ink: #fff3d0; --ps-muted: #b7c8e4;
   --ps-edge: #7393bd; --ps-cyan: #47edfa; --ps-gold: #ffdb70;
-  position: relative; isolation: isolate; overflow: hidden; background: var(--ps-bg); color: var(--ps-ink); padding: 30px 28px 96px; scroll-margin-top: 90px;
+  position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(#315fc0, #142959 440px, #0c142c 100%); color: var(--ps-ink); padding: 30px 28px 96px; scroll-margin-top: 90px;
 }
 .ps-skyline {
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
   width: 100%;
-  height: clamp(350px, 30vw, 520px);
+  height: clamp(320px, 30vw, 520px);
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0, #080f2b 12%, transparent 65%),
-              linear-gradient(#0e173b, #263d75 55%, #1c2653);
-  mask-image: linear-gradient(black 54%, transparent);
+  image-rendering: pixelated;
+  background: radial-gradient(ellipse 42% 72% at 50% 20%, #071538 18%, #102558ed 48%, transparent 98%),
+              url("/home/pro-heaven.webp") center top / 100% 100% no-repeat;
+  mask-image: linear-gradient(black 58%, transparent);
 }
 .pro-storefront::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse at 36% 36%,#13345d55,transparent 55%),radial-gradient(1px 1px at 13% 21%,#ffefbe 95%,transparent),radial-gradient(1px 1px at 75% 36%,#5ce8ff 95%,transparent),radial-gradient(1px 1px at 91% 71%,#ffefbe 95%,transparent); background-size:auto,191px 217px,277px 193px,311px 283px; }
 .pro-storefront :is(h1,h2) { color:var(--ps-ink); font-family:var(--ps-display, var(--font-heading)), sans-serif; text-wrap:balance; }
@@ -38,7 +39,7 @@
 }
 .ps-intro h1 strong { color: var(--ps-gold); text-shadow: 0 4px #9b542b, 0 7px #040c22; }
 .ps-intro svg { width: .93em; color: #ffce42; filter: drop-shadow(0 4px #251831); }
-.ps-subtitle { font-size: 1.07rem; color: #d7e5ff; margin: 14px auto 0; text-wrap: balance; }
+.ps-subtitle { font-size: 1.07rem; color: #d7e5ff; max-width: 39rem; margin: 14px auto 0; text-wrap: balance; }
 .ps-demo { color: var(--ps-gold); font-weight: 800; font-size: 1rem; letter-spacing: .04em; }
 .ps-period {
   display: flex;
@@ -47,7 +48,7 @@
   margin: 0 auto 24px;
   padding: 4px;
   border: 2px solid #536894;
-  border-radius: 12px;
+  border-radius: 24px;
   background: #080f26;
   box-shadow: 0 4px #04091a;
 }
@@ -124,7 +125,7 @@
   height: 100%;
 }
 .ps-scene :is(.ps-dusk, .ps-stars, .ps-village), .ps-scene::after {
-  opacity: var(--lit, 0);
+  opacity: var(--lit, .78);
 }
 .ps-stars {
   fill: #fffce9;
@@ -229,7 +230,7 @@
   /* Hold the current brightness during fade-out instead of resetting every star to white. */
   :root:not([data-motion="off"]) .ps-stars path:not(.ps-meteor) {
     animation: ps-sparkle var(--twinkle, 2.8s) ease-in-out var(--stagger, 0s) infinite backwards;
-    animation-play-state: var(--sparkle, paused);
+    animation-play-state: var(--sparkle, running);
   }
   .ps-stars path:nth-child(2n) { --stagger: .32s; --twinkle: 3.7s; }
   .ps-stars path:nth-child(3n) { --stagger: .16s; --twinkle: 2.3s; }
@@ -288,7 +289,6 @@
 .ps-feature-title { display:block; color:#e6edfb; font-size:1rem; font-weight:600; margin-bottom:7px; }.ps-feature-price { color:var(--ps-gold); font-size:19px; font-weight:750; font-variant-numeric:tabular-nums; }.ps-feature-price small { font-size:1rem; color:var(--ps-muted); font-weight:400; }
 .ps-builder-total { display:flex; align-items:center; gap:20px; flex-wrap:wrap; border:1px solid #6684ab; background:#0e1f3be8; margin:17px 0 0; padding:15px 20px; }.ps-builder-total p { margin:0; font-size:1rem; }.ps-builder-total strong { font-size:23px; color:var(--ps-gold); white-space:nowrap; font-variant-numeric:tabular-nums; }.ps-builder-total p>span { font-size:1rem; color:var(--ps-muted); }.ps-builder-total small { flex:1; min-width:150px; font-size:1rem; line-height:1.6; color:var(--ps-muted); }.ps-builder-total .ps-button { width:auto; font-size:1rem; }
 .ps-free { width:fit-content; max-width:100%; margin:28px auto 0; border:1px solid #edc569; padding:12px 25px; background:#111b2deb; color:var(--ps-ink); font-weight:600; font-size:1rem; text-align:center; }
-.ps-landscape { position:absolute; inset:auto 0 0; height:280px; z-index:-1; pointer-events:none; opacity:.8; mask-image:linear-gradient(transparent,#000 45%); }.ps-landscape .hero-pixel { height:100%; --hp-time:0; }.ps-landscape .hp-land { filter:brightness(.6) saturate(.8); }.ps-landscape .hp-veil { display:none; }
 .ps-dialog {
   width: min(calc(100% - 32px), 780px);
   max-height: calc(100dvh - 32px);
@@ -431,14 +431,13 @@
 @media (max-width: 639px) {
   .pro-storefront { padding: 24px 14px 80px; }
   .ps-period button { padding: 6px 10px; }
-  .ps-skyline { width: 165%; left: -32%; opacity: .7; }
+  .ps-skyline { width: 140%; left: -20%; opacity: .52; }
   .ps-total { text-align: left; }
   .ps-feature { padding: 13px 10px; gap: 6px; }
   .ps-features { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 10px; }
   .ps-builder header p { border: 0; padding: 0; }
   .ps-builder-total { padding: 14px; gap: 10px; }
   .ps-builder-total .ps-button { width: 100%; }
-  .ps-landscape { height: 170px; }
 }
 @media (prefers-reduced-motion: reduce), (hover: none) {
   .pro-storefront .ps-button:enabled:is(:hover,:active) { transform: none; transition: none; }
@@ -581,4 +580,48 @@
   /* On small phones, fit one complete plan beside the fixed row labels. */
   .ps-comparison .ps-comparison-scroll { container-type: inline-size; }
   .ps-comparison table { min-width: calc(300cqw - 2 * min(34vw, 9.3rem)); }
+}
+
+.ps-intro { text-shadow: 0 2px 4px #041439, 0 0 12px #041439; }
+.ps-icon { display: inline-block; vertical-align: -.1em; width: 1.1em; height: 1.1em; margin-right: .25em; color: var(--halo, currentColor); }
+.ps-clouds { opacity: .72; }
+.ps-tier-family .ps-clouds { top: -9%; }
+.ps-tier-school .ps-clouds { top: 5%; }
+.ps-tier.is-selected .ps-scene { --lit: 1; }
+.ps-tier, .ps-tier-inner, .ps-dialog, .ps-feature { clip-path: none; border-radius: 22px; }
+.ps-tier-inner { border-radius: 19px; overflow: hidden; }
+.pro-storefront .ps-button-gold:focus-visible { outline: 3px solid white; }
+.ps-tier { box-shadow: 0 6px #081632, 0 12px 24px #02092455; }
+.ps-tier.is-selected { box-shadow: 0 6px #116b94, 0 0 28px #47edfa55; }
+.ps-period button, .ps-selected, .ps-dialog-close { border-radius: 20px; }
+.ps-comparison thead button {
+  width: 100%; min-height: 44px; cursor: pointer; background: #234471; color: white; padding: 6px;
+}
+.ps-comparison button[aria-pressed=true] { background: #91f6ff; color: #092044; }
+.pro-storefront :is(.ps-tier-action, .ps-button, .ps-comparison button, .ps-dialog button) {
+  clip-path: none;
+  border-radius: 18px;
+  box-shadow: inset 0 2px #ffffff57, inset 0 -3px #10143536, 0 4px #04122e, 0 6px 6px #0004;
+}
+.pro-storefront :is(.ps-tier-action, .ps-button-gold) {
+  box-shadow: inset 0 3px #ffffff75, 0 5px var(--rim, #b57020), 0 8px 8px #0005;
+}
+.ps-tier.is-selected .ps-tier-action { --rim: #b57020; }
+.ps-comparison button:hover, .ps-tier:hover .ps-tier-action { filter: brightness(1.13); }
+.pro-storefront button:not(:disabled):active:not(.ps-tier-hit), .ps-tier:active .ps-tier-action {
+  box-shadow: inset 0 3px #030c3038, 0 1px #04122e;
+}
+@keyframes ps-drift { from { translate: -12% 0; } to { translate: 12% 0; } }
+@keyframes ps-float { to { translate: 0 -5px; rotate: 5deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) {
+    .ps-clouds { animation: ps-drift 14s steps(38) infinite alternate; }
+    .ps-tier-family .ps-clouds { animation-delay: -12s; }
+    .ps-tier-school .ps-clouds { animation-delay: -6s; }
+    .ps-intro svg { animation: ps-float 2.4s ease-in-out infinite alternate; }
+    .pro-storefront :is(.ps-tier, .ps-tier-action, .ps-icon, button:not(.ps-tier-hit)) { transition: translate .18s, filter .18s, rotate .2s, box-shadow .18s; }
+    .ps-tier:focus-within, .ps-tier:hover { translate: 0 -5px; }
+    .ps-tier:hover .ps-icon, .ps-comparison button:hover .ps-icon { rotate: -10deg; translate: 0 -2px; }
+    .pro-storefront button:enabled:active:not(.ps-tier-hit), .ps-tier:active .ps-tier-action { translate: 0 3px; }
+  }
 }

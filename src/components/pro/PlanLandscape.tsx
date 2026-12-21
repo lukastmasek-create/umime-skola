@@ -6,19 +6,19 @@ import type { CheckoutPlan } from "@/lib/pro-checkout";
 type World = Exclude<CheckoutPlan, "custom">;
 const palettes = {
   individual: {
-    sky: ["#090e39", "#5134a2", "#fc97c4"], moon: "#fff2cf", light: "#ffb8ed",
+    sky: ["#362484", "#9864ea", "#ffd2bd"], moon: "#fff2cf", light: "#ffb8ed",
     stars: [[14, 14], [56, 22], [125, 12], [34, 6], [70, 10], [141, 27]],
     hills: ["#8950a4", "#543589", "#382766"], pine: "#1d1b4c", leaf: "#8961cf",
     water: "#171337", roof: "#6241b6", wall: "#9570bd", shadow: "#453577",
   },
   family: {
-    sky: ["#041637", "#086281", "#ffdf9a"], moon: "#fff9c1", light: "#95ffe0",
+    sky: ["#14529b", "#32bdda", "#ffefb5"], moon: "#fff9c1", light: "#95ffe0",
     stars: [[21, 21], [66, 12], [136, 25], [35, 8], [91, 19], [115, 6]],
     hills: ["#448c99", "#256c83", "#155061"], pine: "#072d41", leaf: "#38bb92",
     water: "#081f31", roof: "#bc4933", wall: "#da8853", shadow: "#803e3d",
   },
   school: {
-    sky: ["#180f42", "#8b416f", "#ffda74"], moon: "#fff5ac", light: "#ffdc74",
+    sky: ["#532987", "#ee8193", "#ffe892"], moon: "#fff5ac", light: "#ffdc74",
     stars: [[16, 16], [65, 24], [125, 10], [49, 7], [96, 13], [137, 24]],
     hills: ["#c16369", "#904969", "#613967"], pine: "#331e42", leaf: "#ee8651",
     water: "#21152b", roof: "#2b4384", wall: "#f7b467", shadow: "#a95447",
@@ -248,6 +248,12 @@ export function PlanLandscape({ tier }: { tier: World }) {
             d={i % 2 ? "M0 -2h1v2h2v1h-2v2H0V1h-2V0h2Z" : "M0 -4h1v3h1v1h2v1H2v1H1v3H0V2h-1V1h-2V0h2v-1h1Z"} />
         ))}
         <path className="ps-meteor" d="M0 0h3v1H0zm3 -1h3v1H3zm3 -1h3v1H6zm3 -1h3v1H9zm3 -1h3v1h-3z" />
+      </svg>
+      <svg className="ps-clouds" viewBox="0 0 160 82" preserveAspectRatio="none" shapeRendering="crispEdges">
+        {[[-15,28], [53,14], [120,32]].map(([x,y]) => <g key={x} transform={`translate(${x} ${y})`}>
+          <path fill="#fff5df" d="M0 9h6V6h5V3h4V0h9v2h4v4h6v2h5v2h5v2H0Z" />
+          <path fill="#d5c9ff" d="M3 11h10V9h5V6h8v2h5v2h9v2H3Zm8 3h16v1H11Z" />
+        </g>)}
       </svg>
       <canvas ref={night} width="160" height="82" />
       <canvas ref={village} className="ps-village" width="160" height="82" />

@@ -6,7 +6,6 @@ import { auth } from "@/lib/auth";
 import { hasPro } from "@/lib/pro-server";
 import { ProPixelIcon } from "@/components/pro/ProPixelIcon";
 import { getProText } from "@/i18n/pro";
-import { ReviewRound } from "@/components/pro/ReviewRound";
 import { getProToolsText } from "@/i18n/pro-tools";
 import { featureAvailableIn, featuresForTab } from "@/lib/pro-tools/features";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -38,16 +37,6 @@ export default async function ProPage({ params }: { params: Promise<{ locale: st
     status = "guest";
   }
 
-  const cs = locale === "cs";
-  const sample = cs ? [
-    { front: "Kolik je 15 % z 200?", back: "30", explanation: "Deset procent je 20 a dalších pět procent je 10." },
-    { front: "Jak se nazývá přeměna vody v led?", back: "Tuhnutí neboli mrznutí." },
-    { front: "Které město je hlavním městem Polska?", back: "Varšava" },
-  ] : [
-    { front: "What is 15% of 200?", back: "30", explanation: "Ten percent is 20 and another five percent is 10." },
-    { front: "What is the change from liquid water to ice called?", back: "Freezing" },
-    { front: "What is the capital of Poland?", back: "Warsaw" },
-  ];
   const tools = getProToolsText(locale as Locale);
 
   return (
@@ -82,19 +71,6 @@ export default async function ProPage({ params }: { params: Promise<{ locale: st
             </table>
           </div>
         </section>
-
-        {(cs || locale === "en") && (
-          <section className="pro-preview" aria-labelledby="pro-preview-title">
-            <div>
-              <ProPixelIcon name="poznamky" />
-              <h2 id="pro-preview-title">{cs ? "Zkus si tři kartičky" : "Try three flashcards"}</h2>
-              <p>{cs
-                ? "Odpověz, odkryj řešení a vyber, co si chceš zopakovat. V PRO takhle procvičíš vlastní poznámky i otázky ze sešitu chyb."
-                : "Answer, reveal the solution and choose what to retry. In PRO you can practise with your own notes and mistake notebook."}</p>
-            </div>
-            <ReviewRound cards={sample} locale={locale} />
-          </section>
-        )}
 
         <ProTabs locale={locale as Locale} active="pro" />
 

@@ -11,6 +11,15 @@ import { PlanLandscape } from "./PlanLandscape";
 type Initial = { plan: CheckoutPlan; yearly: boolean; selected: string[] };
 const TIERS = ["individual", "family", "school"] as const;
 
+function PlanIcon({ tier }: { tier: typeof TIERS[number] }) {
+  const paths = {
+    individual: "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z",
+    family: "M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 20a6.5 6 0 0 1 13 0ZM15 5a3.5 3.5 0 0 1 0 7m1 2q6 0 6 6h-5",
+    school: "M2 9l10-6 10 6-10 5ZM6 12v5q6 5 12 0v-5m4-3v8",
+  };
+  return <svg className="ps-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"><path d={paths[tier]} /></svg>;
+}
+
 export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; initial: Initial }) {
   const [selected, setSelected] = useState(initial.selected);
   const [yearly, setYearly] = useState(initial.yearly);
@@ -45,7 +54,7 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
     const featureColumn = headers?.[0];
     const planColumn = headers?.[index + 1];
     if (!scroller || !featureColumn || !planColumn) return;
-    // Keep the plan beside the pinned label, without moving the page or selecting a plan.
+    setPlan(TIERS[index]);
     scroller.scrollLeft = index === 0 ? 0 :
       scroller.scrollLeft + planColumn.getBoundingClientRect().left -
       featureColumn.getBoundingClientRect().right;
@@ -119,7 +128,7 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
             <div className="ps-tier-inner">
               <PlanLandscape tier={tier} />
               {active && <span className="ps-selected">✓ {cs ? "Vybráno" : "Selected"}</span>}
-              <h2>{names[tier]}</h2>
+              <h2><PlanIcon tier={tier} />{names[tier]}</h2>
               <p className="ps-tier-subtitle">{subtitles[index]}</p>
               <div className="ps-tier-price">
                 <p><strong>{amount}</strong><span> / {period}</span></p>
@@ -158,14 +167,17 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
     <details className="ps-comparison ps-frame">
       <summary>{cs ? "Porovnat tarify" : "Compare plans"} <span aria-hidden>+</span></summary>
       {comparisonClipped && <div className="ps-comparison-nav">
-        <p id={`${comparisonId}-hint`}>{cs ? "Posuň tabulku do strany nebo přejdi přímo na tarif." : "Scroll the table sideways or jump to a plan."}</p>
+        <p id={`${comparisonId}-hint`}>{cs ? "Posuň tabulku do strany nebo vyber tarif." : "Scroll the table sideways or select a plan."}</p>
         <div role="group" aria-label={cs ? "Přejít na tarif" : "Jump to a plan"}>
-          {TIERS.map((tier, index) => <button key={tier} type="button" aria-controls={comparisonId} onClick={() => jumpToPlan(index)}>{names[tier]}</button>)}
+          {TIERS.map((tier, index) => <button key={tier} type="button" aria-controls={comparisonId} aria-pressed={tier === plan} onClick={() => jumpToPlan(index)}>{names[tier]}</button>)}
         </div>
       </div>}
       <div ref={comparisonScroll} id={comparisonId} className="ps-comparison-scroll" role="region" aria-label={cs ? "Porovnání tarifů" : "Plan comparison"} aria-describedby={comparisonClipped ? `${comparisonId}-hint` : undefined} tabIndex={0}>
         <table ref={comparisonTable}>
-          <thead><tr><td />{TIERS.map(tier => <th key={tier} scope="col" data-selected={tier === plan}>{names[tier]}{tier === plan && <span className="ps-comparison-selected">{cs ? "Vybráno" : "Selected"}</span>}</th>)}</tr></thead>
+          <thead><tr><td />{TIERS.map(tier => <th key={tier} scope="col" data-selected={tier === plan}>
+            <button type="button" aria-pressed={tier === plan} onClick={() => setPlan(tier)}><PlanIcon tier={tier} />{names[tier]}</button>
+            {tier === plan && <span className="ps-comparison-selected">{cs ? "Vybráno" : "Selected"}</span>}
+          </th>)}</tr></thead>
           <tbody>{comparison.map(row => <tr key={row.label}>
             <th scope="row">{row.label}</th>
             {row.values.map((value, index) => <td key={TIERS[index]} data-selected={TIERS[index] === plan}>{Array.isArray(value) ? <ul>{value.map(perk => <li key={perk}>{perk}</li>)}</ul> : value}</td>)}

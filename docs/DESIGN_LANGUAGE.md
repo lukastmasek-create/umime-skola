@@ -16,13 +16,13 @@ Take the brief response of Osmisměrka as the reference: a quiet lift on a fine 
 
 Keep the three plans as full-bleed pixel landscapes. `PlanLandscape.tsx` paints the observatory, lodge and school in code. The scene splits at the waterline so the lake can grow with the HTML copy without stretching the buildings. Prices and names stay readable in both themes. Each plan has one native button covering the card. First select a plan, then activate the selected card to try the payment demo. Keep the demo notice visible and preserve the annual-only school plan.
 
-Keep all three landscapes dark at rest, including the selected plan. Leave the buildings faintly visible and the price glow steady. On fine-pointer hover or keyboard focus, reveal the stars, then the buildings and their reflection. Give touch presses a quick response. Both reduced-motion preferences switch between still scenes immediately.
+Generate the floating palaces with `python umime-art/scripts/pro_heaven.py`. Keep the three scenes visible at rest with stepped drifting clouds, stars and a brighter selected scene. Use outlined plan icons, rounded raised actions and static feedback with either reduced-motion preference. The shared locale footer uses the homepage inferno on all routes.
 
-Use one compact Free and PRO table and one linked tool directory. The flashcard sample uses the same self-assessment round as the mistake notebook and notes importer. Sample content must stay separate from account data. Keep the study calendar download local to the browser.
+Keep one compact Free and PRO table and one linked tool directory. Keep the study calendar download local to the browser.
 
 ## PRO tariff comparison (2026-12-01)
 
-The expandable “Porovnat tarify” in `PaymentDemo.tsx` uses scoped `.ps-comparison` styles in `pro-storefront.css`: opaque navy surfaces in both themes, readable light Onest text, stepped cyan neon edging and distinct vertical dividers between Individual, Family and School. Keep selected-column tint restrained, with a localized selected badge. Benefits use separate list items, and the table scrolls within its keyboard-focusable region on narrow screens. Preserve pricing, billing switches and selection behavior.
+The expandable “Porovnat tarify” in `PaymentDemo.tsx` uses scoped `.ps-comparison` styles in `pro-storefront.css`: opaque navy surfaces in both themes, readable light Onest text, stepped cyan neon edging and distinct vertical dividers between Individual, Family and School. Keep selected-column tint restrained, with a localized selected badge. Benefits use separate list items, and the table scrolls within its keyboard-focusable region on narrow screens. Header buttons and mobile shortcuts select the same plan as the cards without opening checkout.
 
 User-approved visual direction, 2026-11-30: keep the generated 16-bit medieval pixel scenes, but integrate their cards with the overall website: navy panels, cream Onest labels, yellow/coral/blue/mint accents, compact spacing and raised accent-colored actions. No tape. The previous standalone parchment-and-wood treatment was replaced at the user's request.
 

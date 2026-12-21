@@ -188,16 +188,7 @@ body:has(> main.world > .home-landscape) {
     color: #fff0c0;
     text-shadow: 0 3px #1a0b22, 0 0 8px #1a0b22, 0 0 16px #c63915;
   }
-  body > footer.site-footer.chrome-px:has(.sf-inferno) { box-shadow: none; }
-  body > footer.site-footer.chrome-px:has(.sf-inferno)::before, .sf-inferno ~ .sf-stripe-shade { display: none; }
-  .sf-inferno::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2rem;
-    z-index: 1;
-    background: linear-gradient(#35102a, transparent);
-  }
+
 }
 @media (forced-colors: active), print {
   .winter-world, .descent-scene, .home-landscape .home-panorama::before { display: none; }
