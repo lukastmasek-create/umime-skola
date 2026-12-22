@@ -98,3 +98,32 @@ test("direct and invalid lesson scopes keep clean navigation", async ({ page }) 
   await expect(page.locator(".materials-trail-index")).toHaveAttribute("href", index);
   await expect(page.locator(".materials-trail").getByRole("link", { name: "Fyzika", exact: true })).toHaveAttribute("href", index + "/fyzika#uroven-2");
 });
+
+
+test("Czech lesson text keeps its language in a localized Materials interface", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  for (const locale of ["en", "cs"]) {
+    await page.goto(`/${locale}/materialy/matematika/zlomky-zaklad`);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    const lesson = page.locator("article.materials-reading");
+    await expect(lesson.locator("h1")).toHaveAttribute("lang", "cs");
+    await expect(lesson.locator(".materials-lead")).toHaveAttribute("lang", "cs");
+    await expect(lesson.locator("aside ul")).toHaveAttribute("lang", "cs");
+
+    const uiLanguages = await lesson.locator(
+      ".materials-trail-index, #obsah-tematu, aside h2",
+    ).evaluateAll(nodes => nodes.map(node => node.closest("[lang]")?.getAttribute("lang")));
+    expect(uiLanguages).toEqual([locale, locale, locale]);
+
+    const firstSection = lesson.locator('.materials-contents a[href="#sekce-1"]');
+    await expect(firstSection).toHaveAttribute("lang", "cs");
+    const heading = lesson.locator("#sekce-1");
+    await expect(heading).toHaveAttribute("lang", "cs");
+    await expect(heading).toHaveText(await firstSection.innerText());
+    await firstSection.press("Enter");
+    await expect(page).toHaveURL(/#sekce-1$/);
+    await expect(heading).toBeFocused();
+  }
+});
