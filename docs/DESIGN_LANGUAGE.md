@@ -14,9 +14,9 @@ Take the brief response of Osmisměrka as the reference: a quiet lift on a fine 
 
 ## UčímePRO storefront
 
-Keep the three plans as full-bleed pixel landscapes. `PlanLandscape.tsx` paints the observatory, lodge and school in code. The scene splits at the waterline so the lake can grow with the HTML copy without stretching the buildings. Prices and names stay readable in both themes. Each plan has one native button covering the card. First select a plan, then activate the selected card to try the payment demo. Keep the demo notice visible and preserve the annual-only school plan.
+Use the continuous palace sky behind the entire Pro page. The three cards feature a telescope observatory, family homes and a clock tower with matching winged star, heart and book badges. Prices and names stay readable in both themes. Each plan has one native button covering the card. First select a plan, then activate the selected card to try the payment demo. Keep the demo notice visible and preserve the annual-only school plan.
 
-Generate the floating palaces with `python umime-art/scripts/pro_heaven.py`. Keep the three scenes visible at rest with stepped drifting clouds, stars and a brighter selected scene. Use outlined plan icons, rounded raised actions and static feedback with either reduced-motion preference. The shared locale footer uses the homepage inferno on all routes.
+Generate the floating palaces, scenes and badges with `python umime-art/scripts/pro_heaven.py`. Keep the three scenes visible at rest with stepped drifting clouds, stars and a brighter selected scene. Use outlined plan icons, rounded raised actions and static feedback with either reduced-motion preference. The shared locale footer uses the homepage inferno on all routes.
 
 Keep one compact Free and PRO table and one linked tool directory. Keep the study calendar download local to the browser.
 

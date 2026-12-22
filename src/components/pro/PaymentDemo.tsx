@@ -6,18 +6,13 @@ import { checkoutPrice, type CheckoutPlan } from "@/lib/pro-checkout";
 import { useExitPresence } from "@/lib/use-exit-presence";
 import { PRO_ITEMS } from "@/lib/pro-prices";
 import { ProPixelIcon } from "@/components/pro/ProPixelIcon";
-import { PlanLandscape } from "./PlanLandscape";
+import Image from "next/image";
 
 type Initial = { plan: CheckoutPlan; yearly: boolean; selected: string[] };
 const TIERS = ["individual", "family", "school"] as const;
 
 function PlanIcon({ tier }: { tier: typeof TIERS[number] }) {
-  const paths = {
-    individual: "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z",
-    family: "M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 20a6.5 6 0 0 1 13 0ZM15 5a3.5 3.5 0 0 1 0 7m1 2q6 0 6 6h-5",
-    school: "M2 9l10-6 10 6-10 5ZM6 12v5q6 5 12 0v-5m4-3v8",
-  };
-  return <svg className="ps-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"><path d={paths[tier]} /></svg>;
+  return <Image className="ps-icon" src={`/home/pro-${tier}-badge.webp`} width={40} height={24} alt="" unoptimized />;
 }
 
 export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; initial: Initial }) {
@@ -126,7 +121,13 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
         return (
           <article className={`ps-frame ps-tier ps-tier-${tier} ${active ? "is-selected" : ""}`} key={tier}>
             <div className="ps-tier-inner">
-              <PlanLandscape tier={tier} />
+              <div className="ps-world" aria-hidden="true">
+                <Image src={`/home/pro-${tier}.webp`} alt="" fill unoptimized />
+                <svg className="ps-clouds" viewBox="0 0 180 92" preserveAspectRatio="none" shapeRendering="crispEdges">
+                  <path fill="#fff7df" d="M0 29h7v-4h5v-3h10v3h6v4h7v2H0zm140 14h6v-4h8v-4h8v3h4v3h8v4h-34z" />
+                  <path fill="#e1d7ff" d="M4 31h25v2H4zm141 14h22v2h-22z" />
+                </svg>
+              </div>
               {active && <span className="ps-selected">✓ {cs ? "Vybráno" : "Selected"}</span>}
               <h2><PlanIcon tier={tier} />{names[tier]}</h2>
               <p className="ps-tier-subtitle">{subtitles[index]}</p>

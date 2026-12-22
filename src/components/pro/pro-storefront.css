@@ -5,8 +5,24 @@
 .pro-storefront {
   --ps-bg: #080f2b; --ps-panel: #0e1b37; --ps-ink: #fff3d0; --ps-muted: #b7c8e4;
   --ps-edge: #7393bd; --ps-cyan: #47edfa; --ps-gold: #ffdb70;
-  position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(#315fc0, #142959 440px, #0c142c 100%); color: var(--ps-ink); padding: 30px 28px 96px; scroll-margin-top: 90px;
+  position: relative; isolation: isolate; overflow: hidden;  color: var(--ps-ink); padding: 30px 28px 96px; scroll-margin-top: 90px;
 }
+.pro-storefront, :root .pro-pixel-page {
+  background: #354c9a;
+  position: relative;
+  isolation: isolate;
+}
+.pro-pixel-page .pro-storefront { background: transparent; }
+:root .pro-pixel-page::before, .pro-storefront::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  image-rendering: pixelated;
+  background: linear-gradient(#233d8844, #10194c88), url("/home/pro-world.webp") center top / max(100%, 880px) auto repeat-y;
+}
+.pro-pixel-page .pro-storefront::after { display: none; }
 .ps-skyline {
   position: absolute;
   z-index: -1;
@@ -74,14 +90,13 @@
 .ps-tier {
   --halo: #d6afff;
   --rim: #8958cf;
-  --night: #171337;
   --horizon: clamp(160px, 15vw, 206px);
   display: grid;
   padding: 3px;
   background: linear-gradient(140deg, var(--halo), var(--rim) 36%, #384469 65%, var(--halo));
 }
-.ps-tier-family { --halo: #85ffdf; --rim: #2a9fa3; --night: #081f31; }
-.ps-tier-school { --halo: #ffda84; --rim: #cd7643; --night: #21152b; }
+.ps-tier-family { --halo: #85ffdf; --rim: #2a9fa3; }
+.ps-tier-school { --halo: #ffda84; --rim: #cd7643; }
 .ps-tier.is-selected { background: linear-gradient(140deg, #edffff, var(--ps-cyan) 24%, #29c5dd 70%, #aaffff); }
 .ps-tier-inner {
   position: relative;
@@ -90,55 +105,26 @@
   flex-direction: column;
   min-width: 0;
   padding: var(--horizon) clamp(18px, 2vw, 32px) 24px;
-  background: var(--night);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--rim) 48%, #234ba5) var(--horizon), #14265b 62%, #101a45);
   clip-path: var(--ps-cut);
   overflow-wrap: anywhere;
 }
 .ps-world {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: #060c20;
-}
-.ps-world canvas {
-  display: block;
-  width: 100%;
-  image-rendering: pixelated;
-}
-.ps-world .ps-water {
-  height: calc(100% - var(--horizon));
-  opacity: .56;
-  mask-image: linear-gradient(90deg, black, #0006 23% 77%, black);
-}
-.ps-scene {
-  position: relative;
+  inset: 0 0 auto;
   height: var(--horizon);
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--rim) 24%, #080f28), #04091b 75%);
+  image-rendering: pixelated;
+  border-bottom: 3px solid #ffe599;
 }
-.ps-scene > *, .ps-scene::after {
+.ps-world img { object-fit: fill; }
+.ps-clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ps-world::after {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.ps-scene :is(.ps-dusk, .ps-stars, .ps-village), .ps-scene::after {
-  opacity: var(--lit, .78);
-}
-.ps-stars {
-  fill: #fffce9;
-  filter: drop-shadow(0 0 2px white) drop-shadow(0 0 6px var(--halo));
-}
-.ps-meteor { opacity: 0; }
-.ps-scene::after {
-  content: "";
-  background:
-    radial-gradient(ellipse 20% 6% at 50% 95%, #ffbc498c, transparent),
-    radial-gradient(ellipse 23% 22% at 50% 73%, #ffae4859, transparent),
-    radial-gradient(ellipse 50% 9% at 50% 89%, color-mix(in srgb, var(--halo) 30%, transparent), transparent);
-  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, white 30%, #fff8cc88 57%, transparent) 16% 21% / 10px 10px no-repeat,
+              radial-gradient(closest-side, white 30%, #fff8cc88 57%, transparent) 74% 44% / 8px 8px no-repeat;
 }
 .ps-selected {
   position: absolute;
@@ -203,58 +189,10 @@
 .ps-tier-hit { appearance: none; z-index: 1; position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; cursor: pointer; background: transparent; border: 0; }
 .pro-storefront .ps-tier .ps-tier-hit:focus-visible { outline: 4px solid white; outline-offset: -8px; }
 .ps-tier:has(.ps-tier-hit:active) .ps-tier-action { box-shadow: inset 0 4px #10072c55; }
-/* Light follows the interaction, independently of the selected plan. */
-.ps-tier:has(.ps-tier-hit:is(:focus-visible, :active)) .ps-scene {
-  --lit: 1;
-  --sparkle: running;
-  --meteor: ps-meteor;
-}
-@media (hover: hover) and (pointer: fine) {
-  .ps-tier:hover .ps-tier-action { filter: brightness(1.12); }
-  .ps-tier:hover .ps-scene {
-    --lit: 1;
-    --sparkle: running;
-    --meteor: ps-meteor;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* Delay only the entrance so a quick sweep across the plans fades out immediately. */
-  :root:not([data-motion="off"]) .ps-scene :is(.ps-dusk, .ps-stars, .ps-village),
-  :root:not([data-motion="off"]) .ps-scene::after {
-    transition: opacity calc(420ms + var(--lit, 0) * var(--rise, 0ms)) cubic-bezier(.22,.68,.26,1)
-      calc(var(--lit, 0) * var(--lag, 0ms));
-  }
-  .ps-dusk { --rise: 480ms; }
-  .ps-village { --rise: 460ms; --lag: 140ms; }
-  .ps-scene::after { --rise: 520ms; --lag: 380ms; }
-  /* Hold the current brightness during fade-out instead of resetting every star to white. */
-  :root:not([data-motion="off"]) .ps-stars path:not(.ps-meteor) {
-    animation: ps-sparkle var(--twinkle, 2.8s) ease-in-out var(--stagger, 0s) infinite backwards;
-    animation-play-state: var(--sparkle, running);
-  }
-  .ps-stars path:nth-child(2n) { --stagger: .32s; --twinkle: 3.7s; }
-  .ps-stars path:nth-child(3n) { --stagger: .16s; --twinkle: 2.3s; }
-  .ps-stars path:nth-child(5) { --stagger: .48s; }
-  :root:not([data-motion="off"]) .ps-meteor {
-    animation: var(--meteor, none) 840ms ease-out 520ms;
-  }
-  @media (hover: none) {
-    :root:not([data-motion="off"]) .ps-tier:active .ps-scene > *,
-    :root:not([data-motion="off"]) .ps-tier:active .ps-scene::after {
-      transition-duration: 100ms;
-      transition-delay: 0ms;
-    }
-  }
-}
 @keyframes ps-sparkle {
   0%, 100% { opacity: .22; }
   14%, 72% { opacity: 1; }
   46% { opacity: .56; }
-}
-@keyframes ps-meteor {
-  0% { opacity: 0; transform: translate(102px, 1px); }
-  22% { opacity: 1; }
-  100% { opacity: 0; transform: translate(43px, 21px); }
 }
 .ps-button { min-height:44px; padding:10px 13px; width:100%; font-size:1rem; font-weight:750; text-align:center; position:relative; cursor:pointer; transition:transform 160ms,filter 160ms,background-color 160ms; border-radius:0; }
 .ps-button span { margin-left:5px; }
@@ -583,11 +521,13 @@
 }
 
 .ps-intro { text-shadow: 0 2px 4px #041439, 0 0 12px #041439; }
-.ps-icon { display: inline-block; vertical-align: -.1em; width: 1.1em; height: 1.1em; margin-right: .25em; color: var(--halo, currentColor); }
+.ps-icon { display: inline-block; vertical-align: -.12em; width: 1.8em; height: auto; margin-right: .2em; image-rendering: pixelated; }
 .ps-clouds { opacity: .72; }
 .ps-tier-family .ps-clouds { top: -9%; }
 .ps-tier-school .ps-clouds { top: 5%; }
-.ps-tier.is-selected .ps-scene { --lit: 1; }
+.ps-tier-inner h2 { padding-top: 14px; }
+.ps-tier:is(:hover, :focus-within) .ps-world img { filter: brightness(1.09); }
+.ps-comparison thead .ps-icon { display: block; margin: 0 auto 4px; }
 .ps-tier, .ps-tier-inner, .ps-dialog, .ps-feature { clip-path: none; border-radius: 22px; }
 .ps-tier-inner { border-radius: 19px; overflow: hidden; }
 .pro-storefront .ps-button-gold:focus-visible { outline: 3px solid white; }
@@ -615,6 +555,9 @@
 @keyframes ps-float { to { translate: 0 -5px; rotate: 5deg; } }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) {
+    .ps-world::after { animation: ps-sparkle 3s infinite; }
+    .ps-world img { transition: scale .45s, filter .3s; }
+    .ps-tier:is(:hover, :focus-within) .ps-world img { scale: 1.06; }
     .ps-clouds { animation: ps-drift 14s steps(38) infinite alternate; }
     .ps-tier-family .ps-clouds { animation-delay: -12s; }
     .ps-tier-school .ps-clouds { animation-delay: -6s; }
