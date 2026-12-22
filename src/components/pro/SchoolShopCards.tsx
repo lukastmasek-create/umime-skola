@@ -4,7 +4,7 @@ import { FEATURE_COLORS } from "@/components/pro/ProToolPile";
 
 // Nástroje školního tarifu jako karty v Obchodu (stejný vzhled jako karty UčímePRO).
 // Každá karta vede rovnou na svou záložku v /pro/skola přes #kotvu.
-const SCHOOL_TOOLS = [
+export const SCHOOL_TOOLS = [
   { id: "gaps", icon: "skola-mezery", title: "Mapa mezer", text: "Kde má třída nejvíc potíží. U každého tématu je hotová 20minutová lekce." },
   { id: "live", icon: "skola-soubeh", title: "Souběžná hodina", text: "Zadej cvičení a sleduj, kdo je kde, v reálném čase." },
   { id: "test", icon: "skola-test", title: "Nepsaný test", text: "Krátký test bez stresu, hned vyhodnocený." },

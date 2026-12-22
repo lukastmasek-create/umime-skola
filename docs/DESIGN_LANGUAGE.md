@@ -18,7 +18,7 @@ Use the continuous palace sky behind the entire Pro page. The three cards featur
 
 Generate the floating palaces, scenes and badges with `python umime-art/scripts/pro_heaven.py`. Keep the three scenes visible at rest with stepped drifting clouds, stars and a brighter selected scene. Use outlined plan icons, rounded raised actions and static feedback with either reduced-motion preference. The shared locale footer uses the homepage inferno on all routes.
 
-Keep one compact Free and PRO table and one linked tool directory. Keep the study calendar download local to the browser.
+Keep one compact Free and PRO table and a linked directory grouped by plan. Use ToolScene in the builder and directory. Keep teacher cards linked to their SchoolTools hash and filter tools by locale. Keep the study calendar download local to the browser.
 
 ## PRO tariff comparison (2026-12-01)
 

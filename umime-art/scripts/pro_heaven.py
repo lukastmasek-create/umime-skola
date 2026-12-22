@@ -50,6 +50,34 @@ for x,y in [(45,52),(510,144),(105,228),(460,311)]:
 world.save(h.OUT/"pro-world.webp",lossless=True)
 
 ink = "#30255f"
+def gardens(d, base, positions):
+    for x in positions:
+        height = h.rand(8,18)
+        d.line((x,base-height,x,base),ink,2)
+        for j in range(height-3):
+            r = min(4,1+j//3)
+            y = base-height+j
+            d.line((x-r,y,x+r,y),"#195785")
+            d.line((x-r,y,x,y),"#42c5a6")
+            d.point((x-r,y),"#adffd4")
+        for u in range(x-5,x+6):
+            y = base-h.rand(0,3)
+            d.line((u,y,u,base),"#208480")
+            d.point((u,y),h.rng.choice((h.PEARL,h.WHITE,"#ff6587")))
+
+def ornaments(d, base):
+    for x in (9,171):
+        for j,c in enumerate((h.SHADE,h.WHITE,h.ICE,h.SKY,h.BLUE,h.WHITE)):
+            d.line((x+j,base,x+j,92),c)
+        d.line((x,base-25,x,base),h.BRONZE)
+        d.polygon([(x,base-24),(x+9,base-22),(x+6,base-19),(x+9,base-16),(x,base-18)],"#ff5881")
+        h.glint(x,base-25,2)
+    for x,y in [(25,15),(35,10),(145,23)]:
+        d.line([(x-4,y-2),(x-2,y-2),(x,y),(x+2,y-1),(x+4,y-1)],h.WHITE)
+    for x in range(7,175,8):
+        d.rectangle((x,base-2,x+2,base+1),h.HONEY)
+        d.point((x+1,base-2),h.WHITE)
+
 for tier, colors in [
     ("individual", ["4933ac","ac91ff","ffceaa"]),
     ("family", ["1376c8","68e6ec","fff3bf"]),
@@ -61,7 +89,12 @@ for tier, colors in [
     for r,c in [(30,h.PEARL),(27,h.WHITE),(22,h.PEARL)]:
         d.ellipse((90-r,41-r,90+r,41+r),outline=c)
     h.cloud_bank(59,15,(h.WHITE,h.MARBLE,h.LILAC,h.SHADE))
+    for x in (23, 157):
+        h.tower(x,32,5,66)
+        h.tower(x-8,43,3,66)
+        h.tower(x+8,40,4,66)
     h.bridge(6,174,66)
+    ornaments(d,66)
     if tier == "individual":
         for x in (61,119):
             h.tower(x,43,6,69)
@@ -96,6 +129,9 @@ for tier, colors in [
         d.polygon([(53,50),(90,37),(127,50)],h.GOLD,ink)
         d.line((54,51,126,51),h.PEARL,2)
         h.glint(90,45,3)
+    gardens(d,63,[4,18,32,39,141,148,162,176])
+    for x in range(48,135,12):
+        h.glint(x,67,1)
     h.cloud_bank(81,16,(h.WHITE,h.MARBLE,"#ffcbb9",h.LILAC,h.SHADE))
     scene.save(h.OUT/f"pro-{tier}.webp",lossless=True)
 
@@ -122,3 +158,51 @@ for tier, colors in [
     edge.putalpha(badge.getchannel("A").filter(ImageFilter.MaxFilter(3)))
     edge.alpha_composite(badge)
     edge.save(h.OUT/f"pro-{tier}-badge.webp",lossless=True)
+
+# One landscape for each function, with a clear centre for its animated symbol.
+out = h.OUT / "pro-scenes"
+out.mkdir(exist_ok=True)
+names = """doucovatel plan zkouska fotka ustni sesit-chyb poznamky vyslovnost offline
+rodina souboj prazdniny skola-mezery skola-soubeh skola-test skola-zadani skola-exit
+skola-suplovani skola-schuzka skola-tempo skola-obsah skola-dilna skola-podpora"""
+palettes = [
+    ["312588","845cf2","ffb7bd"], ["0e4caa","20bfe6","fff6ac"],
+    ["913f89","ff8979","ffef92"], ["10487e","24bca1","edfda5"],
+    ["242361","5952c7","ff8bbc"], ["8035a2","e373d5","ffdbb0"],
+]
+for i,name in enumerate(names.split()):
+    art,d = sky(160,72,palettes[i%6])
+    for _ in range(50):
+        d.point((h.rand(0,159),h.rand(0,39)),h.ICE)
+    for x in (15,39,119,145):
+        h.glint(x,h.rand(4,17),h.rand(1,2))
+    for r in (25,27,34):
+        d.ellipse((80-r,34-r,80+r,34+r),outline=h.PEARL if r==27 else h.WHITE)
+    h.cloud_bank(45,12,(h.WHITE,h.MARBLE,"#ffaeb7",h.LILAC))
+    h.bridge(0,160,52)
+    for x in (14,33,127,146):
+        y = h.rand(9,31)
+        if (x==33 and i%3==0) or (x==127 and i%3==1):
+            h.palace(x, y-4, 8)
+        else:
+            h.tower(x,y,h.rand(4,8),52)
+    gardens(d,52,[6,21,45,115,137,154])
+    h.cloud_bank(68,13,(h.WHITE,h.MARBLE,"#ffc9ca",h.LILAC,h.SHADE))
+    art.save(out/f"{name}.webp",lossless=True)
+
+# Feathered enamel surround, shared by every tool.
+frame = Image.new("RGBA",(110,64))
+d = ImageDraw.Draw(frame)
+for sign in (-1,1):
+    for j in range(4):
+        x,y = 55+sign*(53-4*j),10+j*10
+        d.polygon([(55,y+6),(x,y),(x-sign*2,y+7),(x-sign*8,y+12),(55,y+15)],h.LILAC,ink)
+        d.polygon([(55,y+7),(x-sign,y+1),(x-sign*4,y+7),(55,y+12)],h.WHITE)
+        d.line((x-sign*4,y+6,55,y+10),h.ICE,2)
+for r,c in enumerate((ink,h.HONEY,h.PEARL,h.WHITE,h.GOLD,h.BRONZE,ink,"#4666c9","#233887")):
+    d.ellipse((27+r,4+r,83-r,60-r),c)
+for x,y in [(55,5),(55,58),(29,32),(81,32)]:
+    for size,c in [(5,ink),(4,h.GOLD),(3,h.ICE),(2,h.SKY)]:
+        d.polygon([(x-size,y),(x,y-size),(x+size,y),(x,y+size)],c)
+    d.point((x-1,y-1),h.WHITE)
+frame.save(out/"wings.webp",lossless=True)

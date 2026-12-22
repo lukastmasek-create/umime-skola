@@ -351,7 +351,6 @@
   .ps-checkout-form { gap: 10px; }
 }
 .ps-feature > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
-.ps-feature .pro-pixel-icon { width: 38px; height: 38px; margin-bottom: 8px; }
 .ps-feature-hint { display: block; color: var(--ps-muted); font-size: 1rem; margin-bottom: 12px; }
 .ps-feature-price { margin-top: auto; }
 @media (max-width: 1100px) {
@@ -566,5 +565,69 @@
     .ps-tier:focus-within, .ps-tier:hover { translate: 0 -5px; }
     .ps-tier:hover .ps-icon, .ps-comparison button:hover .ps-icon { rotate: -10deg; translate: 0 -2px; }
     .pro-storefront button:enabled:active:not(.ps-tier-hit), .ps-tier:active .ps-tier-action { translate: 0 3px; }
+  }
+}
+
+/* The same animated crest identifies a tool in the builder and directory. */
+.ps-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 160 / 72;
+  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 8px;
+  overflow: hidden;
+  image-rendering: pixelated;
+  border-bottom: 3px solid #ffe4a0;
+  background: #3552a0;
+}
+.ps-medal {
+  position: relative;
+  width: 68.75%;
+  aspect-ratio: 110 / 64;
+  display: grid;
+  place-items: center;
+  background: url("/home/pro-scenes/wings.webp") center / contain no-repeat;
+  filter: drop-shadow(0 4px 2px #1a145466);
+}
+.ps-symbol { width: 32%; height: auto; color: #fff4ad; filter: drop-shadow(0 2px #120f55); }
+.ps-builder header, .ps-builder-total, .ps-free { border-radius: 18px; }
+.ps-builder header { padding: 16px 20px; background: #112452f5; border: 1px solid #94b5ff; }
+.ps-features .ps-feature {
+  --card-pad: clamp(12px, 1vw, 18px);
+  position: relative;
+  overflow: hidden;
+  padding: var(--card-pad);
+  border: 2px solid #aebafa;
+  background: linear-gradient(#254989, #101e41 80%);
+  box-shadow: 0 5px #0e1942;
+}
+.ps-feature > span { flex: 1; }
+.ps-feature input {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  right: 9px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  box-shadow: 0 0 0 3px #152558;
+}
+.ps-feature .ps-art { margin-bottom: 14px; }
+.ps-features .ps-feature:hover { border-color: #fff4ba; }
+.ps-features .ps-feature.is-on {
+  border-color: #81ffdc;
+  box-shadow: 0 5px #096270, inset 0 0 18px #3bfcd52e;
+  background: linear-gradient(#136780, #0b3046);
+}
+.ps-feature.is-on .ps-feature-price { color: #8dffe1; }
+.ps-feature-price { border-top: 1px solid #aacfff54; padding-top: 9px; }
+@keyframes ps-hovering { to { translate: 0 -3%; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) {
+    .ps-medal { transition: scale .22s; }
+    :is(.ps-feature, .pro-tool):is(:hover, :focus-within) .ps-medal {
+      scale: 1.07;
+      animation: ps-hovering 1.3s ease-in-out infinite alternate;
+    }
   }
 }

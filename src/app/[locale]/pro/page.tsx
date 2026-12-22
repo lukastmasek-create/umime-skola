@@ -11,6 +11,10 @@ import { featureAvailableIn, featuresForTab } from "@/lib/pro-tools/features";
 import { isLocale, type Locale } from "@/i18n/config";
 import "./pro-pixel.css";
 import { ProStorefront } from "@/components/pro/ProStorefront";
+import { ToolScene } from "@/components/pro/ToolScene";
+import { SCHOOL_TOOLS } from "@/components/pro/SchoolShopCards";
+import { getDilnaText } from "@/i18n/dilna";
+import { getProTabsText } from "@/i18n/pro-tabs";
 import { ProTabs } from "@/components/pro/ProTabs";
 
 const comparisonIcons = ["kurzy", "plan", "zkouska", "offline"];
@@ -38,6 +42,24 @@ export default async function ProPage({ params }: { params: Promise<{ locale: st
   }
 
   const tools = getProToolsText(locale as Locale);
+
+  const { tabs } = getProTabsText(locale);
+  const workshop = getDilnaText(locale);
+  const schoolHints = {
+    gaps: tools.sGapsIntro, live: tools.sLiveIntro, test: tools.sTestIntro,
+    variants: tools.sVarIntro, exit: tools.sExitIntro, cover: tools.sCoverIntro,
+    meeting: tools.sMeetIntro, pace: tools.sPaceIntro, content: tools.sContentIntro,
+    dilna: workshop.intro, support: tools.sSupportText,
+  };
+  const directories = (["pro", "rodina", "skola"] as const).map(tab => ({
+    tab,
+    cards: tab === "skola"
+      ? SCHOOL_TOOLS.map(({ id, icon }) => ({
+          icon, path: `skola#${id}`, title: id === "dilna" ? workshop.tab : tools.sTabs[id], text: schoolHints[id],
+        }))
+      : featuresForTab(tab).filter(({ slug }) => featureAvailableIn(slug, locale))
+          .map(({ slug }) => ({ icon: slug, path: slug, ...tools.features[slug] })),
+  }));
 
   return (
     <div className="space-page pro-pixel-page">
@@ -88,20 +110,27 @@ export default async function ProPage({ params }: { params: Promise<{ locale: st
         <section aria-labelledby="pro-tools-title">
           <h2 id="pro-tools-title">{tools.toolsTitle}</h2>
           <p className="pro-section-intro">{tools.toolsHint}</p>
-          <div className="pro-card-grid">
-            {featuresForTab("pro").filter((f) => featureAvailableIn(f.slug, locale)).map(({ slug }) => (
-              <Link key={slug} href={`/${locale}/pro/${slug}`} className="ps-frame pro-frame pro-tool">
-                <div className="pro-frame-inner">
-                  <div className="pro-card-top">
-                    <ProPixelIcon name={slug} />
-                    <span aria-hidden="true">↗</span>
-                  </div>
-                  <h3>{tools.features[slug].title}</h3>
-                  <p>{tools.features[slug].text}</p>
-                </div>
-              </Link>
+          <nav className="pro-jumps" aria-label={tools.toolsTitle}>
+            {directories.map(({ tab, cards }) => (
+              <a key={tab} href={`#tools-${tab}`}>{tabs[tab]} <span>{cards.length}</span></a>
             ))}
-          </div>
+          </nav>
+          {directories.map(({ tab, cards }) => (
+            <section key={tab} id={`tools-${tab}`} className="pro-group">
+              <h3>{tabs[tab]}</h3>
+              <div className="pro-card-grid">
+                {cards.map(({ icon, path, title, text }) => (
+                  <Link key={path} href={`/${locale}/pro/${path}`} className="ps-frame pro-frame pro-tool">
+                    <div className="pro-frame-inner">
+                      <ToolScene name={icon} />
+                      <div className="pro-card-top"><h4>{title}</h4><span aria-hidden="true">↗</span></div>
+                      <p>{text}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
         </section>
 
         <div className="ps-frame pro-frame">
