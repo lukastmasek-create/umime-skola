@@ -37,11 +37,11 @@ function BlockView({ block, labels, live, headingId }: { block: Block; headingId
     case "cards":
       return <CardsBlock items={block.items} labels={live} />;
     case "p":
-      return <p className="leading-relaxed">{block.text}</p>;
+      return <p lang="cs" className="leading-relaxed">{block.text}</p>;
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
       return (
-        <Tag className={`flex flex-col gap-1.5 pl-6 leading-relaxed ${block.ordered ? "list-decimal" : "list-disc"}`}>
+        <Tag lang="cs" className={`flex flex-col gap-1.5 pl-6 leading-relaxed ${block.ordered ? "list-decimal" : "list-disc"}`}>
           {block.items.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
@@ -64,7 +64,7 @@ function BlockView({ block, labels, live, headingId }: { block: Block; headingId
             tabIndex={0}
             className="materials-table-scroll rounded-xl border-2 border-[var(--edge)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
-            <table className="w-full border-collapse text-left text-sm">
+            <table lang="cs" className="w-full border-collapse text-left text-sm">
               <thead className="bg-[var(--brand-50)] text-[var(--brand-700)]">
                 <tr>
                   {block.head.map((cell, c) => (
@@ -94,7 +94,7 @@ function BlockView({ block, labels, live, headingId }: { block: Block; headingId
       return (
         <div className="rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-4">
           <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{labels.examples}</p>
-          <ul className="flex flex-col gap-1.5 leading-relaxed">
+          <ul lang="cs" className="flex flex-col gap-1.5 leading-relaxed">
             {block.items.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
@@ -105,7 +105,7 @@ function BlockView({ block, labels, live, headingId }: { block: Block; headingId
       return (
         <div className="rounded-xl border-2 border-[var(--edge)] accent-fill p-4">
           <span className="font-bold">{labels.tip}: </span>
-          {block.text}
+          <span lang="cs">{block.text}</span>
         </div>
       );
   }
@@ -157,8 +157,8 @@ export default async function MaterialTopicPage({ params, searchParams }: {
       <header className="materials-hero">
         <div>
           <p className="materials-note">{t.levels[topic.level].title} · {t.levels[topic.level].hint}</p>
-          <h1>{topic.title}</h1>
-          <p className="materials-lead">{topic.intro}</p>
+          <h1 lang="cs">{topic.title}</h1>
+          <p lang="cs" className="materials-lead">{topic.intro}</p>
         </div>
       </header>
 
@@ -179,6 +179,7 @@ export default async function MaterialTopicPage({ params, searchParams }: {
             <li key={section.heading}>
               <a
                 href={`#sekce-${i + 1}`}
+                lang="cs"
                 className="flex min-h-11 items-center rounded-md px-2 py-2 font-semibold text-[var(--brand-600)] underline decoration-[var(--border-soft)] underline-offset-4 hover:bg-[var(--brand-50)] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 {section.heading}
@@ -193,6 +194,7 @@ export default async function MaterialTopicPage({ params, searchParams }: {
           <section key={section.heading} className="materials-reading-section">
             <h2
               id={`sekce-${i + 1}`}
+              lang="cs"
               tabIndex={-1}
               className="mb-3 scroll-mt-28 rounded-sm text-xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
             >
@@ -214,7 +216,7 @@ export default async function MaterialTopicPage({ params, searchParams }: {
 
       <aside className="materials-contents mt-10 p-5">
         <h2 className="mb-2 text-lg font-bold">{t.remember}</h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 leading-relaxed">
+        <ul lang="cs" className="flex list-disc flex-col gap-1.5 pl-5 leading-relaxed">
           {topic.remember.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
@@ -247,13 +249,13 @@ export default async function MaterialTopicPage({ params, searchParams }: {
         {prev ? (
           <Link href={materialGradeTopicHref(locale, slug, prev.slug, scopedLevel)} className="materials-topic-link">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">← {t.prev}</span>
-            <span className="mt-1 block font-semibold">{prev.title}</span>
+            <span lang="cs" className="mt-1 block font-semibold">{prev.title}</span>
           </Link>
         ) : null}
         {next && (
           <Link href={materialGradeTopicHref(locale, slug, next.slug, scopedLevel)} className="materials-topic-link">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{t.next} →</span>
-            <span className="mt-1 block font-semibold">{next.title}</span>
+            <span lang="cs" className="mt-1 block font-semibold">{next.title}</span>
           </Link>
         )}
       </div>
