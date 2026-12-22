@@ -101,20 +101,19 @@
   line-height: 1.35;
 }
 .pro-comparison :is(th,td) { padding: 9px 16px; overflow-wrap: anywhere; }
-.pro-comparison tr > :not(:first-child) { width: 16%; border-left: 1px solid #3c5374; }
+.pro-comparison tr > :not(:first-child) { width: 25%; border-left: 1px solid #3c5374; }
 .pro-comparison thead { background: #192f51; color: #fff3d0; }
 .pro-comparison tbody :is(th,td) { border-top: 1px solid #314665; }
 .pro-comparison tbody th { text-align: left; font-weight: 550; }
 .pro-comparison tbody th div { display: flex; align-items: center; gap: 12px; }
 .pro-comparison .pro-pixel-icon { width: 30px; height: 30px; }
-.pro-comparison tbody td { font-size: 1.22rem; font-weight: 800; }
+.pro-comparison tbody td { font-size: 1rem; font-weight: 650; }
 .pro-comparison tr > :last-child { background: #103645; color: #8cf5db; }
 .pro-comparison tbody tr:hover { background: #1a3254; }
 @media (max-width: 760px) {
 
   .pro-comparison :is(th,td) { padding: 8px 6px; }
-  .pro-comparison tr > :nth-child(2) { width: 5.2rem; }
-  .pro-comparison tr > :last-child { width: 3.3rem; }
+  .pro-comparison tr > :not(:first-child) { width: 27%; }
   .pro-comparison .pro-pixel-icon { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
