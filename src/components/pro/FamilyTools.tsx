@@ -385,7 +385,7 @@ export function HolidayPlan({ locale }: { locale: Locale }) {
         </button>
       </form>
       {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
-      {plan && <PlanList plan={plan} locale={locale} />}
+      {plan && <PlanList plan={plan} locale={locale} showCalendarDates />}
     </div>
   );
 }
