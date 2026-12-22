@@ -12,6 +12,10 @@ test("the Materials grade chooser opens existing topic sections", async ({ page 
   const scope = filters.getByRole("link", { name: "4.–6. třída", exact: true });
   const all = filters.getByRole("link", { name: "Všechny předměty", exact: true });
   const math = page.locator(".materials-index .px-card").filter({ hasText: "Matematika" });
+  const subjects = page.locator(".materials-subject-list");
+  await expect(subjects).toHaveRole("list");
+  expect(await subjects.getByRole("listitem").count()).toBeGreaterThan(0);
+  expect(await subjects.getByRole("listitem").count()).toBe(await subjects.getByRole("link").count());
   await expect(all).toHaveAttribute("aria-current", "page");
   await expect(math).toHaveAttribute("href", index + "/matematika");
   await scope.focus();
