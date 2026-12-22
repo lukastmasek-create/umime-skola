@@ -157,6 +157,8 @@
    Pixel art lives only in the icon; the card itself is smooth and readable. */
 
 .kc-stairs {
+  margin: 0;
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;

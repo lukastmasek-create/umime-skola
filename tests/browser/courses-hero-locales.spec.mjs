@@ -17,6 +17,11 @@ for (const [locale, eyebrow, target] of locales) {
     const hero = page.locator(".kc-head");
     await expect(hero.locator(".kc-eyebrow > span")).toHaveText(eyebrow);
     await expect(hero.locator(".kc-target > span").first()).toHaveText(target);
+    const choices = page.locator(".kc-stairs");
+    await expect(choices).toHaveRole("list");
+    await expect(choices.getByRole("listitem")).toHaveCount(4);
+    await expect(choices.getByRole("link")).toHaveCount(4);
+
     const course = page.locator(`a.kc-card[href="/${locale}/kurzy/zakladni"]`);
     const courseName = await course.getByRole("heading").innerText();
     await expect(hero.locator(".kc-rot [data-active]")).toHaveText(courseName);

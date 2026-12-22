@@ -67,9 +67,9 @@ export default async function KurzyPage({
           <span className="kc-study-arrow" aria-hidden="true">→</span>
         </Link>
       )}
-      <div className="kc-stairs">
+      <ul className="kc-stairs" role="list">
         {CATEGORIES.map((cat, i) => (
-          <div key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": cat.accent } as CSSProperties}>
+          <li key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": cat.accent } as CSSProperties}>
             <Link
               href={`/${locale}/kurzy/${cat.slug}`}
               className="kc-card"
@@ -93,9 +93,9 @@ export default async function KurzyPage({
               </div>
               </div>
             </Link>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
       </div>
     </div>
   );
