@@ -9,7 +9,7 @@ import type { PlanDay, PlanTask } from "@/lib/pro-tools/plan";
 import { errorText, proFetch } from "./api";
 
 // Seznam dnů plánu; používá ho osobní plán i plán na prázdniny.
-export function PlanList({ plan, locale }: { plan: PlanDay[]; locale: Locale }) {
+export function PlanList({ plan, locale, showCalendarDates = false }: { plan: PlanDay[]; locale: Locale; showCalendarDates?: boolean }) {
   const t = getProToolsText(locale);
   const [time, setTime] = useState("16:00");
   const fmt = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "numeric" });
@@ -54,9 +54,9 @@ export function PlanList({ plan, locale }: { plan: PlanDay[]; locale: Locale }) 
       )}
       <ol className="grid gap-3">
         {plan.map((d, i) => (
-          <li key={d.date} className={`card p-4 ${i === 0 ? "ring-2 ring-[var(--brand-500)]" : ""}`}>
+          <li key={d.date} className={`card p-4 ${!showCalendarDates && i === 0 ? "ring-2 ring-[var(--brand-500)]" : ""}`}>
             <p className="mb-2 flex items-center justify-between text-sm font-bold">
-              <span className="capitalize">{i === 0 ? t.today : fmt.format(new Date(d.date + "T12:00:00"))}</span>
+              <span className="capitalize">{!showCalendarDates && i === 0 ? t.today : fmt.format(new Date(d.date + "T12:00:00"))}</span>
               <span className="text-[var(--muted)]">{d.tasks.reduce((s, x) => s + x.minutes, 0)} min</span>
             </p>
             <ul className="grid gap-2">
