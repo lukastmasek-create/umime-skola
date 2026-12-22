@@ -62,29 +62,30 @@ export default async function MaterialsIndexPage({ params, searchParams }: {
           )}
         </div>
       )}
-      <div className="px-grid">
+      <ul className="px-grid materials-subject-list" role="list">
         {results.map(({ subject, topics }) => {
           const subjectLevels = levels.filter((level) => topics.some((topic) => topic.level === level));
           return (
-            <PxCard
-              key={subject.slug}
-              href={materialGradeSubjectHref(locale, subject.slug, selected)}
-              accent={subject.color}
-              icon={<Icon name={subject.slug} size={92} />}
-              title={materialSubjectLabel(subject, locale)}
-              text={`${t.topics}: ${formatCount.format(topics.length)}`}
-            >
-              <span className="px-pills">
-                {subjectLevels.map((level) => (
-                  <span key={level} className="px-pill">
-                    {t.levels[level].title}
-                  </span>
-                ))}
-              </span>
-            </PxCard>
+            <li key={subject.slug}>
+              <PxCard
+                href={materialGradeSubjectHref(locale, subject.slug, selected)}
+                accent={subject.color}
+                icon={<Icon name={subject.slug} size={92} />}
+                title={materialSubjectLabel(subject, locale)}
+                text={`${t.topics}: ${formatCount.format(topics.length)}`}
+              >
+                <span className="px-pills">
+                  {subjectLevels.map((level) => (
+                    <span key={level} className="px-pill">
+                      {t.levels[level].title}
+                    </span>
+                  ))}
+                </span>
+              </PxCard>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </SpaceShell>
   );
 }
