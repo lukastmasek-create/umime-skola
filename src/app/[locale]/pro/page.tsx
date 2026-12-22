@@ -82,11 +82,8 @@ export default async function ProPage({ params }: { params: Promise<{ locale: st
                     <th scope="row">
                       <div><ProPixelIcon name={comparisonIcons[index] ?? "kurzy"} />{row.what}</div>
                     </th>
-                    <td>
-                      <span aria-hidden="true">{row.free === row.pro ? "✓" : "—"}</span>
-                      <span className="sr-only">{row.free}</span>
-                    </td>
-                    <td><span aria-hidden="true">✓</span><span className="sr-only">{row.pro}</span></td>
+                    <td>{row.free}</td>
+                    <td>{row.pro}</td>
                   </tr>
                 ))}
               </tbody>
