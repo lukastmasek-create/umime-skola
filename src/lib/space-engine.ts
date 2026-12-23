@@ -23,6 +23,22 @@ export type EngineConfig = {
   round?: number;
   // Poslední otázka kola: rychlejší vetřelci, červená aura a častější střelba.
   boss?: boolean;
+  // Celé texty odpovědí; 3D pohled je ukazuje na cedulích nad vetřelci.
+  answers?: readonly string[];
+};
+
+// Kreslení je oddělené od pravidel: 3D pohled se načítá zvlášť a bez WebGL kreslí engine sám ve 2D.
+export type SpaceView = {
+  frame(sim: SpaceEngine, dt: number): void;
+  load(sim: SpaceEngine): void;
+  alienDown(index: number, cause: "correct" | "wrong" | "hint" | "landed"): void;
+  victory(sim: SpaceEngine): void;
+  burst(x: number, y: number, color: string, count: number): void;
+  shipHit(blocked: boolean): void;
+  fired(): void;
+  popText(text: string, color: string, x: number, y: number): void;
+  toBoard(clientX: number, clientY: number): { x: number; y: number };
+  dispose(): void;
 };
 
 type Alien = {
@@ -40,7 +56,7 @@ type Bullet = { x: number; y: number };
 type Bolt = { x: number; y: number; vy: number };
 type Particle = { x: number; y: number; vx: number; vy: number; life: number; color: string; size?: number; fall?: boolean };
 type Ring = { x: number; y: number; r: number; life: number; color: string };
-type PickupKind = "shield" | "rapid" | "slow";
+export type PickupKind = "shield" | "rapid" | "slow";
 type Pickup = { x: number; y: number; kind: PickupKind; t: number };
 
 export const GAME_WIDTH = 640;
@@ -48,34 +64,44 @@ export const GAME_HEIGHT = 420;
 export const SPACE_FIRE_COOLDOWN = 0.65;
 
 const ALIEN_STYLES = [
-  { body: "#7c6cff", dark: "#4b3fd1" },
-  { body: "#ff5d73", dark: "#c23049" },
-  { body: "#ffb020", dark: "#c77a00" },
-  { body: "#22c55e", dark: "#128a3e" },
+  { body: "#4fa8ff", dark: "#2467c9" },
+  { body: "#ff8f52", dark: "#c9552a" },
+  { body: "#ffd23f", dark: "#d1902a" },
+  { body: "#c98bff", dark: "#8a49d6" },
 ];
-const LANDING_Y = GAME_HEIGHT - 70;
-const SHIP_Y = GAME_HEIGHT - 36;
+export const LANDING_Y = GAME_HEIGHT - 70;
+export const SHIP_Y = GAME_HEIGHT - 36;
 const PICKUP_ICONS: Record<PickupKind, string> = { shield: "🛡️", rapid: "⚡", slow: "🐌" };
 const PICKUP_COLORS: Record<PickupKind, string> = { shield: "#5ab8ff", rapid: "#ffd24d", slow: "#7ee0b0" };
 
 export class SpaceEngine {
   private sp = new Sprites("space");
-  private ctx: CanvasRenderingContext2D;
-  private readonly canvasSize: ReturnType<typeof observeGameCanvas>;
+  private ctx: CanvasRenderingContext2D | null = null;
+  private canvasSize: ReturnType<typeof observeGameCanvas> | null = null;
+  private view: SpaceView | null = null;
+  private destroyed = false;
+  // Vetřelec v dráze střely (−1 = nikdo), série správných odpovědí a výsledek otázky pro 3D pohled.
+  aim = -1;
+  streak = 0;
+  result: "correct" | null = null;
+  resultAge = 0;
+  // Vybraná odpověď: loď k ní sama doletí a vystřelí.
+  private lock = -1;
+  private press: { lane: number; at: number } | null = null;
   private raf = 0;
   private last = 0;
-  private running = false;
-  private shipX = GAME_WIDTH / 2;
-  private shipVx = 0;
+  running = false;
+  shipX = GAME_WIDTH / 2;
+  shipVx = 0;
   private input = { left: false, right: false, fire: false };
   private pointerTarget: number | null = null;
   private pointerFire = false;
-  private cooldown = 0;
-  private shotInterval = SPACE_FIRE_COOLDOWN;
-  private aliens: Alien[] = [];
-  private bullets: Bullet[] = [];
-  private bolts: Bolt[] = [];
-  private pickups: Pickup[] = [];
+  cooldown = 0;
+  shotInterval = SPACE_FIRE_COOLDOWN;
+  aliens: Alien[] = [];
+  bullets: Bullet[] = [];
+  bolts: Bolt[] = [];
+  pickups: Pickup[] = [];
   private particles: Particle[] = [];
   private rings: Ring[] = [];
   private texts: FloatText[] = [];
@@ -85,35 +111,52 @@ export class SpaceEngine {
     { speed: 30, size: 2, alpha: 0.8, stars: this.makeStars(12) },
   ];
   private swayT = 0;
-  private time = 0;
-  private spawn = 1;
+  time = 0;
+  spawn = 1;
   private descent = 0;
-  private config: EngineConfig = { fireCooldown: SPACE_FIRE_COOLDOWN, alienSpeedFactor: 1 };
-  private flash = { color: "#ffffff", a: 0 };
+  config: EngineConfig = { fireCooldown: SPACE_FIRE_COOLDOWN, alienSpeedFactor: 1 };
+  flash = { color: "#ffffff", a: 0 };
   private muzzle = 0;
-  private invuln = 0;
-  private shield = false;
-  private rapid = 0;
-  private slow = 0;
+  invuln = 0;
+  shield = false;
+  rapid = 0;
+  slow = 0;
   private boltTimer = 3;
   private pickupTimer = 6;
-  private banner = 0;
+  banner = 0;
 
   constructor(
     private canvas: HTMLCanvasElement,
     private cb: EngineCallbacks,
+    overlay: HTMLElement | null = null,
   ) {
-    this.ctx = canvas.getContext("2d")!;
-    this.canvasSize = observeGameCanvas(canvas, GAME_WIDTH, GAME_HEIGHT);
+    void this.openView(overlay);
     window.addEventListener("keydown", this.onKeyDown);
     window.addEventListener("keyup", this.onKeyUp);
     window.addEventListener("blur", this.clearInput);
     canvas.addEventListener("pointerdown", this.onPointerDown);
     canvas.addEventListener("pointermove", this.onPointerMove);
-    canvas.addEventListener("pointerup", this.onPointerUp);
+    canvas.addEventListener("pointerup", this.onTap);
     canvas.addEventListener("pointercancel", this.onPointerUp);
     canvas.addEventListener("lostpointercapture", this.onPointerUp);
     this.raf = requestAnimationFrame(this.tick);
+  }
+
+  private async openView(overlay: HTMLElement | null) {
+    try {
+      const { createSpaceView3D } = await import("./space-view3d");
+      if (this.destroyed) return;
+      this.view = createSpaceView3D(this.canvas, overlay);
+      this.canvas.dataset.view = "3d";
+      this.view.load(this);
+    } catch {
+      // Bez WebGL (nebo když se 3D nenačte) zůstává původní 2D vzhled se stejnými pravidly.
+      if (this.destroyed) return;
+      this.view = null;
+      this.ctx = this.canvas.getContext("2d");
+      this.canvasSize = observeGameCanvas(this.canvas, GAME_WIDTH, GAME_HEIGHT);
+      this.canvas.dataset.view = "2d";
+    }
   }
 
   private makeStars(n: number) {
@@ -122,13 +165,15 @@ export class SpaceEngine {
 
   destroy() {
     cancelAnimationFrame(this.raf);
-    this.canvasSize.disconnect();
+    this.destroyed = true;
+    this.view?.dispose();
+    this.canvasSize?.disconnect();
     window.removeEventListener("keydown", this.onKeyDown);
     window.removeEventListener("keyup", this.onKeyUp);
     window.removeEventListener("blur", this.clearInput);
     this.canvas.removeEventListener("pointerdown", this.onPointerDown);
     this.canvas.removeEventListener("pointermove", this.onPointerMove);
-    this.canvas.removeEventListener("pointerup", this.onPointerUp);
+    this.canvas.removeEventListener("pointerup", this.onTap);
     this.canvas.removeEventListener("pointercancel", this.onPointerUp);
     this.canvas.removeEventListener("lostpointercapture", this.onPointerUp);
   }
@@ -140,14 +185,32 @@ export class SpaceEngine {
 
   private clearInput = () => {
     this.input = { left: false, right: false, fire: false };
+    this.lock = -1;
+    this.press = null;
     this.onPointerUp();
   };
 
   setInput(partial: Partial<typeof this.input>) {
-    if (this.running) this.input = { ...this.input, ...partial };
+    if (!this.running) return;
+    if (partial.left || partial.right || partial.fire) this.lock = -1;
+    this.input = { ...this.input, ...partial };
+  }
+
+  // Výběr odpovědi klepnutím nebo klávesou 1–4. Během odpočtu se zapamatuje a loď vyrazí hned po startu.
+  lockTarget(index: number) {
+    if (!this.aliens[index]?.alive || this.result) return;
+    this.lock = index;
+    sfx("tick");
+  }
+
+  // 0 = klid, 1 = správný vetřelec je těsně u bariéry.
+  get danger() {
+    const y = 24 + this.descent + 76;
+    return this.aliens.some((a) => a.alive) ? Math.max(0, Math.min(1, (y - (LANDING_Y - 70)) / 70)) : 0;
   }
 
   popText(text: string, color = "#ffe066", x = this.shipX, y = SHIP_Y - 40) {
+    if (this.view) return this.view.popText(text, color, x, y);
     this.texts.push({ x, y, text, color, life: 1.1 });
   }
 
@@ -158,7 +221,8 @@ export class SpaceEngine {
       if (!a || !a.alive || a.correct) continue;
       a.alive = false;
       const p = this.alienPos(a, i);
-      this.burst(p.x + a.w / 2, p.y + a.h / 2, a.color, 14);
+      if (this.view) this.view.alienDown(i, "hint");
+      else this.burst(p.x + a.w / 2, p.y + a.h / 2, a.color, 14);
     }
     sfx("pickup");
   }
@@ -173,6 +237,15 @@ export class SpaceEngine {
     this.swayT = 0;
     this.spawn = 0;
     this.invuln = 0;
+    this.aim = -1;
+    this.lock = -1;
+    this.result = null;
+    this.resultAge = 0;
+    if ((config.round ?? 0) === 0) {
+      this.streak = 0;
+      this.shield = false;
+      this.rapid = this.slow = 0;
+    }
     this.boltTimer = config.boss ? 2 : 3.2;
     this.pickupTimer = 5 + Math.random() * 4;
     this.banner = config.boss ? 1.8 : 0;
@@ -191,23 +264,41 @@ export class SpaceEngine {
       color: ALIEN_STYLES[i % ALIEN_STYLES.length].body,
       charge: 0,
     }));
+    this.view?.load(this);
   }
 
-  private screenX(clientX: number) {
+  // Bod na obrazovce → herní deska (ve 3D přes kameru).
+  private boardPoint(e: PointerEvent) {
+    if (this.view) return this.view.toBoard(e.clientX, e.clientY);
     const rect = this.canvas.getBoundingClientRect();
-    return ((clientX - rect.left) / rect.width) * GAME_WIDTH;
+    return { x: ((e.clientX - rect.left) / rect.width) * GAME_WIDTH, y: ((e.clientY - rect.top) / rect.height) * GAME_HEIGHT };
+  }
+
+  // Cedule visí nad vetřelcem, proto se nahoře bere celý sloupec.
+  private laneAt(x: number, y: number) {
+    return this.aliens.findIndex((a, i) => {
+      const p = this.alienPos(a, i);
+      return a.alive && x >= p.x - 6 && x <= p.x + a.w + 6 && y <= p.y + a.h + 14;
+    });
   }
 
   private onPointerDown = (e: PointerEvent) => {
-    if (!this.running) return;
+    const p = this.boardPoint(e);
+    const lane = this.laneAt(p.x, p.y);
+    if (!this.running) {
+      if (lane >= 0 && this.aliens.length && this.config.answers) this.lockTarget(lane);
+      return;
+    }
     this.canvas.setPointerCapture?.(e.pointerId);
-    this.pointerTarget = this.screenX(e.clientX);
+    this.lock = -1;
+    this.press = { lane, at: e.timeStamp };
+    this.pointerTarget = p.x;
     this.pointerFire = true;
     e.preventDefault();
   };
 
   private onPointerMove = (e: PointerEvent) => {
-    if (this.pointerFire) this.pointerTarget = this.screenX(e.clientX);
+    if (this.pointerFire) this.pointerTarget = this.boardPoint(e).x;
   };
 
   private onPointerUp = () => {
@@ -215,13 +306,28 @@ export class SpaceEngine {
     this.pointerFire = false;
   };
 
+  // Krátké klepnutí na vetřelce = vybraná odpověď; loď dokončí let i po zvednutí prstu.
+  private onTap = (e: PointerEvent) => {
+    const press = this.press;
+    this.onPointerUp();
+    this.press = null;
+    if (press && press.lane >= 0 && e.timeStamp - press.at < 350) this.lockTarget(press.lane);
+  };
+
   private onKeyDown = (e: KeyboardEvent) => {
+    const digit = /^(?:Digit|Numpad)([1-4])$/.exec(e.code);
+    if (digit && this.config.answers && !e.repeat && !e.defaultPrevented && !e.altKey && !e.ctrlKey && !e.metaKey &&
+        !(e.target instanceof Element && e.target.closest("input, select, textarea, [contenteditable]"))) {
+      this.lockTarget(Number(digit[1]) - 1);
+      return;
+    }
     if (!this.running || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target instanceof Element && e.target.closest("button, a[href], input, select, textarea, summary, [contenteditable]")) return;
     if (e.code === "ArrowLeft" || e.code === "KeyA") this.input.left = true;
     else if (e.code === "ArrowRight" || e.code === "KeyD") this.input.right = true;
     else if (e.code === "Space") this.input.fire = true;
     else return;
+    this.lock = -1;
     e.preventDefault();
   };
 
@@ -234,12 +340,17 @@ export class SpaceEngine {
   private tick = (t: number) => {
     const dt = Math.min(0.05, (t - this.last) / 1000 || 0);
     this.last = t;
-    this.update(dt);
-    this.draw();
+    // Dokud se 3D pohled načítá, hra čeká.
+    if (this.view || this.ctx) {
+      this.update(dt);
+      if (this.view) this.view.frame(this, dt);
+      else this.draw();
+    }
     this.raf = requestAnimationFrame(this.tick);
   };
 
   private burst(x: number, y: number, color: string, count = 18) {
+    if (this.view) return this.view.burst(x, y, color, count);
     this.rings.push({ x, y, r: 8, life: 1, color });
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
@@ -272,20 +383,31 @@ export class SpaceEngine {
     const t = this.swayT;
     const k = this.config.boss ? 1.3 : 1;
     switch (pattern) {
+      // Sousedé se vodorovně hýbou skoro stejně, aby se cedule s odpověďmi nepřekrývaly.
       case 1:
-        return { dx: Math.sin(t * 1.3 + i * 1.7) * 20 * k, dy: 0 };
+        return { dx: Math.sin(t * 1.3) * 22 * k, dy: Math.sin(t * 1.3 + i * 1.7) * 8 };
       case 2:
-        return { dx: Math.sin(t + i * 0.9) * 16 * k, dy: Math.sin(t * 1.7 + i) * 14 };
+        return { dx: Math.sin(t) * 18 * k, dy: Math.sin(t * 1.7 + i) * 14 };
       case 3:
-        return { dx: (i % 2 ? 1 : -1) * Math.sin(t * 0.9) * 22 * k, dy: Math.sin(t * 2.2 + i * 2) * 6 };
+        return { dx: Math.sin(t * 0.9) * 16 + (i % 2 ? 1 : -1) * Math.sin(t * 0.9) * 5 * k, dy: Math.sin(t * 2.2 + i * 2) * 6 };
       default:
         return { dx: Math.sin(t) * 12 * k, dy: 0 };
     }
   }
 
-  private alienPos(a: Alien, i: number) {
+  alienPos(a: Alien, i: number) {
     const o = this.offset(i);
     return { x: a.x + o.dx, y: a.y + o.dy };
+  }
+
+  private collect(p: Pickup) {
+    this.popText(PICKUP_ICONS[p.kind], PICKUP_COLORS[p.kind], p.x, Math.min(p.y, SHIP_Y - 30));
+    this.burst(p.x, p.y, PICKUP_COLORS[p.kind], 12);
+    p.y = GAME_HEIGHT + 50;
+    if (p.kind === "shield") this.shield = true;
+    if (p.kind === "rapid") this.rapid = 6;
+    if (p.kind === "slow") this.slow = 6;
+    sfx("pickup");
   }
 
   private damage() {
@@ -293,12 +415,15 @@ export class SpaceEngine {
     if (this.shield) {
       this.shield = false;
       this.invuln = 0.8;
+      this.view?.shipHit(true);
       this.popText("🛡️", "#5ab8ff");
       this.burst(this.shipX, SHIP_Y, "#5ab8ff", 14);
       sfx("pickup");
       return;
     }
     this.invuln = 1.5;
+    this.streak = 0;
+    this.view?.shipHit(false);
     this.flash = { color: "#ff3355", a: 0.35 };
     this.burst(this.shipX, SHIP_Y, "#ff5d73", 22);
     sfx("damage");
@@ -334,6 +459,8 @@ export class SpaceEngine {
       return p.life > 0;
     });
 
+    if (this.result) this.resultAge += dt;
+
     if (!this.running) return;
 
     // --- loď: plynulé zrychlení a brzdění, ovládání klávesnicí i tažením prstu ---
@@ -343,6 +470,15 @@ export class SpaceEngine {
       const dx = this.pointerTarget - this.shipX;
       targetVx = Math.abs(dx) < 4 ? 0 : Math.max(-620, Math.min(620, dx * 9));
     }
+    // Vybraná odpověď: doletět pod vetřelce a teprve pak vystřelit.
+    let lockFire = false;
+    const locked = this.aliens[this.lock];
+    if (!locked?.alive) this.lock = -1;
+    else {
+      const dx = this.alienPos(locked, this.lock).x + locked.w / 2 - this.shipX;
+      targetVx = Math.max(-760, Math.min(760, dx * 11));
+      lockFire = Math.abs(dx) < 30;
+    }
     this.shipVx += (targetVx - this.shipVx) * Math.min(1, 14 * dt);
     this.shipX = Math.max(24, Math.min(GAME_WIDTH - 24, this.shipX + this.shipVx * dt));
 
@@ -351,7 +487,10 @@ export class SpaceEngine {
     this.slow = Math.max(0, this.slow - dt);
 
     this.cooldown = Math.max(0, this.cooldown - dt);
-    if ((this.input.fire || this.pointerFire) && this.cooldown <= 0) {
+    // Při tažení prstem se střílí až na místě, aby loď cestou netrefila jinou odpověď.
+    const arrived = this.pointerTarget === null || Math.abs(this.pointerTarget - this.shipX) < 16;
+    if ((this.input.fire || (this.pointerFire && arrived) || lockFire) && this.cooldown <= 0) {
+      this.view?.fired();
       this.bullets.push({ x: this.shipX, y: SHIP_Y - 18 });
       this.shotInterval = this.config.fireCooldown * (this.rapid > 0 ? 0.45 : 1);
       this.cooldown = this.shotInterval;
@@ -372,7 +511,9 @@ export class SpaceEngine {
       a.y = 24 + this.descent;
       if (a.y + a.h >= LANDING_Y) {
         a.alive = false;
+        this.view?.alienDown(i, "landed");
         if (a.correct) {
+          this.streak = 0;
           this.setRunning(false);
           this.flash = { color: "#ff3355", a: 0.4 };
           this.burst(a.x + a.w / 2, a.y + a.h / 2, "#ff5d73");
@@ -422,16 +563,16 @@ export class SpaceEngine {
       p.t += dt;
       p.y += 85 * dt;
       if (Math.abs(p.x - this.shipX) < 28 && Math.abs(p.y - SHIP_Y) < 28) {
-        p.y = GAME_HEIGHT + 50;
-        if (p.kind === "shield") this.shield = true;
-        if (p.kind === "rapid") this.rapid = 6;
-        if (p.kind === "slow") this.slow = 6;
-        this.popText(PICKUP_ICONS[p.kind], PICKUP_COLORS[p.kind], p.x, SHIP_Y - 30);
-        this.burst(p.x, SHIP_Y, PICKUP_COLORS[p.kind], 12);
-        sfx("pickup");
+        this.collect(p);
       }
     }
     this.pickups = this.pickups.filter((p) => p.y < GAME_HEIGHT + 20);
+
+    this.aim = this.aliens.findIndex((a, i) => {
+      if (!a.alive) return false;
+      const p = this.alienPos(a, i);
+      return this.shipX >= p.x && this.shipX <= p.x + a.w;
+    });
 
     // --- střely hráče ---
     for (const b of this.bullets) b.y -= 640 * dt;
@@ -447,6 +588,15 @@ export class SpaceEngine {
       this.bullets.splice(bi, 1);
     }
 
+    // bonus jde sebrat i zásahem
+    for (let bi = this.bullets.length - 1; bi >= 0; bi--) {
+      const b = this.bullets[bi];
+      const hit = this.pickups.find((o) => o.y > 0 && o.y < GAME_HEIGHT && Math.abs(o.x - b.x) < 24 && Math.abs(o.y - b.y) < 20);
+      if (!hit) continue;
+      this.collect(hit);
+      this.bullets.splice(bi, 1);
+    }
+
     for (let bi = this.bullets.length - 1; bi >= 0 && this.spawn >= 0.5; bi--) {
       const b = this.bullets[bi];
       const idx = this.aliens.findIndex((a, i) => {
@@ -459,13 +609,21 @@ export class SpaceEngine {
       const p = this.alienPos(a, idx);
       a.alive = false;
       this.bullets.splice(bi, 1);
-      this.burst(p.x + a.w / 2, p.y + a.h / 2, a.color, a.correct ? 30 : 18);
+      if (this.view) this.view.alienDown(idx, a.correct ? "correct" : "wrong");
+      else this.burst(p.x + a.w / 2, p.y + a.h / 2, a.color, a.correct ? 30 : 18);
       if (a.correct) {
+        this.streak++;
+        this.result = "correct";
+        this.resultAge = 0;
+        this.bullets = [];
+        this.bolts = [];
         this.setRunning(false);
         this.flash = { color: "#7ee0b0", a: 0.22 };
-        this.celebrate();
+        if (this.view) this.view.victory(this);
+        else this.celebrate();
         sfx("correct");
       } else {
+        this.streak = 0;
         this.flash = { color: "#ff3355", a: 0.25 };
         sfx("wrong");
       }
@@ -475,7 +633,7 @@ export class SpaceEngine {
   }
 
   private drawAlien(a: Alien, i: number) {
-    const ctx = this.ctx;
+    const ctx = this.ctx!;
     const t = this.time;
     const style = ALIEN_STYLES[i % ALIEN_STYLES.length];
     const pos = this.alienPos(a, i);
@@ -642,7 +800,7 @@ export class SpaceEngine {
   }
 
   private drawBackground() {
-    const ctx = this.ctx;
+    const ctx = this.ctx!;
     if (this.sp.has("pozadi_mlhovina", "mlhovina")) {
       const bg0 = ctx.createLinearGradient(0, 0, 0, GAME_HEIGHT);
       bg0.addColorStop(0, "#070519");
@@ -703,7 +861,7 @@ export class SpaceEngine {
   }
 
   private drawShip() {
-    const ctx = this.ctx;
+    const ctx = this.ctx!;
     if (this.invuln > 0 && Math.floor(this.time * 14) % 2 === 0) return;
     const tilt = Math.max(-0.28, Math.min(0.28, this.shipVx / 1400));
     ctx.save();
@@ -777,7 +935,7 @@ export class SpaceEngine {
   }
 
   private drawHud() {
-    const ctx = this.ctx;
+    const ctx = this.ctx!;
     const charge = 1 - this.cooldown / this.shotInterval;
     ctx.fillStyle = "#102940";
     ctx.fillRect(GAME_WIDTH - 116, GAME_HEIGHT - 24, 102, 12);
@@ -825,8 +983,8 @@ export class SpaceEngine {
   }
 
   private draw() {
-    this.canvasSize.applySize();
-    const ctx = this.ctx;
+    this.canvasSize!.applySize();
+    const ctx = this.ctx!;
     ctx.setTransform(this.canvas.width / GAME_WIDTH, 0, 0, this.canvas.height / GAME_HEIGHT, 0, 0);
     this.drawBackground();
 

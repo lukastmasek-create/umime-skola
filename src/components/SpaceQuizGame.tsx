@@ -4,6 +4,7 @@ import { CourseCompanion, useCompanionController } from "@/components/CourseComp
 import { ArcadeLandscape } from "@/components/arena/ArcadeLandscape";
 import { ArcadeRecall, type ArcadeMistake } from "@/components/arena/ArcadeRecall";
 import "@/components/arena/arcade-recall.css";
+import "@/components/arena/galaxy-stage.css";
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { Icon } from "@/components/Icon";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
@@ -42,6 +43,8 @@ type QuizEngine = {
   popText(text: string, color?: string): void;
   // Vyřadí špatné odpovědi z hry (nápověda 50:50); hra je z plátna odstraní.
   setHint?(eliminated: number[]): void;
+  // Obrana galaxie: loď sama doletí k vybrané odpovědi a vystřelí.
+  lockTarget?(index: number): void;
   // Hledání min: nová mřížka min a dotaz, zda jsou všechna bezpečná políčka odkryta.
   newBoard?(): void;
   isCleared?(): boolean;
@@ -274,6 +277,8 @@ export function SpaceQuizGame({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const arenaRef = useRef<HTMLDivElement>(null);
   const galaxyReadRef = useRef<HTMLDivElement>(null);
+  const galaxyLayoutRef = useRef<HTMLDivElement>(null);
+  const galaxyOverlayRef = useRef<HTMLDivElement>(null);
   const explainSinceRef = useRef(0);
   const nextStepRef = useRef<() => void>(() => {});
   const engineRef = useRef<QuizEngine | null>(null);
@@ -367,7 +372,7 @@ export function SpaceQuizGame({
                     ? new NinjaEngine(canvas, callbacks)
                     : game === "minesweeper"
                       ? new MinesweeperEngine(canvas, callbacks)
-                      : new SpaceEngine(canvas, callbacks);
+                      : new SpaceEngine(canvas, callbacks, galaxyOverlayRef.current);
     engineRef.current = engine;
     // Testovací háček: automatické testy (umime-art/../tests) si přes něj vezmou engine.
     if ((window as unknown as { __QUIZ_TEST__?: boolean }).__QUIZ_TEST__) (window as unknown as { __quizEngine?: QuizEngine }).__quizEngine = engine;
@@ -422,6 +427,7 @@ export function SpaceQuizGame({
         alienSpeedFactor: (1 - 0.15 * upgrades.slow) * DIFFICULTIES[difficulty].speed,
         timeFactor: DIFFICULTIES[difficulty].time,
         round: index,
+        answers: isGalaxy ? q.options : undefined,
         boss: total >= 4 && index === total - 1,
       },
     );
@@ -777,6 +783,14 @@ export function SpaceQuizGame({
     target?.focus({ preventScroll: true });
   }, [isGalaxy, paused, phase, qIndex]);
 
+  // Na menších obrazovkách začínala loď pod okrajem okna: před každou vlnou se celé hřiště dorovná do výhledu.
+  useEffect(() => {
+    if (!isGalaxy || phase !== "playing") return;
+    const layout = galaxyLayoutRef.current;
+    const box = layout?.getBoundingClientRect();
+    if (layout && box && (box.top < 0 || box.bottom > window.innerHeight)) layout.scrollIntoView({ block: "end", behavior: "instant" });
+  }, [isGalaxy, phase, qIndex]);
+
   // Pauza klávesou P nebo Esc a automaticky, když hráč přepne na jinou záložku.
   useEffect(() => {
     if (phase !== "playing" && phase !== "explain") return;
@@ -859,7 +873,11 @@ export function SpaceQuizGame({
       style={isGalaxy ? undefined : { borderColor: "rgba(255,201,51,.55)" }}
     >
       <p id={promptId} className="refresh-game-prompt text-lg font-bold">{question.prompt}</p>
-      <GameAnswerList answers={question.options} eliminated={hintOut ?? undefined} />
+      <GameAnswerList
+        answers={question.options}
+        eliminated={hintOut ?? undefined}
+        onPick={isGalaxy && phase === "playing" ? (i) => engineRef.current?.lockTarget?.(i) : undefined}
+      />
       {isGalaxy && hint && <div className="mt-2">{hint}</div>}
     </div>
   );
@@ -1016,12 +1034,14 @@ export function SpaceQuizGame({
       style={{ "--arcade-aspect": `${GAME_WIDTH} / ${GAME_HEIGHT}` } as CSSProperties}
     >
       <canvas
+        key={game}
         ref={canvasRef}
         width={GAME_WIDTH}
         height={GAME_HEIGHT}
         className="block h-auto w-full"
         style={{ aspectRatio: "var(--arcade-aspect)", touchAction: "none" }}
       />
+      {isGalaxy && <div ref={galaxyOverlayRef} className="galaxy-overlay" aria-hidden="true" />}
       {toast && !flash && (
         <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
           <span className="fx-pop rounded-xl bg-[#7ee0b0] px-3 py-2 text-center text-xs font-semibold text-[#12293b] shadow-lg">
@@ -1030,7 +1050,7 @@ export function SpaceQuizGame({
         </div>
       )}
       {flash && (
-        <div className="pointer-events-none absolute inset-s-2 inset-e-16 top-3 flex justify-center">
+        <div className="game-flash pointer-events-none absolute inset-s-2 inset-e-16 top-3 flex justify-center">
           <span className="pill bg-[var(--danger-fill)] px-4 py-2 text-center text-sm text-white">{flash}</span>
         </div>
       )}
@@ -1123,7 +1143,7 @@ export function SpaceQuizGame({
       </div>
 
       {isGalaxy ? (
-        <div className="galaxy-layout" hidden={phase === "result"}>
+        <div className="galaxy-layout" ref={galaxyLayoutRef} hidden={phase === "result"}>
           <div className="galaxy-panel arena-panel relative" key={`${phase}:${qIndex}`}>
             {phase === "intro" ? intro : !paused && (showExplanation ? explanation : questionPanel)}
             {phase !== "intro" && pause}

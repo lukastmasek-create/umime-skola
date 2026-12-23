@@ -392,3 +392,14 @@ Use `home-controls.css` for the homepage’s raised actions. Give the gold and s
 ### Winter town
 
 `WinterTown` uses the shared canvas loop and `winter-art.ts` to draw snow, mountains, lit buildings, pedestrians and a bus stop. The street spans the full width between the subject carousel and the underground railway. The palette follows the visitor’s local clock, including dawn and dusk. Cache the scenery between minute and size changes. Keep the street and snowfall still with either reduced-motion preference. The About page retains its separate forest.
+
+## Galaxy Defence in 3D (2026-12-23)
+
+Obrana galaxie is a voxel shooter seen from behind the ship, drawn with chunky pixels. `src/lib/space-engine.ts` keeps the rules and the 640 × 420 board. `src/lib/space-view3d.ts` draws it and loads three.js on demand, with models in `src/lib/space-voxels.ts`. The original 2D drawing remains as the fallback without WebGL.
+
+- Answers A to D are blue, orange, gold and violet on the aliens, signs and answer list. Green and red are reserved for right and wrong. Keep `LANE_COLORS` and `galaxy-stage.css` in step.
+- Signs above the aliens are HTML in Onest. They show the full answer only when all four fit, otherwise just the letters. Never truncate an answer.
+- Tapping an answer or alien, or pressing 1 to 4, sends the ship to that lane to fire. Manual steering cancels it.
+- Light and corner shadows are baked into vertex colors. Small cubes share one instanced draw call, and the picture renders in whole blocks of screen pixels. Add no real-time lights, shadow maps or post-processing.
+- Each question has its own planet tint. Streaks add side guns at 2 and gold wings at 4. The last question brings a mothership that breaks apart on a correct answer.
+- Reduced motion removes camera shake, warp, rolls and the landscape scroll, and cuts debris.
