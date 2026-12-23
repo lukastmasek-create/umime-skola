@@ -32,6 +32,30 @@ import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { CourseCatalogGrid } from "./CourseCatalogGrid";
 import { CourseCatalogRecovery } from "./CourseCatalogRecovery";
 
+const ENTRANCE_EXAM_SCOPE = tr8(
+  "Jednotná přijímací zkouška (JPZ) je z českého jazyka a literatury a z matematiky. Ostatní předměty slouží k doplňkovému procvičování. Případnou školní zkoušku si ověř u vybrané školy.",
+  "The Czech national entrance exam (JPZ) covers Czech language and literature and mathematics. Other subjects are supplementary practice. Check with your chosen school for any school-specific exam.",
+  "Die einheitliche tschechische Aufnahmeprüfung (JPZ) umfasst tschechische Sprache und Literatur sowie Mathematik. Andere Fächer dienen der zusätzlichen Übung. Erkundige dich bei deiner Wunschschule nach einer möglichen schuleigenen Prüfung.",
+  "Единый вступительный экзамен в Чехии (JPZ) включает чешский язык и литературу и математику. Другие предметы — для дополнительной практики. Узнай в выбранной школе, предусмотрены ли собственные экзамены.",
+  "Єдиний вступний іспит у Чехії (JPZ) охоплює чеську мову й літературу та математику. Інші предмети — для додаткової практики. Дізнайся в обраній школі, чи є окремий шкільний іспит.",
+  "チェコの統一入学試験（JPZ）の科目はチェコ語・文学と数学です。他の科目は補足練習用です。学校独自の試験があるかは志望校に確認してください。",
+  "El examen nacional de acceso checo (JPZ) incluye lengua y literatura checas y matemáticas. Las demás asignaturas son práctica complementaria. Consulta con tu centro elegido si hay una prueba propia.",
+  "L’examen national d’entrée tchèque (JPZ) porte sur la langue et la littérature tchèques et les mathématiques. Les autres matières servent à s’entraîner en complément. Vérifie auprès de l’établissement choisi s’il organise sa propre épreuve.",
+);
+
+const ENTRANCE_EXAM_SOURCE = tr8(
+  "Oficiální informace Cermatu",
+  "Official Cermat information",
+  "Offizielle Informationen von Cermat",
+  "Официальная информация Cermat",
+  "Офіційна інформація Cermat",
+  "Cermatの公式情報",
+  "Información oficial de Cermat",
+  "Informations officielles de Cermat",
+);
+
+const ENTRANCE_EXAM_SOURCE_URL = "https://prijimacky.cermat.gov.cz/menu/jednotna-prijimaci-zkouska.html";
+
 const ALL_COURSE_SECTIONS = tr8(
   "Všechny sekce kurzů",
   "All course sections",
@@ -207,6 +231,14 @@ export default async function CategoryPage({
       </h1>
       <p className="sb-lead mb-8 text-[var(--muted)]">
         {dict.categories[category.slug].description}
+        {category.slug === "prijimacky" && (
+          <span data-entrance-exam-scope className="mt-2 block max-w-[68ch]">
+            {ENTRANCE_EXAM_SCOPE[locale]}{" "}
+            <a href={ENTRANCE_EXAM_SOURCE_URL} className="underline underline-offset-2">
+              {ENTRANCE_EXAM_SOURCE[locale]}
+            </a>
+          </span>
+        )}
       </p>
 
       {locale === "cs" && category.slug === "zakladni" && !query &&
