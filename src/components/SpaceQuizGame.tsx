@@ -1238,11 +1238,11 @@ export function SpaceQuizGame({
       )}
 
       {(phase === "playing" || (isGalaxy && phase === "explain")) && !pad && (
-        <div className="fs-pad flex items-center justify-center gap-3" inert={isGalaxy && (phase !== "playing" || paused || countdown > 0)}>
+        <div className="fs-pad flex items-center justify-center gap-2 sm:gap-3" inert={isGalaxy && (phase !== "playing" || paused || countdown > 0)}>
           <HoldButton
             onHold={(down) => setHeld("left", down)}
             label="←"
-            className="btn-bouncy h-14 w-20 select-none rounded-2xl bg-[var(--surface-muted)] text-2xl"
+            className="btn-bouncy h-14 w-14 shrink-0 sm:w-20 select-none rounded-2xl bg-[var(--surface-muted)] text-2xl"
           >
             ◀
           </HoldButton>
@@ -1252,10 +1252,19 @@ export function SpaceQuizGame({
           >
             🔫 {t.fire}
           </HoldButton>
+          {isGalaxy && (
+            <HoldButton
+              onHold={(down) => setHeld("up", down)}
+              label="↑"
+              className="btn-bouncy h-14 w-14 shrink-0 sm:w-20 select-none rounded-2xl bg-[var(--surface-muted)] text-2xl"
+            >
+              ▲
+            </HoldButton>
+          )}
           <HoldButton
             onHold={(down) => setHeld("right", down)}
             label="→"
-            className="btn-bouncy h-14 w-20 select-none rounded-2xl bg-[var(--surface-muted)] text-2xl"
+            className="btn-bouncy h-14 w-14 shrink-0 sm:w-20 select-none rounded-2xl bg-[var(--surface-muted)] text-2xl"
           >
             ▶
           </HoldButton>

@@ -1,7 +1,7 @@
 /* Obrana galaxie ve 3D: HTML cedule nad vetřelci, vyskakovací text, bonusy a barvy drah v seznamu odpovědí.
    Barvy A–D odpovídají LANE_COLORS v src/lib/space-voxels.ts. */
 .galaxy-screen {
-  background: #150d38;
+  background: #bfeaff;
 }
 
 .galaxy-screen canvas {
@@ -138,6 +138,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+.galaxy-coins {
+  position: absolute;
+  inset-block-end: .5rem;
+  inset-inline-end: .5rem;
+  padding: .15rem .55rem;
+  border: 2px solid #ffd23f;
+  border-radius: 6px;
+  background: #0b1230;
+  color: #ffe98a;
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
 .galaxy-boss {
   position: absolute;
   inset-block-start: 70%;
@@ -160,6 +174,10 @@
   :root:not([data-motion="off"]) .galaxy-float.is-on { animation: galaxy-float 1.2s cubic-bezier(.2, .8, .3, 1); }
   :root:not([data-motion="off"]) .galaxy-boss[data-show="true"] { animation: galaxy-boss .5s steps(6, end); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .galaxy-coins.is-on { animation: galaxy-coin .28s cubic-bezier(.2, .8, .3, 1); }
+}
+@keyframes galaxy-coin { 40% { transform: scale(1.25) rotate(-4deg); } }
 @keyframes galaxy-float {
   0% { opacity: 0; transform: translate(-50%, -20%) scale(.5); }
   18% { opacity: 1; transform: translate(-50%, -70%) scale(1.15); }

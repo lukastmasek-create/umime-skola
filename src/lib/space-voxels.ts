@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 // Voxelové modely pro 3D Obranu galaxie. Vetřelci vznikají z pixelových předloh (dvě pózy jako ve starých
 // automatech): okraj je tenký, střed se „nafoukne“ do hloubky a oči i pusa leží jen na přední vrstvě.
@@ -76,6 +77,25 @@ export function buildVoxels(w: number, h: number, d: number, unit: number, paint
   return { geometry, cells, unit };
 }
 
+const INK = "#241a4d";
+/** Tmavý obrys siluety jako v pixelové grafice, aby postavy vynikly na světlé obloze. */
+function outlined(w: number, h: number, d: number, unit: number, paint: Paint): VoxelModel {
+  const mid = Math.floor((d - 1) / 2);
+  const mask = new Uint8Array((w + 2) * (h + 2));
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      for (let z = 0; z < d; z++)
+        if (paint(x, y, z)) {
+          mask[x + 1 + (y + 1) * (w + 2)] = 1;
+          break;
+        }
+  const on = (x: number, y: number) => x >= 0 && y >= 0 && x < w + 2 && y < h + 2 && mask[x + y * (w + 2)];
+  return buildVoxels(w + 2, h + 2, d, unit, (x, y, z) => {
+    if (on(x, y)) return paint(x - 1, y - 1, z);
+    return z === mid && (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1)) ? INK : null;
+  });
+}
+
 /** Pixelová předloha → plastická postava. Písmena z `front` se kreslí jen na přední vrstvu. */
 function inflate(rows: string[], colors: Record<string, string>, unit: number, maxDepth: number): VoxelModel {
   const h = rows.length;
@@ -94,7 +114,7 @@ function inflate(rows: string[], colors: Record<string, string>, unit: number, m
     }),
   );
   const d = maxDepth * 2 - 1;
-  return buildVoxels(w, h, d, unit, (x, y, z) => {
+  return outlined(w, h, d, unit, (x, y, z) => {
     const row = h - 1 - y;
     const r = depth[row][x];
     const off = z - (maxDepth - 1);
@@ -124,7 +144,7 @@ const CHOBOTNICE = [
 
 function ufo(frame: number, body: string, dark: string, light: string): VoxelModel {
   const c = 8.5;
-  return buildVoxels(18, 11, 18, 0.29, (x, y, z) => {
+  return outlined(18, 11, 18, 0.29, (x, y, z) => {
     const dx = x - c, dz = z - c;
     const r = Math.hypot(dx, dz);
     if (y === 0) return r < 3 ? "#fff7b0" : null;
@@ -169,47 +189,44 @@ export function buildAliens(): AlienModel[] {
   });
 }
 
-/** Loď hráče, příď míří do −z. */
-export function buildShip(): VoxelModel {
-  return buildVoxels(23, 7, 22, 0.19, (x, y, z) => {
-    const ax = Math.abs(x - 11);
-    // trup
-    const nose = z < 6 ? Math.floor(z / 2) : 3;
-    if (ax <= Math.min(2, nose) && y >= 1 && y <= (z < 4 ? 2 : 3)) {
-      if (y === 3 && z >= 6 && z <= 10 && ax <= 1) return "#5fe3ff";
-      if (z <= 2) return "#ff5a6b";
-      return ax === 2 ? "#b9c8e6" : z === 13 ? "#ffc933" : "#f2f6ff";
-    }
-    if (y === 4 && ax <= 1 && z >= 7 && z <= 10) return z === 7 ? "#c9f8ff" : "#35b8ef";
-    // křídla
-    const lead = 7 + Math.floor((ax - 3) * 0.85);
-    if (ax >= 3 && ax <= 10 && y === 1 && z >= lead && z <= 17) {
-      if (z === lead) return "#8fd0ff";
-      if (ax >= 9) return "#ff5a6b";
-      return ax === 6 ? "#ffc933" : "#3f6fe0";
-    }
-    if (ax >= 3 && ax <= 9 && y === 2 && z >= lead + 3 && z <= 15) return ax === 6 ? "#ffc933" : "#5b8cf5";
-    // motory a kormidla
-    if ((ax === 4 || ax === 5) && y >= 1 && y <= 3 && z >= 13 && z <= 20) return z >= 19 ? "#2b3350" : "#7b89ad";
-    if (ax === 3 && y >= 3 && y <= 6 && z >= 14 + (y - 3) && z <= 19) return y === 6 ? "#ff5a6b" : "#3f6fe0";
-    return null;
-  });
-}
+// ------------------------------------------------------------------------------------------------ hrdina
+const HERO = 0.155;
+export type HeroParts = { head: VoxelModel; body: VoxelModel; arm: VoxelModel; gunArm: VoxelModel; leg: VoxelModel; wing: VoxelModel };
 
-/** Vylepšení lodi za sérii: děla po stranách (od ×2) a zlatá křídla (od ×4). */
-export function buildShipUpgrade(tier: 1 | 2): VoxelModel {
-  if (tier === 1)
-    return buildVoxels(23, 4, 14, 0.19, (x, y, z) => {
-      const ax = Math.abs(x - 11);
-      if ((ax === 8 || ax === 9) && y <= 1 && z >= 3) return z % 4 === 0 ? "#ffc933" : "#7ee0b0";
-      return ax === 8 && y === 0 && z < 3 ? "#d8fff0" : null;
-    });
-  return buildVoxels(33, 5, 16, 0.19, (x, y, z) => {
-    const ax = Math.abs(x - 16);
-    if (ax < 10) return null;
-    const lead = 2 + (ax - 10);
-    return y === Math.floor((ax - 10) / 2) && z >= lead && z <= lead + 5 ? (z === lead ? "#fff6c9" : ax % 2 ? "#ffc933" : "#ff9f2e") : null;
+/** Malý kosmonaut po částech, aby mohl běhat, skákat a mávat. */
+export function buildHero(): HeroParts {
+  const head = outlined(12, 11, 10, HERO, (x, y, z) => {
+    const dx = x - 5.5, dy = y - 5, dz = z - 4.5;
+    if (Math.hypot(dx / 6.1, dy / 5.7, dz / 5.2) > 1) return null;
+    // Obličej v otevřené přilbě: oči, tvářičky, úsměv a modrá ofina.
+    if (z >= 7 && Math.abs(dx) < 4.6 && y >= 2 && y <= 8) {
+      const ax = Math.abs(dx);
+      if (y === 8 || ax > 4) return "#28d7d0";
+      if (y === 7) return "#3a4bd8";
+      if ((y === 5 || y === 6) && ax > 1 && ax < 3) return y === 6 && dx > 0 === dx > 2 ? "#ffffff" : "#241a4d";
+      if (y === 4 && ax > 3) return "#ff8fa8";
+      if (y === 3 && ax < 1.6) return "#c23a5a";
+      return "#ffd9b5";
+    }
+    return y === 5 || (Math.abs(dx) < 1 && y > 8) ? "#ff3f8e" : "#ffffff";
   });
+  const body = outlined(9, 7, 9, HERO, (x, y, z) => {
+    const ax = Math.abs(x - 4);
+    if (z < 3) return ax >= 1 && ax <= 3 && y >= 1 ? (y === 6 ? "#ffd23f" : "#28d7d0") : null;
+    if (z > 7 || (ax === 4 && (y === 0 || y === 6))) return null;
+    if (y === 1) return "#28d7d0";
+    if (z === 7 && ax <= 1 && y >= 3 && y <= 4) return ax ? "#ffd23f" : "#ff3f8e";
+    return ax >= 3 ? "#ff3f8e" : "#ffffff";
+  });
+  const limb = (glove: string) => outlined(3, 6, 4, HERO, (_x, y) => (y < 2 ? glove : y === 4 ? "#ff3f8e" : "#ffffff"));
+  // Zbraň v ruce: míří vzhůru, jakmile se paže zvedne.
+  const gunArm = outlined(5, 10, 6, HERO, (x, y, z) => {
+    if (y >= 4) return x >= 1 && x <= 3 && z >= 1 && z <= 4 ? (y === 8 ? "#ff3f8e" : "#ffffff") : null;
+    if (y < 1) return x === 2 && z >= 2 && z <= 3 ? "#ffffff" : null;
+    return x === 0 || x === 4 ? (y === 2 ? "#ffd23f" : null) : y === 1 ? "#28d7d0" : "#ffd23f";
+  });
+  const wing = outlined(9, 9, 2, HERO, (x, y) => (y >= 8 - x * 0.45 - (x < 7 ? 5 : 3) && y <= 5 + x * 0.42 && !(x > 4 && y < 3 && x % 2) ? (y > 3 + x * 0.35 ? "#fff6c9" : x % 2 ? "#ffd23f" : "#ffb02e") : null));
+  return { head, body, arm: limb("#28d7d0"), gunArm, leg: limb("#ff3f8e"), wing };
 }
 
 /** Mateřská loď pro poslední otázku kola. */
@@ -220,11 +237,11 @@ export function buildMothership(): VoxelModel {
     const r = Math.hypot(dx, dz);
     const top = 5 + Math.round((1 - r) * 6);
     if (r > 1 || y > top || y < 3 - Math.round((1 - r) * 4)) return null;
-    if (y > 9) return r < 0.2 ? "#ff5a6b" : "#5a3a86";
-    if (r > 0.9) return Math.floor(Math.atan2(dz, dx) * 9) % 2 ? "#ffc933" : "#2b1b4d";
-    if ((x + 2) % 7 === 0 || z % 6 === 0) return "#2b1b4d";
-    if (y === top && (x * 7 + z * 13) % 17 === 0) return "#7ee0b0";
-    return y === top ? "#5a3a86" : "#40286b";
+    if (y > 9) return r < 0.2 ? "#ffd23f" : "#ff5fae";
+    if (r > 0.9) return Math.floor(Math.atan2(dz, dx) * 9) % 2 ? "#fff07a" : "#ff3f8e";
+    if ((x + 2) % 7 === 0 || z % 6 === 0) return "#8a3fe0";
+    if (y === top && (x * 7 + z * 13) % 17 === 0) return "#7dfff0";
+    return y === top ? "#c25bff" : "#a044f0";
   });
 }
 
@@ -238,61 +255,148 @@ export function buildPickups(): Record<keyof typeof PICKUPS, VoxelModel> {
   return { shield: make("shield"), rapid: make("rapid"), slow: make("slow") };
 }
 
-export function buildAsteroid(): VoxelModel {
-  return buildVoxels(9, 8, 9, 0.42, (x, y, z) => {
-    const r = Math.hypot(x - 4, (y - 3.5) * 1.1, z - 4) + Math.sin(x * 2.1 + y) * 0.45 + Math.cos(z * 1.7 - y) * 0.4;
-    return r < 4 ? ((x * 5 + y * 3 + z * 7) % 6 === 0 ? "#6f6a92" : "#8d88b3") : null;
+// ------------------------------------------------------------------------------------------ svět plošinovky
+/** Blok s otazníkem, prázdný blok a mince. */
+export function buildBlock(full: boolean): VoxelModel {
+  const mark = ["..####..", ".##..##.", ".....##.", "....##..", "...##...", "...##...", "........", "...##..."];
+  return buildVoxels(12, 12, 12, 0.13, (x, y, z) => {
+    const ex = x === 0 || x === 11, ey = y === 0 || y === 11, ez = z === 0 || z === 11;
+    if ((ex && ey) || (ex && ez) || (ey && ez)) return full ? "#e0822a" : "#8b7bb0";
+    if (!full) return (x + y) % 5 ? "#b5a6d6" : "#a294c6";
+    if (z === 11 && mark[9 - y]?.[x - 2] === "#") return "#ffffff";
+    return x + y > 15 ? "#ffe985" : "#ffc21f";
   });
 }
 
-// ------------------------------------------------------------------------------------------ povrch planety
-export const TERRAIN = { cols: 60, rows: 44, cell: 1.3 };
+export function buildCoin(): VoxelModel {
+  return buildVoxels(9, 9, 3, 0.13, (x, y, z) => {
+    const r = Math.hypot(x - 4, y - 4);
+    if (r > 4.4) return null;
+    if (r > 3.3) return "#ff9f1c";
+    return z !== 1 && x === 4 && Math.abs(y - 4) < 2.5 ? "#fffbe0" : "#ffdc3d";
+  });
+}
 
-/** Dlaždice krajiny, která na sebe v ose z navazuje. Uprostřed vede kaňon, po stranách rostou hory a krystaly. */
-export function buildTerrain(): THREE.BufferGeometry {
-  const { cols, rows, cell } = TERRAIN;
-  const wrap = (z: number) => ((z % rows) + rows) % rows;
-  const noise = (x: number, z: number) => {
-    const a = (wrap(z) / rows) * Math.PI * 2;
-    return Math.sin(x * 0.42 + Math.sin(a) * 2.2) + Math.cos(a * 3 + x * 0.27) + 0.7 * Math.sin(a * 5 - x * 0.71) + 0.5 * Math.cos(x * 1.3 + a * 7);
-  };
-  const hash = (x: number, z: number) => {
-    const s = Math.sin(x * 127.1 + wrap(z) * 311.7) * 43758.5453;
-    return s - Math.floor(s);
-  };
-  const height = (x: number, z: number) => {
-    const side = Math.max(0, Math.abs(x - cols / 2) - 9) / 11;
-    const n = noise(x, z);
-    return Math.max(0, Math.round((n + 1.6) * (0.55 + side * 1.35) + side * side * 2));
-  };
+/** Létající ostrůvek: tráva nahoře, kostkovaná hlína a visící kořínky dole. */
+export function buildIsland(width: number): VoxelModel {
+  const unit = 0.25, w = Math.round(width / unit), d = 12;
+  return buildVoxels(w, 9, d, unit, (x, y, z) => {
+    const edge = Math.min(x, w - 1 - x);
+    const drip = 7 - ((x * 7 + 3) % 5 === 0 ? 2 : (x * 3) % 4 === 0 ? 1 : 0);
+    if (y >= 7 || (z === d - 1 && y >= drip && edge > 0)) return (x + z) % 7 === 0 ? "#a6ff6b" : "#5fe04a";
+    const reach = Math.min(edge + 1, 3) + ((x * 5) % 2);
+    if (y < 7 - reach || edge < 1 || z === 0) return null;
+    return (Math.floor(x / 3) + Math.floor(y / 3)) % 2 ? "#e89a55" : "#c9743a";
+  });
+}
+
+export function buildCloud(seed: number): VoxelModel {
+  const puffs = [[5, 3, 4], [10, 5, 5.4], [16, 4, 4.6], [20, 2.6, 3.2]];
+  return buildVoxels(25, 11, 9, 0.34, (x, y, z) => {
+    if (y < 1) return null;
+    const inside = puffs.some(([px, py, pr], i) => Math.hypot(x - px - ((seed + i) % 2), y - py, (z - 4) * 1.1) < pr);
+    if (!inside) return null;
+    // Obláčky se usmívají.
+    if (z >= 7 && y >= 4 && y <= 6 && (x === 9 || x === 13)) return "#4a63b8";
+    if (z >= 7 && y === 3 && x >= 10 && x <= 12) return "#ff8fa8";
+    return y < 3 ? "#d3ecff" : "#ffffff";
+  });
+}
+
+export function buildSun(): VoxelModel {
+  return buildVoxels(17, 17, 3, 0.42, (x, y, z) => {
+    const dx = x - 8, dy = y - 8, ax = Math.abs(dx);
+    if (Math.hypot(dx, dy) > 8.2) return null;
+    if (z === 2 && (ax === 3) && dy >= 1 && dy <= 3) return "#7a3b12";
+    if (z === 2 && ((dy === -3 && ax <= 2) || (dy === -2 && ax === 3))) return "#d9542b";
+    if (z === 2 && ax >= 5 && ax <= 6 && dy === -1) return "#ff9a6b";
+    return Math.hypot(dx, dy) > 6.8 ? "#ffc21f" : "#ffe85c";
+  });
+}
+
+export const WORLD = { length: 64, cell: 0.8 };
+
+function strip(add: (quad: (pts: number[], c: THREE.Color, l0: number, l1: number) => void) => void): THREE.BufferGeometry {
   const pos: number[] = [], col: number[] = [], index: number[] = [];
-  const quad = (pts: number[], c: THREE.Color, l0: number, l1: number) => {
+  add((pts, c, l0, l1) => {
     const b = pos.length / 3;
     pos.push(...pts);
     for (const l of [l0, l0, l1, l1]) col.push(c.r * l, c.g * l, c.b * l);
     index.push(b, b + 1, b + 2, b, b + 2, b + 3);
-  };
-  const low = new THREE.Color("#5b5b86"), high = new THREE.Color("#b9b4e6"), river = new THREE.Color("#8fe6ff"), crystal = new THREE.Color("#ffffff");
-  const c = new THREE.Color();
-  const step = 0.62;
-  for (let z = 0; z < rows; z++)
-    for (let x = 0; x < cols; x++) {
-      const gem = height(x, z) > 2 && hash(x, z) > 0.985;
-      const hh = height(x, z) + (gem ? 2 : 0);
-      const x0 = (x - cols / 2) * cell, x1 = x0 + cell, z0 = z * cell, z1 = z0 + cell, y = hh * step;
-      if (gem) c.copy(crystal);
-      else if (hh === 0) c.copy(river).multiplyScalar(0.5 + hash(x, z) * 0.25);
-      else c.copy(low).lerp(high, Math.min(1, hh / 9)).multiplyScalar(0.62 + hash(x, z) * 0.24);
-      quad([x0, y, z1, x1, y, z1, x1, y, z0, x0, y, z0], c, 1, 1);
-      const drop = (nx: number, nz: number) => (nx < 0 || nx >= cols ? hh : height(nx, nz)) * step;
-      const f = drop(x, z + 1), l = drop(x - 1, z), r = drop(x + 1, z);
-      if (f < y) quad([x0, f, z1, x1, f, z1, x1, y, z1, x0, y, z1], c, 0.32, 0.62);
-      if (l < y && x > cols / 2) quad([x0, l, z0, x0, l, z1, x0, y, z1, x0, y, z0], c, 0.26, 0.5);
-      if (r < y && x < cols / 2) quad([x1, r, z1, x1, r, z0, x1, y, z0, x1, y, z1], c, 0.22, 0.42);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(index);
+  return g;
+}
+
+/** Tráva a šachovnicová hlína (bílé odstíny; barvu dodá krajina). Dlaždice na sebe vodorovně navazují. */
+export function buildGround(): { grass: THREE.BufferGeometry; dirt: THREE.BufferGeometry } {
+  const { length, cell } = WORLD, n = Math.round(length / cell), front = 5, white = new THREE.Color("#ffffff");
+  const grass = strip((quad) => {
+    for (let i = 0; i < n; i++) {
+      const x0 = i * cell - length / 2, x1 = x0 + cell;
+      for (let k = 0; k < 24; k++) {
+        const z1 = front - k * cell, l = (Math.floor(i / 2) + Math.floor(k / 2)) % 2 ? 1 : 0.9;
+        quad([x0, 0, z1, x1, 0, z1, x1, 0, z1 - cell, x0, 0, z1 - cell], white, l, l);
+      }
+      const drip = 0.5 + [0.3, 0.8, 0.5, 1, 0.4][i % 5] * 0.7;
+      quad([x0, -drip, front + 0.02, x1, -drip, front + 0.02, x1, 0, front + 0.02, x0, 0, front + 0.02], white, 0.72, 0.86);
     }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  geometry.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  geometry.setIndex(index);
-  return geometry;
+  });
+  const dirt = strip((quad) => {
+    for (let i = 0; i < n; i++)
+      for (let k = 0; k < 14; k++) {
+        const x0 = i * cell - length / 2, y1 = -k * cell, l = (Math.floor(i / 2) + Math.floor(k / 2)) % 2 ? 1 : 0.76;
+        quad([x0, y1 - cell, front, x0 + cell, y1 - cell, front, x0 + cell, y1, front, x0, y1, front], white, l, l);
+      }
+  });
+  return { grass, dirt };
+}
+
+/** Pás oblých pixelových kopců s pruhy; `seed` mění tvar. */
+export function buildHills(height: number, seed: number): THREE.BufferGeometry {
+  const { length, cell } = WORLD, n = Math.round(length / cell), white = new THREE.Color("#ffffff");
+  return strip((quad) => {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const h = Math.max(2, Math.round((height * (0.55 + 0.27 * Math.sin(a * 3 + seed) + 0.22 * Math.sin(a * 5 + seed * 2.3))) / cell));
+      const x0 = i * cell - length / 2, x1 = x0 + cell;
+      for (let y = 0; y < h; y++) {
+        const deep = h - y;
+        const l = deep <= 1 ? 1.12 : (deep + (i >> 2)) % 6 < 2 ? 0.9 : 0.98;
+        quad([x0, y * cell, 0, x1, y * cell, 0, x1, (y + 1) * cell, 0, x0, (y + 1) * cell, 0], white, l, l);
+      }
+    }
+  });
+}
+
+/** Stromky, houby, kytky a keře jako jedna síť na dlaždici světa. */
+export function buildDecor(): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  const put = (m: VoxelModel, h: number, x: number, z: number) => parts.push(m.geometry.translate(x, (h * m.unit) / 2, z));
+  const tree = (leaf: string, light: string) => buildVoxels(13, 19, 13, 0.32, (x, y, z) => {
+    const dx = x - 6, dz = z - 6;
+    if (y < 8) return Math.abs(dx) < 2 && Math.abs(dz) < 2 ? (y % 3 ? "#b8703c" : "#d58c50") : null;
+    const r = Math.hypot(dx, (y - 12.5) * 1.02, dz);
+    return r > 6.2 ? null : (x * 5 + y * 3 + z * 7) % 13 === 0 ? "#ff5f7e" : dx + y - 12 > 3 ? light : leaf;
+  });
+  const shroom = (cap: string) => buildVoxels(9, 8, 9, 0.24, (x, y, z) => {
+    const r = Math.hypot(x - 4, z - 4);
+    if (y < 4) return r < 2.2 ? "#fff3dc" : null;
+    return r < [4.6, 4.4, 3.6, 2.4][y - 4] ? ((x * 3 + z * 5 + y) % 7 === 0 ? "#ffffff" : cap) : null;
+  });
+  const flower = (petal: string) => buildVoxels(5, 7, 3, 0.2, (x, y, z) => {
+    if (y < 4) return x === 2 && z === 1 ? "#2fb84a" : y === 1 && z === 1 && (x === 1 || x === 3) ? "#4fdc5f" : null;
+    const c = Math.abs(x - 2) + Math.abs(y - 5);
+    return c > 2 || (c === 2 && Math.abs(x - 2) !== 1) ? null : c === 0 ? "#fff07a" : z === 1 || c === 1 ? petal : null;
+  });
+  const leaves = [["#28c76a", "#7dff8a"], ["#ff7ac0", "#ffc2e4"], ["#20c9b0", "#8dffe6"], ["#a66bff", "#d9b8ff"]];
+  for (let i = 0; i < 8; i++) put(tree(...(leaves[i % 4] as [string, string])), 19, -29 + i * 8 + (i % 3), -7 - (i % 3) * 1.8);
+  for (let i = 0; i < 6; i++) put(shroom(["#ff4f6d", "#28d7d0", "#c25bff"][i % 3]), 8, -26 + i * 10.4, i % 2 ? -4.4 : -5.2);
+  for (let i = 0; i < 22; i++) put(flower(["#ff5fae", "#ffffff", "#ffd23f", "#ff8f52", "#6fd3ff"][i % 5]), 7, -31 + i * 2.9, i % 3 === 0 ? 3.9 : -2.8 - (i % 2));
+  const merged = mergeGeometries(parts)!;
+  parts.forEach((g) => g.dispose());
+  return merged;
 }
