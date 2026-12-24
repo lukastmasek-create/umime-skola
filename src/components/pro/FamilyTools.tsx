@@ -77,9 +77,12 @@ export function FamilyHub({ locale }: { locale: Locale }) {
               e.preventDefault();
               void act({ action: "join", code: code.trim() }, () => setMsg(t.famJoined));
             }}
-            className="flex gap-2"
+            className="flex flex-wrap items-end gap-2"
           >
-            <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={t.famCode} className="min-w-0 flex-1 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm" />
+            <label className="grid min-w-0 flex-[1_1_12rem] gap-1 text-sm font-bold">
+              {t.famCode}
+              <input value={code} onChange={(e) => setCode(e.target.value)} className="w-full min-w-0 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm font-normal" />
+            </label>
             <button type="submit" disabled={!code.trim()} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
               {t.famJoin}
             </button>
