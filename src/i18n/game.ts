@@ -76,8 +76,8 @@ const cs: GameText = {
   play: "Hrát",
   title: "Obrana galaxie",
   intro: "Přečti si otázku a sestřel vetřelce s písmenem správné odpovědi.",
-  controls: "Pohyb: ← → nebo A/D. Střelba: mezerník. Pauza: P nebo Esc.",
-  touchControls: "Na dotykové obrazovce táhni po herní ploše. Loď se pohybuje a střílí, dokud držíš prst.",
+  controls: "Běh: ← → nebo A/D. Skok: ↑ nebo W, ve vzduchu ještě jednou. Střelba: mezerník. Klávesy 1–4 vyberou odpověď A–D a hrdina vystřelí sám. Pauza: P nebo Esc.",
+  touchControls: "Klepni na odpověď nebo na vetřelce a hrdina k němu sám doběhne a vystřelí. Tažením prstu ho vedeš, švihnutím nahoru skočí.",
   continueKeys: "Po odpovědi pokračuj klávesou Enter nebo mezerníkem.",
   start: "Spustit hru",
   again: "Hrát znovu",
@@ -129,7 +129,7 @@ const cs: GameText = {
   summary: "Správně {a} z {b} otázek",
   repeatLater: "Tuhle otázku dostaneš ještě jednou na konci.",
   damage: "Zásah! −1 život",
-  tipDodge: "Zlatý ukazatel se po výstřelu znovu naplní. Uhýbej červeným střelám a sbírej bonusy.",
+  tipDodge: "Zlatý ukazatel se po výstřelu znovu naplní. Uhýbej červeným střelám, skákej do bloků „?“ a sbírej mince: za deset je bonus.",
   questions: [
     {
       prompt: "Kolik je 7 × 8?",
@@ -168,8 +168,8 @@ const en: GameText = {
   play: "Play",
   title: "Galaxy Defence",
   intro: "Read the question and shoot the alien marked with the letter of the correct answer.",
-  controls: "Move with ← → or A/D. Fire with Space. Pause with P or Esc.",
-  touchControls: "On a touchscreen, drag across the playfield. Your ship moves and fires while you hold.",
+  controls: "Run with ← → or A/D. Jump with ↑ or W, and again in mid-air. Fire with Space. Keys 1–4 pick answer A–D and your hero fires for you. Pause with P or Esc.",
+  touchControls: "Tap an answer or an alien and your hero runs there and fires. Drag to steer, swipe up to jump.",
   continueKeys: "After answering, press Enter or Space to continue.",
   start: "Start game",
   again: "Play again",
@@ -221,7 +221,7 @@ const en: GameText = {
   summary: "{a} of {b} questions correct",
   repeatLater: "You will get this question once more at the end.",
   damage: "Hit! −1 life",
-  tipDodge: "The gold meter refills after each shot. Dodge red bolts and collect power-ups.",
+  tipDodge: "The gold meter refills after each shot. Dodge red bolts, jump into “?” blocks and collect coins: ten earn a power-up.",
   questions: [
     {
       prompt: "What is 7 × 8?",
@@ -260,8 +260,8 @@ const de: GameText = {
   play: "Spielen",
   title: "Galaxie-Abwehr",
   intro: "Lies die Frage und triff das Alien mit dem Buchstaben der richtigen Antwort.",
-  controls: "Bewegen: ← → oder A/D. Schießen: Leertaste. Pause: P oder Esc.",
-  touchControls: "Ziehe auf einem Touchscreen einen Finger über das Spielfeld. Solange du ihn auflegst, bewegt sich das Schiff und feuert.",
+  controls: "Laufen: ← → oder A/D. Springen: ↑ oder W, in der Luft noch einmal. Schießen: Leertaste. Die Tasten 1–4 wählen Antwort A–D und dein Held schießt von selbst. Pause: P oder Esc.",
+  touchControls: "Tippe auf eine Antwort oder ein Alien, dann läuft dein Held hin und schießt. Ziehe zum Steuern, wische nach oben zum Springen.",
   continueKeys: "Drücke nach der Antwort Enter oder die Leertaste, um weiterzuspielen.",
   start: "Spiel starten",
   again: "Nochmal spielen",
@@ -313,7 +313,7 @@ const de: GameText = {
   summary: "{a} von {b} Fragen richtig",
   repeatLater: "Diese Frage kommt am Ende noch einmal.",
   damage: "Treffer! −1 Leben",
-  tipDodge: "Die goldene Leiste füllt sich nach jedem Schuss. Weiche roten Schüssen aus und sammle Boni.",
+  tipDodge: "Die goldene Leiste füllt sich nach jedem Schuss. Weiche roten Schüssen aus, springe gegen „?“-Blöcke und sammle Münzen: Für zehn gibt es einen Bonus.",
   questions: [
     {
       prompt: "Wie viel ist 7 × 8?",
@@ -352,8 +352,8 @@ const ru: GameText = {
   play: "Играть",
   title: "Защита галактики",
   intro: "Прочитай вопрос и сбей пришельца с буквой правильного ответа.",
-  controls: "Движение: ← → или A/D. Стрельба: пробел. Пауза: P или Esc.",
-  touchControls: "На сенсорном экране веди пальцем по полю. Корабль движется и стреляет, пока держишь палец на экране.",
+  controls: "Бег: ← → или A/D. Прыжок: ↑ или W, в воздухе ещё раз. Стрельба: пробел. Клавиши 1–4 выбирают ответ A–D, и герой стреляет сам. Пауза: P или Esc.",
+  touchControls: "Нажми на ответ или пришельца, и герой сам подбежит и выстрелит. Веди его пальцем, а смахни вверх, чтобы прыгнуть.",
   continueKeys: "После ответа нажми Enter или пробел, чтобы продолжить.",
   start: "Начать игру",
   again: "Играть снова",
@@ -405,7 +405,7 @@ const ru: GameText = {
   summary: "Верно {a} из {b} вопросов",
   repeatLater: "Этот вопрос ещё раз встретится в конце.",
   damage: "Попадание! −1 жизнь",
-  tipDodge: "Золотая шкала заполняется после каждого выстрела. Уворачивайся от красных выстрелов и собирай бонусы.",
+  tipDodge: "Золотая шкала заполняется после каждого выстрела. Уворачивайся от красных выстрелов, прыгай в блоки «?» и собирай монеты: за десять дают бонус.",
   questions: [
     {
       prompt: "Сколько будет 7 × 8?",
@@ -444,8 +444,8 @@ const uk: GameText = {
   play: "Грати",
   title: "Оборона галактики",
   intro: "Прочитай запитання та збий прибульця з літерою правильної відповіді.",
-  controls: "Рух: ← → або A/D. Стрільба: пробіл. Пауза: P або Esc.",
-  touchControls: "На сенсорному екрані веди пальцем по полю. Корабель рухається й стріляє, поки тримаєш палець на екрані.",
+  controls: "Біг: ← → або A/D. Стрибок: ↑ або W, у повітрі ще раз. Стрільба: пробіл. Клавіші 1–4 вибирають відповідь A–D, і герой стріляє сам. Пауза: P або Esc.",
+  touchControls: "Торкнися відповіді або прибульця, і герой сам підбіжить і вистрілить. Веди його пальцем, а змахни вгору, щоб стрибнути.",
   continueKeys: "Після відповіді натисни Enter або пробіл, щоб продовжити.",
   start: "Почати гру",
   again: "Грати знову",
@@ -497,7 +497,7 @@ const uk: GameText = {
   summary: "Правильних відповідей: {a} із {b}",
   repeatLater: "Наприкінці це запитання з'явиться ще раз.",
   damage: "Влучання! −1 життя",
-  tipDodge: "Золота шкала заповнюється після кожного пострілу. Ухиляйся від червоних пострілів і збирай бонуси.",
+  tipDodge: "Золота шкала заповнюється після кожного пострілу. Ухиляйся від червоних пострілів, стрибай у блоки «?» і збирай монети: за десять дають бонус.",
   questions: [
     {
       prompt: "Скільки буде 7 × 8?",
@@ -536,8 +536,8 @@ const ja: GameText = {
   play: "プレイ",
   title: "銀河防衛",
   intro: "問題を読み、正解の文字が付いたエイリアンを撃ち落とそう。",
-  controls: "移動：← → または A/D。発射：スペースキー。一時停止：P または Esc。",
-  touchControls: "タッチ画面ではプレイエリアを指でなぞると移動し、画面に触れている間は弾を発射します。",
+  controls: "走る：← → または A/D。ジャンプ：↑ または W（空中でもう一度）。発射：スペースキー。1～4 キーで答え A～D を選ぶと、自動で撃ちます。一時停止：P または Esc。",
+  touchControls: "答えかエイリアンをタップすると、ヒーローが自動で走って撃ちます。なぞると移動、上にスワイプするとジャンプします。",
   continueKeys: "回答したら、Enter キーまたはスペースキーで次に進めます。",
   start: "ゲーム開始",
   again: "もう一度プレイ",
@@ -589,7 +589,7 @@ const ja: GameText = {
   summary: "{b} 問中 {a} 問正解",
   repeatLater: "最後にもう一度この問題が出ます。",
   damage: "命中！ −1 ライフ",
-  tipDodge: "撃つたびに金色のゲージが回復します。赤い弾を避けてパワーアップを集めよう。",
+  tipDodge: "撃つたびに金色のゲージが回復します。赤い弾を避け、「？」ブロックにジャンプしてコインを集めよう。10枚でパワーアップ！",
   questions: [
     {
       prompt: "7 × 8 はいくつですか？",
@@ -628,8 +628,8 @@ const es: GameText = {
   play: "Jugar",
   title: "Defensa galáctica",
   intro: "Lee la pregunta y dispara al alienígena que lleva la letra de la respuesta correcta.",
-  controls: "Muévete con ← → o A/D. Dispara con Espacio. Pausa con P o Esc.",
-  touchControls: "En una pantalla táctil, arrastra el dedo por el campo de juego. La nave se mueve y dispara mientras mantienes el contacto.",
+  controls: "Corre con ← → o A/D. Salta con ↑ o W, y otra vez en el aire. Dispara con Espacio. Las teclas 1–4 eligen la respuesta A–D y tu héroe dispara solo. Pausa con P o Esc.",
+  touchControls: "Toca una respuesta o un alienígena y tu héroe correrá hasta allí y disparará. Arrastra para guiarlo y desliza hacia arriba para saltar.",
   continueKeys: "Después de responder, pulsa Intro o la barra espaciadora para continuar.",
   start: "Empezar partida",
   again: "Jugar otra vez",
@@ -681,7 +681,7 @@ const es: GameText = {
   summary: "{a} de {b} preguntas correctas",
   repeatLater: "Al final te saldrá esta pregunta una vez más.",
   damage: "¡Impacto! −1 vida",
-  tipDodge: "La barra dorada se recarga tras cada disparo. Esquiva los disparos rojos y recoge las mejoras.",
+  tipDodge: "La barra dorada se recarga tras cada disparo. Esquiva los disparos rojos, salta contra los bloques «?» y recoge monedas: con diez ganas una mejora.",
   questions: [
     {
       prompt: "¿Cuánto es 7 × 8?",
@@ -720,8 +720,8 @@ const fr: GameText = {
   play: "Jouer",
   title: "Défense de la galaxie",
   intro: "Lis la question et tire sur l’alien qui porte la lettre de la bonne réponse.",
-  controls: "Déplace-toi avec ← → ou A/D. Tire avec Espace. Pause avec P ou Échap.",
-  touchControls: "Sur écran tactile, fais glisser ton doigt sur l’aire de jeu. Le vaisseau se déplace et tire tant que tu gardes le doigt posé.",
+  controls: "Cours avec ← → ou A/D. Saute avec ↑ ou W, et encore une fois en l’air. Tire avec Espace. Les touches 1–4 choisissent la réponse A–D et ton héros tire tout seul. Pause avec P ou Échap.",
+  touchControls: "Touche une réponse ou un alien : ton héros y court et tire. Fais glisser pour le guider, balaie vers le haut pour sauter.",
   continueKeys: "Après ta réponse, appuie sur Entrée ou Espace pour continuer.",
   start: "Lancer la partie",
   again: "Rejouer",
@@ -773,7 +773,7 @@ const fr: GameText = {
   summary: "{a} questions sur {b} réussies",
   repeatLater: "Tu reverras cette question une fois de plus à la fin.",
   damage: "Touché ! −1 vie",
-  tipDodge: "La jauge dorée se remplit après chaque tir. Évite les tirs rouges et ramasse les bonus.",
+  tipDodge: "La jauge dorée se remplit après chaque tir. Évite les tirs rouges, saute dans les blocs « ? » et ramasse des pièces : dix donnent un bonus.",
   questions: [
     {
       prompt: "Combien font 7 × 8 ?",

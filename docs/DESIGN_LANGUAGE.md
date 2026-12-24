@@ -392,3 +392,16 @@ Use `home-controls.css` for the homepage’s raised actions. Give the gold and s
 ### Winter town
 
 `WinterTown` uses the shared canvas loop and `winter-art.ts` to draw snow, mountains, lit buildings, pedestrians and a bus stop. The street spans the full width between the subject carousel and the underground railway. The palette follows the visitor’s local clock, including dawn and dusk. Cache the scenery between minute and size changes. Keep the street and snowfall still with either reduced-motion preference. The About page retains its separate forest.
+
+## Galaxy Defence as a bright 3D platformer (2026-12-23)
+
+Obrana galaxie is a cheerful voxel platformer for children, seen from the side and drawn with chunky pixels. `src/lib/space-engine.ts` keeps the rules and the 640 × 420 board. `src/lib/space-view3d.ts` draws it and loads three.js on demand, with models in `src/lib/space-voxels.ts`. A simpler 2D drawing remains as the fallback without WebGL.
+
+- Colors are bright and saturated: sunny banded skies, checkered ground, smiling clouds and sun. Each question has its own landscape, and the hero runs to the next one. Aliens, the hero and power-ups carry a dark pixel outline so they stand out.
+- Answers A to D are blue, orange, gold and violet on the aliens, signs and answer list. Green and red signs are reserved for right and wrong. Keep `LANE_COLORS` and `galaxy-stage.css` in step.
+- Signs above the aliens are HTML in Onest. They show the full answer only when all four fit, otherwise just the letters. Never truncate an answer.
+- Tapping an answer or alien, or pressing 1 to 4, sends the hero there to fire. Manual steering cancels it. Jumping is an extra: every question must stay answerable without it.
+- Each question repeats the same small loop: double jump, islands, coins and "?" blocks. Ten coins give a shield, or rapid fire when the shield is already up.
+- Streaks add a cape at 2, a rainbow trail at 3 and gold wings at 4. The last question brings a mothership that breaks apart on a correct answer.
+- Light and corner shadows are baked into vertex colors. Small cubes share one instanced draw call, and the picture renders in whole blocks of screen pixels. Add no real-time lights, shadow maps or post-processing.
+- Reduced motion removes shake, running scenery, spins, trails and squash, and cuts debris.
