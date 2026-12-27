@@ -1,13 +1,9 @@
+import { EVOLUTION_CHARACTER_IDS, type EvolutionCharacterId } from "./voxel-evolution-ids";
+export { EVOLUTION_CHARACTER_IDS, type EvolutionCharacterId } from "./voxel-evolution-ids";
 import { Grid, type FormModel, type Paint, type Vec3 } from './voxel-forms';
 
 // Native Grid figures. X is left/right, Y is up, and the face looks toward +Z.
 // Shapes are authored in whole cells; Grid.model adds half-cell details and culls the core.
-export const EVOLUTION_CHARACTER_IDS = [
-  'star-guardian', 'moon-spirit', 'comet-knight', 'forest-guardian', 'crystal-fox', 'mushroom-mage',
-  'clockwork-explorer', 'arcane-automaton', 'neon-drone', 'coral-knight', 'abyssal-spirit', 'pearl-guardian',
-  'phoenix-warrior', 'dragon-sage', 'dream-creature',
-] as const;
-export type EvolutionCharacterId = typeof EVOLUTION_CHARACTER_IDS[number];
 const INK: Paint = '#242139', IVORY: Paint = '#fff3d3', GOLD: Paint = '#e8b654', PALE: Paint = '#ffdf91';
 const PEACH: Paint = '#eab89a', BLUSH: Paint = '#cf8c83', WHITE: Paint = '#f9f6ff';
 const SIDES = [-1, 1] as const;
