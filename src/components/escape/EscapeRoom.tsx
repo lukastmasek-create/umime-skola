@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useExitPresence } from "@/lib/use-exit-presence";
 import Link from "next/link";
+import { authEntryHref } from "@/lib/auth-next";
 import Image from "next/image";
 import { GameResultStat } from "@/components/arena/GameResultStat";
 import { PxIcon } from "@/components/pixel/PixelKit";
@@ -511,7 +512,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
             {saveState === "login" && (
               <p className="login-prompt-text">
                 {ui.loginToSave}{" "}
-                <Link href={`/${locale}/prihlaseni`}>
+                <Link href={authEntryHref(locale, "prihlaseni", { next: `${listHref}/${roomId}` })}>
                   {getDictionary(locale).nav.login}
                 </Link>
               </p>

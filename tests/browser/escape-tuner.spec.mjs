@@ -9,14 +9,14 @@ const puzzleSentences = [
 
 const locales = {
   cs: {
-    start: /Bez časomíry/, check: "Zkontrolovat", key: "Klíč od truhly",
+    start: /Bez časového limitu/, check: "Zkontrolovat", key: "Klíč od truhly",
     rope: "Lano", hook: "Hák", tool: "Lano s hákem", compass: "Kompas",
     meanings: ["meč", "papoušek", "poklad", "ostrov"],
     wrong: "To není správně. Nebezpečí roste!",
     previous: "Předchozí kanál", next: "Další kanál", channel: "Kanál",
   },
   en: {
-    start: /No timer/, check: "Check", key: "Chest key", rope: "Rope", hook: "Hook",
+    start: /No time limit/, check: "Check", key: "Chest key", rope: "Rope", hook: "Hook",
     tool: "Rope with a hook", compass: "Compass",
     meanings: [
       "a weapon with a long blade", "a colourful bird that can copy words",

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pairKey, validChoice, validTestQuestion } from "./question-shape";
-import { toPairs, toStatements } from "./classic-games";
+import { normalizeAnswer, toPairs, toStatements } from "./classic-games";
 import { canPlay } from "./game-fit";
 import type { GameQuestion } from "@/i18n/game";
 
@@ -23,7 +23,7 @@ test("equivalent answers cannot compete in randomized rounds", () => {
 });
 
 test("comparison cards retain the original comparison group", () => {
-  const q = { ...question("4/5"), prompt: "Který z nabízených zlomků je největší?" };
+  const q = { ...question("4/5"), options: ["4/5", "3/4", "7/9", "2/3"] as GameQuestion["options"], prompt: "Který z nabízených zlomků je největší?" };
   for (const text of [toPairs([q], 1)[0].prompt, toStatements([q], 1)[0].question]) {
     assert.ok(text.includes(q.options.join(" · ")));
   }
@@ -36,4 +36,15 @@ test("reject malformed choices and unreachable gaps", () => {
   assert.ok(!validChoice({ ...q, options: ["a", " a", "b", "c"] }));
   assert.ok(!validTestQuestion({ ...q, answers: ["x"] }));
   assert.ok(validTestQuestion({ ...q, prompt: "___", answers: ["x"] }));
+});
+
+test("fill answers preserve spelling, place value and the requested form", () => {
+  assert.notEqual(normalizeAnswer("1,2"), normalizeAnswer("12"));
+  assert.equal(normalizeAnswer("−1,2"), normalizeAnswer("-1.2"));
+  assert.equal(normalizeAnswer("1 / 2"), normalizeAnswer("1/2"));
+  assert.notEqual(normalizeAnswer("2/4"), normalizeAnswer("1/2"));
+  assert.notEqual(normalizeAnswer("být"), normalizeAnswer("byt"));
+  const pool = ["a", "b", "c", "a".repeat(27)].map(question);
+  assert.equal(canPlay("doplnovani", pool, 2), true);
+  assert.equal(canPlay("doplnovani", pool, 3), false);
 });

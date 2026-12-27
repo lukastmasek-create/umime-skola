@@ -24,7 +24,7 @@ export function answerOf(q: GameQuestion): string {
 // These modes remove the original answer list. Keep the comparison set
 // visible when the task depends on it, without marking the correct option.
 function standalone(q: GameQuestion) {
-  return /nabízen|uvedených|následujících|který (?:ze )?zlomků je nej/i.test(q.prompt)
+  return /nabízen|uvedených|následujících|který (?:ze )?zlomků je nej|který zlomek je (?:nej)?(?:větší|menší)\?/i.test(q.prompt)
     ? q.prompt + " (" + q.options.join(" · ") + ")" : q.prompt;
 }
 
@@ -215,7 +215,9 @@ export function toGaps(questions: GameQuestion[], count: number, maxAnswer: numb
 }
 
 export function normalizeAnswer(s: string): string {
-  return stripDiacritics(s).toLowerCase().replace(/[.,;:!?'"„“]/g, "").replace(/\s+/g, " ").trim();
+  // Keep spelling, punctuation and requested fraction forms meaningful.
+  return s.normalize("NFC").trim().toLowerCase().replace(/\s+/g, " ")
+    .replaceAll("−", "-").replace(/(\d),(?=\d)/g, "$1.").replace(/\s*\/\s*/g, "/");
 }
 
 export type Shuffled = { id?: string; prompt: string; options: string[]; correct: number; explanation: string; image?: string };

@@ -55,7 +55,7 @@ const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)
         where: { answers: { isEmpty: true }, ...notPlaceholderQuestion() },
         orderBy: [{ difficulty: "asc" }, { order: "asc" }, { id: "asc" }],
         take: 8,
-        select: courseQuestionSelect,
+        select: { ...courseQuestionSelect, hint: true },
       },
       levels: { where: { published: true }, select: { order: true } },
     },
@@ -256,7 +256,11 @@ export default async function CoursePage({
             <summary>{sampleLabel[locale]}</summary>
             <CourseSampleQuestion
               key={sample.id}
-              sample={polishQuestion(sample)}
+              sample={{
+                ...polishQuestion(sample),
+                hint: sample.hint || (fractionsExplanation && /^Kolik je (\d+)\/(\d+) [−+] \d+\/\2\?$/.test(sample.prompt)
+                  ? "Oba zlomky mají stejný jmenovatel. Počítej jen s čitateli." : null),
+              }}
               locale={locale}
               showSolution={solutionLabel[locale]}
               hideSolution={hideSolutionLabel[locale]}

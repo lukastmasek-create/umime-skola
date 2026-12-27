@@ -39,7 +39,8 @@ type Load = {
   msLeft: number | null;
   seconds: number;
   msToNext: number;
-  boardUnavailable?: boolean; top: Row[];
+  boardUnavailable?: boolean;
+  top: Row[];
   rank: number | null;
 };
 type LoadedQuiz = Load & { resetAt: number };

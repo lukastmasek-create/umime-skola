@@ -241,6 +241,19 @@ export default async function CategoryPage({
         )}
       </p>
 
+      {locale === "cs" && category.slug === "prijimacky" && (
+        <details className="audience-note mb-6 max-w-[68ch]">
+          <summary className="cursor-pointer py-3 font-bold">JPZ 2026/27 podle ročníku</summary>
+          <p>V češtině se ve všech třech variantách zaměř na porozumění textu včetně tabulek, grafů a obrázků.</p>
+          <ul className="my-3 list-disc space-y-2 pl-6">
+            <li><strong>5. třída · osmileté gymnázium</strong> — V matematice vybírej data ze sloupcových diagramů. Kruhové se tu nevyžadují.</li>
+            <li><strong>7. třída · šestileté gymnázium</strong> — Procvičuj početní operace se zlomky. Nejmenší společný násobek ani největší společný dělitel se tu nevyžadují.</li>
+            <li><strong>9. třída · čtyřleté obory</strong> — Urči nejmenší společný násobek a největší společný dělitel dvou přirozených čísel. U válce procvič rozpoznání a náčrt sítě. Výpočet objemu a povrchu válce se nevyžaduje.</li>
+          </ul>
+          <a className="underline" href="https://prijimacky.cermat.cz/menu/specifikace-pozadavku-k-jpz">Cermat · specifikace a přehled změn</a>
+        </details>
+      )}
+
       {locale === "cs" && category.slug === "zakladni" && !query &&
         (!selectedSubject || selectedSubject.slug === "matematika") && (!selectedGrade || selectedGrade === 5) && (
           <Link href={CZECH_GRADE_FIVE_MATH_PATH} prefetch={false} className="catalog-index-link">

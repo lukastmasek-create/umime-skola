@@ -18,7 +18,7 @@ export function canPlay(slug: GameSlug, questions: GameQuestion[], difficulty: n
     case "sibenice":
       return toHangman(questions, 5).length >= 3;
     case "doplnovani":
-      return toGaps(questions, 6, 34).gaps.length >= 4;
+      return toGaps(questions, 6, difficulty >= 3 ? 26 : 34).gaps.length >= 4;
     case "spojovani":
     case "pexeso":
       return toPairs(questions, 8).length >= 4;

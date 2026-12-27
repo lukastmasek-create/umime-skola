@@ -1,3 +1,4 @@
+import { validChoice } from "@/lib/question-shape";
 import { courseQuestionSelect, polishQuestion, publicCourseQuestion } from "@/lib/question-copy/server";
 import { sameOriginMutation } from "@/lib/request-origin";
 import { NextResponse } from "next/server";
@@ -102,7 +103,8 @@ async function questionsByIds(ids: string[]): Promise<PublicQuestion[]> {
   const byId = new Map(rows.map((r) => [r.id, r]));
   return ids.flatMap((id) => {
     const q = byId.get(id);
-    return q ? [publicCourseQuestion(q)] : [];
+    if (!q || !validChoice(q)) throw new Error("Missing or unusable daily question");
+    return [publicCourseQuestion(q)];
   });
 }
 

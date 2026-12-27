@@ -47,7 +47,7 @@
   white-space: normal;
 }
 
-.course-test-option[aria-pressed="true"]:not(:disabled) {
+.course-test-option:has(input:checked):not(:has(input:disabled)) {
   --answer-accent: var(--game-violet);
   background: var(--brand-fill);
 }
@@ -57,12 +57,12 @@
   border-color: var(--answer-accent);
   background: color-mix(in srgb, var(--answer-accent) 24%, var(--surface-muted));
 }
-.course-test-option:is([aria-pressed="true"], [data-result]) {
+.course-test-option:is(:has(input:checked), [data-result]) {
   border-color: var(--answer-accent);
   box-shadow: inset 3px 0 var(--answer-accent);
 }
-.course-test-option:not(:disabled):hover { border-color: var(--answer-accent); }
-.course-test-option:disabled { cursor: default; }
+.course-test-option:not(:has(input:disabled)):hover { border-color: var(--answer-accent); }
+.course-test-option:has(input:disabled) { cursor: default; }
 .course-test-letter {
   flex: none;
   padding-inline: .4rem;
@@ -86,7 +86,8 @@
   text-align: center;
   font-weight: 800;
 }
-.course-test :is(.course-test-option, .course-test-gap):focus-visible {
+.course-test-option:has(input:focus-visible),
+.course-test .course-test-gap:focus-visible {
   outline: 3px solid var(--game-gold);
   outline-offset: 2px;
 }
