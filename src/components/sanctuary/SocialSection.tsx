@@ -1,5 +1,6 @@
 "use client";
 
+import { deferInitialRead } from "@/lib/defer-initial-read";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getSocialText } from "@/i18n/sanctuary-social";
@@ -51,11 +52,11 @@ export function SocialSection({ locale }: { locale: Locale }) {
     }
   }, []);
 
-  useEffect(() => {
+  useEffect(() => deferInitialRead(() => {
     setOrigin(window.location.origin);
     void loadOwner();
     void loadFriends();
-  }, [loadOwner, loadFriends]);
+  }), [loadOwner, loadFriends]);
 
   // Jedna akce = jeden požadavek; po ní se stav načte znovu ze serveru (server je zdroj pravdy).
   async function run(fn: () => Promise<unknown>) {

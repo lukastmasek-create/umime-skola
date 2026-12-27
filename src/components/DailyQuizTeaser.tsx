@@ -1,5 +1,6 @@
 "use client";
 
+import { deferInitialRead } from "@/lib/defer-initial-read";
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
@@ -13,17 +14,16 @@ type Status = { loggedIn: boolean; date: string; started: boolean; finished: boo
 
 // Karta na úvodní stránce: stav dnešního denního kvízu a odkaz na hru.
 export function DailyQuizTeaser({ locale }: { locale: Locale }) {
+  const [account] = useAccount();
+  return account?.loggedIn ? <AccountQuizStatus locale={locale} /> : null;
+}
+
+function AccountQuizStatus({ locale }: { locale: Locale }) {
   const t = getDailyQuizText(locale);
   const id = useId();
-  const [account] = useAccount();
-  const loggedIn = account?.loggedIn === true;
   const [s, setS] = useState<Status | null>(null);
 
   useEffect(() => {
-    if (!loggedIn) {
-      setS(null);
-      return;
-    }
     let timer: ReturnType<typeof setTimeout>;
     let controller: AbortController | undefined;
     let requestedDay: string | undefined;
@@ -60,21 +60,22 @@ export function DailyQuizTeaser({ locale }: { locale: Locale }) {
       if (document.visibilityState === "visible") syncDay();
     }
 
-    syncDay();
+    const cancel = deferInitialRead(syncDay);
     window.addEventListener("pageshow", syncVisibleDay);
     window.addEventListener("online", syncVisibleDay);
     document.addEventListener("visibilitychange", syncVisibleDay);
     return () => {
+      cancel();
       clearTimeout(timer);
       controller?.abort();
       window.removeEventListener("pageshow", syncVisibleDay);
       window.removeEventListener("online", syncVisibleDay);
       document.removeEventListener("visibilitychange", syncVisibleDay);
     };
-  }, [loggedIn]);
+  }, []);
 
   // The lobby owns the live countdown; this card shows only the current day's personal result.
-  if (!loggedIn || !s?.loggedIn || !(s.started || s.finished)) return null;
+  if (!s?.loggedIn || !(s.started || s.finished)) return null;
   const done = s.finished;
   const text = done
     ? t.teaserDone.replace("{n}", String(s.score)).replace("{p}", String(s.points))

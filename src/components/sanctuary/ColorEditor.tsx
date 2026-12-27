@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { PALETTE_ROWS, isHex } from "@/lib/avatar-custom";
 import { contrastRatio, hexToHsv, hsvToHex, normalizeHexInput, readableOn, type Hsv } from "@/lib/color-math";
 import "./wardrobe.css";
@@ -42,21 +42,14 @@ export function ColorEditor({
   const dragging = useRef(false);
 
   // Vnější změna (paleta, reset, jiná část): přebrat hodnotu, odstín nechat, když je sytost 0.
-  useEffect(() => {
-    if (!value) {
-      setText("");
-      setInvalid(false);
-      return;
-    }
-    setHsv((cur) => {
-      if (hsvToHex(cur) === value) return cur;
-      const next = hexToHsv(value);
-      if (!next) return cur;
-      return next.s === 0 || next.v === 0 ? { ...next, h: cur.h } : next;
-    });
-    setText(value);
+  const [previousValue, setPreviousValue] = useState(value);
+  if (previousValue !== value) {
+    setPreviousValue(value);
+    const next = value && hsvToHex(hsv) !== value ? hexToHsv(value) : null;
+    if (next) setHsv(next.s === 0 || next.v === 0 ? { ...next, h: hsv.h } : next);
+    setText(value ?? "");
     setInvalid(false);
-  }, [value]);
+  }
 
   function commit(next: Hsv) {
     setHsv(next);

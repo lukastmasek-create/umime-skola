@@ -754,7 +754,7 @@ export function prewarmVoxelForms(forms: readonly AvatarForm[], character?: Voxe
  * dočasně přidá do scény tři bodová světla, která každý tvar se světly nese, takže se ve stejném stavu
  * světel předkompilují i ostatní materiály scény (avatar, zem) a první proměna nečeká na shadery.
  */
-export function compileVoxelForms(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, opts: { lights?: boolean } = {}): Promise<void> {
+export async function compileVoxelForms(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, opts: { lights?: boolean } = {}): Promise<void> {
   const r = resources();
   const probe = new THREE.Group();
   probe.name = "Voxel shader warm-up";
@@ -776,20 +776,16 @@ export function compileVoxelForms(renderer: THREE.WebGLRenderer, scene: THREE.Sc
   probe.add(new THREE.Mesh(coneGeometry(1, 1), beam), new THREE.Mesh(r.ring, ring), new THREE.Points(triangle, halo));
   if (opts.lights ?? true) for (let i = 0; i < MAX_LIGHTS; i++) probe.add(new THREE.PointLight(0xffffff, 0, 1, 2));
   scene.add(probe);
-  let done: Promise<unknown>;
   try {
-    // compileAsync zkompiluje synchronně a pak jen čeká, než ovladač dokončí paralelní překlad.
-    done = typeof renderer.compileAsync === "function" ? renderer.compileAsync(scene, camera) : Promise.resolve(renderer.compile(scene, camera));
+    // As in three-viewer, avoid polling a program after the user leaves the scene.
+    renderer.compile(scene, camera);
   } finally {
     scene.remove(probe);
-  }
-  const finish = () => {
     release(beamPool, beam);
     release(ringPool, ring);
     release(haloPool, halo);
     triangle.dispose();
-  };
-  return done.then(finish, finish);
+  }
 }
 
 /** Uvolní všechny uložené šablony a geometrie (např. při odchodu ze stránky s mnoha avatary). */

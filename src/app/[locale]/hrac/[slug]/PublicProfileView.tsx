@@ -1,5 +1,6 @@
 "use client";
 
+import { deferInitialRead } from "@/lib/defer-initial-read";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {NativeCharacterStill} from "@/components/NativeCharacterStill";
@@ -34,6 +35,10 @@ type State = { kind: "loading" } | { kind: "missing" } | { kind: "error" } | { k
 const ICON: Record<ReactionKind, string> = { star: "⭐", clap: "👏", fire: "🔥", heart: "❤️" };
 
 export function PublicProfileView({ locale, slug }: { locale: Locale; slug: string }) {
+  return <PlayerProfile key={slug} locale={locale} slug={slug} />;
+}
+
+function PlayerProfile({ locale, slug }: { locale: Locale; slug: string }) {
   const t = getSocialText(locale);
   const [state, setState] = useState<State>({ kind: "loading" });
   const [busy, setBusy] = useState(false);
@@ -41,8 +46,7 @@ export function PublicProfileView({ locale, slug }: { locale: Locale; slug: stri
   const [encounter,setEncounter]=useState<{kind:ReactionKind;id:number;slug:string}|null>(null);
   const reactionSeq=useRef(0);
   const requestLock=useRef(false);
-  const activeSlug=useRef(slug);activeSlug.current=slug;
-  useEffect(()=>{setEncounter(null);},[slug]);
+  const mounted = useRef(false);
   useEffect(()=>{if(!encounter)return;const timeout=window.setTimeout(()=>setEncounter(current=>current?.id===encounter.id?null:current),2400);return()=>window.clearTimeout(timeout);},[encounter]);
   const base = `/api/verejny-profil/${encodeURIComponent(slug)}`;
 
@@ -59,7 +63,12 @@ export function PublicProfileView({ locale, slug }: { locale: Locale; slug: stri
   }, [base]);
 
   useEffect(() => {
-    void load();
+    mounted.current = true;
+    const cancel = deferInitialRead(load);
+    return () => {
+      mounted.current = false;
+      cancel();
+    };
   }, [load]);
 
   async function act(url: string, body: unknown,kind?:ReactionKind) {
@@ -73,10 +82,10 @@ export function PublicProfileView({ locale, slug }: { locale: Locale; slug: stri
         setNote(json.error ?? t.actionError);
       }else if(kind){
         const reply=await res.json().catch(()=>null) as {active?:boolean}|null;
-        if(reply?.active===true&&activeSlug.current===slug)setEncounter({kind,id:++reactionSeq.current,slug});
-        else if(reply?.active===false&&activeSlug.current===slug)setEncounter(null);
+        if(reply?.active===true&&mounted.current)setEncounter({kind,id:++reactionSeq.current,slug});
+        else if(reply?.active===false&&mounted.current)setEncounter(null);
       }
-      if(activeSlug.current===slug)await load();
+      if(mounted.current)await load();
     } catch {
       setNote(t.actionError);
     } finally {

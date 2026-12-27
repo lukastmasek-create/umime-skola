@@ -26,8 +26,11 @@ export function NativeCharacterStill({id,frame,icon,custom,size=64}:{id:string|n
     // If only a saved portrait is available, retain it rather than inventing the player's colors.
     if(!id||!key)return;
     const element=host.current;if(!element)return;
-    const found=cache.get(key);if(found){setRendered({key,src:found});return;}
     const identity=id;let stop=false,scheduled=false,handle:number|undefined,usedIdle=false;
+    if (cache.has(key)) {
+      void getStill(key, identity, normalized).then(src => { if (!stop && src) setRendered({key, src}); });
+      return () => { stop = true; };
+    }
     const render=()=>{
       if(stop||scheduled)return;scheduled=true;
       const run=()=>{void getStill(key,identity,normalized).then(src=>{if(!stop&&src)setRendered({key,src});});};

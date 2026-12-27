@@ -34,8 +34,8 @@ test("even locked pairs match a real build on a funded copy without spending or 
   const state = startState(500);
   state.credits = 0;
   const original = structuredClone(state);
-  for (const module of MODULES.filter((d) => d.id !== "core")) {
-    const trial = previewBase(state, NO_BONUS, module.id, "fusion");
+  for (const candidate of MODULES.filter((d) => d.id !== "core")) {
+    const trial = previewBase(state, NO_BONUS, candidate.id, "fusion");
     assert.equal(trial.items.length, 3);
     const requests = trial.items.slice(1).map(([id, x, y, rot]) => ({ id, x, y, rot }));
     const funded = buildMany({ ...state, credits: 50000 }, requests, { level: 20, points: 10000 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { deferInitialRead } from "@/lib/defer-initial-read";
 import { useCallback,useEffect,useRef,useState } from "react";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import {CompanionLoading} from "@/components/CompanionMoments";
@@ -74,27 +75,32 @@ export function ReviewRunner({ locale, courseId, onViewerStatus }: {
   }, [load.state]);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
     const settle = (next: Load) => {
-      if (cancelled) return;
+      if (controller.signal.aborted) return;
       if (next.state !== "error" && retryButton.current && document.activeElement === retryButton.current) {
         restoreRetryFocus.current = true;
       }
       setRetrying(false);
       setLoad(next);
     };
-    fetch(courseId ? `/api/opakovani?course=${encodeURIComponent(courseId)}` : "/api/opakovani")
-      .then((r) => r.json())
-      .then((d) => {
-        if (cancelled) return;
+    const cancel = deferInitialRead(async () => {
+      try {
+        const url = courseId ? `/api/opakovani?course=${encodeURIComponent(courseId)}` : "/api/opakovani";
+        const response = await fetch(url, { signal: controller.signal });
+        const d = await response.json();
+        if (controller.signal.aborted) return;
         if (typeof d.loggedIn === "boolean") onViewerStatus?.(d.loggedIn);
         if (d.loggedIn === false) settle({ state: "guest" });
-        else if (d.error) settle({ state: "error" });
+        else if (!response.ok || d.error) settle({ state: "error" });
         else settle({ state: "ready", due: d.due, questions: d.questions });
-      })
-      .catch(() => settle({ state: "error" }));
+      } catch {
+        settle({ state: "error" });
+      }
+    });
     return () => {
-      cancelled = true;
+      cancel();
+      controller.abort();
     };
   }, [round, courseId, onViewerStatus]);
 

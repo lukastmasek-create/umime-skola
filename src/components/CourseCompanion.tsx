@@ -114,7 +114,7 @@ function CompanionReaction({active,guestAvatar=DEFAULT_AVATAR,avatarOverride,set
   const animated=enabled&&!reduced&&visible;
   const celebration=active.kind==="complete"||active.kind==="streak"||active.kind==="reward"||active.kind==="achievement"||active.kind==="milestone";
   const count=animated&&!light&&done!==active.sequence?clapsFor(active.kind):0;
-  useEffect(()=>{if(!animated&&loaded===active.sequence)setDone(active.sequence);},[animated,loaded,active.sequence]);
+  if (!animated && loaded === active.sequence && done !== active.sequence) setDone(active.sequence);
   useEffect(()=>{
     if(!animated||active.sequence===0||lastSound.current===active.sequence)return;
     lastSound.current=active.sequence;

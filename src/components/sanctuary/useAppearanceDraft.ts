@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { normalizeCustomMap, normalizeCustom, EMPTY_CUSTOM } from "@/lib/avatar-custom";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
 import { isAvatarTransition } from "@/lib/avatar-transition";
@@ -42,24 +42,28 @@ export function useAppearanceDraft(opts: {
 
   const base = override ?? persisted;
   const baseRef = useRef<Appearance | null>(base);
-  baseRef.current = base;
   const draftRef = useRef<Appearance | null>(null);
   // Podoba, ze které koncept vznikl; podle ní se pozná změna provedená jinde.
   const openedRef = useRef<Appearance | null>(null);
   const onSavedRef = useRef(onSaved);
-  onSavedRef.current = onSaved;
   const savingRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const dirty = !!(draft && base && hasChanges(base, draft));
   const dirtyRef = useRef(false);
-  dirtyRef.current = dirty;
+  useLayoutEffect(() => {
+    baseRef.current = base;
+    onSavedRef.current = onSaved;
+    dirtyRef.current = dirty;
+  });
 
   // Rodič načetl nový profil: částečný přepis už není potřeba.
   const persistedKey = useMemo(() => (persisted ? JSON.stringify(persisted) : ""), [persisted]);
-  useEffect(() => {
+  const [previousKey, setPreviousKey] = useState(persistedKey);
+  if (previousKey !== persistedKey) {
+    setPreviousKey(persistedKey);
     setOverride(null);
-  }, [persistedKey]);
+  }
 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 

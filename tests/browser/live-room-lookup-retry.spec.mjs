@@ -42,7 +42,7 @@ test("retry recovers the exact shared room, without joining until the pupil subm
   const nickname = page.getByRole("textbox", { name: "Přezdívka" });
   await nickname.fill("Kuba");
   await page.getByRole("button", { name: "Připojit se", exact: true }).click();
-  await expect(page.getByRole("alert")).toHaveText("Pořadatel uzamkl připojování.");
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("Pořadatel uzamkl připojování.");
   expect(methods).toEqual(["GET", "GET", "POST"]);
 });
 

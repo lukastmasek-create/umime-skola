@@ -65,6 +65,11 @@ for (const [locale, width, height] of [["fr", 320, 568], ["de", 320, 690], ["cs"
     await page.setViewportSize({ width, height });
     if (locale === "fr") await page.addInitScript(() => localStorage.setItem("motion", "off"));
     else await page.emulateMedia({ reducedMotion: "reduce" });
+    const renderErrors = [];
+    page.on("pageerror", error => renderErrors.push(error.message));
+    page.on("console", message => {
+      if (message.type() === "error" && message.text().includes("same key")) renderErrors.push(message.text());
+    });
     const writes = [];
     await page.route(/\/api\/profil(?:\?|$)/, route => {
       if (route.request().method() !== "GET") writes.push(route.request().method());
@@ -134,5 +139,6 @@ for (const [locale, width, height] of [["fr", 320, 568], ["de", 320, 690], ["cs"
     await expect(drawer).toHaveCount(0);
     await expect(edit).toBeFocused();
     expect(writes).toEqual([]);
+    expect(renderErrors).toEqual([]);
   });
 }

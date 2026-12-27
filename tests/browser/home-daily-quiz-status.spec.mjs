@@ -67,7 +67,7 @@ test("restoring a slept or back-cached page refreshes the personal quiz once", a
     document.dispatchEvent(new Event("visibilitychange"));
   });
   await expect(card).toContainText("You have one in progress, finish it!");
-  await expect(card.getByRole("link", { name: "Play", exact: true })).toHaveAttribute("href", "/en/denni-kviz");
+  await expect(card.getByRole("link", { name: "Play Daily quiz", exact: true })).toHaveAttribute("href", "/en/denni-kviz");
   expect(reads).toBe(2);
 });
 

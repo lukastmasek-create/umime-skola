@@ -154,27 +154,6 @@ export function GammyShop({
     return () => window.clearTimeout(id);
   }, [profileFirst]);
 
-  function toggleWish(id: string) {
-    const index = profileFirst && onlyFav ? items.findIndex((item) => item.id === id) : -1;
-    setWishlist((list) => {
-      const next = list.includes(id) ? list.filter((v) => v !== id) : [...list, id];
-      try {
-        window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(next));
-      } catch {}
-      return next;
-    });
-    if (index >= 0) {
-      // Removing a filtered card also removes its focused heart.
-      requestAnimationFrame(() => {
-        if (document.activeElement !== document.body) return;
-        const remaining = document.querySelectorAll<HTMLButtonElement>("#zbozi .shop-favorite");
-        const target = remaining[index] ?? remaining[index - 1] ?? document.querySelector<HTMLButtonElement>("#zbozi .shop-toggle-favorites");
-        target?.focus({ preventScroll: true });
-        target?.scrollIntoView({ block: "nearest" });
-      });
-    }
-  }
-
   const loadReview = useCallback(async () => {
     try {
       const res = await fetch("/api/shop/hodnoceni");
@@ -360,6 +339,28 @@ export function GammyShop({
     if (sort === "highest") result.sort((a, b) => itemPrice(b) - itemPrice(a));
     return result;
   }, [profileFirst, shelves, kind, favoriteFilter, q, locale, sort, itemPrice]);
+
+  function toggleWish(id: string) {
+    const index = profileFirst && onlyFav ? items.findIndex((item) => item.id === id) : -1;
+    setWishlist((list) => {
+      const next = list.includes(id) ? list.filter((v) => v !== id) : [...list, id];
+      try {
+        window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    if (index >= 0) {
+      // Removing a filtered card also removes its focused heart.
+      requestAnimationFrame(() => {
+        if (document.activeElement !== document.body) return;
+        const remaining = document.querySelectorAll<HTMLButtonElement>("#zbozi .shop-favorite");
+        const target = remaining[index] ?? remaining[index - 1] ?? document.querySelector<HTMLButtonElement>("#zbozi .shop-toggle-favorites");
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({ block: "nearest" });
+      });
+    }
+  }
+
   const previewItem = dialog?.type === "preview" ? getShopItem(dialog.id) : undefined;
   const giftItem = dialog?.type === "gift" ? getShopItem(dialog.id) : undefined;
   function showDialog(target: ShopDialogTarget, opener: HTMLButtonElement) {

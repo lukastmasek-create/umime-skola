@@ -10,6 +10,19 @@ import "./live-companion-social.css";
 
 const LABELS:Record<PeerGesture,readonly [string,string]>={"wave":["Wave","Zamávat"],"high-five":["High five","Plácnout si"],"cheer":["Cheer","Povzbudit"]};
 const GLYPH:Record<PeerGesture,string>={"wave":"✦","high-five":"✧","cheer":"★"};
+function GestureButton({ kind, cs, disabled, send }: {
+  kind: PeerGesture;
+  cs: boolean;
+  disabled: boolean;
+  send: (kind: PeerGesture) => Promise<void>;
+}) {
+  return (
+    <button type="button" className="btn-bouncy btn-secondary" disabled={disabled} onClick={() => void send(kind)}>
+      <span aria-hidden="true">{GLYPH[kind]}</span> {LABELS[kind][cs ? 1 : 0]}
+    </button>
+  );
+}
+
 function GestureScene({event,cs}:{event:PeerGestureView;cs:boolean}){
   const one=getAvatar(event.from.avatar),two=getAvatar(event.to.avatar);
   const text=cs?`${event.from.name} → ${event.to.name}: ${LABELS[event.kind][1]}`:`${event.from.name} → ${event.to.name}: ${LABELS[event.kind][0]}`;
@@ -44,13 +57,24 @@ export function LiveCompanionSocial({locale,view,identity,refresh}:{locale:Local
   const latest=events.reduce<PeerGestureView|undefined>((best,e)=>!best||e.at>best.at?e:best,undefined);
   useEffect(()=>{
     const ms=Math.max(0,Math.min(PEER_COOLDOWN_MS,view.companionCooldownMs??0));
-    if(ms>0){const now=Date.now();setUntil(prev=>Math.max(prev,now+ms));setClock(now);}
+    if (ms <= 0) return;
+    const now = Date.now();
+    const timer = window.setTimeout(() => {
+      setUntil(prev => Math.max(prev, now + ms));
+      setClock(Date.now());
+    }, 0);
+    return () => window.clearTimeout(timer);
   },[view.serverNow,view.companionCooldownMs]);
   useEffect(()=>{
     if(until<=clock)return;
     const timer=window.setInterval(()=>setClock(Date.now()),250);
     return ()=>window.clearInterval(timer);
   },[until,clock]);
+  function beginCooldown() {
+    const now = Date.now();
+    setUntil(now + PEER_COOLDOWN_MS);
+    setClock(now);
+  }
   async function send(kind:PeerGesture){
     if(identity.kind!=="player"||!target||busy||disabled||until>clock)return;
     setBusy(true);setNotice("");
@@ -59,10 +83,10 @@ export function LiveCompanionSocial({locale,view,identity,refresh}:{locale:Local
     setBusy(false);
     if(!r.ok){
       setNotice(r.error==="rate-limited"?(cs?"Počkej chvíli.":"Wait a moment."):r.error==="companion-disabled"?(cs?"Učitel vypnul gesta.":"The host disabled gestures."):(cs?"Gesto se nepodařilo odeslat.":"Gesture could not be sent."));
-      if(r.error==="rate-limited"){const now=Date.now();setUntil(now+PEER_COOLDOWN_MS);setClock(now);}
+      if(r.error==="rate-limited"){beginCooldown();}
       refresh();return;
     }
-    const now=Date.now();setUntil(now+PEER_COOLDOWN_MS);setClock(now);
+    beginCooldown();
     setNotice(cs?"Gesto odesláno.":"Gesture sent.");refresh();
   }
   if(identity.kind!=="player"||!me||disabled)return null;
@@ -76,7 +100,11 @@ export function LiveCompanionSocial({locale,view,identity,refresh}:{locale:Local
           <span>{cs?"Spoluhráč":"Player"}</span>
           <select value={target} onChange={event=>setSelected(event.target.value)}>{peers.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select>
         </label>
-        <div className="live-peer-buttons">{PEER_GESTURES.map(kind=><button type="button" className="btn-bouncy btn-secondary" key={kind} disabled={!target||busy||wait>0} onClick={()=>void send(kind)}><span aria-hidden="true">{GLYPH[kind]}</span> {LABELS[kind][cs?1:0]}</button>)}</div>
+        <div className="live-peer-buttons">
+          {PEER_GESTURES.map(kind => (
+            <GestureButton key={kind} kind={kind} cs={cs} disabled={!target || busy || wait > 0} send={send} />
+          ))}
+        </div>
         <p role="status" className="live-peer-notice">{wait>0?(cs?`Další gesto za ${wait} s`:`Next gesture in ${wait}s`):notice}</p>
       </div>
     </details>}

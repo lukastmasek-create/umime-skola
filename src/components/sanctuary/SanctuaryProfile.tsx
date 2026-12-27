@@ -1,5 +1,6 @@
 "use client";
 
+import { deferInitialRead } from "@/lib/defer-initial-read";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import * as Menu from "@radix-ui/react-dropdown-menu";
@@ -106,9 +107,7 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
       if (seq === loadSeq.current && initial) setLoadFailed(true);
     }
   }, []);
-  useEffect(() => {
-    void load(true);
-  }, [load]);
+  useEffect(() => deferInitialRead(() => load(true)), [load]);
   const reload = useCallback(() => load(false), [load]);
 
   const loggedIn = profile?.loggedIn ?? false;
@@ -184,14 +183,14 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
 
   // ---- quality (per device) ----
   const [quality, setQualityState] = useState<Quality>("medium");
-  useEffect(() => {
+  useEffect(() => deferInitialRead(() => {
     let stored: string | null = null;
     try {
       stored = window.localStorage.getItem(QUALITY_STORAGE_KEY);
     } catch {}
     const nav = navigator as Navigator & { deviceMemory?: number };
     setQualityState(isQuality(stored) ? stored : defaultQuality(nav.hardwareConcurrency, nav.deviceMemory, window.matchMedia("(pointer: coarse)").matches));
-  }, []);
+  }), []);
   const setQuality = (q: Quality) => {
     setQualityState(q);
     try {
@@ -240,7 +239,7 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
   const closeWardrobe = useCallback(() => {
     setDrawerOpen(false);
     setHighlightSlot(null);
-  }, []);
+  }, [setHighlightSlot]);
   const requestCloseFromScrim = () => window.dispatchEvent(new CustomEvent("sx:drawer-request-close"));
 
   // ---- favorites (optimistic, rolled back on failure) ----

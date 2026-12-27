@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Check, Loader2, RotateCcw, Shuffle, X } from "lucide-react";
 import { getProfileText } from "@/i18n/profile";
 import { getCustomText } from "@/i18n/avatar-custom";
@@ -74,7 +74,7 @@ export function WardrobeDrawer({
   const confirmReturnRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Partial<Record<WardrobeTab, HTMLButtonElement | null>>>({});
   const highlightRef = useRef(onHighlightSlot);
-  highlightRef.current = onHighlightSlot;
+  useLayoutEffect(() => { highlightRef.current = onHighlightSlot; }, [onHighlightSlot]);
 
   const eff = api.effective;
   const favorites = profile.favorites ?? EMPTY_FAVORITES;
@@ -117,22 +117,22 @@ export function WardrobeDrawer({
     return () => cancelAnimationFrame(id);
   }, [open, confirmOpen, api.status]);
 
-  useEffect(() => {
-    if (open && initialTab) setTab(initialTab);
-  }, [open, initialTab]);
-
-  useEffect(() => {
-    if (!open) setConfirmOpen(false);
-  }, [open]);
+  const requestedTab = open ? initialTab : undefined;
+  const [previousTab, setPreviousTab] = useState(requestedTab);
+  if (previousTab !== requestedTab) {
+    setPreviousTab(requestedTab);
+    if (requestedTab) setTab(requestedTab);
+  }
+  if (!open && confirmOpen) setConfirmOpen(false);
 
   const requestClose = useCallback(() => {
     if (!api.dirty) { onClose(); return; }
     const focused = document.activeElement;
     confirmReturnRef.current = focused instanceof HTMLElement && rootRef.current?.contains(focused) ? focused : null;
     setConfirmOpen(true);
-  }, [api.dirty, onClose]);
+  }, [api.dirty, onClose, setConfirmOpen]);
   const requestCloseRef = useRef(requestClose);
-  requestCloseRef.current = requestClose;
+  useLayoutEffect(() => { requestCloseRef.current = requestClose; }, [requestClose]);
 
   // Scrim stránky žádá zavření událostí na window.
   useEffect(() => {
@@ -294,8 +294,8 @@ export function WardrobeDrawer({
         <ul className="wd-grid">
           {kind === "frame" && noneTile(w.noneFrame, eff!.frame === null, () => api.patch({ frame: null }), <WardrobeNone kind="frame" />)}
           {kind === "banner" && noneTile(w.noneBanner, eff!.banner === null, () => api.patch({ banner: null }), <WardrobeNone kind="banner" />)}
-          {entries.map((e) => (
-            <WardrobeTile key={e.id} entry={e} t={t} w={w} fav={favorites[kind].includes(e.id)} onPick={(id) => pick(kind, id)} onToggleFavorite={(id, on) => onToggleFavorite(kind, id, on)} />
+          {entries.map((e, index) => (
+            <WardrobeTile key={`${kind}:${e.id}:${index}`} entry={e} t={t} w={w} fav={favorites[kind].includes(e.id)} onPick={(id) => pick(kind, id)} onToggleFavorite={(id, on) => onToggleFavorite(kind, id, on)} />
           ))}
         </ul>
       </div>

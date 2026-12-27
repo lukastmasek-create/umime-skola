@@ -1,12 +1,20 @@
 import { test, expect } from "@playwright/test";
 
+async function openAsGuest(page, path) {
+  const summary = "**/api/profil?summary=1";
+  await page.route(summary, route => route.fulfill({ json: { loggedIn: false } }));
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  // Guest controls replace the account placeholder after hydration.
+  const response = page.waitForResponse(summary);
+  await page.goto(path);
+  await response;
+}
+
 for (const locale of ["cs", "fr", "es", "ru", "uk"]) {
   test(`the ${locale} guest header keeps navigation and account actions on one row`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
-    await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
     await page.setViewportSize({ width: 1199, height: 760 });
-    await page.goto(`/${locale}/o-nas`);
+    await openAsGuest(page, `/${locale}/o-nas`);
     const header = page.locator(".site-header");
     const nav = header.locator(".header-primary-nav");
     const register = header.locator('a[href$="/registrace"]');
@@ -51,9 +59,7 @@ for (const [locale, width, height] of [["cs", 320, 76], ["fr", 832, 76], ["en", 
   test(`the celestial header fits at ${width}px and stays on the homepage`, async ({ page }) => {
     await page.setViewportSize({ width, height: 760 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
-    await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
-    await page.goto(`/${locale}`);
+    await openAsGuest(page, `/${locale}`);
     const header = page.locator("header.site-header");
     await expect(header.locator('a[href$="/prihlaseni"]')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
@@ -88,9 +94,7 @@ for (const [locale, width, height] of [["cs", 320, 76], ["fr", 832, 76], ["en", 
 test("zoom keeps the JPZ account controls and primary menu reachable", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
-  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
-  await page.goto("/cs/kurzy/prijimacky");
+  await openAsGuest(page, "/cs/kurzy/prijimacky");
   const header = page.locator(".site-header");
   await expect(header.locator(".header-register")).toBeVisible();
   await page.evaluate(async () => {

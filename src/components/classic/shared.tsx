@@ -162,7 +162,7 @@ function focusGuide(node: HTMLHeadingElement | null) {
 
 function ClassicGuideHeader({ title, intro, session }: { title: string; intro: string; session: ClassicSession }) {
   const goalId = useId();
-  const heading = session.guideHeading;
+  const { guideHeading: heading, locale, controlsLabel, controls } = session;
   useEffect(() => {
     // Don't displace a game's own input focus.
     if (document.activeElement === document.body) focusGuide(heading.current);
@@ -171,8 +171,8 @@ function ClassicGuideHeader({ title, intro, session }: { title: string; intro: s
   return (
     <header className="game-instructions classic-guide-live">
       <h1 ref={heading} tabIndex={-1} aria-describedby={goalId}>{title}</h1>
-      <p id={goalId}><ClassicGoal locale={session.locale} intro={intro} /></p>
-      <ClassicControls label={session.controlsLabel} controls={session.controls} />
+      <p id={goalId}><ClassicGoal locale={locale} intro={intro} /></p>
+      <ClassicControls label={controlsLabel} controls={controls} />
     </header>
   );
 }

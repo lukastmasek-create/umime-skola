@@ -99,7 +99,7 @@ function groveTitan(g:Grid){
   ell(g,[0,23,7],[6,8,2],root);core(g,'forest-heart',[0,24,10],[4,6,2],'#80d69c',lime);
   for(const s of S){g.part(`canopy-arm-${s}`,{pivot:[s*11,32,0],anim:{kind:'swing',axis:'z',amp:.09,speed:1.25}},()=>{rod(g,[s*10,32,0],[s*18,23,0],5,3.5,bark);rod(g,[s*18,23,0],[s*17,12,4],3.5,4,bark);for(let k=-1;k<=1;k++)rod(g,[s*17+k*2,13,4],[s*17+k*3,8,7],1.3,.8,root);for(let i=0;i<3;i++){rod(g,[s*(11+i*2),31+i,0],[s*(17+i*3),40+i*3,-2],2,.8,bark);ell(g,[s*(17+i*3),40+i*3,-2],[6,4,5],i%2?lime:leaf);}});}
   g.part('ancient-mask',{pivot:[0,38,0],anim:{kind:'swing',axis:'y',amp:.045,speed:.9}},()=>{ell(g,[0,41,0],[9,9,7],bark);for(const s of S){rod(g,[s*2,44,6],[s*7,45,5],2,2,root);eye(g,s*4,41,7,lime);rod(g,[s*5,47,0],[s*12,54,-3],2.5,1.3,bark);ell(g,[s*12,54,-3],[6,4,5],leaf);}for(let x=-4;x<=4;x++)g.set(x,36,6,root);ell(g,[0,49,-2],[9,4,7],leaf);});
-  for(let i=0;i<10;i++){let x=R(Math.sin(i*2.4)*10),y=14+i*3,z=R(Math.cos(i*2.4)*6);ell(g,[x,y,z],[2,1,2],leaf);g.fine(x,y+1,z,lime);}sparks(g,[0,35,3],lime,'#e5bd7b');
+  for(let i=0;i<10;i++){const x=R(Math.sin(i*2.4)*10),y=14+i*3,z=R(Math.cos(i*2.4)*6);ell(g,[x,y,z],[2,1,2],leaf);g.fine(x,y+1,z,lime);}sparks(g,[0,35,3],lime,'#e5bd7b');
 }
 function kitsune(g:Grid){
   const body:Paint='#83bfd6',dark:Paint='#5286aa',ice:Paint='#e0f6ff',gem:Paint='#9e8fe5',shine:Paint='#b1fff3';
@@ -121,7 +121,7 @@ function sporeWalker(g:Grid){
 function ornithopter(g:Grid){
   const brass:Paint='#bc8b4c',wood:Paint='#79543a',cloth:Paint='#d3b88a',teal:Paint='#75d5d9';
   g.mat('metal',()=>{ell(g,[0,13,0],[5,5,14],brass);ell(g,[0,11,-1],[4,4,12],wood);for(let z=-10;z<=10;z+=4)g.disc(0,z,3,12,12,brass);});g.mat('glass',()=>ell(g,[0,17,5],[4,3,5],teal));
-  for(const s of S){g.part(`canvas-wing-${s}`,{pivot:[s*4,14,0],anim:{kind:'swing',axis:'z',amp:.21,speed:3.5,phase:s<0?0:Math.PI}},()=>{for(let x=4;x<=24;x++){let z0=-8+R((x-4)*.14),z1=10-R((x-4)*.35);for(let z=z0;z<=z1;z++){const y=14+R((x-4)*.18)+R(Math.sin((z-z0)*.25));g.set(s*x,y,z,z===z0||z===z1||x===24?wood:(x-4)%5===0?brass:cloth);}}rod(g,[s*4,14,0],[s*24,18,0],1.1,.5,brass);for(let x=6;x<24;x+=5)rod(g,[s*x,15,7],[s*(x+3),15,-6],.5,.5,wood);});
+  for(const s of S){g.part(`canvas-wing-${s}`,{pivot:[s*4,14,0],anim:{kind:'swing',axis:'z',amp:.21,speed:3.5,phase:s<0?0:Math.PI}},()=>{for(let x=4;x<=24;x++){const z0=-8+R((x-4)*.14),z1=10-R((x-4)*.35);for(let z=z0;z<=z1;z++){const y=14+R((x-4)*.18)+R(Math.sin((z-z0)*.25));g.set(s*x,y,z,z===z0||z===z1||x===24?wood:(x-4)%5===0?brass:cloth);}}rod(g,[s*4,14,0],[s*24,18,0],1.1,.5,brass);for(let x=6;x<24;x+=5)rod(g,[s*x,15,7],[s*(x+3),15,-6],.5,.5,wood);});
   g.part(`engine-rotor-${s}`,{pivot:[s*5,12,-10],anim:{kind:'spin',axis:'z',speed:s*6}},()=>{ell(g,[s*5,12,-10],[2,2,2],brass);for(let a=0;a<4;a++){const b=a*Math.PI/2;rod(g,[s*5,12,-11],[s*5+R(Math.cos(b)*4),12+R(Math.sin(b)*4),-11],.8,.25,wood);}});}
   rod(g,[0,14,-10],[0,19,-18],1.5,.7,wood);poly(g,[[0,18],[0,25],[4,19]],-19,-16,cloth);ell(g,[0,13,14],[3,3,2],brass);core(g,'headlamp',[0,13,17],[2,2,1],teal,IVORY);sparks(g,[0,11,-12],GOLD,cloth,2);
 }
@@ -136,12 +136,12 @@ function sentinel(g:Grid){
   const shell:Paint='#303950',steel:Paint='#6e8aa3',cyan:Paint='#68eaff',purple:Paint='#977eff';
   ell(g,[0,15,0],[8,6,10],shell);ell(g,[0,17,5],[7,4,6],steel);g.mat('glass',()=>ell(g,[0,17,10],[6,3,2],'#20465c'));g.box(-3,3,16,17,12,12,cyan);core(g,'sentinel-core',[0,18,13],[2,2,1],cyan,'#e8ffff');
   for(const s of S)for(const z of [-7,7]){g.part(`engine-arm-${s}-${z}`,{pivot:[s*6,15,z],anim:{kind:'swing',axis:'z',amp:.075,speed:1.9,phase:s*z>0?0:Math.PI}},()=>{rod(g,[s*6,15,z],[s*17,14,z],2.4,2,shell);ell(g,[s*17,14,z],[5,4,5],steel);g.ringY(s*17,z,4,15,cyan);ell(g,[s*17,15,z],[3,2,3],shell);});g.part(`thruster-${s}-${z}`,{pivot:[s*17,10,z],glow:true,twinkle:{speed:3.1,low:.55}},()=>{ell(g,[s*17,10,z],[3,1,3],cyan);rod(g,[s*17,9,z],[s*17,3,z],2.4,.4,purple);});g.emit({at:[s*17,8,z],dir:[0,-4,0],spread:.5,rate:7,life:.6,size:.35,colors:[cyan,purple],glow:true});}
-  g.part('radar-crown',{pivot:[0,24,0],anim:{kind:'spin',axis:'y',speed:.85}},()=>{g.ringY(0,0,8,24,steel);for(let i=0;i<6;i++){let a=i*Math.PI/3;diamond(g,[R(8*Math.cos(a)),24,R(8*Math.sin(a))],1,2,1,cyan,'#d7ffff');}});sparks(g,[0,16,0],cyan,purple,3);
+  g.part('radar-crown',{pivot:[0,24,0],anim:{kind:'spin',axis:'y',speed:.85}},()=>{g.ringY(0,0,8,24,steel);for(let i=0;i<6;i++){const a=i*Math.PI/3;diamond(g,[R(8*Math.cos(a)),24,R(8*Math.sin(a))],1,2,1,cyan,'#d7ffff');}});sparks(g,[0,16,0],cyan,purple,3);
 }
 function leviathan(g:Grid){
   const blue:Paint='#377f91',deep:Paint='#215366',coral:Paint='#e78279',pearl:Paint='#f8d3b4',aqua:Paint='#9ff2dc';
   ell(g,[0,14,0],[8,7,15],(x,y,z)=>y< -3?pearl:Math.abs(x)>6?deep:blue);ell(g,[0,15,12],[8,7,9],blue);ell(g,[0,11,19],[5,3,6],pearl);
-  for(const s of S){eye(g,s*6,17,17,aqua);for(let i=0;i<5;i++){rod(g,[s*4,20,4-i*5],[s*8,26-i%2*3,2-i*5],1.5,.45,coral);rod(g,[s*8,24,2-i*5],[s*11,25,2-i*5],.8,.3,pearl);}g.part(`reef-fin-${s}`,{pivot:[s*6,13,3],anim:{kind:'swing',axis:'z',amp:.2,speed:2,phase:s<0?0:Math.PI}},()=>{for(let x=6;x<=21;x++){let z0=-7-R((x-6)*.28),z1=7-R((x-6)*.62);for(let z=z0;z<=z1;z++)g.set(s*x,13-R((x-6)*.24),z,z===z0||z===z1?pearl:(x-6)%4===0?coral:blue);}rod(g,[s*6,13,4],[s*21,9,-2],1.2,.5,coral);});}
+  for(const s of S){eye(g,s*6,17,17,aqua);for(let i=0;i<5;i++){rod(g,[s*4,20,4-i*5],[s*8,26-i%2*3,2-i*5],1.5,.45,coral);rod(g,[s*8,24,2-i*5],[s*11,25,2-i*5],.8,.3,pearl);}g.part(`reef-fin-${s}`,{pivot:[s*6,13,3],anim:{kind:'swing',axis:'z',amp:.2,speed:2,phase:s<0?0:Math.PI}},()=>{for(let x=6;x<=21;x++){const z0=-7-R((x-6)*.28),z1=7-R((x-6)*.62);for(let z=z0;z<=z1;z++)g.set(s*x,13-R((x-6)*.24),z,z===z0||z===z1?pearl:(x-6)%4===0?coral:blue);}rod(g,[s*6,13,4],[s*21,9,-2],1.2,.5,coral);});}
   g.part('leviathan-tail',{pivot:[0,13,-13],anim:{kind:'swing',axis:'y',amp:.25,speed:1.65}},()=>{rod(g,[0,13,-13],[0,11,-25],4,2,blue);for(const s of S){rod(g,[0,11,-24],[s*12,15,-34],2.8,.5,coral);for(let x=0;x<=12;x++)g.box(s*x,s*x,11,12,-27-R(x*.6),-25-R(x*.6),pearl);}});sparks(g,[0,16,8],aqua,coral,6);
 }
 function abyssalLantern(g:Grid){
@@ -158,7 +158,7 @@ function pearlShrine(g:Grid){
   for(const s of S)g.part(`shell-half-${s}`,{pivot:[s*2,6,0],anim:{kind:'swing',axis:'z',amp:.045,speed:1.1,phase:s<0?0:Math.PI}},()=>{for(let y=6;y<=36;y++){const w=R(5+11*Math.sin((y-6)/30*Math.PI*.72));for(let x=1;x<=w;x++){const zz=-5-R((1-x/Math.max(1,w))*6)-R(Math.sin((y-6)*.11)*2);const c=x===w||y===36?pearl:x%4===0?rose:teal;g.set(s*x,y,zz,c);g.set(s*x,y,zz-1,c);if(x%4===0)g.set(s*x,y,zz+1,pearl);}}rod(g,[s*3,6,-5],[s*15,30,-6],1.3,.8,pearl);});
   for(const s of S){rod(g,[s*10,5,4],[s*12,18,2],2,1.6,deep);ell(g,[s*12,18,2],[3,2,3],pearl);diamond(g,[s*12,21,3],2,3,2,rose,pearl);}
   g.part('suspended-pearl',{pivot:[0,21,2],anim:{kind:'float',amp:.9,speed:1.4},glow:true,halo:1.15},()=>ell(g,[0,21,2],[7,7,7],(x,y,z)=>y>2&&x<0?'#ffffff':x>3?rose:pearl));g.light({at:[0,21,2],color:pearl,intensity:1.7,range:16,part:'suspended-pearl'});
-  g.part('pearl-orbit',{pivot:[0,21,2],anim:{kind:'spin',axis:'y',speed:.45}},()=>{g.ringY(0,2,10,21,GOLD);for(let i=0;i<6;i++){let a=i*Math.PI/3;diamond(g,[R(Math.cos(a)*10),21,2+R(Math.sin(a)*10)],1,2,1,rose,pearl);}});sparks(g,[0,20,2],pearl,rose,6);
+  g.part('pearl-orbit',{pivot:[0,21,2],anim:{kind:'spin',axis:'y',speed:.45}},()=>{g.ringY(0,2,10,21,GOLD);for(let i=0;i<6;i++){const a=i*Math.PI/3;diamond(g,[R(Math.cos(a)*10),21,2+R(Math.sin(a)*10)],1,2,1,rose,pearl);}});sparks(g,[0,20,2],pearl,rose,6);
 }
 function solarBird(g:Grid){
   const red:Paint='#b6443d',orange:Paint='#ef8546',gold:Paint='#ffcd68',cream:Paint='#fff1bc';
@@ -171,7 +171,7 @@ function wyvern(g:Grid){
   const jade:Paint='#478b78',deep:Paint='#2e5656',scale:Paint='#87bfa1',bone:Paint='#e7d5a5',violet:Paint='#786693';
   ell(g,[0,17,-4],[7,6,14],jade);ell(g,[0,14,1],[5,3,12],bone);rod(g,[0,18,6],[0,25,16],4.5,3.5,jade);ell(g,[0,27,18],[6,6,7],jade);ell(g,[0,24,24],[4,3,5],scale);ell(g,[0,22,25],[4,1,4],bone);
   for(const s of S){eye(g,s*4,28,23,'#ffd77e');rod(g,[s*4,31,16],[s*6,39,9],2,.35,bone);rod(g,[s*4,25,16],[s*9,27,11],1.4,.3,scale);g.set(s*2,25,28,deep);g.part(`hind-leg-${s}`,{pivot:[s*5,15,-8],anim:{kind:'swing',axis:'x',amp:.11,speed:1.8}},()=>{rod(g,[s*5,15,-8],[s*8,9,-10],3.2,2.1,deep);rod(g,[s*8,9,-10],[s*7,5,-5],2.1,1.8,jade);for(let i=-1;i<=1;i++)rod(g,[s*7,5,-4],[s*7+i*2,3,1],.9,.25,bone);});
-  g.part(`wyvern-wing-${s}`,{pivot:[s*5,20,2],anim:{kind:'swing',axis:'z',amp:.23,speed:1.8,phase:s<0?0:Math.PI}},()=>{for(let x=5;x<=30;x++){const front=R(8-(x-5)*.11),back=-17+R(5*Math.sin(x*.35))+R((x-5)*.2);for(let z=back;z<=front;z++){let y=20+R((x-5)*.36)-R((front-z)*.12);g.set(s*x,y,z,z===back||z===front?scale:violet);}}rod(g,[s*5,20,4],[s*17,27,7],2,1.5,jade);rod(g,[s*17,27,7],[s*30,29,5],1.3,.5,jade);for(let j=0;j<4;j++)rod(g,[s*17,27,7],[s*(10+j*6),19+j*2,-13+j],.9,.35,scale);});}
+  g.part(`wyvern-wing-${s}`,{pivot:[s*5,20,2],anim:{kind:'swing',axis:'z',amp:.23,speed:1.8,phase:s<0?0:Math.PI}},()=>{for(let x=5;x<=30;x++){const front=R(8-(x-5)*.11),back=-17+R(5*Math.sin(x*.35))+R((x-5)*.2);for(let z=back;z<=front;z++){const y=20+R((x-5)*.36)-R((front-z)*.12);g.set(s*x,y,z,z===back||z===front?scale:violet);}}rod(g,[s*5,20,4],[s*17,27,7],2,1.5,jade);rod(g,[s*17,27,7],[s*30,29,5],1.3,.5,jade);for(let j=0;j<4;j++)rod(g,[s*17,27,7],[s*(10+j*6),19+j*2,-13+j],.9,.35,scale);});}
   g.part('wyvern-tail',{pivot:[0,17,-15],anim:{kind:'swing',axis:'y',amp:.22,speed:1.4}},()=>{rod(g,[0,17,-14],[0,13,-26],4,2.5,jade);rod(g,[0,13,-26],[8,14,-38],2.5,1.4,deep);rod(g,[8,14,-38],[13,21,-43],1.4,.4,jade);for(let i=0;i<5;i++)diamond(g,[R(i*1.8),18-i%2,-21-i*4],1,3,1,scale,bone);});for(let i=0;i<6;i++)diamond(g,[0,23+i%2,8-i*4],1,3,2,scale,bone);sparks(g,[0,24,15],scale,bone,5);
 }
 function dreamMoth(g:Grid){

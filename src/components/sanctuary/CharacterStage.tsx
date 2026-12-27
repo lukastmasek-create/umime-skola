@@ -93,14 +93,14 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const [dismissed, setDismissed] = useState(false);
   const drawerOpen=wardrobeOpen;
   const [classicModel,setClassicModel]=useState(false);
-  useEffect(()=>setCinematic(null),[appearance.avatar,previewId,drawerOpen,classicModel]);
+
   const flipFrom = useRef<DOMRect | null>(null);
   const anim = useRef<Animation | null>(null);
   const outRef = useRef(false);
 
   const floating = floatSpace > 0 && !dismissed && floatingEnabled !== false && !loading;
   const floatingRef = useRef(floating);
-  floatingRef.current = floating;
+  useLayoutEffect(() => { floatingRef.current = floating; }, [floating]);
 
   // Vzhled se čte z konceptu: avatar, rámeček, vlastní barvy a proměna.
   const frame = isFrameId(appearance.frame) ? appearance.frame : null;
@@ -115,33 +115,28 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
     setFormState({ on: false, back: false });
     setZoomUi(1);
   };
-  useEffect(() => {
-    setPreviewId(null);
-    setClassicModel(false);
-    setEnvironment(true);
-    setFormState({ on: false, back: false });
-    setZoomUi(1);
-  }, [appearance.avatar]);
-  useEffect(() => {
-    if (drawerOpen && previewId) {
+  // Keep the controls in sync before rendering a replacement model.
+  const original = drawerOpen || classicModel;
+  const [previous, setPrevious] = useState({ avatar: appearance.avatar, previewId, drawerOpen, classicModel });
+  const changedAvatar = previous.avatar !== appearance.avatar;
+  if (changedAvatar || previous.previewId !== previewId || previous.drawerOpen !== drawerOpen || previous.classicModel !== classicModel) {
+    setPrevious({ avatar: appearance.avatar, previewId, drawerOpen, classicModel });
+    setCinematic(null);
+    const clearPreview = changedAvatar || (drawerOpen && previewId !== null);
+    if (changedAvatar) setClassicModel(false);
+    if (clearPreview) {
       setPreviewId(null);
       setEnvironment(true);
+    }
+    if (clearPreview || (isLegacyCharacter(appearance.avatar) && original !== (previous.drawerOpen || previous.classicModel))) {
       setFormState({ on: false, back: false });
       setZoomUi(1);
     }
-  }, [drawerOpen, previewId]);
-  // A replacement renderer starts in the base pose. Keep its controls in sync
-  // without resetting a live model just because a profile tab was hidden.
+  }
   useEffect(() => {
     if (renderStatus !== "ready") return;
     viewRef.current?.setEnvironmentVisible?.(environment);
   }, [renderStatus, environment, drawerOpen, classicModel, appearance.avatar, previewId]);
-  const original = drawerOpen || classicModel;
-  useEffect(() => {
-    if (!isLegacyCharacter(appearance.avatar)) return;
-    setFormState({ on: false, back: false });
-    setZoomUi(1);
-  }, [original, appearance.avatar]);
 
   // ---- Zoom a otáčení z tlačítek ----
   const zoomBy = useCallback((delta: number) => {

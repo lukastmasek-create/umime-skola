@@ -79,7 +79,8 @@ export function ProfileAvatar({
   const remodeled = showcaseStage && !classicModel && !previewId && isLegacyCharacter(equipped.id);
   const traits = previewId ? evolutionPreviewTraits(previewId) : remodeled ? {...equipped,remodel:true,custom} : equipped;
   const glb = previewId || remodeled ? null : getAvatarModel(transformLabels ? equipped.id : id);
-  const forms = useMemo(()=>transformLabels ? (previewId ? evolutionShowcaseForms(previewId) : withEvolvedCosmetics(getProfileAvatarForms(equipped.id),custom,frame)) : undefined,[Boolean(transformLabels),previewId,equipped.id,custom,frame]);
+  const canTransform = Boolean(transformLabels);
+  const forms = useMemo(()=>canTransform ? (previewId ? evolutionShowcaseForms(previewId) : withEvolvedCosmetics(getProfileAvatarForms(equipped.id),custom,frame)) : undefined,[canTransform,previewId,equipped.id,custom,frame]);
   // Co se v profilu kreslí ve 3D: model z Blenderu, nebo postavička z kostek (jen tam, kde jde proměnit).
   const model = glb ?? (forms ? `voxel:${traits.id}:${remodeled?"remodel":"classic"}` : null);
   const formRef = useRef<(() => FormState) | null>(null);

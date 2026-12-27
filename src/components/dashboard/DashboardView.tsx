@@ -1,7 +1,8 @@
 "use client";
 
+import { deferInitialRead } from "@/lib/defer-initial-read";
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/Avatar";
 import { LobbyScene } from "@/components/LobbyScene";
 import { CourseCompanion,useCompanionController } from "@/components/CourseCompanion";
@@ -99,8 +100,9 @@ function useJson<T>(url: string, scope: string | null, valid: (data: Record<stri
     }
   }, [scope, url, valid]);
   useEffect(() => {
-    void reload();
+    const cancel = deferInitialRead(reload);
     return () => {
+      cancel();
       request.current?.abort();
       request.current = null;
     };
@@ -475,7 +477,12 @@ function useClaim(onSnap: (s: Snapshot,id:string,gained:unknown) => void, t: Das
       setBusy(null);
     }
   }
-  return { busy, failed, live, claim, focusAfterClaim };
+  const takeFocus = useCallback((id: string) => {
+    if (focusAfterClaim.current !== id) return false;
+    focusAfterClaim.current = null;
+    return true;
+  }, []);
+  return { busy, failed, live, claim, focusAfterClaim: takeFocus };
 }
 
 function TaskRow({
@@ -505,14 +512,13 @@ function TaskRow({
   claimedLabel: string;
   busy: string | null;
   onClaim: (id: string, taskName: string, source: HTMLButtonElement) => void;
-  focusAfterClaim: RefObject<string | null>;
+  focusAfterClaim: (id: string) => boolean;
   showBar?: boolean;
   locale: Locale;
 }) {
   const row = useRef<HTMLLIElement>(null);
   useLayoutEffect(() => {
-    if (!claimed || focusAfterClaim.current !== claimId) return;
-    focusAfterClaim.current = null;
+    if (!claimed || !focusAfterClaim(claimId)) return;
     // Keep the learner's place when the focused button becomes a claimed badge.
     if (document.activeElement === document.body) row.current?.focus({ preventScroll: true });
   }, [claimed, claimId, focusAfterClaim]);

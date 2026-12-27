@@ -71,8 +71,9 @@ export function createProfileStage(scene: THREE.Scene, camera: THREE.Perspective
     transform.updateMatrix();inlay.setMatrixAt(i,transform.matrix);
   });
   inlay.instanceMatrix.needsUpdate=true;inlay.receiveShadow=true;group.add(inlay);
-  let target=DEFAULT, envelope=DEFAULT, duration=1.55, elapsed=0, accent=new THREE.Color(GOLD);
-  let shown=fitShowcase(DEFAULT,camera.aspect,camera.fov);
+  let target=DEFAULT, envelope=DEFAULT, duration=1.55, elapsed=0;
+  const accent=new THREE.Color(GOLD);
+  const shown=fitShowcase(DEFAULT,camera.aspect,camera.fov);
   let disposed=false, active=false;
   const setAccent=(value?:string)=>{
     accent.set(value&&/^#[0-9a-f]{6}$/i.test(value)?value:GOLD);

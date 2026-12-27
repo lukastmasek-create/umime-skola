@@ -281,6 +281,11 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
 
   const rewardLine = (r: Reward) => fillTokens(t.reward, { coins: r.coins.toLocaleString(locale), unit, xp: r.xp, points: r.points });
 
+  function continueAfterResult(r: Result) {
+    if (r.boss && !r.boss.done) moveFocus.current = true;
+    dismissResult();
+    if (!r.boss && !data?.pending) void startQuick();
+  }
   const resultCard = (r: Result) => (
     <div {...stageProps} data-tone={r.correct ? "success" : "retry"} className={`challenge-surface challenge-result rounded-2xl border-2 p-4 ${r.correct ? "border-[var(--accent-green)] bg-[var(--accent-green)]/10" : "border-[var(--accent-pink)] bg-[var(--accent-pink)]/10"}`} role="status">
       <p className="challenge-verdict text-lg font-extrabold">
@@ -300,11 +305,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
       )}
       <button
         type="button"
-        onClick={() => {
-          if (r.boss && !r.boss.done) moveFocus.current = true;
-          dismissResult();
-          if (!r.boss && !data.pending) void startQuick();
-        }}
+        onClick={() => continueAfterResult(r)}
         className={`${primaryAction} mt-3 px-4 py-2 text-sm`}
       >
         {r.boss && !r.boss.done ? t.next : r.boss ? "OK" : t.next}

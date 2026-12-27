@@ -1,5 +1,6 @@
 "use client";
 
+import { deferInitialRead } from "@/lib/defer-initial-read";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import "../game-entry.css";
@@ -187,8 +188,9 @@ function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
   }, [locale, pin]);
 
   useEffect(() => {
-    void checkRoom();
+    const cancel = deferInitialRead(checkRoom);
     return () => {
+      cancel();
       activeLookup.current?.abort();
       activeLookup.current = null;
     };

@@ -1,5 +1,6 @@
 "use client";
 
+import { deferInitialRead } from "@/lib/defer-initial-read";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { getReviewText, reviewPaths } from "@/i18n/review";
@@ -80,8 +81,9 @@ export function WeakSpots({ locale, className = "mb-8", viewer }: {
   }, []);
 
   useEffect(() => {
-    void read();
+    const cancel = deferInitialRead(read);
     return () => {
+      cancel();
       request.current?.abort();
       request.current = null;
       restoreFocus.current = false;

@@ -256,10 +256,10 @@ export function BaseGame({ locale }: { locale: Locale }) {
     setTool({ kind: "none" });
     setSelected(null);
     if (options.moduleId) {
-      const module = getModule(options.moduleId);
-      if (module) {
-        setCat(module.cat);
-        setLessonId(module.id);
+      const selectedModule = getModule(options.moduleId);
+      if (selectedModule) {
+        setCat(selectedModule.cat);
+        setLessonId(selectedModule.id);
       }
     }
     if (options.destId) setDestPick(options.destId);
