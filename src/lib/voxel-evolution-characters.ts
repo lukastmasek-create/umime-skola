@@ -1,4 +1,4 @@
-import { EVOLUTION_CHARACTER_IDS, type EvolutionCharacterId } from "./voxel-evolution-ids";
+import type { EvolutionCharacterId } from "./voxel-evolution-ids";
 export { EVOLUTION_CHARACTER_IDS, type EvolutionCharacterId } from "./voxel-evolution-ids";
 import { Grid, type FormModel, type Paint, type Vec3 } from './voxel-forms';
 
@@ -78,7 +78,7 @@ function shoulders(g:Grid,c:Paint,edge:Paint,y=24) {
 }
 function cape(g:Grid, color:Paint, edge:Paint, yTop=25, yBottom=4, width=9) {
   g.part('cape',{pivot:[0,yTop,-3],anim:{kind:'swing',axis:'x',amp:.13,speed:1.6}},()=>{
-    for(let y=yBottom;y<=yTop;y++){let w=r(3+(width-3)*(yTop-y)/(yTop-yBottom));for(let x=-w;x<=w;x++){const z=-4-r((yTop-y)*.11)-r(Math.cos(x*.7));g.set(x,y,z,Math.abs(x)===w||y===yBottom?edge:color);g.set(x,y,z-1,color);}}
+    for(let y=yBottom;y<=yTop;y++){const w=r(3+(width-3)*(yTop-y)/(yTop-yBottom));for(let x=-w;x<=w;x++){const z=-4-r((yTop-y)*.11)-r(Math.cos(x*.7));g.set(x,y,z,Math.abs(x)===w||y===yBottom?edge:color);g.set(x,y,z-1,color);}}
   });
 }
 function staff(g:Grid,x:number,y0:number,y1:number,z:number,wood:Paint,magic:Paint) {
@@ -193,7 +193,7 @@ function coralKnight(g:Grid){
 }
 function abyssalSpirit(g:Grid){
   const black:Paint='#222e4c', dark:Paint='#39416d', violet:Paint='#7866b5', aqua:Paint='#70e6de', light:Paint='#ccfff0';
-  g.part('jelly-mantle',{pivot:[0,27,0],anim:{kind:'float',amp:.5,speed:1.35}},()=>{ell(g,[0,31,0],[12,10,9],(x,y,z)=>y>5?violet:Math.abs(x)>9?dark:black);ell(g,[0,28,4],[9,7,5],dark);for(const s of SIDES){ell(g,[s*4,31,8],[3.5,3.5,2],aqua);ell(g,[s*4,31,10],[1.5,2,1],black);g.fine(s*4-.75,32.25,11.25,light);}polygon(g,[[-4,24],[-1,22],[1,22],[4,24],[3,21],[-3,21]],8,9,black);for(let x=-2;x<=2;x+=2)g.set(x,23,10,light);for(let a=0;a<12;a++){let angle=a*Math.PI/6;gem(g,r(10*Math.cos(angle)),24,r(8*Math.sin(angle)),1,2,1,aqua,light);}});
+  g.part('jelly-mantle',{pivot:[0,27,0],anim:{kind:'float',amp:.5,speed:1.35}},()=>{ell(g,[0,31,0],[12,10,9],(x,y,z)=>y>5?violet:Math.abs(x)>9?dark:black);ell(g,[0,28,4],[9,7,5],dark);for(const s of SIDES){ell(g,[s*4,31,8],[3.5,3.5,2],aqua);ell(g,[s*4,31,10],[1.5,2,1],black);g.fine(s*4-.75,32.25,11.25,light);}polygon(g,[[-4,24],[-1,22],[1,22],[4,24],[3,21],[-3,21]],8,9,black);for(let x=-2;x<=2;x+=2)g.set(x,23,10,light);for(let a=0;a<12;a++){const angle=a*Math.PI/6;gem(g,r(10*Math.cos(angle)),24,r(8*Math.sin(angle)),1,2,1,aqua,light);}});
   for(let i=0;i<9;i++){const a=i*Math.PI*2/9,x=r(Math.cos(a)*8),z=r(Math.sin(a)*6);g.part(`tendril-${i}`,{pivot:[x,24,z],anim:{kind:'swing',axis:i%2?'x':'z',amp:.2,speed:1.7,phase:i*.7}},()=>{const end=7+i%3*3, xx=x+r(Math.cos(a)*5),zz=z+r(Math.sin(a)*3);rod(g,[x,25,z],[x,17,z],2.2,1.8,dark);rod(g,[x,17,z],[xx,end+4,zz],1.8,1.3,violet);rod(g,[xx,end+4,zz],[xx+r(Math.cos(a+1)*3),end,zz+2],1.3,.4,aqua);for(let y=13;y<24;y+=4)g.fine(x,y+.25,z+1.75,light);});}
   rod(g,[0,39,-1],[0,46,1],1.3,.8,violet);rod(g,[0,46,1],[0,44,10],.8,.6,dark);g.part('angler-lure',{pivot:[0,43,11],glow:true,halo:1.2,twinkle:{speed:1,low:.6}},()=>ell(g,[0,43,11],[2,2,2],light));g.light({at:[0,43,11],color:aqua,intensity:2,range:14,part:'angler-lure'});motes(g,[0,25,0],aqua,violet);
 }
