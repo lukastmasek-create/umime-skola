@@ -935,3 +935,35 @@ body > footer.site-footer.chrome-px::before {
   :root[data-font-size="large"] .header-primary-nav { display: none; }
   :root[data-font-size="large"] .site-header.chrome-px .site-menu .header-primary-group { display: revert; }
 }
+
+/* Root zoom can leave desktop media queries active inside a narrow header.
+   Use the same menu groups as the narrow layout and keep both guest actions. */
+@media (min-width: 52rem) {
+  html:not(:has(> body > main.world > .home-landscape)) .site-header {
+    container: page-header / inline-size;
+  }
+  @container page-header (width < min(90vw, 1240px)) {
+    .site-header-in {
+      display: flex;
+      gap: 4px;
+      padding-inline: 8px;
+    }
+    .site-header-in > .site-logo { flex: 1 1 7rem; min-inline-size: 44px; max-inline-size: 10rem; }
+    .header-primary-nav { display: none; }
+    .site-header.chrome-px .site-menu .header-primary-group { display: revert; }
+    .site-header-in > :is(.header-navigation, .header-actions) {
+      gap: 3px;
+      padding-inline: 4px;
+      min-inline-size: min-content;
+    }
+    .site-header-in > .header-navigation { flex-shrink: 0; }
+    .site-header-in > .header-actions { flex-shrink: 1; }
+    .site-header.chrome-px .chrome-header-action { padding-inline: 5px; }
+    .site-header.chrome-px button[aria-controls="mobile-menu"] > span:last-child { display: none; }
+  }
+}
+@container page-header (width < 32rem) {
+  .site-header .header-actions > a[href$="/prihlaseni"] > :first-child { display: inline-block; }
+  .site-header .header-actions > a[href$="/prihlaseni"] > :last-child { display: none; }
+  .site-header .header-actions > span[aria-hidden] { inline-size: 50px; }
+}

@@ -1,3 +1,4 @@
+import { validChoice } from "./question-shape";
 import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { prisma } from "@/lib/prisma";
 import type { GameQuestion } from "@/i18n/game";
@@ -29,9 +30,7 @@ export async function loadGameQuestions(
   });
   if (!course) return null;
 
-  const usable = (course.questions as GameRow[]).filter(
-    (q) => q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4,
-  );
+  const usable = (course.questions as GameRow[]).filter(validChoice);
 
   // Rotace: přednost mají otázky, které žák ještě neviděl. Když je banka
   // vyčerpaná, `fresh` je prázdná a vybírá se dál náhodně – hra nikdy
@@ -45,5 +44,5 @@ export async function loadGameQuestions(
     correctIndex: q.correctIndex,
     explanation: q.explanation,
   }));
-  return { title: course.title, subject: course.subject, questions, hasLevel: course.levels.length > 0 };
+  return { title: course.title, subject: course.subject, questions, hasLevel: course.levels.length > 0 && usable.some(q => q.difficulty === difficulty) };
 }

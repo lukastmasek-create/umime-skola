@@ -332,7 +332,7 @@
   background-color: color-mix(in srgb, var(--sw-answer-accent) 22%, var(--sw-deep));
   box-shadow: inset 3px 0 var(--sw-answer-accent), 0 2px var(--sw-ink);
 }
-.sw-sample-mark { flex: none; color: var(--sw-answer-accent); font-weight: 900; }
+.sw-sample-mark { flex: 0 0 1.25em; color: var(--sw-answer-accent); font-weight: 900; }
 .sw-sample-ripple { display: none; }
 .sw-sample-solution.course-disclosure {
   --sw-mid: var(--sw-deep);

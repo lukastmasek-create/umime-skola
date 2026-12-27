@@ -73,6 +73,17 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
               {joinLabel}
             </Link>
           </div>
+          {locale === "cs" && (
+            <div className="mt-5 space-y-3">
+              <nav className="flex flex-wrap gap-2" aria-label="Vyber třídu">
+                {Array.from({ length: 9 }, (_, i) => (
+                  <Link key={i} prefetch={false} className="course-action" href={`/cs/kurzy/zakladni?trida=${i + 1}`}>{i + 1}. třída</Link>
+                ))}
+              </nav>
+              <p><strong>Dnešní cíl pro 5. třídu</strong> — Projdi si příklad, vyber hru a zkus první test. <Link className="underline" href="/cs/kurzy/zakladni/matematika/5-trida#zlomky">Začít se zlomky</Link></p>
+              <p>Je ti méně než 15 let? Potřebuješ souhlas rodiče nebo zákonného zástupce. <Link className="underline" href="/cs/ochrana-soukromi">Ochrana soukromí</Link></p>
+            </div>
+          )}
         </header>
 
         <h2 className="mb-6 text-xl font-bold sm:text-2xl" style={heading}>

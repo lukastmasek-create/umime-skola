@@ -84,3 +84,27 @@ for (const [locale, width, height] of [["cs", 320, 76], ["fr", 832, 76], ["en", 
     await expect(header).toHaveCSS("background-image", /heaven\.webp/);
   });
 }
+
+test("zoom keeps the JPZ account controls and primary menu reachable", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.goto("/cs/kurzy/prijimacky");
+  const header = page.locator(".site-header");
+  await expect(header.locator(".header-register")).toBeVisible();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    document.documentElement.style.zoom = "2";
+  });
+  await expect(header.locator(".header-primary-nav")).toBeHidden();
+  await expect(header.locator(".header-register")).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+  const trigger = header.locator('[aria-controls="mobile-menu"]');
+  await trigger.press("Enter");
+  await expect(header.locator("#mobile-menu .header-primary-group").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await page.evaluate(() => { document.documentElement.style.zoom = ""; });
+  await expect(header.locator(".header-primary-nav")).toBeVisible();
+});

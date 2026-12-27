@@ -1,4 +1,5 @@
-import { buildEvolutionCharacter, isEvolutionCharacter, EVOLUTION_CHARACTER_IDS, type EvolutionCharacterId } from "./voxel-evolution-characters";
+import { EVOLUTION_CHARACTER_IDS } from "./voxel-evolution-ids";
+import { buildEvolutionCharacter, isEvolutionCharacter, type EvolutionCharacterId } from "./voxel-evolution-characters";
 import { addPrimaryApex, buildAlternateBranch, type BranchVariant } from "./voxel-evolution-branches";
 import { buildLegacyCharacter, buildLegacyGuardian, augmentLegacyArtifact, legacyEvolutionForms, type LegacyEvolution } from "./voxel-legacy-characters";
 import { addEvolvedCosmetics, type EvolvedCosmetics } from "./voxel-evolved-cosmetics";

@@ -74,7 +74,7 @@ test("course test counts filled answers without requiring completion before eval
   const jump = page.getByRole("link", { name: "Přejít na první nedokončenou otázku" });
   const gaps = page.getByRole("textbox").and(page.locator(".course-test-gap"));
   await expect(check).toHaveAccessibleDescription("Zodpovězené otázky: 0 / 2");
-  await page.getByRole("button", { name: "Alpha", exact: true }).click(); // selected index 0, even when incorrect
+  await page.getByRole("radio", { name: "Alpha", exact: true }).click(); // selected index 0, even when incorrect
   await gaps.nth(1).fill("second"); // sparse first blank
   await gaps.nth(0).fill("   "); // whitespace does not count
   await expect(check).toHaveAccessibleDescription("Zodpovězené otázky: 1 / 2");
@@ -114,7 +114,7 @@ test("completed tests can show only missed questions without changing the grade"
   const missed = page.getByRole("radio", { name: "Chybné a vynechané" });
   const questions = page.locator(".course-test-question");
   await expect(all).toHaveCount(0);
-  await page.getByRole("button", { name: "Gamma", exact: true }).click();
+  await page.getByRole("radio", { name: "Gamma", exact: true }).click();
   await check.press("Enter");
   await expect(all).toBeChecked();
   await expect(questions).toHaveCount(2);

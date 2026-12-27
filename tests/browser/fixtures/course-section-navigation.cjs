@@ -7,5 +7,5 @@ globalThis.prisma = {
     } : null,
     findMany: async () => [],
   },
-  question: { count: async () => 1 },
+  question: { findMany: async () => [{ difficulty: 1, prompt: "Fixture sample prompt", options: ["Alpha", "Beta", "Gamma", "Delta"], correctIndex: 2, answers: [] }] },
 };

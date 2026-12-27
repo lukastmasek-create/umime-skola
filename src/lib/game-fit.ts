@@ -18,12 +18,12 @@ export function canPlay(slug: GameSlug, questions: GameQuestion[], difficulty: n
     case "sibenice":
       return toHangman(questions, 5).length >= 3;
     case "doplnovani":
-      return toGaps(questions, 6, 34).gaps.length >= 4;
+      return toGaps(questions, 6, difficulty >= 3 ? 26 : 34).gaps.length >= 4;
     case "spojovani":
     case "pexeso":
       return toPairs(questions, 8).length >= 4;
     case "bingo":
-      return toPairs(questions, 16).filter((p) => p.answer.length <= 24).length >= 9;
+      return toPairs(questions.filter(q => q.options[q.correctIndex].trim().length <= 24), 25).length >= 9;
     case "trideni":
     case "pravda":
       return toStatements(questions, 12).length >= 6;

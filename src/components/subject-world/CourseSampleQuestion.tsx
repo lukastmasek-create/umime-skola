@@ -2,11 +2,13 @@
 
 import { useId, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
-import type { Locale } from "@/i18n/config";
-import { tiltLeave, tiltMove } from "@/components/cardTilt";
+import { tr8, type Locale } from "@/i18n/config";
+import { getTestText } from "@/i18n/test";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 
-type Sample = { prompt: string; options: string[]; correctIndex: number; explanation: string };
+const retry = tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Ещё раз", "Спробувати ще раз", "もう一度", "Volver a intentar", "Réessayer");
+
+type Sample = { hint?: string | null; prompt: string; options: string[]; correctIndex: number; explanation: string };
 type Choice = { index: number; attempt: number; x: number; y: number };
 
 const noop = () => () => {};
@@ -46,6 +48,12 @@ export function CourseSampleQuestion({
     <div className="sw-sample-body">
       <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
       <p id={promptId}><strong>{sample.prompt}</strong></p>
+      {sample.hint?.trim() && (
+        <details className="course-disclosure">
+          <summary className="cursor-pointer py-3">{getTestText(locale).hint}</summary>
+          <p>{sample.hint}</p>
+        </details>
+      )}
       <ol aria-labelledby={promptId}>
         {sample.options.map((option, index) => {
           const picked = choice?.index === index ? choice : null;
@@ -60,12 +68,9 @@ export function CourseSampleQuestion({
                 aria-controls={choice ? solutionId : undefined}
                 data-result={result}
                 onClick={(event) => pick(index, event)}
-                onPointerMove={tiltMove}
-                onPointerLeave={tiltLeave}
-                onPointerCancel={tiltLeave}
               >
                 <span>{option}</span>
-                {result && <span className="sw-sample-mark" aria-hidden="true">{result === "correct" ? "✓" : "×"}</span>}
+                <span className="sw-sample-mark" aria-hidden="true">{result ? (result === "correct" ? "✓" : "×") : ""}</span>
                 {picked && (
                   <span
                     key={picked.attempt}
@@ -79,6 +84,12 @@ export function CourseSampleQuestion({
           );
         })}
       </ol>
+      {choice && (
+        <button type="button" className="course-action" onClick={event => {
+          event.currentTarget.parentElement?.querySelector<HTMLButtonElement>(".sw-sample-option")?.focus();
+          setChoice(null);
+        }}>{retry[locale]}</button>
+      )}
       <p className="sr-only" role="status">
         {choice && <span key={choice.attempt}>{verdict} {t.rightAnswer}: {correct}</span>}
       </p>

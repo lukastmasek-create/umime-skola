@@ -6,7 +6,7 @@ test("the beginner route explains the actual modes before starting", async ({ pa
   await page.goto("/cs/unikovky");
 
   const intro = page.getByRole("region", { name: "Poprvé v únikovce?" });
-  await expect(intro.getByText("Bez časomíry", { exact: true })).toBeVisible();
+  await expect(intro.getByText("Bez časového limitu", { exact: true })).toBeVisible();
   await expect(intro.getByText("S časomírou", { exact: true })).toBeVisible();
   await expect(intro).toContainText("Bez časového limitu.");
   await expect(page.locator(".game-library-room-meta").first()).toContainText("S časomírou:");
@@ -19,6 +19,6 @@ test("the beginner route explains the actual modes before starting", async ({ pa
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/cs\/unikovky\/observatory$/);
   await expect(page.getByRole("heading", { name: "Vyber režim" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Bez časomíry/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Bez časového limitu/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /^S časomírou/ })).toBeVisible();
 });

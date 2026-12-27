@@ -85,8 +85,10 @@ test("answering practice is not needed to return to the same filtered catalog", 
   await expectPath(`${overview}/kurz/1${suffix}`);
   await game.press("Enter");
   const exitGame = page.locator(`.game-page-toolbar a[href^="${overview}"]`);
-  await expect(exitGame).toHaveAttribute("href", overview + suffix);
+  await expect(exitGame).toHaveAttribute("href", `${overview}/kurz/1${suffix}`);
   await exitGame.press("Enter");
+  await expectPath(`${overview}/kurz/1${suffix}`);
+  await page.locator(".sw-back").press("Enter");
   await expectPath(overview + suffix);
   await page.getByRole("link", { name: "Zpět na výsledky", exact: true }).press("Enter");
   await expectPath(results);

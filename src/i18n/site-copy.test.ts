@@ -21,6 +21,16 @@ test("homepage subtitle and teacher landing-page copy are translated in all eigh
   assert.equal(new Set(subtitles).size, locales.length);
   const teacherCopy = locales.map(getTeacherIntro);
   for (const key of Object.keys(teacherCopy[0]) as (keyof (typeof teacherCopy)[number])[]) {
+    if (key === "guideSteps") {
+      for (const [i] of teacherCopy[0].guideSteps.entries()) {
+        for (const field of ["title", "text"] as const) {
+          const values = teacherCopy.map(copy => copy.guideSteps[i][field]);
+          assert.ok(values.every(value => value.trim()), field);
+          assert.equal(new Set(values).size, locales.length, field);
+        }
+      }
+      continue;
+    }
     const values = teacherCopy.map((copy) => copy[key]);
     assert.ok(values.every((value) => value.trim()), key);
     assert.equal(new Set(values).size, locales.length, key);

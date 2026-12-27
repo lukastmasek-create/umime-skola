@@ -123,6 +123,7 @@ export default async function GradeFiveMathPage({ params }: Props) {
           </div>
 
           <div className="grade-math-actions">
+            <Link prefetch={false} className="grade-math-action" href={`${fractionsCourse}/kurz/1${gradeFiveMathQuery}`}>Vybrat hru se zlomky</Link>
             <Link prefetch={false} className="grade-math-action grade-math-action-main" href={`${fractionsCourse}/test/1${gradeFiveMathQuery}`}>Procvičit zlomky – 1. úroveň</Link>
             <Link prefetch={false} className="grade-math-action" href={`${fractionsCourse}${gradeFiveMathQuery}`}>Všechny úrovně kurzu</Link>
             <Link prefetch={false} className="grade-math-action" href={`${materialBase}/zlomky-zaklad`}>Výklad: Co je zlomek</Link>

@@ -1,3 +1,4 @@
+import { validChoice, validTestQuestion } from "@/lib/question-shape";
 import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
@@ -54,15 +55,21 @@ const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)
         where: { answers: { isEmpty: true }, ...notPlaceholderQuestion() },
         orderBy: [{ difficulty: "asc" }, { order: "asc" }, { id: "asc" }],
         take: 8,
-        select: courseQuestionSelect,
+        select: { ...courseQuestionSelect, hint: true },
       },
       levels: { where: { published: true }, select: { order: true } },
     },
   });
   if (!course) return null;
   // Počet otázek musí sedět s tím, co se opravdu dá hrát (placeholdery se nepočítají).
-  const total = await prisma.question.count({ where: { courseId: course.id, ...notPlaceholderQuestion() } });
-  return { ...course, total };
+  const bank = await prisma.question.findMany({
+    where: { courseId: course.id, ...notPlaceholderQuestion() },
+    select: { difficulty: true, prompt: true, options: true, correctIndex: true, answers: true },
+  });
+  const usable = bank.filter(validTestQuestion);
+  const levels = course.levels.filter(level => usable.some(q => q.difficulty === level.order));
+  const gameLevels = new Set(usable.filter(validChoice).map(q => q.difficulty));
+  return { ...course, levels, gameLevels, total: usable.length };
 });
 
 function seoInput(locale: Locale, categorySlug: CategorySlug, course: NonNullable<Awaited<ReturnType<typeof getCourse>>>): CourseSeoInput {
@@ -120,6 +127,10 @@ export default async function CoursePage({
   const course = await getCourse(courseSlug, category.value);
   if (!course) notFound();
 
+  const rich = category.slug === "zakladni" && course.slug === "zlomky" && course.subject === "MATEMATIKA"
+    ? await getCourse(FRACTIONS_COURSE, category.value) : null;
+  const recommended = rich?.subject === "MATEMATIKA" && rich.grade === 5 && rich.total > course.total
+    && rich.levels.some(l => l.order === 1) && rich.gameLevels.has(1) ? rich : null;
   const { subject: returnSubject, grade: returnGrade, query: returnQuery } = readCourseCatalogState(category.slug, await searchParams);
   const returnSuffix = courseCatalogQuery(returnSubject?.slug, returnGrade, returnQuery);
   // A native link keeps the result fragment intact with and without JavaScript.
@@ -143,7 +154,7 @@ export default async function CoursePage({
   const grid = (kind: "kurz" | "test") => (
     <ol className="sw-path">
       {DIFFICULTIES.map((n) => {
-        const available = isAvailable(n);
+        const available = isAvailable(n) && (kind === "test" || course.gameLevels.has(n));
         const content = (
           <div className="sw-stage-in">
             <span className="sw-num" aria-hidden={!available}>{available ? n : "🔒"}</span>
@@ -169,7 +180,7 @@ export default async function CoursePage({
     </ol>
   );
 
-  const sampleQuestions = course.questions.filter(question => question.options.length === 4 && question.correctIndex >= 0 && question.correctIndex < 4);
+  const sampleQuestions = course.questions.filter(validChoice);
   const sample = sampleQuestions.find(question => question.explanation.trim()) ?? sampleQuestions[0];
   const subject = SUBJECTS.find((item) => item.value === course.subject);
   const seo = seoInput(locale as Locale, category.slug, course);
@@ -211,6 +222,17 @@ export default async function CoursePage({
           </header>
         </div>
 
+        {recommended && (
+          <aside className="sw-study-bridge">
+            <div className="sw-study-bridge-copy">
+              <h2>{recommended.title}</h2>
+              <p>{questionsLabel[locale]} {recommended.total}</p>
+              {locale === "cs" && <p>V rozšířeném kurzu najdeš výklad, hry a testy. V původním kurzu můžeš pokračovat níže se svým dosavadním postupem.</p>}
+            </div>
+            <Link className="course-action btn-bouncy" href={`/${locale}/kurzy/zakladni/${recommended.slug}${returnSuffix}`}>{t.openCourse} →</Link>
+          </aside>
+        )}
+
         <nav className="sw-section-nav" aria-label={sectionNavLabel[locale]}>
           <a className="course-action btn-bouncy" href="#kurzy-kurzu"><span>{t.coursesTitle}</span><span aria-hidden="true">↓</span></a>
           <a className="course-action btn-bouncy" href="#testy-kurzu"><span>{t.testsTitle}</span><span aria-hidden="true">↓</span></a>
@@ -234,7 +256,11 @@ export default async function CoursePage({
             <summary>{sampleLabel[locale]}</summary>
             <CourseSampleQuestion
               key={sample.id}
-              sample={polishQuestion(sample)}
+              sample={{
+                ...polishQuestion(sample),
+                hint: sample.hint || (fractionsExplanation && /^Kolik je (\d+)\/(\d+) [−+] \d+\/\2\?$/.test(sample.prompt)
+                  ? "Oba zlomky mají stejný jmenovatel. Počítej jen s čitateli." : null),
+              }}
               locale={locale}
               showSolution={solutionLabel[locale]}
               hideSolution={hideSolutionLabel[locale]}

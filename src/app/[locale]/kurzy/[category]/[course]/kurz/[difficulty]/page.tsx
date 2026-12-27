@@ -93,7 +93,7 @@ export default async function CourseGamesPage({
                 <h1 className="sw-title">{gameText.games} · {testText.difficulties[difficulty - 1]}</h1>
                 <p className="sw-lead">{testText.coursesSubtitle}</p>
                 <div className="sw-chips">
-                  <p className="sw-chip">{ui.length}: <strong>{runLength(difficulty)} {ui.questions}</strong></p>
+                  <p className="sw-chip">{ui.length}: <strong>{Math.min(questions.length, runLength(difficulty))} {ui.questions}</strong></p>
                   <p className="sw-chip"><strong>{playable.length}</strong> {gameText.games}</p>
                 </div>
               </div>

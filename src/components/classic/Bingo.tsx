@@ -14,7 +14,7 @@ const LIVES = 3;
 type Cell = { pair: Pair; state: "open" | "hit" | "missed" };
 
 function buildCard(questions: GameQuestion[], difficulty: number): Cell[] {
-  const pairs = toPairs(questions, 25).filter((p) => p.answer.length <= 24);
+  const pairs = toPairs(questions.filter(q => q.options[q.correctIndex].trim().length <= 24), 25);
   let size = SIZES[Math.min(5, Math.max(1, difficulty)) - 1];
   while (size > 3 && pairs.length < size * size) size--;
   return pairs.length >= size * size ? pairs.slice(0, size * size).map((pair) => ({ pair, state: "open" })) : [];

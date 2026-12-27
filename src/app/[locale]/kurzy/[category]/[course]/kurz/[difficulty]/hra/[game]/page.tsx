@@ -1,9 +1,9 @@
+import { getGameText } from "@/i18n/game";
 import { courseCatalogReturnQuery, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { loadGameQuestions } from "@/lib/game-questions";
 import { loadRotation, optionalUserId, rotationKey } from "@/lib/game-progress";
-import { seenCount } from "@/lib/game-rotation";
 import { getCategoryBySlug } from "@/lib/taxonomy";
 import { getGame, isClassicSlug } from "@/lib/games";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -68,14 +68,12 @@ export default async function CourseGamePage({
   const difficultyLabel = getTestText(locale).difficulties[difficulty - 1];
   let courseTitle: string | null = null;
   let questions: GameQuestion[] = [];
-  let seen = 0;
   try {
     // Přihlášený žák má otáčky uložené u sebe, takže se mu otázky neopakují
     // ani po zavření prohlížeče. Host dostane náhodné pořadí jako dřív.
     const userId = await optionalUserId();
     const key = rotationKey(category.value, courseSlug, difficulty);
     const rounds = userId ? await loadRotation(userId, key) : [];
-    seen = seenCount(rounds);
     const data = await loadGameQuestions(
       courseSlug,
       category.value,
@@ -83,7 +81,7 @@ export default async function CourseGamePage({
       isClassicSlug(game.slug) ? CLASSIC_POOL_SIZE : POOL_SIZE,
       rounds,
     );
-    if (data) {
+    if (data?.hasLevel) {
       courseTitle = data.title;
       questions = data.questions;
     }
@@ -105,7 +103,10 @@ export default async function CourseGamePage({
   }
   if (courseTitle === null) notFound();
 
-  const backHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}${courseCatalogReturnQuery(category.slug, await searchParams)}`;
+  const suffix = courseCatalogReturnQuery(category.slug, await searchParams);
+  const base = `/${locale}/kurzy/${categorySlug}/${courseSlug}`;
+  const backHref = base + suffix;
+  const chooserHref = `${base}/kurz/${difficulty}${suffix}`;
   let gameContent: React.ReactNode;
 
   if (game.slug === "runner") {
@@ -132,7 +133,7 @@ export default async function CourseGamePage({
   return (
     <GamePageScenery variant={getGameScenery(game.slug)}>
       <div className="game-shell">
-        <FullscreenFrame locale={locale as Locale} backHref={backHref}>
+        <FullscreenFrame locale={locale as Locale} backHref={chooserHref} backLabel={getGameText(locale).games}>
           {gameContent}
         </FullscreenFrame>
       </div>

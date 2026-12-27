@@ -4,7 +4,7 @@ import { CourseCompanion, useCompanionController } from "@/components/CourseComp
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import { ANSWER_LETTERS } from "@/components/arena/GameAnswerList";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { TestText } from "@/i18n/test";
@@ -19,6 +19,13 @@ export type TestQuestion = {
   correctIndex: number;
   explanation: string;
 };
+
+const choiceNote = tr8(
+  "U každé otázky vyber jednu odpověď.", "Choose one answer per question.",
+  "Wähle pro Frage eine Antwort.", "Выбери один ответ на каждый вопрос.",
+  "Вибери одну відповідь на кожне запитання.", "各問題で答えを一つ選んでください。",
+  "Elige una respuesta por pregunta.", "Choisis une réponse par question.",
+);
 
 const normalize = (value: string) => value.trim().toLowerCase();
 
@@ -80,6 +87,7 @@ export function TestRunner({
   const [submitted, setSubmitted] = useState(false);
   const [reviewMissedOnly, setReviewMissedOnly] = useState(false);
   const reviewName = useId();
+  const testHeading = useRef<HTMLHeadingElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const [xpGained, setXpGained] = useState(0);
   const [savingRotation, setSavingRotation] = useState(false);
@@ -92,12 +100,17 @@ export function TestRunner({
 
   useEffect(() => {
     if (loggedIn) return;
-    const level = difficulty ?? 1;
-    const rounds = courseSlug ? loadSeenRounds(courseSlug, level) : initialRounds;
-    const source = pool && pool.length ? pool : questions;
-    const ordered = rotationOrder(shuffle(source), rounds);
-    setActiveQuestions(ordered.slice(0, QUESTIONS_PER_TEST));
-    setReady(true);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const level = difficulty ?? 1;
+      const rounds = courseSlug ? loadSeenRounds(courseSlug, level) : initialRounds;
+      const source = pool && pool.length ? pool : questions;
+      const ordered = rotationOrder(shuffle(source), rounds);
+      setActiveQuestions(ordered.slice(0, QUESTIONS_PER_TEST));
+      setReady(true);
+    });
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loggedIn, courseSlug, difficulty]);
 
@@ -175,6 +188,23 @@ export function TestRunner({
     }
   }
 
+  function restart() {
+    // Signed-in rotation is selected on the server. Guests already have the bank.
+    if (loggedIn || !pool?.length) {
+      window.location.reload();
+      return;
+    }
+    const rounds = courseSlug ? loadSeenRounds(courseSlug, difficulty ?? 1) : initialRounds;
+    setActiveQuestions(rotationOrder(shuffle(pool), rounds).slice(0, QUESTIONS_PER_TEST));
+    setTyped({});
+    setChoices({});
+    setReviewMissedOnly(false);
+    setXpGained(0);
+    setSubmitted(false);
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    testHeading.current?.focus();
+  }
+
   function setGap(id: string, index: number, value: string) {
     setTyped((prev) => {
       const next = [...(prev[id] ?? [])];
@@ -219,10 +249,13 @@ export function TestRunner({
   return (
     <div className="course-test flex flex-col gap-5">
       <header className="course-test-panel">
-        <h1 className="type-h1">
+        <h1 ref={testHeading} tabIndex={-1} className="type-h1 scroll-mt-24">
           {title}
         </h1>
-        <p className="mt-2 text-[var(--muted)]">{t.strictNote}</p>
+        <p className="mt-2 text-[var(--muted)]">{activeQuestions.every(q => q.answers.length === 0) ? choiceNote[locale] : t.testsSubtitle}</p>
+        {activeQuestions.some(q => q.answers.some(a => /[iíyý]/i.test(a))) && (
+          <p className="mt-2 text-[var(--muted)]">{t.strictNote}</p>
+        )}
         <div className="mt-3 test-companion-slot"><CourseCompanion cue={companion.cue} guestAvatar="owl" /></div>
       </header>
 
@@ -304,7 +337,7 @@ export function TestRunner({
                         onChange={(e) => setGap(q.id, i, e.target.value)}
                         disabled={submitted}
                         maxLength={24}
-                        aria-label={`${t.question} ${qi + 1}`}
+                        aria-label={`${t.question} ${qi + 1} · ${i + 1}/${q.answers.length}`}
                         autoComplete="off"
                         spellCheck={false}
                         style={{ width: `${Math.max(3, (q.answers[i]?.length ?? 1) + 2)}ch` }}
@@ -319,26 +352,25 @@ export function TestRunner({
               </p>
             ) : (
               <>
-                <p className="text-lg">{q.prompt}</p>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <p className="text-lg" id={answerId + "-prompt"}>{q.prompt}</p>
+                <div role="radiogroup" aria-labelledby={answerId + "-prompt"} className="grid gap-2 sm:grid-cols-2">
                   {q.options.map((option, oi) => {
                     const picked = choices[q.id] === oi;
                     const result = submitted && picked ? (ok ? "correct" : "wrong") : undefined;
                     return (
-                      <button
-                        key={oi}
-                        type="button"
-                        disabled={submitted}
-                        aria-pressed={picked}
-                        aria-describedby={result === "correct" ? answerId : undefined}
-                        data-result={result}
-                        onClick={() => setChoices((c) => ({ ...c, [q.id]: oi }))}
-                        className="course-test-option"
-                      >
+                      <label key={oi} data-result={result} className="course-test-option">
+                        <input
+                          type="radio"
+                          name={answerId}
+                          checked={picked}
+                          disabled={submitted}
+                          aria-describedby={submitted ? answerId : undefined}
+                          onChange={() => setChoices((c) => ({ ...c, [q.id]: oi }))}
+                        />
                         <span className="course-test-letter" aria-hidden="true">{ANSWER_LETTERS[oi]}</span>
                         <span className="min-w-0 flex-1 wrap-anywhere">{option}</span>
                         {result && <span className="course-test-mark" aria-hidden="true">{result === "correct" ? "✓" : "×"}</span>}
-                      </button>
+                      </label>
                     );
                   })}
                 </div>
@@ -385,7 +417,7 @@ export function TestRunner({
         )}
         <button
           type="button"
-          onClick={submitted ? () => window.location.reload() : submitTest}
+          onClick={submitted ? restart : submitTest}
           disabled={savingRotation}
           aria-describedby={submitted ? undefined : "course-test-answer-progress"}
           className="course-action btn-bouncy"

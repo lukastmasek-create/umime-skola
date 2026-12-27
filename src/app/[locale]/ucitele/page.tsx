@@ -1,3 +1,4 @@
+import { authEntryHref } from "@/lib/auth-next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,6 +61,27 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
       </noscript>
 
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+        {locale === "cs" && (
+          <section className="audience-note mb-8 space-y-4" aria-labelledby="trida-nanecisto">
+            <h2 id="trida-nanecisto" className="text-xl font-bold">Nanečisto ve fiktivní 5. B</h2>
+            <p>Nic se nezadává ani neukládá. Třídu si rozdělte do dvojic a každé dvojici ukažte stejnou otázku.</p>
+            {/* Reviewed examples from matematika-5-6/part-1.cjs, mat-zlomky-pocitani. */}
+            <ol className="list-decimal space-y-3 pl-6">
+              <li>Kolik je 3/7 + 2/7? Vyberte z možností 4/7, 5/7, 6/7 a 5/14.
+                <details><summary className="cursor-pointer py-3 font-bold">Ukázat řešení</summary>5/7. Sčítáme sedminy, takže jmenovatel zůstává stejný.</details>
+              </li>
+              <li>Liška vybrala 5/14. Nechte ji nakreslit sedm stejných dílů a vybarvit nejprve tři a potom další dva.</li>
+              <li>Ověřte porozumění druhou otázkou. Kolik je 7/8 − 3/8?
+                <details><summary className="cursor-pointer py-3 font-bold">Vyhodnotit druhou otázku</summary>Zbývají 4/8, tedy polovina. Přijměte oba zápisy.</details>
+              </li>
+            </ol>
+            <p>V živém kvízu stačí žákům přezdívka a kód. Kód sdílejte jen se třídou. Pro ukládání úkolů použijte Týmy s účty. U dětí do 15 let je třeba souhlas rodiče nebo zákonného zástupce.</p>
+            <div className="flex flex-wrap gap-4">
+              <Link className="audience-help-link" href="/cs/kurzy/zakladni/mat-zlomky-pocitani?predmet=matematika&trida=5">Prohlédnout kurz</Link>
+              <Link className="audience-help-link" href={authEntryHref("cs", "prihlaseni", { role: "teacher", next: "/cs/tymy" })}>Přihlásit se do Týmů</Link>
+            </div>
+          </section>
+        )}
         <section className="teacher-quiz-guide audience-note mb-12" aria-labelledby="jak-spustit-kviz">
           <h2 id="jak-spustit-kviz" tabIndex={-1} className="mb-5 text-xl font-bold sm:text-2xl" style={heading}>{intro.guideTitle}</h2>
           <ol className="teacher-quiz-steps" role="list">
@@ -135,7 +157,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         <section className="audience-note mb-12">
           <h2 id="ceny" tabIndex={-1} className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.costsTitle}</h2>
           <p className="mb-2 text-[var(--muted)]">{intro.free}</p>
-          <p className="text-[var(--muted)]">{intro.paid}</p>
+          <p className="text-[var(--muted)]">{intro.paid} {locale === "cs" && "Platba je ukázková. Tarif Škola se nabízí pouze ročně za 12 000 Kč."}</p>
         </section>
 
         <section className="mb-12">

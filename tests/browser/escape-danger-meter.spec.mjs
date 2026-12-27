@@ -4,7 +4,7 @@ const percent = (value) => new Intl.NumberFormat("cs", { style: "percent" }).for
 
 for (const { mode, first, attempts } of [
   { mode: "S časomírou", first: 15, attempts: 7 },
-  { mode: "Bez časomíry", first: 8, attempts: 14 },
+  { mode: "Bez časového limitu", first: 8, attempts: 14 },
 ]) {
   test(`escape-room danger stays readable in ${mode}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -33,7 +33,7 @@ for (const { mode, first, attempts } of [
     await expect(page.locator(".escape-room-danger-meter")).toHaveAttribute("aria-valuenow", String(first));
 
     for (let attempt = 1; attempt < attempts; attempt++) await check.press("Enter");
-    if (mode === "Bez časomíry") {
+    if (mode === "Bez časového limitu") {
       await expect(puzzle.getByRole("status")).toContainText(percent(100));
       await puzzle.getByRole("button", { name: "Zavřít" }).press("Enter");
       await expect(meter).toHaveAttribute("aria-valuenow", "100");

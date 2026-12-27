@@ -1,3 +1,4 @@
+import { validTestQuestion } from "@/lib/question-shape";
 import { COURSE_RESULTS_ANCHOR, courseCatalogReturnQuery, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { notFound } from "next/navigation";
@@ -60,12 +61,7 @@ export default async function CourseTestPage({
     });
     courseTitle = course?.title ?? null;
     courseId = course?.id;
-    pool = (course?.questions ?? []).filter((q) => {
-      const gaps = q.prompt.split("___").length - 1;
-      return q.answers.length > 0
-        ? gaps === q.answers.length
-        : q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4;
-    }).slice(0, COURSE_TEST_BANK_SIZE).map(polishQuestion);
+    pool = (course?.questions ?? []).filter(validTestQuestion).slice(0, COURSE_TEST_BANK_SIZE).map(polishQuestion);
   } catch {
     // A failed read does not prove that the course is missing. Return to the
     // validated catalog rather than assuming this course exists.

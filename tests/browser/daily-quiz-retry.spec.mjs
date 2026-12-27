@@ -64,3 +64,14 @@ test("after a lost answer response, retry resumes saved progress without reposti
   await expect(page.locator(".refresh-game-hud").getByText("1 / 10", { exact: false })).toBeVisible();
   expect([reads, writes]).toEqual([2, 1]);
 });
+
+test("an unavailable ranking does not block setup or invent an empty ranking", async ({ page }) => {
+  await page.route("**/api/denni-kviz", route => route.fulfill({
+    json: { ...setup, boardUnavailable: true, players: null },
+  }));
+  await page.goto("/cs/denni-kviz");
+  await expect(page.getByRole("button", { name: "Začít kvíz", exact: true })).toBeVisible();
+  await expect(page.locator(".practice-board")).toHaveCount(0);
+  await expect(page.getByText("Zatím nikdo nehrál. Buď první!")).toHaveCount(0);
+  await expect(page.getByRole("alert").filter({ hasText: "Kvíz se nepodařilo načíst" })).toHaveCount(0);
+});
