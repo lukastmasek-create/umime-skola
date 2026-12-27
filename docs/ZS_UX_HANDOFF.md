@@ -32,3 +32,19 @@ On 2026-12-27 at 09:15 UTC a signed-out GET to https://ucimesehrou.org/cs/denni-
 - PRO initially selects Rodina, demo 400 Kč/month. Preserve published prices and annual-only school plan. JPZ already has subject-level wording via #605. Use [Cermat 2026/27 specifications and change summary](https://prijimacky.cermat.cz/menu/specifikace-pozadavku-k-jpz.html) for the track-level details. Maths changes include bar vs pie charts for grade 5, LCM/GCD moved from 7 to 9, and cylinder volume/surface area removed from grade 9.
 
 The branch-only request and required QA supersede the generic main workflow in AGENTS.md. Deploy workflow triggers on main. The daily cycle in src/lib/daily-quiz.ts resets at midnight UTC, including on Czech daylight saving transitions.
+
+## Branch checkpoints · local synthetic QA only
+
+Main remained at 03650af. Reviewed #602 localized comparison, #605 subject scope and #606 visible family code label. No changes to the homepage, course IDs, migrations, plans, point formulas or UTC reset. Node 22.24.0, npm ci, PostgreSQL on loopback with a disposable zs_test database. Applied all existing migrations including 20261128152000. The reviewed fixture uses the 25 existing mat-zlomky-pocitani questions in prisma/content-extra/matematika-5-6/part-1.cjs and its first five rows for the legacy shape. Both have five published level records so the empty-level check is observable. These counts do not represent the live bank.
+
+### P0 · daily
+
+The optional RepeatableRead ranking query shared the outer catch with setup and post-commit response creation. Its read failure now hides the ranking and logs a generic warning. The result write still participates in the reward transaction. An unavailable core read or write must still fail. Retry reads saved state. No synthetic scores or offline XP. No operator log or live migration evidence, so the infrastructure cause remains unknown.
+
+Local authenticated Playwright request run with a fictional pupil and ten correct answers at difficulty 1 returned 30 XP, 50 points, one result and ten point transactions. A duplicate start returned 409, a null choice 400, simultaneous final claims 200 and 409. Reloaded the completed result at 320, 390, 768 and 1280 with reduced motion and keyboard Tab. No document overflow. Unit cases cover failed board reads and UTC reset through both Czech clock changes. The first development browser run exposed a duplicate effect read during Strict Mode remount. Recheck retry and countdown after suppressing the discarded read.
+
+### P0 · content and routes
+
+Keep the legacy URL and progress available. Its first recommendation opens the verified richer course with validated filters. Practice and tests use separate eligibility checks. Exact rational keys keep equivalent labels out of the same matching, memory and bingo round. Choice-dependent Czech comparisons retain their options in standalone prompts. Coverage includes 100 randomized selections and the four-pair threshold. This does not certify every prompt or every representation in the corpus. No question data rewritten.
+
+The initial unit run exposed a nested translation test and cyclic avatar initialization on Node 22. Isolated fix 7bbec7f passed all five targeted tests without changing art or character IDs.

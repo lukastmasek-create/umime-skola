@@ -25,3 +25,13 @@ export async function dailyQuizBoard(db: PrismaClient, date: string, userId: str
     };
   }, { isolationLevel: "RepeatableRead" });
 }
+
+// Only the read is optional. The result write belongs to the reward transaction.
+export async function optionalDailyQuizBoard(db: PrismaClient, date: string, userId: string | null) {
+  try {
+    return await dailyQuizBoard(db, date, userId);
+  } catch {
+    console.warn("daily-quiz: leaderboard read unavailable");
+    return { top: [], players: null, rank: null, boardUnavailable: true };
+  }
+}

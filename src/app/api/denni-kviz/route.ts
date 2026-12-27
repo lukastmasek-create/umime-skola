@@ -5,7 +5,7 @@ import type { Prisma } from "@prisma/client";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { awardActivityXp, lockActivityUser } from "@/lib/activity-xp";
-import { dailyQuizBoard } from "@/lib/daily-quiz-board";
+import { optionalDailyQuizBoard } from "@/lib/daily-quiz-board";
 import { dayKey } from "@/lib/gamify";
 import { SUBJECTS } from "@/lib/taxonomy";
 import {
@@ -140,7 +140,7 @@ const secondsOf = (s: DayState) => (s.finishedAt && s.startedAt ? Math.max(1, Ma
 // Starý (dohraný) kvíz bez bodů se v žebříčku počítá jako počet správných.
 const pointsOf = (s: DayState) => (s.gainedPoints > 0 ? s.gainedPoints : summarize(s.answers, configOf(s)).score);
 
-const board = (date: string, userId: string | null) => dailyQuizBoard(prisma, date, userId);
+const board = (date: string, userId: string | null) => optionalDailyQuizBoard(prisma, date, userId);
 
 async function load(userId: string, date: string, db: Prisma.TransactionClient = prisma) {
   const row = await db.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } });
@@ -220,8 +220,8 @@ export async function POST(request: Request) {
     }
   }
 
-  const choice = Math.floor(Number(body.choice));
-  if (typeof body.id !== "string" || !Number.isFinite(choice) || choice < -1 || choice > 3) return NextResponse.json({ error: "bad-request" }, { status: 400 });
+  const choice = body.choice;
+  if (typeof body.id !== "string" || typeof choice !== "number" || !Number.isInteger(choice) || choice < -1 || choice > 3) return NextResponse.json({ error: "bad-request" }, { status: 400 });
 
   try {
     const questionId = body.id;

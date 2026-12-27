@@ -23,3 +23,13 @@ test("the quiz resets at midnight UTC, including on daylight-saving transition d
   assert.equal(dailyQuizMsToReset(Date.parse("2026-12-03T23:59:59.999Z")), 1);
   assert.equal(dailyQuizMsToReset(Date.parse("2026-12-04T00:00:00Z")), 86_400_000);
 });
+
+test("a failed optional board read does not invalidate setup or a committed result", async () => {
+  const { optionalDailyQuizBoard } = await import("./daily-quiz-board");
+  const unavailable = { $transaction: async () => { throw Error("offline"); } };
+  for (const id of [null, "fictional"]) {
+    assert.deepEqual(await optionalDailyQuizBoard(unavailable as never, "2026-10-25", id),
+      { top: [], players: null, rank: null, boardUnavailable: true });
+  }
+  assert.equal(dailyQuizMsToReset(Date.parse("2026-10-25T23:59:59Z")), 1000);
+});

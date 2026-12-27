@@ -1,3 +1,4 @@
+import { pairKey } from "./question-shape";
 import type { GameQuestion } from "@/i18n/game";
 
 // Společné pomůcky pro klasické hry (osmisměrka, spojování, pexeso, šibenice). Všechny berou otázky kurzu:
@@ -20,14 +21,25 @@ export function answerOf(q: GameQuestion): string {
   return q.options[q.correctIndex].trim();
 }
 
+// These modes remove the original answer list. Keep the comparison set
+// visible when the task depends on it, without marking the correct option.
+function standalone(q: GameQuestion) {
+  return /nabízen|uvedených|následujících|který (?:ze )?zlomků je nej/i.test(q.prompt)
+    ? q.prompt + " (" + q.options.join(" · ") + ")" : q.prompt;
+}
+
 export type Pair = { id?: string; prompt: string; answer: string; explanation: string };
 
 // Dvojice pro spojování a pexeso: nejdřív ty s krátkým textem, aby se vešly na kartičku.
 export function toPairs(questions: GameQuestion[], count: number): Pair[] {
   const seen = new Set<string>();
+  const prompts = new Set<string>();
   const unique = questions.filter((q) => {
-    const key = answerOf(q).toLowerCase();
+    const key = pairKey(answerOf(q));
+    const prompt = standalone(q).trim();
+    if (!prompt || !key || prompts.has(prompt)) return false;
     if (seen.has(key)) return false; // dvě karty se stejnou odpovědí by se daly spojit křížem
+    prompts.add(prompt);
     seen.add(key);
     return true;
   });
@@ -40,7 +52,7 @@ export function toPairs(questions: GameQuestion[], count: number): Pair[] {
   return ordered.slice(0, count).map((q) => ({
     id: q.id,
     // Delší zadání včetně ukázky musí zůstat beze změny.
-    prompt: q.prompt,
+    prompt: standalone(q),
     answer: answerOf(q),
     explanation: q.explanation,
   }));
@@ -58,7 +70,7 @@ export function toWords(questions: GameQuestion[], count: number): WordItem[] {
     const word = raw.toLocaleUpperCase("cs");
     if (seen.has(word)) continue;
     seen.add(word);
-    out.push({ id: q.id, word, clue: q.prompt, explanation: q.explanation });
+    out.push({ id: q.id, word, clue: standalone(q), explanation: q.explanation });
     if (out.length >= count) break;
   }
   return out;
@@ -120,7 +132,7 @@ export function toHangman(questions: GameQuestion[], count: number): HangmanItem
     if (answer.length < 3 || answer.length > 28 || letters < 3) continue;
     if (seen.has(answer.toLowerCase())) continue;
     seen.add(answer.toLowerCase());
-    out.push({ id: q.id, prompt: q.prompt, answer, explanation: q.explanation });
+    out.push({ id: q.id, prompt: standalone(q), answer, explanation: q.explanation });
     if (out.length >= count) break;
   }
   return out;
@@ -149,7 +161,7 @@ export function toStatements(questions: GameQuestion[], count: number): Statemen
     const wrongs = q.options.filter((_, k) => k !== q.correctIndex);
     return {
       id: q.id,
-      question: q.prompt,
+      question: standalone(q),
       shown: truths[i] ? correct : wrongs[Math.floor(Math.random() * wrongs.length)],
       truth: truths[i],
       correct,
@@ -175,7 +187,7 @@ export function toGaps(questions: GameQuestion[], count: number, maxAnswer: numb
   const seen = new Set<string>();
   const picked: GameQuestion[] = [];
   for (const q of usable) {
-    const a = answerOf(q).toLowerCase();
+    const a = pairKey(answerOf(q));
     if (seen.has(a)) continue;
     seen.add(a);
     picked.push(q);
@@ -192,12 +204,12 @@ export function toGaps(questions: GameQuestion[], count: number, maxAnswer: numb
         explanation: q.explanation,
       };
     }
-    return { id: q.id, before: q.prompt.trimEnd(), after: "", answer: answerOf(q), explanation: q.explanation };
+    return { id: q.id, before: standalone(q).trimEnd(), after: "", answer: answerOf(q), explanation: q.explanation };
   });
   // Dvě špatné odpovědi navíc do banky slov, ať se nedá doplnit vylučovací metodou.
-  const answers = new Set(gaps.map((g) => g.answer.toLowerCase()));
+  const answers = new Set(gaps.map((g) => pairKey(g.answer)));
   const extras = shuffle(
-    picked.flatMap((q) => q.options.filter((_, k) => k !== q.correctIndex)).filter((o) => !answers.has(o.toLowerCase()) && o.length <= maxAnswer),
+    picked.flatMap((q) => q.options.filter((_, k) => k !== q.correctIndex)).filter((o) => !answers.has(pairKey(o)) && o.length <= maxAnswer),
   );
   return { gaps, extras: [...new Set(extras)].slice(0, 2) };
 }
@@ -235,7 +247,7 @@ export function toScrambles(questions: GameQuestion[], count: number): Scramble[
     seen.add(word);
     let letters = shuffle([...word]);
     for (let tries = 0; tries < 12 && letters.join("") === word; tries++) letters = shuffle([...word]);
-    out.push({ id: q.id, clue: q.prompt, word, letters, explanation: q.explanation });
+    out.push({ id: q.id, clue: standalone(q), word, letters, explanation: q.explanation });
     if (out.length >= count) break;
   }
   return out;

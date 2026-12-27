@@ -4,7 +4,7 @@ import { CourseCompanion, useCompanionController } from "@/components/CourseComp
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import { ANSWER_LETTERS } from "@/components/arena/GameAnswerList";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { TestText } from "@/i18n/test";
@@ -19,6 +19,13 @@ export type TestQuestion = {
   correctIndex: number;
   explanation: string;
 };
+
+const choiceNote = tr8(
+  "U každé otázky vyber jednu odpověď.", "Choose one answer per question.",
+  "Wähle pro Frage eine Antwort.", "Выбери один ответ на каждый вопрос.",
+  "Вибери одну відповідь на кожне запитання.", "各問題で答えを一つ選んでください。",
+  "Elige una respuesta por pregunta.", "Choisis une réponse par question.",
+);
 
 const normalize = (value: string) => value.trim().toLowerCase();
 
@@ -222,7 +229,7 @@ export function TestRunner({
         <h1 className="type-h1">
           {title}
         </h1>
-        <p className="mt-2 text-[var(--muted)]">{t.strictNote}</p>
+        <p className="mt-2 text-[var(--muted)]">{activeQuestions.some(q => q.answers.length > 0) ? t.strictNote : choiceNote[locale]}</p>
         <div className="mt-3 test-companion-slot"><CourseCompanion cue={companion.cue} guestAvatar="owl" /></div>
       </header>
 
@@ -304,7 +311,7 @@ export function TestRunner({
                         onChange={(e) => setGap(q.id, i, e.target.value)}
                         disabled={submitted}
                         maxLength={24}
-                        aria-label={`${t.question} ${qi + 1}`}
+                        aria-label={`${t.question} ${qi + 1} · ${i + 1}/${q.answers.length}`}
                         autoComplete="off"
                         spellCheck={false}
                         style={{ width: `${Math.max(3, (q.answers[i]?.length ?? 1) + 2)}ch` }}

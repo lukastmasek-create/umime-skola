@@ -39,12 +39,12 @@ type Load = {
   msLeft: number | null;
   seconds: number;
   msToNext: number;
-  top: Row[];
+  boardUnavailable?: boolean; top: Row[];
   rank: number | null;
 };
 type LoadedQuiz = Load & { resetAt: number };
 type Feedback = { choice: number; correct: boolean; timedOut: boolean; correctIndex: number; explanation: string; gainedXp: number; gainedPoints: number };
-type Result = { score: number; points: number; xp: number; bestStreak: number; flawless: boolean; seconds: number; top: Row[]; rank: number | null };
+type Result = { score: number; points: number; xp: number; bestStreak: number; flawless: boolean; seconds: number; boardUnavailable?: boolean; top: Row[]; rank: number | null };
 type Local = { date: string; score: number; difficulty: number; subject: string | null; points: number };
 
 const LOCAL_KEY = "dailyquiz-local";
@@ -136,11 +136,15 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/denni-kviz")
-      .then((r) => r.json())
+    // A discarded mount must not consume the first load (including Strict Mode).
+    Promise.resolve().then(async () => {
+      if (cancelled) return;
+      const response = await fetch("/api/denni-kviz", { cache: "no-store" });
+      return response.ok ? response.json() : { error: "unavailable" };
+    })
       .then((d: Load & { error?: string }) => {
         if (cancelled) return;
-        if (d.error) return setData("error");
+        if (d.error || typeof d.loggedIn !== "boolean" || !Array.isArray(d.top)) return setData("error");
         const dayStart = d.date ? Date.parse(`${d.date}T00:00:00Z`) : NaN;
         const resetAt = Number.isFinite(dayStart) ? dayStart + DAY_MS : Date.now() + d.msToNext;
         setData({ ...d, resetAt });
@@ -200,7 +204,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         setStreak(d.streak);
         setPoints(d.totalPoints);
         if (d.finished) {
-          setPending({ score: d.score, points: d.totalPoints, xp: d.totalXp, bestStreak: d.bestStreak, flawless: d.flawless, seconds: d.seconds, top: d.top, rank: d.rank });
+          setPending({ score: d.score, points: d.totalPoints, xp: d.totalXp, bestStreak: d.bestStreak, flawless: d.flawless, seconds: d.seconds, boardUnavailable: d.boardUnavailable, top: d.top, rank: d.rank });
           writeLocal({ date: new Date().toISOString().slice(0, 10), score: d.score, difficulty: data.config?.difficulty ?? 3, subject: data.config?.subject ?? null, points: d.totalPoints });
           setLocal(readLocal());
         }
@@ -342,10 +346,16 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         <li>{t.points.replace("{n}", String(r.points))}</li>
         {showGain && r.xp > 0 && <li>{t.gained.replace("{n}", String(r.xp))}</li>}
       </ul>
+      {locale === "cs" && (
+        <nav className="flex flex-wrap gap-3" aria-label="Po kvízu">
+          <Link className="course-action" href="/cs/opakovani">Opakování</Link>
+          <Link className="course-action" href="/cs/kurzy/zakladni">Pokračovat v kurzech ZŠ</Link>
+        </nav>
+      )}
       {misses.length > 0 && <DailyPractice locale={locale} items={misses} />}
       <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
       <div className="practice-grid">
-        {board(r.top, r.rank)}
+        {!r.boardUnavailable && board(r.top, r.rank)}
         {localPanel}
       </div>
     </div>
@@ -353,7 +363,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
 
   if (result) return finishedView(result, true);
   if (data.finished) {
-    return finishedView({ score: data.score, points: data.points, xp: data.xp, bestStreak: data.bestStreak, flawless: data.score === 10, seconds: data.seconds, top: data.top, rank: data.rank }, true);
+    return finishedView({ score: data.score, points: data.points, xp: data.xp, bestStreak: data.bestStreak, flawless: data.score === 10, seconds: data.seconds, boardUnavailable: data.boardUnavailable, top: data.top, rank: data.rank }, true);
   }
 
   if (!data.loggedIn) {
@@ -364,8 +374,13 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
           <Link href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/denni-kviz` })} className="login-prompt-action">
             {t.login}
           </Link>
+          {locale === "cs" && (
+            <Link className="course-action" href="/cs/kurzy/zakladni/matematika/5-trida#zlomky">
+              Zkusit zlomky bez účtu a bez bodů
+            </Link>
+          )}
         </div>
-        {board(data.top, null)}
+        {!data.boardUnavailable && board(data.top, null)}
       </div>
     );
   }
@@ -452,7 +467,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="practice-stack">
-          {board(data.top, data.rank)}
+          {!data.boardUnavailable && board(data.top, data.rank)}
           {localPanel}
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { getGameText } from "@/i18n/game";
 import { courseCatalogReturnQuery, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -83,7 +84,7 @@ export default async function CourseGamePage({
       isClassicSlug(game.slug) ? CLASSIC_POOL_SIZE : POOL_SIZE,
       rounds,
     );
-    if (data) {
+    if (data?.hasLevel) {
       courseTitle = data.title;
       questions = data.questions;
     }
@@ -105,7 +106,10 @@ export default async function CourseGamePage({
   }
   if (courseTitle === null) notFound();
 
-  const backHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}${courseCatalogReturnQuery(category.slug, await searchParams)}`;
+  const suffix = courseCatalogReturnQuery(category.slug, await searchParams);
+  const base = `/${locale}/kurzy/${categorySlug}/${courseSlug}`;
+  const backHref = base + suffix;
+  const chooserHref = `${base}/kurz/${difficulty}${suffix}`;
   let gameContent: React.ReactNode;
 
   if (game.slug === "runner") {
@@ -132,7 +136,7 @@ export default async function CourseGamePage({
   return (
     <GamePageScenery variant={getGameScenery(game.slug)}>
       <div className="game-shell">
-        <FullscreenFrame locale={locale as Locale} backHref={backHref}>
+        <FullscreenFrame locale={locale as Locale} backHref={chooserHref} backLabel={getGameText(locale).games}>
           {gameContent}
         </FullscreenFrame>
       </div>
