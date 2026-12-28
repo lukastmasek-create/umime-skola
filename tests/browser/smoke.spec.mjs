@@ -47,10 +47,12 @@ test.describe("desktop arcade scaling", () => {
 
       const expectSharpPlayfield = () => expect.poll(() => canvas.evaluate((el) => {
         const { width, height } = el.getBoundingClientRect();
+        // Galaxy Defence draws one buffer pixel per whole block of screen pixels.
+        const grain = el.dataset.view === "3d" ? Math.round(width * devicePixelRatio / el.width) : 1;
         return Math.max(
           Math.abs(width - height * 640 / 420),
-          Math.abs(el.width - width * devicePixelRatio),
-          Math.abs(el.height - height * devicePixelRatio),
+          Math.abs(el.width - width * devicePixelRatio / grain),
+          Math.abs(el.height - height * devicePixelRatio / grain),
         );
       })).toBeLessThan(2);
 
@@ -188,16 +190,6 @@ test.describe("touch arcade controls", () => {
   test.use({ viewport: { width: 390, height: 640 }, hasTouch: true, isMobile: true });
 
   test("Galaxy Defence prevents touch panning across the game and its buttons", async ({ page }) => {
-    await page.addInitScript(() => {
-      const fillText = CanvasRenderingContext2D.prototype.fillText;
-      window.arcadeLetters = {};
-      CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
-        if (this.canvas.closest('.fs-stage[data-intro="false"]') && /^[A-D]$/.test(text)) {
-          window.arcadeLetters[text] = args.length;
-        }
-        return fillText.call(this, text, ...args);
-      };
-    });
     await page.goto(`/cs/kurzy/zakladni/${course.slug}/kurz/3/hra/space-invaders`);
     const game = page.locator(".fs-game");
     await game.locator(".fs-intro .arena-btn").tap();
@@ -206,7 +198,8 @@ test.describe("touch arcade controls", () => {
     await expect(game.locator("canvas")).toHaveCSS("touch-action", "none");
     const answers = game.locator(".game-answer-list");
     await expect(answers.getByText(longAnswer, { exact: true })).toHaveCSS("overflow-wrap", "anywhere");
-    await expect.poll(() => page.evaluate(() => window.arcadeLetters)).toEqual({ A: 2, B: 2, C: 2, D: 2 });
+    await expect(game.locator(".galaxy-sign-letter")).toHaveText(["A", "B", "C", "D"]);
+    await expect(answers.getByRole("button")).toHaveCount(4);
     expect(await answers.evaluate((list) => {
       const rows = [...list.children].map((row) => row.getBoundingClientRect());
       return list.scrollWidth <= list.clientWidth &&

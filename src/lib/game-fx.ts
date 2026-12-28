@@ -16,6 +16,7 @@ export type Sfx =
   | "tick"
   | "go"
   | "pickup"
+  | "coin"
   | "boss"
   | "win"
   | "lose";
@@ -155,6 +156,11 @@ const SOUNDS: Record<Sfx, () => void> = {
   land: () => noise(0.05, 0.05),
   tick: () => play([{ freq: 660, dur: 0.07, type: "square", vol: 0.08 }]),
   go: () => play([{ freq: 990, dur: 0.22, type: "square", vol: 0.1 }]),
+  coin: () =>
+    play([
+      { freq: 988, dur: 0.06, type: "square", vol: 0.07 },
+      { freq: 1319, at: 0.06, dur: 0.18, type: "square", vol: 0.07 },
+    ]),
   pickup: () =>
     play([
       { freq: 700, to: 1400, dur: 0.12, type: "triangle", vol: 0.14 },

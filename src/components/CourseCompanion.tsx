@@ -130,7 +130,7 @@ function CompanionReaction({active,guestAvatar=DEFAULT_AVATAR,avatarOverride,set
         <NativeCharacterStill id={avatar.id} icon={equipped?.icon} custom={custom} frame={frame} size={64}/>
       </div>
       {animated&&<div key={"fx:"+active.sequence} className="course-companion-fx" data-effect={active.kind}><span className="course-companion-aura"/>{Array.from({length:celebration?12:5},(_,i)=><i key={i} style={{"--fx-x":Math.cos(i*2.399963)*(19+i%3*4)+"px","--fx-y":Math.sin(i*2.399963)*(20+i%3*4)-8+"px","--fx-delay":i*.045+"s"} as CSSProperties}/>)}</div>}
-      {count>0&&<ClapScene key={active.sequence} avatarId={avatar.id} skin={custom?.colors.arms??custom?.colors.head??avatar.skin} accent={accent} count={count} onReady={()=>setLoaded(active.sequence)} onFinished={()=>{setLoaded(previous=>previous===active.sequence?-1:previous);setDone(active.sequence);}}/>}
+      {count>0&&<ClapScene key={"clap:"+active.sequence} avatarId={avatar.id} skin={custom?.colors.arms??custom?.colors.head??avatar.skin} accent={accent} count={count} onReady={()=>setLoaded(active.sequence)} onFinished={()=>{setLoaded(previous=>previous===active.sequence?-1:previous);setDone(active.sequence);}}/>}
     </div>
     <div className="course-companion-copy"><span className="course-companion-name">{name}</span><span className="course-companion-message">{message}{active.kind==="streak"?" ×"+active.streak:""}</span></div>
     {settings&&<button type="button" className="course-companion-toggle" disabled={reduced} aria-pressed={enabled&&!reduced} aria-label={MOTION_LABEL[locale]} title={MOTION_LABEL[locale]} onClick={()=>{
